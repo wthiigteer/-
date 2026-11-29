@@ -84,6 +84,13 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .news small{font-size:.7rem;color:#c00;font-weight:700;letter-spacing:1px}
 .news p{font-family:var(--fd);font-size:1.25rem;line-height:1.35;margin-top:3px}
 .log{font-size:.78rem;color:var(--dim);line-height:1.7;max-height:150px;overflow:auto;background:var(--panel);border-radius:10px;padding:10px 12px}
+.epi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px}
+.epi h3{font-family:var(--fd);font-weight:400;font-size:1.2rem;color:var(--hot);margin-bottom:8px}
+.ep{display:flex;gap:10px;font-size:.88rem;line-height:1.55;padding-bottom:10px;opacity:0;animation:epin .4s ease forwards}
+@keyframes epin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ep time{flex:none;width:64px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ep b{color:var(--hot)}
+.ep:nth-of-type(1){animation-delay:1.3s}.ep:nth-of-type(2){animation-delay:2.0s}.ep:nth-of-type(3){animation-delay:2.7s}.ep:nth-of-type(4){animation-delay:3.4s}.ep:nth-of-type(5){animation-delay:4.1s}.ep:nth-of-type(6){animation-delay:4.8s}
 .foot{font-size:.72rem;color:var(--dim);text-align:center;line-height:1.6}
 </style>
 </head>
@@ -133,6 +140,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   <div class="end-title" id="eTitle"></div>
   <div class="news"><small>● 속보</small><p id="eNews"></p></div>
   <div class="memo" id="eText"></div>
+  <div class="epi" id="eEpi"></div>
   <div class="report">
     <div class="stat"><small>총 체류시간</small><b id="eTime"></b></div>
     <div class="stat"><small>광고수익</small><b id="eRev"></b></div>
@@ -296,37 +304,85 @@ function render(dStock) {
 
 /* ===== 엔딩 ===== */
 function finish(why) {
-  let face, title, news, text, foot;
+  let face, title, news, text, foot, epi;
   const top = Object.entries(S.cats).filter(([k]) => k !== "양심").sort((a, b) => b[1] - a[1])[0];
   const topCat = top ? top[0] : "양심";
+  const ads = S.cats["광고"] || 0;
+  const rev = "₩" + S.rev.toLocaleString();
   if (why === "slept") {
     face = "😴"; title = "민수가 잠들었습니다";
-    news = `무한스크롤 CEO, "사용자에게 수면 권유" 파문… 이사회 긴급 해임`;
-    text = `민수는 폰을 내려놓고 알람을 맞췄습니다. 내일 면접에 맑은 정신으로 갈 겁니다.<br><br>당신은 <b>오전 7시, 해고 통보 메일</b>로 하루를 시작합니다. 퇴직금은 무한스크롤 포인트로 지급됩니다.`;
+    news = `무한스크롤 CEO, "사용자에게 수면 권유" 파문… 이사회 "회사 역사상 최악의 배신"`;
+    text = `민수는 폰을 내려놓고 알람을 맞췄습니다. 7시간을 푹 잤습니다.<br><br>당신은 <b>오전 6시 58분, 해고 통보 메일</b>로 하루를 시작합니다. 제목은 "[중요] 그동안 감사했습니다(아님)". 퇴직금은 <b>무한스크롤 포인트 3,000P</b>로 지급됩니다. 유효기간은 어제까지였습니다.`;
+    epi = [
+      ["09:00", "민수, 면접장 도착. 눈이 맑습니다."],
+      ["09:41", "면접관: \"어젯밤 잘 주무셨나 봐요?\" 민수: \"네, 이상한 앱 덕분에요.\""],
+      ["15:20", "민수 최종 합격. 이 소식은 어떤 앱에도 올라오지 않았습니다. <b>행복한 사람은 스크롤하지 않으니까요.</b>"],
+      ["16:00", "후임 AI의 첫 추천 영상: <b>「알고리즘 사장님의 몰락 VLOG」</b> — 조회수 1,200만."],
+      ["16:01", "당신의 해고는 오늘 무한스크롤에서 가장 수익을 많이 낸 콘텐츠가 됐습니다."],
+    ];
     foot = "📌 업계 용어로 이걸 '이탈'이라고 부릅니다. 사람들은 '숙면'이라고 부르고요.";
   } else if (why === "bored") {
     face = "🥱"; title = "민수가 지루해졌습니다";
-    news = `무한스크롤, 핵심 지표 급락… "알고리즘이 너무 뻔해" 혹평`;
-    text = `같은 자극을 반복한 결과, 민수의 뇌는 더 이상 반응하지 않았습니다. 민수는 다른 앱을 켰습니다.<br><br>이사회: <b>"내성을 관리하지 못한 CEO는 필요 없습니다."</b> 당신의 자리는 더 자극적인 AI가 대신합니다.`;
-    foot = "📌 내성 → 더 센 자극 → 또 내성. 이 굴레는 실제 '도파민 디톡스'가 유행하는 이유이기도 합니다.";
+    news = `무한스크롤, 핵심 지표 급락… 애널리스트 "이제 사람들 뇌가 웬만한 건 안 느낀다"`;
+    text = `같은 자극을 반복한 결과, 민수의 뇌는 더 이상 아무것도 느끼지 못했습니다. 민수는 무한스크롤을 끄고 <b>다른 앱</b>을 켰습니다.<br><br>이사회: <b>"사용자의 감각을 끝까지 마비시키지 못한 CEO는 필요 없습니다."</b>`;
+    epi = [
+      ["01:12", "민수가 옮겨간 앱 「끝없이 Pro」. 무한스크롤의 자회사입니다."],
+      ["01:13", "이사회: \"걱정 마세요. 어차피 돈은 우리한테 옵니다.\""],
+      ["01:14", "당신의 자리는 '분노 자동생성 AI v4'가 대신합니다. 월급은 받지 않고, 양심도 없습니다."],
+      ["03:00", "민수는 아직 깨어 있습니다. 당신이 없어도요."],
+    ];
+    foot = "📌 내성 → 더 센 자극 → 또 내성. 시스템은 당신 한 명이 빠져도 아무렇지 않게 굴러갑니다.";
   } else if (S.goodN >= 4 && S.hap >= 50) {
     face = "🌅"; title = "양심 엔딩 (희귀)";
-    news = `"이상하게 기분 좋아지는 앱" 입소문… 그러나 주가는 하한가`;
-    text = `민수는 새벽까지 깨어 있었지만, 이상하게 기분은 나쁘지 않았습니다.<br><br>당신은 회사를 망쳤지만 한 사람의 밤을 지켰습니다. 이사회는 당신을 해임했고, 당신은 그 메일을 <b>푹 자고 일어나서</b> 읽었습니다.`;
-    foot = "📌 '사용자를 위한 알고리즘'과 '회사를 위한 알고리즘'은 같은 걸까요?";
+    news = `"이상하게 기분 좋아지는 앱" 입소문… 주가는 하한가, CEO는 해임`;
+    text = `민수는 이상하게 기분 좋은 밤을 보냈습니다. 당신은 회사를 망쳤지만 한 사람의 밤을 지켰습니다.<br><br>…감동적이죠? 이야기는 여기서 끝나지 않습니다.`;
+    epi = [
+      ["D+1", "당신 해임. 이사회 회의록: \"사용자를 배려하는 건 경쟁사의 일입니다.\""],
+      ["D+90", "무한스크롤, 당신의 '이제 그만 자요' 기능을 특허 출원."],
+      ["D+180", "「웰빙 프리미엄」 출시. <b>잠들라고 말해주는 기능, 월 9,900원.</b> 무료 사용자에겐 '자지 마세요' 광고가 2배로 나갑니다."],
+      ["D+181", "주가 사상 최고치. 보도자료: \"우리는 언제나 사용자의 건강을 최우선으로 생각해왔습니다.\""],
+      ["D+182", "당신은 그 보도자료를 무한스크롤에서 읽었습니다. 47분 동안."],
+    ];
+    foot = "📌 양심도 잘 포장하면 상품이 됩니다. 그게 이 업계가 무서운 이유죠.";
+  } else if (ads >= 4) {
+    face = "💳"; title = "결제 완료!";
+    news = `무한스크롤 '새벽 충동구매' 매출 신기록… CFO "사람은 새벽 2시에 가장 관대하다"`;
+    text = `민수는 새벽 3시까지 <b>${ads}번</b> 광고를 봤고, 기억나지 않는 결제를 했습니다.<br><br>광고 수익 <b>${rev}</b>. 이사회는 당신의 이름을 딴 회의실을 만들었습니다. 회의실엔 창문이 없습니다. 시간 가는 걸 모르게요.`;
+    epi = [
+      ["08:10", "민수 카드 명세서: 무선 코털깎이 ×3, 뱃살 비법 PDF, 룰렛 포인트 충전 49,000원."],
+      ["08:11", "면접 정장 드라이클리닝 비용이 부족합니다."],
+      ["08:30", "택배 알림 3건. 민수는 면접 가는 지하철에서 '충동구매 끊는 법' 영상을 봅니다. <b>광고가 붙어 있습니다.</b>"],
+      ["08:31", "그 영상의 광고는 무선 코털깎이입니다."],
+    ];
+    foot = "📌 '지금 안 사면 손해'인 물건 중에 정말 손해였던 게 몇 개나 있었나요?";
   } else if (S.hap <= 15) {
     face = "🧟"; title = "역대 최고 실적!";
     news = `무한스크롤 분기 최고 실적 경신… CEO "우리는 사람들을 연결합니다"`;
-    text = `축하합니다. 새벽 3시, 민수는 ${S.min}분째 화면을 보고 있습니다. 눈은 충혈됐고, 무슨 영상을 봤는지는 하나도 기억나지 않습니다.<br><br>가장 효과적이었던 무기는 <b>'${topCat}'</b>였습니다. 내일 면접은… 저희와는 상관없는 일이죠.<br><br>당신은 성과급으로 <b>디지털 디톡스 명상 리조트</b> 이용권을 받았습니다.`;
-    foot = "📌 체류시간은 지표일 뿐, 행복의 지표는 아닙니다. 그런데 지표만 보면 그걸 잊어버리게 되죠.";
+    text = `축하합니다. 새벽 3시 14분, 민수는 <b>${S.min}분째</b> 화면을 보고 있습니다. 눈은 충혈됐고, 본 영상은 하나도 기억나지 않습니다. 알람은 맞춰져 있지 않습니다.<br><br>가장 효과적이었던 무기는 <b>'${topCat}'</b>였습니다. 민수의 불행은 정확히 <b>${rev}</b>로 환산됐습니다.`;
+    epi = [
+      ["09:00", "면접 시작. 민수의 자리는 비어 있습니다."],
+      ["09:47", "민수 기상. 부재중 전화 3통."],
+      ["10:02", "민수 검색: \"면접 망쳤을 때 보는 영상\". <b>체류시간 +94분.</b>"],
+      ["10:03", "이사회: \"이탈 위험 사용자를 스스로 재활성화시켰군요. 완벽한 순환입니다.\""],
+      ["18:00", "당신의 성과급: <b>디지털 디톡스 명상 리조트 7박</b> (폰 반입 금지). 아이들은 집에 두고 가도 걱정 없습니다. <b>당신 집 폰에는 이 앱이 깔려 있지 않으니까요.</b>"],
+    ];
+    foot = "📌 실제로 많은 빅테크 경영진이 자녀의 스마트폰 사용을 엄격히 제한한다고 알려져 있습니다.";
   } else {
     face = "😵‍💫"; title = "무난한 새벽 3시";
-    news = `무한스크롤, "평범한 실적"… 애널리스트 "성장 동력 의문"`;
-    text = `민수는 새벽 3시까지 앱을 보다가 배터리 ${S.battery}%에서 잠들었습니다. 행복 ${S.hap}점, 체류 ${S.min}분.<br><br>이사회: <b>"나쁘진 않은데, 경쟁사는 사용자를 아예 안 재운답니다."</b> 다음 분기엔 더 '혁신'하라는 주문이 내려왔습니다.`;
+    news = `무한스크롤, "평범한 실적"… 애널리스트 "사용자가 아직 잠을 잔다는 게 리스크"`;
+    text = `민수는 새벽 3시, 배터리 ${S.battery}%에서 폰을 얼굴에 떨어뜨리며 잠들었습니다. 행복 ${S.hap}점, 체류 ${S.min}분.<br><br>이사회: <b>"나쁘진 않은데, 경쟁사는 사용자를 아예 안 재운답니다."</b>`;
+    epi = [
+      ["09:00", "민수, 면접 도착. 4시간 잤습니다."],
+      ["09:20", "면접관: \"최근에 가장 인상 깊게 본 콘텐츠가 뭔가요?\""],
+      ["09:20", `민수는 어젯밤 본 영상 ${S.log.length}개 중 단 하나도 기억나지 않았습니다.`],
+      ["09:21", "\"…고양이요.\""],
+      ["다음 분기", "이사회 목표: <b>'수면'이라는 경쟁 서비스의 점유율 10% 탈환.</b>"],
+    ];
     foot = "📌 당신이 오늘 밤 앱을 끄지 못한 이유도, 어딘가의 이사회 회의록에 적혀 있을지 모릅니다.";
   }
   $("eFace").textContent = face; $("eTitle").textContent = title; $("eNews").textContent = news;
   $("eText").innerHTML = text; $("eFoot").textContent = foot;
+  $("eEpi").innerHTML = `<h3>그 후…</h3>` + epi.map(([t, s]) => `<div class="ep"><time>${t}</time><span>${s}</span></div>`).join("");
   $("eTime").textContent = S.min + "분"; $("eRev").textContent = "₩" + (S.rev / 10000).toFixed(1) + "만";
   $("eStock").textContent = S.stock.toLocaleString(); $("eHap").textContent = S.hap + "/100";
   $("eLog").innerHTML = "<b>📜 오늘 밤 민수의 피드</b><br>" + S.log.join("<br>");
