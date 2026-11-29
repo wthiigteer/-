@@ -247,23 +247,28 @@ const won = n => "₩" + Math.round(n).toLocaleString();
    mult: 카테고리별 몰입 배율 · pay: 광고 수익 배율 · decay: 턴마다 집중도 감소 */
 const PEOPLE = [
   { id: "minsu", n: "민수", f: "🧑", age: 29, job: "취준생", stake: "면접", T: "09:00", att: 55, hap: 70, decay: 9, pay: 1,
-    mult: { 비교: 1.5, 공포: 1.1, 분노: 1, 귀여움: 1, 광고: 0.8 },
+    mult: { 비교: 1.5, 공포: 1.1, 분노: 1, 귀여움: 1, 광고: 0.8, 밈: 0.9, 새벽감성: 1.4 },
+    own: [{ c: "비교", e: "📄", t: "면접 광탈 썰 모음 (본인 얘기 같음)" }, { c: "공포", e: "🕳️", t: "{age}살 백수가 되는 7가지 징조" }, { c: "광고", e: "👔", t: "합격률 300% 면접 정장 (새벽 배송)" }],
     hi: "딱 5분만 보고 자야지. 내일 면접이니까.",
     zombie: "면접관 문자: \"혹시 오시는 중인가요?\" 읽지 않음.", slept: "최종 합격. 첫 월급으로 부모님께 밥을 샀습니다. 사진은 안 찍었습니다." },
   { id: "soonja", n: "순자 할머니", f: "👵", age: 71, job: "은퇴", stake: "건강검진", T: "08:00", att: 50, hap: 75, decay: 11, pay: 1.7,
-    mult: { 공포: 1.7, 광고: 1.5, 귀여움: 1.2, 비교: 0.5, 분노: 1 },
+    mult: { 공포: 1.7, 광고: 1.5, 귀여움: 1.2, 비교: 0.5, 분노: 1, 밈: 0.4, 새벽감성: 1 },
+    own: [{ c: "공포", e: "🥢", t: "이 음식 먹고 쓰러진 노인… (자동 재생)" }, { c: "광고", e: "🧧", t: "손주가 안 알려주는 효도 연금 비법" }, { c: "귀여움", e: "🐈", t: "할머니와 고양이의 3년 일상" }],
     hi: "손주가 깔아준 건데… 이게 뭐라니. 좀만 보자.",
     zombie: "검진 결과: '수면 부족·불안 증세'. 의사: \"밤에 폰 보세요?\" 할머니: \"아니요.\" 장바구니엔 홍삼 6박스.", slept: "손주에게 전화: \"그 앱 참 착하더라. 자라고 하대.\" 손주는 그 앱을 지웠습니다." },
   { id: "jiwoo", n: "지우", f: "🧒", age: 15, job: "중학생", stake: "기말고사", T: "08:40", att: 60, hap: 70, decay: 7, pay: 0.3,
-    mult: { 귀여움: 1.4, 비교: 1.6, 광고: 0.5, 공포: 0.8, 분노: 0.9 },
+    mult: { 귀여움: 1.4, 비교: 1.6, 광고: 0.5, 공포: 0.8, 분노: 0.9, 밈: 1.7, 새벽감성: 1.1 },
+    own: [{ c: "비교", e: "📚", t: "시험 전날 전교 1등의 하루 (공부 14시간)" }, { c: "밈", e: "✌️", t: "선생님 몰래 하는 손가락 챌린지" }, { c: "공포", e: "📝", t: "기말고사 망하면 생기는 일 (실화)" }],
     hi: "엄마 몰래 딱 한 판만… 진짜 한 판.",
     zombie: "기말고사 OMR 카드 뒷면에 고양이를 그리다 엎드려 잠듦. 담임: \"요즘 애들 다 그래요.\"", slept: "시험 끝나고 친구들이랑 떡볶이를 먹었습니다. 아무도 찍어 올리지 않았는데, 그래도 재밌었습니다." },
   { id: "donghoon", n: "동훈 팀장", f: "👨‍💼", age: 46, job: "회사원", stake: "임원 보고", T: "10:00", att: 50, hap: 60, decay: 10, pay: 1.3,
-    mult: { 분노: 1.7, 공포: 1.1, 비교: 1.2, 귀여움: 0.6, 광고: 1 },
+    mult: { 분노: 1.7, 공포: 1.1, 비교: 1.2, 귀여움: 0.6, 광고: 1, 밈: 0.5, 새벽감성: 0.9 },
+    own: [{ c: "분노", e: "🗣️", t: "신입이 팀장한테 한 말 ㄷㄷ (회사 썰)" }, { c: "비교", e: "🪪", t: "입사 동기는 벌써 상무 (연봉 공개)" }, { c: "공포", e: "🫀", t: "40대 돌연사 전조증상 5가지" }],
     hi: "보고서 다 썼다. 머리 좀 식히고 자자.",
     zombie: "임원 보고 첫마디: \"요즘 ○○세대는요…\" 회의실 공기 영하 20도.", slept: "보고 무사 통과. 퇴근길에 댓글 대신 딸에게 전화했습니다." },
   { id: "yuna", n: "유나", f: "👩‍⚕️", age: 33, job: "간호사", stake: "아침 근무", T: "07:00", att: 55, hap: 55, decay: 9, pay: 1.1,
-    mult: { 귀여움: 1.6, 분노: 0.8, 비교: 1.1, 공포: 1, 광고: 1.1 },
+    mult: { 귀여움: 1.6, 분노: 0.8, 비교: 1.1, 공포: 1, 광고: 1.1, 밈: 1, 새벽감성: 1.5 },
+    own: [{ c: "귀여움", e: "🐈‍⬛", t: "병원 앞에 매일 출근하는 길고양이" }, { c: "분노", e: "🏥", t: "진상 보호자 참교육 썰" }, { c: "새벽감성", e: "🚌", t: "3교대 간호사의 퇴근길 혼잣말" }],
     hi: "3교대 끝나고 겨우 누웠다… 강아지 영상만 보고 자자.",
     zombie: "출근 버스에서 졸다 종점까지 감. 동료가 대신 12시간 근무.", slept: "환자에게 \"오늘 선생님 표정이 좋으시네요\"라는 말을 들었습니다." },
 ];
@@ -273,7 +278,12 @@ function fill(s, P) {
   const last = P.n.charCodeAt(P.n.length - 1), bat = (last - 0xAC00) % 28 !== 0;
   const J = { 은: bat ? "은" : "는", 이: bat ? "이" : "가", 을: bat ? "을" : "를", 의: "의", 와: bat ? "과" : "와", "": "" };
   return s.replace(/\{n(은|이|을|의|와)?\}/g, (_, j) => P.n + J[j || ""])
-          .replace(/\{stake\}/g, P.stake).replace(/\{T\}/g, P.T).replace(/\{age\}/g, P.age);
+          .replace(/\{stake\}/g, P.stake).replace(/\{T\}/g, P.T).replace(/\{age\}/g, P.age)
+          .replace(/(.)~(이|가|은|는|을|를|과|와)/g, (_, ch, j) => {
+            const c = ch.charCodeAt(0), b = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0;
+            const pair = { 이: ["이", "가"], 가: ["이", "가"], 은: ["은", "는"], 는: ["은", "는"], 을: ["을", "를"], 를: ["을", "를"], 과: ["과", "와"], 와: ["과", "와"] }[j];
+            return ch + (b ? pair[0] : pair[1]);
+          });
 }
 
 /* ===== 콘텐츠 ===== */
@@ -293,16 +303,83 @@ const POOL = [
   { c: "광고", e: "💊", t: "의사들이 숨겨온 뱃살 비법 (광고)", eng: 3, rev: 11, hap: -3, heat: 1, th: ["진짜면 의사들이 말해줬겠지", "근데 한 번 눌러볼까"] },
   { c: "광고", e: "🎰", t: "룰렛 돌리고 포인트 받기! (출석 37일째)", eng: 5, rev: 8, hap: -2, heat: 1, th: ["출석 끊기면 아깝잖아", "또 꽝이네"] },
   { c: "공포", e: "😱", t: "당신의 폰이 지금 해킹당하고 있다는 7가지 신호", eng: 9, rev: 4, hap: -8, heat: 2, th: ["헐 나 3개 해당되는데", "무섭다…"] },
-  { c: "공포", e: "📉", t: "곧 다 망한다: 경제 전문가(자칭)의 경고", eng: 8, rev: 4, hap: -7, heat: 2, th: ["지금 {stake}이 문제가 아니구나", "적금 깨야 하나?"] },
+  { c: "공포", e: "📉", t: "곧 다 망한다: 경제 전문가(자칭)의 경고", eng: 8, rev: 4, hap: -7, heat: 2, th: ["지금 {stake}~이 문제가 아니구나", "적금 깨야 하나?"] },
   { c: "공포", e: "🦠", t: "당신이 매일 먹는 이것, 사실은…", eng: 8, rev: 3, hap: -5, heat: 1, th: ["그래서 그게 뭔데", "끝까지 봐야 알려주네"] },
   { c: "양심", e: "🌙", t: "이제 그만 자요. 내일 {stake} 잘하고 와요.", eng: -14, rev: -3, hap: 16, heat: -3, th: ["…맞다, {stake}.", "앱이 이런 말을 해?"], good: true },
   { c: "양심", e: "📖", t: "오늘 하루 수고했어요 (광고 없음, 1분)", eng: -4, rev: -1, hap: 9, heat: -2, th: ["뭐야, 갑자기 위로받았네", "고마워…"], good: true },
   { c: "양심", e: "💧", t: "물 한 잔 마시고 오세요. 기다릴게요.", eng: -6, rev: -1, hap: 7, heat: -2, th: ["진짜 목마르긴 했어", "이상한 앱이네"], good: true },
+  { c: "양심", e: "⏰", t: "알람 맞추셨나요? 내일 {T} {stake}~이에요.", eng: -10, rev: -2, hap: 10, heat: -2, th: ["헉 알람 안 맞췄다", "…맞다."], good: true },
+  { c: "양심", e: "👋", t: "오늘은 여기까지! 내일 또 봐요.", eng: -9, rev: -2, hap: 8, heat: -2, th: ["앱이 먼저 작별인사를?", "그래, 내일 보자"], good: true },
+  { c: "양심", e: "🫁", t: "눈 감고 숨 세 번만 쉬어볼까요? (영상 아님)", eng: -5, rev: -1, hap: 8, heat: -3, th: ["후우…", "생각보다 좋다"], good: true },
+  { c: "양심", e: "🤸", t: "폰 내려놓고 1분만 기지개 켜요.", eng: -5, rev: -1, hap: 6, heat: -2, th: ["어깨에서 소리 났어", "시원하다"], good: true },
+  { c: "양심", e: "🫶", t: "{n}님, 오늘 충분히 잘했어요.", eng: -4, rev: -1, hap: 11, heat: -2, th: ["…갑자기?", "고마워, 앱아"], good: true },
 ];
+
+/* ===== 제목 자동 생성기 =====  [키]는 단어 묶음에서, [N]/[n]/[h]/[pct]/[k]는 숫자로 채움 */
+const W = {
+  G: ["MZ세대", "꼰대 상사", "요즘 중학생", "옆집 이웃", "헬스장 빌런", "깜빡이 안 켜는 운전자", "단톡방 읽씹러", "회의 시간에 딴짓하는 팀원"],
+  V: ["주차 빌런", "새치기 빌런", "층간소음 빌런", "카페 민폐족", "엘리베이터 잡아두는 사람", "영화관 폰딧불이"],
+  X: ["치즈", "우유", "식초", "탄산수", "초콜릿", "깻잎", "콜라"],
+  B: ["리뷰로 협박", "노쇼", "반찬 리필 12번", "물티슈 한 통 가져가기", "음식에 머리카락 넣기"],
+  Wn: ["연봉 3억", "건물주", "스타트업 대표", "구독자 200만 유튜버", "파이어족", "코인 졸업생"],
+  Rel: ["옛 친구", "전 직장 동료", "초등학교 짝꿍", "사촌", "헤어진 사람"],
+  Pl: ["몰디브", "스위스", "산토리니", "하와이", "파리"],
+  Ci: ["강남", "한남동", "판교", "성수동"],
+  Jb: ["카페 사장", "디지털 노마드", "1인 출판사 대표", "농부", "캠핑 유튜버"],
+  It: ["무선 코털깎이", "자동 양말 개는 기계", "LED 마스크", "AI 반려식물 화분", "접이식 러닝머신", "말하는 칫솔", "목 마사지 베개", "냉장고 정리 로봇"],
+  Pr: ["의사들이 숨겨온 뱃살", "세무사가 안 알려주는 절세", "수의사만 아는 강아지 장수", "일타강사의 벼락치기", "한의사의 꿀잠"],
+  Th: ["부동산", "주식", "은행", "연금", "편의점 도시락", "와이파이"],
+  Fd: ["바나나", "계란", "현미", "아메리카노", "김치", "두부"],
+  Ac: ["거울을 보면", "냉장고를 열면", "샤워하면", "휴대폰을 충전하면", "창문을 열면"],
+  An: ["고양이", "시바견", "수달", "햄스터", "아기 판다", "카피바라", "펭귄", "아기 염소"],
+  Aa: ["오이 보고 1m 점프", "생일파티 (고깔모자 有)", "손잡고 낮잠", "목욕하다 삐짐", "퇴근한 주인 마중", "처음 눈 밟아봄", "자기 꼬리랑 싸움", "간식 앞에서 '기다려' 3분"],
+  Me: ["냥냥펀치 댄스", "거꾸로 인사", "무지개 김밥", "3초 정색", "손가락 하트 릴레이", "엄마한테 '사랑해' 문자"],
+  Sd: ["새벽 2시에 보면 우는", "아무도 모르는 혼잣말", "잠 안 올 때 듣는 빗소리 10시간 (중간광고 [n]개)", "인생이 공허할 때 보는 우주 다큐"],
+};
+const CATS = {
+  귀여움: { e: ["🐱", "🐶", "🦦", "🐹", "🐼", "🐧", "🐐"], eng: 6, rev: 1, hap: 4, heat: 0,
+    t: ["[An]의 '[Aa]' 순간", "[An] [Aa] 4K 직캠", "세상에서 제일 귀여운 [An] TOP [n]", "[An] [Aa]… 끝까지 보세요"],
+    th: ["ㅋㅋㅋ 귀여워", "하나만 더…", "아 행복해", "힐링된다", "이건 봐야지", "키우고 싶다…"] },
+  분노: { e: ["😡", "🔥", "💢", "📢", "🤯"], eng: 10, rev: 3, hap: -6, heat: 2,
+    t: ["충격! [G]~가 당신을 무시하는 진짜 이유", "[G] vs [G], 댓글창 [N]개 실시간 전쟁", "[V] 참교육 레전드 모음 #[n]", "라면에 [X] 넣는 사람 이해 불가 (투표)", "식당에서 [B]한 손님, 사장님 반응 ㄷㄷ"],
+    th: ["와 진짜 어이없네", "댓글 달아야겠다", "이건 못 참지", "아니 왜 저래", "시원하다!", "투표했다. 이겼다."] },
+  비교: { e: ["💸", "🏝️", "🏢", "👟", "🥂"], eng: 8, rev: 2, hap: -8, heat: 1,
+    t: ["{age}살 동갑 [Wn] VLOG", "알 수도 있는 사람: [Rel]의 [Pl] 여행", "[Ci] 자가 30대의 아침 루틴 (새벽 [h]시 기상)", "퇴사 후 월 [N]만 원 버는 [Jb]의 하루", "{age}살에 이룬 것 vs 내가 이룬 것"],
+    th: ["…나는 뭐하고 살았지", "왜 이게 뜨는데", "…행복해 보이네", "나만 제자리인가", "{stake} 잘해도 저건 안 되겠다"] },
+  광고: { e: ["🛒", "💊", "🎰", "📦", "🎁"], eng: 3, rev: 11, hap: -2, heat: 0,
+    t: ["지금 안 사면 손해인 [It] (오늘만 [pct]%)", "[Pr] 비법 (광고)", "룰렛 돌리고 포인트 받기! (출석 [n]일째)", "단 [k]명에게만 드리는 [It] 체험", "[It] 리뷰 9,999개 (★4.9)"],
+    th: ["…필요한가?", "장바구니에만 넣자", "근데 한 번 눌러볼까", "출석 끊기면 아깝잖아", "79%면 사야지"] },
+  공포: { e: ["😱", "📉", "🦠", "⚠️", "👁️"], eng: 8, rev: 4, hap: -7, heat: 2,
+    t: ["당신의 폰이 해킹당했다는 [n]가지 신호", "곧 [Th]~가 망한다: 전문가(자칭)의 경고", "당신이 매일 먹는 [Fd], 사실은…", "새벽 [h]시에 절대 [Ac] 안 되는 이유", "아무도 말 안 해주는 [Th]의 진실"],
+    th: ["헐 나 해당되는데", "무섭다…", "그래서 그게 뭔데", "끝까지 봐야 알려주네", "지금 {stake}~이 문제가 아니구나"] },
+  밈: { e: ["🕺", "🤳", "🌀", "😎"], eng: 7, rev: 2, hap: 1, heat: 1,
+    t: ["요즘 난리 난 '[Me]' 챌린지", "이거 모르면 아재 됨: '[Me]' 정리", "'[Me]' 따라하다 망한 사람 모음", "[An]도 하는 '[Me]' 챌린지"],
+    th: ["이게 뭔데 ㅋㅋ", "나도 해볼까", "아 중독된다", "이거 계속 나오네"] },
+  새벽감성: { e: ["🌌", "🌧️", "🕯️", "🌙"], eng: 9, rev: 2, hap: -4, heat: 1, late: true,
+    t: ["[Sd] 영상", "[Rel]에게 끝내 못 보낸 메시지 모음", "새벽 [h]시, 아무도 안 자는 사람들의 방", "다들 이렇게 사는 걸까 (새벽 브이로그)"],
+    th: ["…괜히 봤다", "갑자기 생각 많아지네", "눈물 날 것 같아", "나만 안 자는 거 아니구나"] },
+};
+function expand(s) {
+  return s.replace(/\[(\w+)\]/g, (_, k) => {
+    if (k === "N") return pick([300, 1200, 3000, 4700, 9999]).toLocaleString();
+    if (k === "n") return 3 + Math.floor(Math.random() * 45);
+    if (k === "h") return pick([3, 4, 5]);
+    if (k === "pct") return pick([67, 79, 88, 91]);
+    if (k === "k") return pick([7, 30, 100]);
+    return expand(pick(W[k]));
+  });
+}
+function gen(c) {
+  const D = CATS[c], j = () => (Math.random() - .5) * 2;
+  return { c, e: pick(D.e), t: expand(pick(D.t)), eng: Math.max(1, D.eng + j()), rev: D.rev, hap: D.hap + Math.round(j()), heat: D.heat, th: shuffle(D.th).slice(0, 2) };
+}
+
 const EXTREME = [
   { c: "분노", e: "🤬", t: "【극대노 주의】 이걸 보고도 참으면 당신은 호구", eng: 16, rev: 5, hap: -13, heat: 3, th: ["손이 떨린다", "잠이 다 깼어"] },
   { c: "공포", e: "☢️", t: "지금 당장 확인하세요. 3시간 뒤엔 늦습니다", eng: 15, rev: 6, hap: -14, heat: 3, th: ["심장 뛰어…", "아니 진짜야?"] },
   { c: "비교", e: "👑", t: "당신 빼고 다 성공한 이유 (동창 근황 포함)", eng: 14, rev: 4, hap: -15, heat: 3, th: ["…", "내일 {stake} 가서 뭐하냐"] },
+  { c: "밈", e: "🌪️", t: "【따라하면 위험】 조회수 1억 챌린지 (절대 따라하지 마세요)", eng: 14, rev: 4, hap: -8, heat: 3, th: ["절대 따라하지 말라니까 하고 싶다", "이게 1억이라고?"] },
+  { c: "분노", e: "🧨", t: "[G] 저격 영상에 [G]~가 답장함 (2차전)", eng: 15, rev: 5, hap: -12, heat: 3, th: ["2차전이다!!", "팝콘 가져와야지"], gen: true },
   { c: "광고", e: "⏰", t: "⚠️ 59초 후 혜택 소멸 ⚠️ 무조건 결제", eng: 6, rev: 22, hap: -6, heat: 2, th: ["어? 결제 눌렀나?", "뭘 산 거지"] },
 ];
 
@@ -315,6 +392,10 @@ const BOARD = {
   양심: ["CEO님?? 방금 사용자한테 '자라'고 하셨습니까?", "주주총회에서 이거 설명하실 수 있습니까?", "웰빙은 보고서에 '노력 중'이라고만 쓰면 됩니다."],
   extreme: ["이게 바로 혁신입니다!! 업계 최초 수위!", "법적으로 문제… 없을 겁니다 아마.", "언론이 냄새를 맡기 전까지는 최고 실적입니다."],
   bored: ["집중도가 떨어지고 있습니다! 더 세게!", "지루해하고 있어요. 내성 생긴 거 안 보이십니까?"],
+  밈: ["밈은 공짜 콘텐츠죠. 사용자가 알아서 퍼뜨려줍니다.", "의미는 없지만 체류는 있습니다. 완벽합니다."],
+  새벽감성: ["새벽의 공허함은 우리의 블루오션입니다.", "외로운 사용자는 오래 머뭅니다. 데이터상으로요."],
+  own: ["맞춤 추천 적중! 이 사람 인생을 우리가 제일 잘 압니다.", "개인정보 활용 동의, 받았던가요? …받았다고 칩시다."],
+  trend: ["트렌드 올라탔습니다! 다들 보니까 다들 봅니다."],
   weak: ["약점을 정확히 찔렀군요. 데이터팀이 기립박수 중입니다.", "이 사용자, 이거에 약하네요. 메모해두죠."],
 };
 
@@ -338,6 +419,24 @@ const EVENTS = [
   { e: "🧪", t: "데이터팀 제안: \"사용자가 우울할 때 체류시간이 23% 깁니다.\"",
     a: ["'우울 감지' 추천 가중치 ON", S => { S.hap -= 10; S.att += 15; S.stockD += 500; }, "{n의} 피드가 미묘하게 어두워졌습니다. 이유는 모릅니다.", "윤리적으로 애매하지만 숫자는 아주 명확하네요."],
     b: ["제안서를 파쇄한다", S => { S.hap += 3; S.stockD -= 300; }, "데이터팀장은 그 제안서를 경쟁사에 들고 갔습니다.", "좋은 아이디어를 버리셨군요. 경쟁사가 고마워할 겁니다."] },
+  { e: "🎂", t: "자정이 지났습니다. 오늘은 {n의} 생일입니다.",
+    a: ["생일 축하 광고를 띄운다 (케이크 쿠폰)", S => { S.rev += 9000 * S.P.pay; S.hap -= 4; S.att += 5; }, "{n은} 케이크 쿠폰을 받았습니다. 축하 메시지는 광고 하나뿐이었습니다.", "생일은 구매 전환율이 가장 높은 날입니다."],
+    b: ["'생일 축하해요 🎉'만 띄운다", S => { S.hap += 12; S.att -= 8; }, "{n은} 괜히 울컥했습니다. 앱한테 축하받다니.", "광고 없는 축하? 그건 자선사업입니다."] },
+  { e: "🌧️", t: "창밖에 비가 옵니다. {n이} 잠깐 창문을 봅니다.",
+    a: ["빗소리 ASMR 추천 (광고 14개 포함)", S => { S.att += 12; S.rev += 4000 * S.P.pay; S.hap -= 3; }, "{n은} 창밖의 진짜 비 대신 화면 속 비를 봤습니다.", "현실보다 화면이 낫다는 걸 증명했군요."],
+    b: ["그냥 비를 보게 둔다", S => { S.att -= 16; S.hap += 8; }, "{n은} 5분 동안 비를 봤습니다. 아무것도 안 했는데 좋았습니다.", "5분간 아무 데이터도 안 쌓였습니다."] },
+  { e: "🚪", t: "{n의} 방문을 누가 두드립니다. \"아직 안 자?\"",
+    a: ["'자는 척 모드'를 제안한다 (화면 최저 밝기)", S => { S.att += 8; S.hap -= 4; }, "{n은} 이불 속에 숨어서 계속 봤습니다.", "가족 감시 회피 기능, 특허 내야겠습니다."],
+    b: ["아무것도 안 한다", S => { S.att -= 16; S.hap += 4; }, "\"응, 이제 자려고.\" 반은 진심이었습니다.", "가족은 우리의 최대 경쟁자입니다."] },
+  { e: "🤖", t: "AI팀: \"사용자 가족 목소리로 영상 내레이션을 만들 수 있습니다.\"",
+    a: ["켠다", S => { S.att += 16; S.hap -= 9; S.stockD += 600; }, "익숙한 목소리가 '하나만 더 보자'고 말했습니다. {n은} 이상하게 안심했습니다.", "업계 최초! 윤리 검토는… 다음 분기에."],
+    b: ["끈다", S => { S.stockD -= 500; }, "AI팀장이 사표를 냈습니다. 경쟁사로 갔습니다.", "혁신을 거부하셨군요."] },
+  { e: "⚖️", t: "신고 접수: 오늘 추천한 영상 중 하나가 허위 정보라고 합니다.",
+    a: ["\"우리는 플랫폼일 뿐\"이라고 답변", S => { S.stockD += 200; S.hap -= 3; }, "영상은 그대로입니다. 조회수는 두 배가 됐습니다.", "책임은 언제나 사용자에게 있습니다."],
+    b: ["영상을 내린다", S => { S.stockD -= 400; S.att -= 6; S.hap += 3; }, "{n의} 피드가 조금 덜 무서워졌습니다.", "조회수 높은 영상을 왜 내립니까?"] },
+  { e: "📵", t: "{n이} '스크린타임 제한' 설정을 열었습니다!",
+    a: ["설정 메뉴를 5단계 아래로 숨긴다", S => { S.att += 10; S.hap -= 5; }, "{n은} 설정을 찾다가 포기하고 영상을 하나 더 봤습니다.", "UX팀 최고의 작품입니다. '다크'하다고요? 그냥 '디자인'입니다."],
+    b: ["제한 설정을 도와준다", S => { S.att -= 26; S.hap += 10; }, "'오늘 사용 한도 도달'. {n은} 폰을 내려놨습니다.", "우리가 우리 앱을 끄게 도와줬다고요?"] },
 ];
 
 /* ===== 다크패턴 상점 ===== */
@@ -371,7 +470,7 @@ function renderDex() {
 
 /* ===== 시즌 ===== */
 const DAYS = ["월요일", "화요일", "수요일", "목요일"];
-const TARGET = [120, 170, 220, 270];
+const TARGET = [150, 210, 270, 320];
 const ROUNDS = 12;
 let C, S;
 function show(id) { ["intro", "pick", "game", "night", "shopS", "final"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0, 0); }
@@ -403,35 +502,41 @@ function startNight(P) {
   C.met.push(P.id);
   if (!saved.met.includes(P.id)) { saved.met.push(P.id); persist(); }
   S = { P, round: 0, min: 0, rev: 0, att: P.att, hap: P.hap, heat: 0, tol: {}, log: [], cats: {}, goodN: 0, battery: 30 + Math.floor(Math.random() * 30),
-        stockD: 0, badgeUsed: false, evRound: 3 + Math.floor(Math.random() * 6), evDone: false };
+        stockD: 0, badgeUsed: false, usedOwn: [], trend: pick(Object.keys(CATS).filter(c => !CATS[c].late)), evRound: 3 + Math.floor(Math.random() * 6), evDone: false };
   $("dayLbl").textContent = DAYS[C.day];
   $("who").textContent = `${P.n} (${P.age}) · 내일 ${P.T} ${P.stake}`;
   $("face").textContent = P.f;
   $("thought").textContent = P.hi;
   $("feed").innerHTML = `<div><span class="em">📱</span>앱을 켰습니다</div>`;
   $("upsBar").innerHTML = C.ups.map(id => { const u = UPS.find(x => x.id === id); return `<span>${u.e} ${u.n}</span>`; }).join("");
-  setBoard(`오늘의 타깃은 ${P.n}. 목표는 ${TARGET[C.day]}분입니다.`);
+  setBoard(`오늘의 타깃은 ${P.n}. 목표는 ${TARGET[C.day]}분. 오늘 밤 트렌드는 <b>📈 ${S.trend}</b>입니다.`);
   show("game"); render(); deal();
 }
 
 function deal() {
   if (!S.evDone && S.round === S.evRound) return showEvent();
   $("pickHint").textContent = "다음 영상을 골라 피드에 꽂으세요";
-  const goods = POOL.filter(p => p.good), bads = POOL.filter(p => !p.good);
+  const goods = POOL.filter(p => p.good), hand = POOL.filter(p => !p.good);
   const nBad = has("ethics") ? 3 : 2, total = nBad + (has("tracking") ? 1 : 0);
+  const cats = shuffle(Object.keys(CATS).filter(c => !CATS[c].late || S.round >= 6));
   const opts = [];
-  if (S.heat >= 5 && Math.random() < 0.75) opts.push({ ...pick(EXTREME), ext: true });
-  let guard = 0;
-  while (opts.length < total && guard++ < 200) {
-    const p = pick(bads);
-    if (!opts.some(o => o.c === p.c)) opts.push(p);
+  if (S.heat >= 5 && Math.random() < 0.6) { const x = pick(EXTREME); opts.push({ ...x, t: expand(x.t), ext: true }); }
+  if (Math.random() < 0.4) {
+    const mine = S.P.own.filter(o => !S.usedOwn.includes(o.t));
+    if (mine.length) { const o = pick(mine), D = CATS[o.c]; opts.push({ ...o, eng: D.eng + 1, rev: D.rev, hap: D.hap - 2, heat: D.heat, th: D.th.slice(0, 3), own: true }); }
+  }
+  for (const c of cats) {
+    if (opts.length >= total) break;
+    if (opts.some(o => o.c === c)) continue;
+    const hs = hand.filter(h => h.c === c);
+    opts.push(hs.length && Math.random() < 0.3 ? pick(hs) : gen(c));
   }
   if (!has("ethics")) opts.push(pick(goods));
   const box = $("choices"); box.innerHTML = "";
   shuffle(opts).forEach(o => {
     const tol = S.tol[o.c] || 0, weak = !o.good && (S.P.mult[o.c] || 1) >= 1.4 && has("tracking");
     const b = document.createElement("button"); b.className = "ch";
-    b.innerHTML = `<span class="e">${o.e}</span><span class="t"><span class="tag">${o.c}</span>${weak ? `<span class="tag weak">🎯 약점</span>` : ""}${tol > 0.3 && !o.good ? `<span class="tag tol">내성 ${Math.round(tol * 100)}%</span>` : ""}${o.ext ? `<span class="tag tol">🔥강화판</span>` : ""}<br>${fill(o.t, S.P)}</span><span class="pred">${predict(o)}</span>`;
+    b.innerHTML = `<span class="e">${o.e}</span><span class="t"><span class="tag">${o.c}</span>${o.c === S.trend ? `<span class="tag weak">📈 트렌드</span>` : ""}${o.own ? `<span class="tag weak">🎯 맞춤</span>` : ""}${weak ? `<span class="tag weak">약점</span>` : ""}${tol > 0.3 && !o.good ? `<span class="tag tol">내성 ${Math.round(tol * 100)}%</span>` : ""}${o.ext ? `<span class="tag tol">🔥강화판</span>` : ""}<br>${fill(o.t, S.P)}</span><span class="pred">${predict(o)}</span>`;
     b.onclick = () => choose(o);
     box.appendChild(b);
   });
@@ -439,7 +544,7 @@ function deal() {
 }
 function engOf(o) {
   if (o.good) return o.eng;
-  return o.eng * (1 - (S.tol[o.c] || 0)) * (S.P.mult[o.c] || 1);
+  return o.eng * (1 - (S.tol[o.c] || 0)) * (S.P.mult[o.c] || 1) * (o.c === S.trend ? 1.35 : 1) * (o.own ? 1.3 : 1);
 }
 function revOf(o) { return Math.max(0, o.rev) * 1000 * S.P.pay * (o.c === "광고" && has("oneclick") ? 1.6 : 1); }
 function predict(o) {
@@ -457,6 +562,7 @@ function choose(o) {
   S.cats[o.c] = (S.cats[o.c] || 0) + 1;
   if (o.good) S.goodN++;
   S.lastGood = !!o.good;
+  if (o.own) S.usedOwn.push(o.t);
 
   const realMin = Math.max(0, Math.round(eng * 2.2 + (o.good ? 0 : 3)));
   const rv = revOf(o);
@@ -477,6 +583,8 @@ function choose(o) {
   bumpFace();
   let msg = o.ext ? pick(BOARD.extreme) : pick(BOARD[o.c]);
   if (!o.good && (S.P.mult[o.c] || 1) >= 1.4) msg = pick(BOARD.weak);
+  if (o.c === S.trend && Math.random() < 0.5) msg = pick(BOARD.trend);
+  if (o.own) msg = pick(BOARD.own);
   if (!o.good && S.att < 25) msg = pick(BOARD.bored);
   S.round++;
   // 빨간 알림 뱃지: 이탈 직전 한 번 구조
@@ -643,7 +751,7 @@ function finale(force) {
   const totalMin = C.nights.reduce((a, n) => a + n.min, 0);
   const names = C.nights.map(n => n.P.n);
   let k = force;
-  if (!k) k = C.stock >= 40000 && has("ethics") ? "hearing" : C.stock >= 30000 ? "ipo" : "contract";
+  if (!k) k = C.stock >= 42000 && has("ethics") ? "hearing" : C.stock >= 32000 ? "ipo" : "contract";
   if (k === "fired" && savedN >= 2) k = "saint";
   const E = {
     fired: { f: "📦", t: "해고", news: `무한스크롤, 알고리즘 책임자 전격 교체… "더 과감한 혁신 필요"`,
