@@ -67,6 +67,11 @@ h1 small{display:block;font-size:1.25rem;-webkit-text-stroke:0;text-shadow:none;
 
 /* 이유 카드 */
 .why{background:#fff8e1}
+.reality{background:#fff0ef}
+.reality .fact{font-size:1.08rem;line-height:1.55;margin-top:12px;min-height:3.1em}
+.reality .fact b{background:linear-gradient(transparent 55%,#ffd2cf 55%)}
+.bonk{animation:bonk .4s}
+@keyframes bonk{0%{transform:scale(1)}20%{transform:scale(.94) rotate(-1.5deg)}50%{transform:scale(1.04) rotate(1deg)}100%{transform:none}}
 .why textarea{width:100%;border:2px dashed var(--ink);border-radius:12px;padding:10px;font:inherit;font-size:1rem;resize:none;background:#fff;min-height:64px}
 .why p.quote{font-family:var(--font-display);font-size:1.35rem;line-height:1.35}
 
@@ -123,7 +128,11 @@ const S = Object.assign({
   why: '',
   stickers: {},        // id -> 개수
   tickets: 0,          // 안 뽑은 캡슐
-  lastTask: ''
+  lastTask: '',
+  spicy: true,         // 매운맛(팩트 폭격) 모드
+  dday: '',            // 시험 날짜 YYYY-MM-DD
+  dname: '',           // 시험 이름
+  phone: 0             // 하루 폰 사용 시간(시간)
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
@@ -184,6 +193,69 @@ const FOCUS_LINES = [
   '딴생각나면 종이에 적고 다시 돌아와.'
 ];
 const BACK_LINES = ['어디 갔다 왔어…? 나 시들 뻔했어 🥀','폰 보고 온 거 다 알아 👀','괜찮아, 다시 돌아왔으니까!'];
+
+/* 매운맛: 머리 한 대 딱 */
+const HOT = {
+  start: [
+    '"이따 할게"의 이따는 안 와. 지금 5분.',
+    '하기 싫은 건 다 똑같아. 하는 사람이랑 안 하는 사람만 있을 뿐.',
+    '오늘 안 하면 내일의 네가 두 배로 해야 돼. 걔도 하기 싫대.',
+    '시험지는 네 기분 안 물어봐.',
+    '알고리즘은 네 성적 책임 안 져줘.',
+    '계획 세우기 말고, 진짜 하기.',
+    '책상 정리 그만해. 이미 충분히 깨끗해.',
+    '누워서 걱정하는 시간이 공부한 시간보다 길면 그건 좀 아니지.',
+    '"내일부터 진짜 열심히" — 어제도 그랬잖아.',
+    '천재 아니어도 돼. 근데 안 하면 아무것도 안 돼.'
+  ],
+  focus: [
+    '방금 폰 보려고 했지. 내려놔.',
+    '모르면 표시하고 넘어가. 멈추지만 마.',
+    '딴생각은 종이에 적어둬. 지금은 이거.',
+    '5분도 못 버티면 시험 50분은 어떻게 버텨.',
+    '지금 이 1분이 나중에 시험장에서 보는 1문제야.',
+    '힘든 거 맞아. 원래 그런 거야. 계속.',
+    '한숨 쉬어도 돼. 손은 계속 움직여.'
+  ],
+  back: [
+    '어디 갔다 왔어? 타이머는 안 멈췄어.',
+    '"쇼츠 딱 하나만"… 몇 개 봤어?',
+    '돌아온 건 칭찬해. 또 가면 진짜 혼난다.',
+    '카톡 답장은 5분 뒤에 해도 아무도 안 죽어.'
+  ],
+  more: '봐, 죽진 않았지? 그럼 5분 더 가.',
+  quit: d => `${d}분 하고 그만두면, 내일의 네가 이거 처음부터 다시 해야 돼.\n\n진짜 그만할래?`
+};
+const L = k => S.spicy ? HOT[k] : ({start:START_LINES,focus:FOCUS_LINES,back:BACK_LINES})[k];
+
+/* 현실 직시: 숫자로 때리기 */
+function daysUntil(k){ const t=new Date(k+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0); return Math.round((t-n)/864e5); }
+function realityFacts(){
+  const f=[]; const now=new Date();
+  const yEnd = new Date(now.getFullYear(),11,31); yEnd.setHours(0,0,0,0);
+  const n0=new Date(); n0.setHours(0,0,0,0);
+  const yLeft = Math.round((yEnd-n0)/864e5);
+  if(S.dday){
+    const d = daysUntil(S.dday), name = S.dname || '시험';
+    if(d>0){
+      let weekends=0; for(let i=1;i<=d;i++){ const x=new Date(n0); x.setDate(x.getDate()+i); if(x.getDay()===6) weekends++; }
+      f.push(`<b>${esc(name)}까지 ${d}일.</b> 주말은 ${weekends}번밖에 남았어. 생각보다 적지?`);
+      f.push(`오늘부터 하루 25분씩만 해도 ${name} 전까지 <b>${Math.round(d*25/60)}시간</b>이야. 0시간이랑은 완전 다르지.`);
+      if(S.phone>0){
+        const h = Math.round(d*S.phone);
+        f.push(`하루 폰 ${S.phone}시간이면 ${name}까지 폰만 <b>${h}시간 = 꼬박 ${(h/24).toFixed(1)}일</b>. 그중 하루만 공부로 바꾸자.`);
+      }
+    } else if(d===0) f.push(`<b>${esc(name)} 오늘이야!!</b> 이거 보고 있을 때가 아니야.`);
+    else f.push(`${esc(name)}은 ${-d}일 전에 끝났어. 다음 목표 날짜 다시 적어줘.`);
+  }
+  if(S.phone>0){
+    f.push(`하루 폰 ${S.phone}시간 × 365일 = <b>1년에 ${Math.round(S.phone*365/24)}일</b>을 화면만 봐. 그중 10%만 가져오자.`);
+  }
+  f.push(`올해 끝까지 <b>${yLeft}일</b> 남았어. "올해는 열심히 해야지" 했던 거 기억나?`);
+  const wk = Object.entries(S.days).filter(([k])=>daysUntil(k)>-7).reduce((a,[,v])=>a+v,0);
+  f.push(wk ? `이번 주 공부 <b>${wk}분</b>. 이걸 남한테 말할 수 있어? 있으면 됐고, 없으면 지금 5분.` : `이번 주 공부 기록 <b>0분</b>. 숫자는 거짓말 안 해.`);
+  return f;
+}
 
 /* ================= 유틸 ================= */
 const $ = s => document.querySelector(s);
@@ -264,7 +336,7 @@ function home(){
   const m = S.minutes, si = stageIndex(m), next = STAGES[si+1];
   const pct = next ? ((m - STAGES[si].at) / (next.at - STAGES[si].at))*100 : 100;
   const todayMin = S.days[todayKey()]||0;
-  const greet = todayMin>0 ? `오늘 벌써 ${todayMin}분 했어! 조금만 더 크게 해줄래?` : pick(START_LINES);
+  const greet = todayMin>0 ? `오늘 벌써 ${todayMin}분 했어! 조금만 더 크게 해줄래?` : pick(L('start'));
   app.innerHTML = `<div class="screen">
     <h1>딱 5분만<small>공부 말고, 시작만 하자</small></h1>
     <div class="stats">
@@ -280,6 +352,7 @@ function home(){
       <div class="xpbar"><i style="width:${pct}%"></i></div>
       <div class="muted">${next ? `${next.name}까지 ${next.at - m}분 남음` : '다 키웠어! 너 진짜 대단해 🌳'}</div>
     </div>
+    ${realityCard()}
     ${whyCard()}
     <button class="btn yellow big" id="go5">🌱 딱 5분만 해볼까?</button>
     <div class="row">
@@ -291,12 +364,44 @@ function home(){
       <button id="toCal">공부 잔디</button>
     </div>
   </div>`;
-  bindWhy();
+  bindWhy(); bindReality();
   $('#go5').onclick = () => pickTask(5);
   $('#go15').onclick = () => pickTask(15);
   $('#go25').onclick = () => pickTask(25);
   $('#toBook').onclick = book;
   $('#toCal').onclick = calendar;
+}
+
+function realityCard(){
+  const facts = realityFacts();
+  const setup = !S.dday && !S.phone;
+  return `<div class="card reality">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div class="label" style="background:var(--red);color:#fff">🔨 현실 직시</div>
+      <button class="chip ${S.spicy?'on':''}" id="tone">${S.spicy?'🌶 매운맛':'🍼 순한맛'}</button>
+    </div>
+    <p class="fact" id="fact">${facts[0]}</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="hit" style="font-size:1rem;padding:9px">한 대 더 맞기 👊</button>
+      <button class="btn ghost" id="setR" style="font-size:1rem;padding:9px">${setup?'숫자 넣기':'숫자 고치기'}</button>
+    </div>
+    <div id="rform" style="display:${setup?'block':'none'};margin-top:12px">
+      <p class="muted" style="margin-bottom:8px">숫자가 있어야 제대로 때릴 수 있어.</p>
+      <div class="row"><input class="task" id="dname" placeholder="시험 이름 (예: 기말)" value="${esc(S.dname)}" maxlength="14">
+        <input class="task" id="dday" type="date" value="${esc(S.dday)}"></div>
+      <label class="muted" style="display:block;margin-top:8px">하루에 폰 몇 시간 해? (솔직하게)
+        <input class="task" id="phone" type="number" min="0" max="20" step="0.5" value="${S.phone||''}" placeholder="예: 4" style="margin-top:4px"></label>
+      <button class="btn" id="saveR" style="margin-top:10px;font-size:1.1rem;padding:10px">현실 마주하기</button>
+    </div>
+  </div>`;
+}
+let factIdx=0;
+function bindReality(){
+  $('#tone').onclick=()=>{ S.spicy=!S.spicy; save(); home(); toast(S.spicy?'🌶 매운맛: 봐주는 거 없음':'🍼 순한맛: 살살 할게'); };
+  $('#hit').onclick=()=>{ const f=realityFacts(); factIdx=(factIdx+1)%f.length; const el=$('#fact'); el.innerHTML=f[factIdx];
+    el.classList.remove('bonk'); void el.offsetWidth; el.classList.add('bonk'); if(navigator.vibrate) navigator.vibrate(40); };
+  $('#setR').onclick=()=>{ const r=$('#rform'); r.style.display=r.style.display==='none'?'block':'none'; };
+  $('#saveR').onclick=()=>{ S.dname=$('#dname').value.trim(); S.dday=$('#dday').value; S.phone=Math.max(0,Math.min(20,parseFloat($('#phone').value)||0)); save(); factIdx=0; home(); toast('자, 이제 현실이야 🔨'); };
 }
 
 function whyCard(){
@@ -343,7 +448,7 @@ function stopTimer(){ if(timer){clearInterval(timer);timer=null;} document.remov
 function onVis(){
   if(document.hidden){ leftAt=Date.now(); hidden=true; document.title='🥀 돌아와줘…'; }
   else if(hidden){ hidden=false; document.title='딱 5분만';
-    if(Date.now()-leftAt>8000){ const w=$('.ring-wrap'); if(w){ w.classList.add('sad'); $('#line').textContent=pick(BACK_LINES); setTimeout(()=>w.classList.remove('sad'),2500);} }
+    if(Date.now()-leftAt>8000){ const w=$('.ring-wrap'); if(w){ w.classList.add('sad'); $('#line').textContent=pick(L('back')); setTimeout(()=>w.classList.remove('sad'),2500);} }
   }
 }
 function focus(min, task, chain){
@@ -360,7 +465,7 @@ function focus(min, task, chain){
           <circle cx="130" cy="130" r="121" fill="none" stroke="#1f3550" stroke-width="3"/><circle cx="130" cy="130" r="103" fill="none" stroke="#1f3550" stroke-width="3"/></svg>
         <div class="t"><b id="clock">${min}:00</b><div class="mini-plant">${plantSVG(si,'focus')}</div></div>
       </div>
-      <div class="bubble" id="line" style="margin-top:14px">${chain? '오 5분 더! 너 이제 탄력 받았다 🚀' : pick(FOCUS_LINES)}</div>
+      <div class="bubble" id="line" style="margin-top:14px">${chain? (S.spicy?HOT.more:'오 5분 더! 너 이제 탄력 받았다 🚀') : pick(L('focus'))}</div>
     </div>
     ${S.why ? `<p class="center muted">“${esc(S.why)}”</p>` : ''}
     <button class="btn ghost" id="quit">그만할래…</button>
@@ -373,14 +478,14 @@ function focus(min, task, chain){
     clock.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
     arc.setAttribute('stroke-dashoffset', C*(1-left/total));
     if(!document.hidden) document.title = `${clock.textContent} · 딱 5분만`;
-    if(Date.now()-lastLine>60000){ lastLine=Date.now(); $('#line').textContent=pick(FOCUS_LINES); }
+    if(Date.now()-lastLine>60000){ lastLine=Date.now(); $('#line').textContent=pick(L('focus')); }
     if(left<=0){ stopTimer(); document.title='🎉 해냈다!'; finish(min, task, chain); }
   };
   timer=setInterval(tick,250); tick();
   document.addEventListener('visibilitychange',onVis);
   $('#quit').onclick = () => {
     const done = Math.floor((total-(endAt-Date.now()))/60000);
-    const msg = S.why ? `잠깐! 네가 그랬잖아:\n“${S.why}”\n\n그래도 그만할래?` : `벌써 ${done}분 했는데… 정말 그만할래?`;
+    const msg = S.spicy ? (S.why ? `네가 그랬잖아: “${S.why}”\n\n` : '') + HOT.quit(done) : S.why ? `잠깐! 네가 그랬잖아:\n“${S.why}”\n\n그래도 그만할래?` : `벌써 ${done}분 했는데… 정말 그만할래?`;
     if(confirm(msg)){
       if(done>0){ addMinutes(done); toast(`${done}분도 소중해. 기록해 뒀어 🌱`); }
       home();
@@ -402,6 +507,7 @@ function finish(min, task, chain){
   const si = stageIndex(S.minutes);
   const praise = chain>=2 ? `${(chain+1)*min}분 연속! 이건 그냥 공부한 거야 😎`
     : chain===1 ? '5분만 한다더니 10분 했네? 🤭'
+    : S.spicy && min===5 ? '봐, 죽진 않았지? 5분 별거 아니었잖아. 이걸 왜 미뤘대.'
     : min===5 ? '봐, 5분 했잖아. 시작이 제일 어려운 거였어!' : `${min}분 집중 완료! 진짜 멋지다.`;
   app.innerHTML = `<div class="screen">
     <h1 style="font-size:2.8rem">해냈다!<small>${esc(task)} · +${min}분</small></h1>
