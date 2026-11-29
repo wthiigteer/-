@@ -95,6 +95,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .ch .t{flex:1;font-size:.92rem;font-weight:600;line-height:1.35}
 .tag{display:inline-block;font-size:.66rem;font-weight:700;padding:1px 6px;border-radius:5px;margin-right:4px;background:#2a2a36;color:var(--dim)}
 .tag.tol{background:#3a1520;color:var(--hot)}
+.tag.ev{background:#14243d;color:var(--blue)}
 .tag.weak{background:#3a3015;color:var(--gold)}
 .ch .pred{font-size:.7rem;color:var(--dim);text-align:right;white-space:nowrap;line-height:1.5}
 .ch:disabled{opacity:.4;pointer-events:none}
@@ -206,20 +207,24 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   <div class="unlock" id="nUnlock"></div>
   <div class="log" id="nLog"></div>
   <button class="big" id="nNext"></button>
+  <button class="whistle hide" id="nWhistle"></button>
   <div class="foot" id="nFoot"></div>
 </section>
 
 <!-- 상점 -->
 <section class="screen" id="shopS">
   <div class="h"><small id="shopDay"></small>사용자 경험 개선실</div>
-  <div class="hud" style="grid-template-columns:repeat(3,1fr)">
+  <div class="hud">
     <div class="stat"><small>💼 회사 예산</small><b id="budget"></b></div>
+    <div class="stat"><small>📁 증거</small><b id="evid" style="color:var(--blue)"></b></div>
     <div class="stat"><small>📈 주가</small><b id="sStock"></b></div>
     <div class="stat"><small>⚠️ 경고</small><b id="strikes"></b></div>
   </div>
   <div class="memo" id="shopMemo" style="font-size:.85rem"></div>
   <div class="shop" id="shop"></div>
-  <button class="whistle" id="whistle"><b>📢 내부 고발하기</b><br>지금까지 본 걸 전부 언론에 넘깁니다. 시즌이 즉시 끝납니다.</button>
+  <div class="sec">🕵️ 몰래 하는 일</div>
+  <div class="item" id="snoopBox"><span class="e">🗂️</span><span class="t" id="snoopText"></span><button id="snoop">복사하기</button></div>
+  <button class="whistle" id="whistle"></button>
   <button class="big" id="toPick">다음 날 밤 출근하기</button>
 </section>
 
@@ -434,17 +439,17 @@ const EVENTS = [
     a: ["알림을 영상 뒤로 숨긴다", S => { S.hap -= 6; S.att += 4; }, "친구는 답장을 기다리다 잠들었습니다.", "사람 간의 대화는 우리 체류시간의 적입니다."],
     b: ["알림을 보여준다", S => { S.hap += 12; S.att -= 20; }, "{n은} 친구와 10분 통화하고 웃었습니다. 앱은 꺼져 있었습니다.", "10분간 화면이 꺼졌습니다. 누구 책임입니까?"] },
   { e: "🏛️", t: "국회의원실에서 '청소년 새벽 사용' 자료를 요청했습니다.",
-    a: ["로비스트를 고용한다", S => { C.budget -= 20000; S.stockD += 300; }, "자료 요청은 '검토 중'으로 처리됐습니다. 영원히.", "현명한 투자입니다. 예산 -₩20,000"],
+    a: ["로비스트를 고용한다", S => { C.budget -= 20000; S.stockD += 300; }, "자료 요청은 '검토 중'으로 처리됐습니다. 영원히.", "현명한 투자입니다. 예산 -₩20,000", 1],
     b: ["'자율 규제' 보도자료를 낸다", S => { S.stockD -= 400; }, "보도자료가 나갔습니다. 아무것도 바뀌지 않았습니다.", "'자율'이라는 단어가 핵심입니다. 아무도 확인 안 하거든요."] },
   { e: "😴", t: "{n의} 눈꺼풀이 무거워집니다. 하품을 3번 했습니다.",
     a: ["화면 밝기를 몰래 최대로", S => { S.att += 18; S.hap -= 6; }, "{n의} 동공이 확장됐습니다. 잠이 달아났습니다.", "기술의 승리입니다."],
     b: ["놔둔다", S => { S.att -= 22; }, "{n은} 폰을 든 채 꾸벅 졸았습니다.", "왜 아무것도 안 하십니까?"] },
   { e: "📉", t: "경쟁사가 '화면을 끄면 폰이 서운하다고 진동하는' 기능을 출시했습니다.",
-    a: ["오늘 밤 바로 베낀다", S => { S.att += 14; S.hap -= 7; S.stockD += 400; }, "{n이} 폰을 내려놓을 때마다 폰이 울었습니다. {n은} 다시 집어 들었습니다.", "빠른 추격자 전략! 특허는 나중에 생각하죠."],
+    a: ["오늘 밤 바로 베낀다", S => { S.att += 14; S.hap -= 7; S.stockD += 400; }, "{n이} 폰을 내려놓을 때마다 폰이 울었습니다. {n은} 다시 집어 들었습니다.", "빠른 추격자 전략! 특허는 나중에 생각하죠.", 1],
     b: ["우리는 그런 짓 안 한다", S => { S.stockD -= 700; }, "아무 일도 일어나지 않았습니다. 그게 문제였습니다.", "경쟁사 주가 +12%. 우리는 -7%. 축하합니다."] },
   { e: "🧪", t: "데이터팀 제안: \"사용자가 우울할 때 체류시간이 23% 깁니다.\"",
-    a: ["'우울 감지' 추천 가중치 ON", S => { S.hap -= 10; S.att += 15; S.stockD += 500; }, "{n의} 피드가 미묘하게 어두워졌습니다. 이유는 모릅니다.", "윤리적으로 애매하지만 숫자는 아주 명확하네요."],
-    b: ["제안서를 파쇄한다", S => { S.hap += 3; S.stockD -= 300; }, "데이터팀장은 그 제안서를 경쟁사에 들고 갔습니다.", "좋은 아이디어를 버리셨군요. 경쟁사가 고마워할 겁니다."] },
+    a: ["'우울 감지' 추천 가중치 ON", S => { S.hap -= 10; S.att += 15; S.stockD += 500; }, "{n의} 피드가 미묘하게 어두워졌습니다. 이유는 모릅니다.", "윤리적으로 애매하지만 숫자는 아주 명확하네요.", 2],
+    b: ["거절하고, 제안서 사본을 챙긴다", S => { S.hap += 3; S.stockD -= 300; }, "데이터팀장은 그 제안서를 경쟁사에 들고 갔습니다. 사본은 당신 서랍에 있습니다.", "좋은 아이디어를 버리셨군요. 경쟁사가 고마워할 겁니다.", 2] },
   { e: "🎂", t: "자정이 지났습니다. 오늘은 {n의} 생일입니다.",
     a: ["생일 축하 광고를 띄운다 (케이크 쿠폰)", S => { S.rev += 9000 * S.P.pay; S.hap -= 4; S.att += 5; }, "{n은} 케이크 쿠폰을 받았습니다. 축하 메시지는 광고 하나뿐이었습니다.", "생일은 구매 전환율이 가장 높은 날입니다."],
     b: ["'생일 축하해요 🎉'만 띄운다", S => { S.hap += 12; S.att -= 8; }, "{n은} 괜히 울컥했습니다. 앱한테 축하받다니.", "광고 없는 축하? 그건 자선사업입니다."] },
@@ -455,13 +460,13 @@ const EVENTS = [
     a: ["'자는 척 모드'를 제안한다 (화면 최저 밝기)", S => { S.att += 8; S.hap -= 4; }, "{n은} 이불 속에 숨어서 계속 봤습니다.", "가족 감시 회피 기능, 특허 내야겠습니다."],
     b: ["아무것도 안 한다", S => { S.att -= 16; S.hap += 4; }, "\"응, 이제 자려고.\" 반은 진심이었습니다.", "가족은 우리의 최대 경쟁자입니다."] },
   { e: "🤖", t: "AI팀: \"사용자 가족 목소리로 영상 내레이션을 만들 수 있습니다.\"",
-    a: ["켠다", S => { S.att += 16; S.hap -= 9; S.stockD += 600; }, "익숙한 목소리가 '하나만 더 보자'고 말했습니다. {n은} 이상하게 안심했습니다.", "업계 최초! 윤리 검토는… 다음 분기에."],
+    a: ["켠다", S => { S.att += 16; S.hap -= 9; S.stockD += 600; }, "익숙한 목소리가 '하나만 더 보자'고 말했습니다. {n은} 이상하게 안심했습니다.", "업계 최초! 윤리 검토는… 다음 분기에.", 1],
     b: ["끈다", S => { S.stockD -= 500; }, "AI팀장이 사표를 냈습니다. 경쟁사로 갔습니다.", "혁신을 거부하셨군요."] },
   { e: "⚖️", t: "신고 접수: 오늘 추천한 영상 중 하나가 허위 정보라고 합니다.",
-    a: ["\"우리는 플랫폼일 뿐\"이라고 답변", S => { S.stockD += 200; S.hap -= 3; }, "영상은 그대로입니다. 조회수는 두 배가 됐습니다.", "책임은 언제나 사용자에게 있습니다."],
+    a: ["\"우리는 플랫폼일 뿐\"이라고 답변", S => { S.stockD += 200; S.hap -= 3; }, "영상은 그대로입니다. 조회수는 두 배가 됐습니다.", "책임은 언제나 사용자에게 있습니다.", 1],
     b: ["영상을 내린다", S => { S.stockD -= 400; S.att -= 6; S.hap += 3; }, "{n의} 피드가 조금 덜 무서워졌습니다.", "조회수 높은 영상을 왜 내립니까?"] },
   { e: "📵", t: "{n이} '스크린타임 제한' 설정을 열었습니다!",
-    a: ["설정 메뉴를 5단계 아래로 숨긴다", S => { S.att += 10; S.hap -= 5; }, "{n은} 설정을 찾다가 포기하고 영상을 하나 더 봤습니다.", "UX팀 최고의 작품입니다. '다크'하다고요? 그냥 '디자인'입니다."],
+    a: ["설정 메뉴를 5단계 아래로 숨긴다", S => { S.att += 10; S.hap -= 5; }, "{n은} 설정을 찾다가 포기하고 영상을 하나 더 봤습니다.", "UX팀 최고의 작품입니다. '다크'하다고요? 그냥 '디자인'입니다.", 1],
     b: ["제한 설정을 도와준다", S => { S.att -= 26; S.hap += 10; }, "'오늘 사용 한도 도달'. {n은} 폰을 내려놨습니다.", "우리가 우리 앱을 끄게 도와줬다고요?"] },
 ];
 
@@ -481,6 +486,7 @@ const DEX = [
   ["conscience", "🌅", "양심 엔딩"], ["pay", "💳", "결제 완료"], ["normal", "😵‍💫", "무난한 새벽"], ["deleted", "🗑️", "앱 삭제"],
   ["f_fired", "📦", "시즌: 해고"], ["f_whistle", "📢", "시즌: 내부고발"], ["f_hearing", "🏛️", "시즌: 청문회"],
   ["f_ipo", "🛥️", "시즌: 상장 대박"], ["f_contract", "📎", "시즌: 계약 연장"], ["f_saint", "🕯️", "시즌: 성자"],
+  ["f_half", "⚖️", "시즌: 절반의 승리"], ["f_law", "📜", "시즌: 법이 바뀌다"],
   ["p_sleep", "🛌", "플레이어 숙면"], ["p_zombie", "🫠", "플레이어 좀비"],
 ];
 let saved = { got: [], met: [], best: 0 };
@@ -517,7 +523,7 @@ const META = [
 function newSeason(force) {
   if (!force && played >= 3) return askPlayer();
   fresh = [];
-  C = { day: 0, stock: 10000, budget: 20000, strikes: 0, ups: [], nights: [], usedEv: [], met: [] };
+  C = { day: 0, stock: 10000, budget: 20000, strikes: 0, ups: [], nights: [], usedEv: [], met: [], evidence: 0, snoops: 0, snoopedToday: false };
   goPick();
   C.metaNote = ignored > 0 && played >= 3;
 }
@@ -675,9 +681,9 @@ function showEvent() {
   $("pickHint").textContent = "⚡ 돌발 상황! 어떻게 할까요?";
   setBoard(fill(`${ev.e} ${ev.t}`, S.P), null, true);
   const box = $("choices"); box.innerHTML = "";
-  [ev.a, ev.b].forEach(([label, fx, res, bq]) => {
+  [ev.a, ev.b].forEach(([label, fx, res, bq, evd]) => {
     const b = document.createElement("button"); b.className = "ch ev";
-    b.innerHTML = `<span class="e">${ev.e}</span><span class="t">${label}</span>`;
+    b.innerHTML = `<span class="e">${ev.e}</span><span class="t">${label}${evd ? `<br><span class="tag ev">📁 증거 +${evd}</span>` : ""}</span>`;
     b.onclick = () => {
       [...box.children].forEach(x => x.disabled = true);
       const before = C.stock;
@@ -685,7 +691,8 @@ function showEvent() {
       if (S.stockD) { C.stock = Math.max(100, Math.round(C.stock + S.stockD)); S.stockD = 0; }
       $("thought").textContent = fill(res, S.P);
       bumpFace();
-      setBoard(bq, C.stock - before || null);
+      setBoard(bq + (evd ? `<br><span style="color:var(--blue)">📁 당신은 관련 문서를 몰래 챙겼습니다. (증거 ${C.evidence + evd}건)</span>` : ""), C.stock - before || null);
+      if (evd) C.evidence += evd;
       S.log.push(`⚡ ${fill(ev.t, S.P)} → ${label}`);
       render(C.stock - before || null);
       setTimeout(() => { if (S.att <= 0) return endNight("bored"); deal(); }, 1100);
@@ -785,12 +792,20 @@ function endNight(why) {
   if (C.strikes >= 2) { btn.textContent = "이사회실로 가기…"; btn.onclick = () => finale("fired"); }
   else if (C.day >= 3) { btn.textContent = "금요일 실적 발표 보러 가기"; btn.onclick = () => finale(); }
   else { btn.textContent = "다음 날 아침 → 사용자 경험 개선실"; btn.onclick = goShop; }
+  const nw = $("nWhistle"), toFinal = C.strikes >= 2 || C.day >= 3;
+  nw.classList.toggle("hide", !toFinal);
+  if (toFinal) {
+    const [hint, col] = WHISTLE_HINT(C.evidence);
+    nw.innerHTML = `<b>📢 ${C.strikes >= 2 ? "잘리기 전에" : "실적 발표 대신"} 내부 고발하기</b> · 증거 ${C.evidence}건<br><span style="color:${col}">${hint}</span>.`;
+    nw.onclick = () => finale("whistle");
+  }
   setTimeout(() => show("night"), 700);
 }
 
 /* ===== 상점 ===== */
 function goShop() {
-  C.day++;
+  C.day++; C.snoopedToday = false;
+  $("toPick").textContent = "다음 날 밤 출근하기"; $("toPick").onclick = goPick;
   $("shopDay").textContent = `${DAYS[C.day]} 낮`;
   $("shopMemo").innerHTML = `<div class="from">📩 이사회</div>${pick([
     "'사용자 경험 개선'이라고 부르세요. 절대 '중독 설계'라고 부르지 마시고요.",
@@ -799,7 +814,15 @@ function goShop() {
   ])} 오늘 밤 목표는 <b>${TARGET[C.day]}분</b>입니다.`;
   renderShop(); show("shopS");
 }
+const WHISTLE_HINT = ev => ev >= 10 ? ["판을 바꿀 수 있습니다", "var(--good)"] : ev >= 5 ? ["파장은 크겠지만 오래갈지는 모릅니다", "var(--gold)"] : ["사흘이면 묻힐 겁니다", "var(--hot)"];
 function renderShop() {
+  $("evid").textContent = C.evidence + "건";
+  const risk = 20 + C.snoops * 15;
+  $("snoopText").innerHTML = `<b>이사회 회의록 몰래 복사</b>📁 증거 +2 · 발각 확률 <b style="display:inline;color:var(--hot)">${risk}%</b> (걸리면 경고 +1). 하루 한 번.`;
+  $("snoop").disabled = C.snoopedToday;
+  $("snoop").textContent = C.snoopedToday ? "오늘은 끝" : "복사하기";
+  const [hint, col] = WHISTLE_HINT(C.evidence);
+  $("whistle").innerHTML = `<b>📢 내부 고발하기</b> · 증거 ${C.evidence}건<br>지금 고발하면: <span style="color:${col}">${hint}</span>. 시즌이 즉시 끝납니다.`;
   $("budget").textContent = won(C.budget); $("sStock").textContent = C.stock.toLocaleString(); $("strikes").textContent = `${C.strikes}/2`;
   const box = $("shop"); box.innerHTML = "";
   UPS.forEach(u => {
@@ -812,6 +835,8 @@ function renderShop() {
     b.onclick = () => {
       C.budget -= u.cost; C.ups.push(u.id);
       if (u.id === "ethics") C.stock += 1500;
+      C.evidence += 1;
+      $("shopMemo").innerHTML = `<div class="from">📁 메모</div>'${u.n}' 도입 결재 서류에 <b>당신의 서명</b>이 남았습니다. 이것도 증거가 됩니다. (증거 ${C.evidence}건)`;
       renderShop();
     };
     d.appendChild(b); box.appendChild(d);
@@ -819,6 +844,19 @@ function renderShop() {
 }
 $("toPick").onclick = goPick;
 $("whistle").onclick = () => finale("whistle");
+$("snoop").onclick = () => {
+  const risk = (20 + C.snoops * 15) / 100;
+  C.snoops++; C.snoopedToday = true;
+  if (Math.random() < risk) {
+    C.strikes++;
+    $("shopMemo").innerHTML = `<div class="from">🚨 보안팀</div>복사기 로그에 당신 사번이 찍혔습니다. <b>경고 ${C.strikes}/2</b>. "이번 한 번은 '실수'로 처리하겠습니다."`;
+    if (C.strikes >= 2) { renderShop(); $("toPick").textContent = "보안팀이 당신을 데리러 왔습니다…"; $("toPick").onclick = () => finale("fired"); return; }
+  } else {
+    C.evidence += 2;
+    $("shopMemo").innerHTML = `<div class="from">🗂️ 복사 완료</div>회의록 사본이 당신 가방 안에 있습니다. 제목: "${pick(["체류시간 극대화를 위한 수면 방해 전략", "청소년 새벽 알림 효과 분석 (대외비)", "'우울 감지' 추천 실험 결과", "자율 규제 발표문 초안 — 실제 변경 사항 없음"])}". (증거 ${C.evidence}건)`;
+  }
+  renderShop();
+};
 
 /* ===== 시즌 엔딩 ===== */
 function finale(force) {
@@ -830,6 +868,9 @@ function finale(force) {
   let k = force;
   if (!k) k = C.stock >= 34000 && C.ups.length >= 4 ? "hearing" : C.stock >= 29000 ? "ipo" : "contract";
   if (k === "fired" && savedN >= 2) k = "saint";
+  const ev = C.evidence;
+  if (k === "whistle" && ev >= 10) k = "law"; else if (k === "whistle" && ev >= 5) k = "half";
+  const teen = C.nights.find(n => n.P.id === "jiwoo") ? "지우" : "어느 중학생";
   const E = {
     fired: { f: "📦", t: "해고", news: `무한스크롤, 알고리즘 책임자 전격 교체… "더 과감한 혁신 필요"`,
       text: `이사회실엔 의자가 하나뿐이었습니다. 당신 것이 아니었습니다.<br><br>후임은 <b>'분노 자동생성 AI v4'</b>. 월급도, 양심도, 수면도 필요 없습니다.`,
@@ -840,9 +881,17 @@ function finale(force) {
       epi: [["D+1", "후임 AI가 첫날 밤 체류시간 신기록을 세웠습니다."], ["D+30", "당신이 지킨 사람들도 다시 새벽 3시까지 스크롤합니다."], ["D+31", "그래도, 그 하룻밤은 진짜였습니다."]],
       foot: "📌 개인의 양심은 소중하지만, 구조를 바꾸지 못하면 한계가 있습니다. 그래서 규제와 설계 윤리가 논의되는 거죠." },
     whistle: { f: "📢", t: "내부고발자", news: `전직 책임자 폭로 "우리는 일부러 잠 못 들게 설계했다"`,
-      text: `당신은 회의록, 데이터팀 제안서, 사용자 ${names.length}명의 밤 기록을 기자에게 넘겼습니다.<br><br>세상이 뒤집혔습니다. <b>딱 사흘 동안.</b>`,
+      text: `당신은 증거 <b>${ev}건</b>과 사용자 ${names.length}명의 밤 기록을 기자에게 넘겼습니다. 대부분은 "들었다"는 말뿐이었습니다.<br><br>세상이 뒤집혔습니다. <b>딱 사흘 동안.</b>`,
       epi: [["D+1", "폭로 기사 조회수 3,000만. 가장 많이 공유된 곳: <b>무한스크롤.</b>"], ["D+2", "무한스크롤, '자율 규제 위원회' 출범. 위원장은 이사회 의장."], ["D+3", "폭로 영상 중간에 광고가 붙었습니다. 수익은 회사로 갑니다."], ["D+30", "주가 완전 회복. 사람들은 다음 스캔들을 스크롤하고 있습니다."]],
       foot: "📌 폭로조차 콘텐츠로 소비되는 시대. 그래도 기록은 남습니다." },
+    half: { f: "⚖️", t: "절반의 승리", news: `무한스크롤 내부 문서 ${ev}건 공개… 국회 청문회 열려`,
+      text: `증거가 꽤 있었습니다. 이번엔 사흘 만에 잊히지 않았습니다. 청문회가 열렸고, 회사는 과징금을 냈습니다.<br><br>그리고 회사는 <b>아주 정확하게, 딱 요구받은 만큼만</b> 바꿨습니다.`,
+      epi: [["D+7", "청문회. 의장: \"깊이 반성하고 있습니다.\" 그날 밤 그 영상은 무한스크롤 인기 2위."], ["D+30", "과징금: 분기 매출의 2%. 이사회: \"생각보다 싸네요.\""], ["D+60", "'새벽 알림 끄기' 기능 출시. 위치: <b>설정 메뉴 5단계 아래.</b>"], ["D+61", "그 메뉴 구조, 당신이 결재한 겁니다."]],
+      foot: "📌 증거는 판을 흔들 수 있어요. 판을 바꾸려면 더 많은 증거와 더 많은 시간이 필요하고요." },
+    law: { f: "📜", t: "법이 바뀌다", news: `내부 문서 ${ev}건, '청소년 디지털 수면권법' 통과의 결정적 근거로`,
+      text: `당신이 모은 문서 <b>${ev}건</b>은 묻히지 않았습니다. 폭로 자체는 역시 사흘 만에 잊혔지만, 기자와 연구자와 부모들이 그 문서를 몇 년 동안 붙들고 늘어졌습니다.<br><br>느렸고, 지루했고, 아무도 박수 치지 않았습니다. 그래도 바뀌었습니다.`,
+      epi: [["D+3", "폭로 영상, 무한스크롤에서 조회수 3,000만. 광고 수익은 회사로. <b>여기까진 똑같습니다.</b>"], ["D+1년", "연구자들이 당신의 문서로 논문 14편을 씁니다. 조회수는 각각 200회."], ["D+3년", "<b>'청소년 디지털 수면권법'</b> 통과. 23시~07시 청소년 대상 추천 알림 금지, 자동재생 기본 OFF."], ["그날 밤", `${teen}${teen === "지우" ? "는" : "은"} 시험 전날 알림 없이 잠들었습니다. 이유는 모릅니다. 몰라도 됩니다.`], ["당신", "업계에서 다시 일하지 못했습니다. 대신 매일 밤 푹 잡니다."]],
+      foot: "📌 한 번의 폭로는 사흘이면 잊혀요. 쌓인 기록은 몇 년을 버티고요. 진짜 변화는 대개 느리고, 지루하고, 증거로 만들어집니다." },
     hearing: { f: "🏛️", t: "청문회 소환", news: `무한스크롤 주가 ${C.stock.toLocaleString()}… 같은 날 국회 청문회 증인 채택`,
       text: `실적은 완벽했습니다. 너무 완벽해서 국회가 궁금해했습니다.<br><br>의원: "사용자의 수면을 <b>의도적으로</b> 방해했습니까?"<br>당신: "…<b>기억나지 않습니다.</b>"`,
       epi: [["당일 밤", "청문회 하이라이트 클립이 무한스크롤 인기 1위."], ["그 클립", "추천 사유: <b>'분노 유발 가능성 높음'</b>. 당신이 설계한 기준입니다."], ["D+7", "과징금은 분기 매출의 0.3%. 이사회: \"홍보비로 처리하죠.\""]],
