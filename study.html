@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>딱 5분만</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 공부 '시작'을 돕는 동기 유발 앱: 딱 5분만 → 화분이 자람 → 칭찬 스티커 뽑기 */
+:root{
+  --sky:#e4eff9;--sky-2:#cfe3f5;--blue:#2f8fd8;--cyan:#45c1d6;--yellow:#ffbd12;
+  --coral:#f6857f;--ink:#1f3550;--paper:#fff;--mint:#2fbf8a;--red:#ef5a5a;--leaf:#4fbf6a;--pot:#e98a5a;
+  --font-display:"Do Hyeon","Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);color:var(--ink);background-color:var(--sky);
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.75) 0 38px,transparent 39px),
+  radial-gradient(circle at 88% 12%,rgba(255,255,255,.6) 0 22px,transparent 23px),
+  radial-gradient(circle at 80% 78%,rgba(255,255,255,.55) 0 54px,transparent 55px),
+  radial-gradient(rgba(47,143,216,.10) 2px,transparent 2.5px);
+  background-size:auto,auto,auto,26px 26px;background-attachment:fixed;
+  min-height:100vh;min-height:100dvh;word-break:keep-all;overflow-wrap:break-word}
+#app{max-width:480px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.screen{display:flex;flex-direction:column;gap:14px;animation:enter .4s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px}
+.btn{display:block;width:100%;padding:15px 14px;font-family:var(--font-display);font-size:1.35rem;color:#fff;background:var(--blue);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.yellow{background:var(--yellow);color:var(--ink)}
+.btn.coral{background:var(--coral)}
+.btn.mint{background:var(--mint)}
+.btn.ghost{background:var(--paper);color:var(--ink);font-size:1.05rem;padding:11px}
+.btn.big{font-size:1.7rem;padding:20px 14px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.sub{display:inline-block;align-self:center;font-family:var(--font-display);font-size:1.15rem;background:var(--yellow);border:3px solid var(--ink);border-radius:10px;padding:5px 12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg);line-height:1.35}
+.sub.cyan{background:var(--cyan);color:#fff;transform:rotate(1.5deg)}
+.label{align-self:flex-start;background:var(--ink);color:var(--yellow);font-family:var(--font-display);font-size:1rem;padding:4px 14px;border-radius:999px}
+h1{font-family:var(--font-display);font-size:3.2rem;line-height:1;text-align:center;color:var(--yellow);
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);letter-spacing:1px}
+h1 small{display:block;font-size:1.25rem;-webkit-text-stroke:0;text-shadow:none;color:var(--ink);margin-top:8px;letter-spacing:0}
+.muted{opacity:.7;font-size:.92rem}
+.center{text-align:center}
+
+/* 상단 스탯 */
+.stats{display:flex;gap:8px}
+.stat{flex:1;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 6px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.stat b{display:block;font-family:var(--font-display);font-size:1.5rem;line-height:1.1}
+.stat span{font-size:.75rem;opacity:.75}
+
+/* 화분 */
+.plant-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.plant-wrap svg{width:210px;height:auto;overflow:visible}
+.bubble{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:600;max-width:100%;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:16px;height:16px;background:var(--paper);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.sway{transform-origin:100px 150px;animation:sway 3.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.sad .sway{animation:droop 1s ease forwards}
+@keyframes droop{to{transform:rotate(9deg) translateY(4px)}}
+.xpbar{width:100%;height:16px;background:var(--sky-2);border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--leaf);transition:width .6s}
+
+/* 이유 카드 */
+.why{background:#fff8e1}
+.why textarea{width:100%;border:2px dashed var(--ink);border-radius:12px;padding:10px;font:inherit;font-size:1rem;resize:none;background:#fff;min-height:64px}
+.why p.quote{font-family:var(--font-display);font-size:1.35rem;line-height:1.35}
+
+/* 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;font-weight:600;padding:8px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper);cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--yellow)}
+input.task{width:100%;font:inherit;font-size:1.1rem;padding:12px;border:3px solid var(--ink);border-radius:12px}
+
+/* 타이머 */
+.ring{position:relative;width:260px;height:260px;margin:0 auto}
+.ring>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .t b{font-family:var(--font-display);font-size:3.6rem;line-height:1}
+.ring .t span{font-size:.95rem;opacity:.75;margin-top:4px;max-width:170px;text-align:center}
+.mini-plant{width:96px;margin:-6px auto 0}.mini-plant svg{width:100%;height:auto;max-height:96px}
+
+/* 스티커 */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sticker{aspect-ratio:1;border:2.5px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:var(--paper);position:relative}
+.sticker.no{background:var(--sky-2);color:transparent;font-size:1rem}
+.sticker.no::after{content:"?";color:var(--ink);opacity:.4;font-family:var(--font-display);font-size:1.3rem}
+.sticker .n{position:absolute;right:-5px;top:-7px;background:var(--coral);color:#fff;font-size:.65rem;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:0 5px}
+.r-rare{background:#e4f6ff}.r-epic{background:#f2e6ff}.r-legend{background:#fff2c4}
+.gacha{text-align:center;padding:26px 18px}
+.gacha .big-e{font-size:5rem;display:inline-block;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+.gacha .rar{display:inline-block;font-family:var(--font-display);padding:3px 12px;border-radius:999px;border:2.5px solid var(--ink);margin-bottom:6px}
+.capsule{font-size:4.5rem;display:inline-block;cursor:pointer;animation:wobble 1s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+/* 잔디 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal div{aspect-ratio:1;border:2px solid var(--ink);border-radius:7px;background:var(--paper);font-size:.62rem;display:flex;align-items:flex-end;justify-content:flex-end;padding:2px 3px;opacity:.95}
+.cal .l1{background:#c8efc9}.cal .l2{background:#86d98f}.cal .l3{background:#3fb45a;color:#fff}
+.cal .today{outline:3px solid var(--coral);outline-offset:1px}
+
+.confetti{position:fixed;top:-20px;font-size:1.4rem;pointer-events:none;animation:fall linear forwards;z-index:50}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:60;animation:enter .3s both;max-width:90vw;text-align:center}
+.tabs{display:flex;gap:8px;justify-content:center}
+.tabs button{font:inherit;font-weight:700;background:none;border:none;color:var(--ink);opacity:.6;cursor:pointer;padding:6px 8px;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= 데이터 ================= */
+const KEY = 'ttak5min.v1';
+const S = Object.assign({
+  minutes: 0,          // 누적 집중 분
+  sessions: 0,
+  days: {},            // 'YYYY-MM-DD' -> 분
+  why: '',
+  stickers: {},        // id -> 개수
+  tickets: 0,          // 안 뽑은 캡슐
+  lastTask: ''
+}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+const STAGES = [
+  {at:0,   name:'씨앗'},
+  {at:10,  name:'새싹'},
+  {at:30,  name:'떡잎'},
+  {at:60,  name:'줄기'},
+  {at:120, name:'꽃봉오리'},
+  {at:240, name:'꽃'},
+  {at:480, name:'열매 나무'},
+  {at:900, name:'전설의 나무'}
+];
+
+// 칭찬 스티커 (등급별)
+const STICKERS = [
+  ['s1','🐣','시작한 너','일반','시작이 제일 어려운 거, 방금 해냈어.'],
+  ['s2','🍞','갓 구운 뇌','일반','지금 뇌가 따끈따끈해.'],
+  ['s3','🐢','꾸준 거북','일반','느려도 멈추지 않으면 이겨.'],
+  ['s4','🧦','양말 한 짝','일반','작은 것부터 챙기는 사람.'],
+  ['s5','🍀','네잎 시간','일반','오늘의 5분은 행운이었다.'],
+  ['s6','🧃','충전 완료','일반','물 한 모금 마시고 오자.'],
+  ['s7','🐌','달팽이 주행','일반','그래도 앞으로 갔잖아!'],
+  ['s8','🌱','뿌리 내림','일반','안 보이는 곳에서 자라는 중.'],
+  ['s9','📎','집중 클립','일반','딴생각을 꽉 집어둠.'],
+  ['s10','🧠','근육 뇌','희귀','뇌도 운동하면 커진대.'],
+  ['s11','🔥','불붙음','희귀','이 기세 그대로!'],
+  ['s12','🦉','밤 부엉이','희귀','어제의 너보다 한 걸음 앞.'],
+  ['s13','🚀','이륙 준비','희귀','연료는 충분해.'],
+  ['s14','🎯','명중','희귀','딱 한 가지에 집중했어.'],
+  ['s15','🌈','비 갠 뒤','희귀','하기 싫던 마음, 지나갔다.'],
+  ['s16','🐉','집중 드래곤','영웅','방해꾼을 다 물리침.'],
+  ['s17','👑','공부 왕관','영웅','오늘은 네가 주인공.'],
+  ['s18','💎','압력 다이아','영웅','버틴 시간이 보석이 됨.'],
+  ['s19','🦄','희귀 유니콘','영웅','이걸 뽑다니 운도 실력.'],
+  ['s20','🌟','미래의 나','전설','미래의 네가 고맙대.'],
+  ['s21','🏆','끝판왕','전설','진짜로 해낸 사람.']
+];
+const RAR = {'일반':{w:62,c:'#fff'},'희귀':{w:27,c:'#e4f6ff'},'영웅':{w:9,c:'#f2e6ff'},'전설':{w:2,c:'#fff2c4'}};
+const RCLS = {'일반':'','희귀':'r-rare','영웅':'r-epic','전설':'r-legend'};
+
+const TASKS = ['교과서 1쪽만 읽기','단어 10개','문제 딱 1개','필기 한 줄 정리','책상 위 치우기','오답 1개 보기','어제 한 거 훑어보기'];
+
+const START_LINES = [
+  '딱 5분만. 하기 싫으면 5분 뒤에 그만둬도 돼.',
+  '완벽하게 말고, 그냥 시작만 하자.',
+  '책 펴는 것까지가 공부의 80%래.',
+  '오늘의 너, 어제보다 5분만 더.',
+  '하기 싫은 건 정상이야. 그래도 5분은 할 수 있어.'
+];
+const FOCUS_LINES = [
+  '좋아, 지금 잘 하고 있어.',
+  '폰은 잠깐 뒤집어 두자.',
+  '모르는 건 표시만 하고 넘어가도 돼.',
+  '나 지금 쑥쑥 자라는 중… 🌱',
+  '숨 한 번 깊게. 계속 가자.',
+  '이미 시작했잖아. 반은 했어.',
+  '딴생각나면 종이에 적고 다시 돌아와.'
+];
+const BACK_LINES = ['어디 갔다 왔어…? 나 시들 뻔했어 🥀','폰 보고 온 거 다 알아 👀','괜찮아, 다시 돌아왔으니까!'];
+
+/* ================= 유틸 ================= */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const todayKey = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function stageIndex(m){ let i=0; STAGES.forEach((s,k)=>{ if(m>=s.at) i=k; }); return i; }
+function streak(){
+  let n=0; const d=new Date();
+  if(!S.days[todayKey(d)]) d.setDate(d.getDate()-1); // 오늘 아직 안 했으면 어제부터
+  while(S.days[todayKey(d)]){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2600); }
+function confetti(n=40){
+  const em=['🎉','✨','🌱','⭐','🍀','💛'];
+  for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='confetti'; c.textContent=pick(em);
+    c.style.left=Math.random()*100+'vw'; c.style.animationDuration=(1.6+Math.random()*1.8)+'s'; c.style.animationDelay=(Math.random()*.4)+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(),4200); }
+}
+let actx;
+function chime(){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
+      const o=actx.createOscillator(), g=actx.createGain(); o.type='triangle'; o.frequency.value=f;
+      const t=actx.currentTime+i*.13; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.5);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.55);
+    });
+  }catch(e){}
+}
+
+/* ================= 화분 SVG ================= */
+function plantSVG(stage, face='happy'){
+  const eyes = face==='sad'
+    ? '<path d="M86 196 q4 -4 8 0 M106 196 q4 -4 8 0" stroke="#1f3550" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M93 206 q7 -5 14 0" stroke="#1f3550" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : face==='focus'
+    ? '<path d="M84 196 h10 M106 196 h10" stroke="#1f3550" stroke-width="3.5" stroke-linecap="round"/><path d="M95 205 h10" stroke="#1f3550" stroke-width="3" stroke-linecap="round"/>'
+    : '<circle cx="90" cy="196" r="3.6" fill="#1f3550"/><circle cx="110" cy="196" r="3.6" fill="#1f3550"/><path d="M93 203 q7 6 14 0" stroke="#1f3550" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="80" cy="203" r="4" fill="#f6857f" opacity=".6"/><circle cx="120" cy="203" r="4" fill="#f6857f" opacity=".6"/>';
+  const L = (x,y,r,flip) => `<path d="M${x} ${y} q${flip?-26:26} -6 ${flip?-34:34} -${r}  q${flip?6:-6} ${r+8} -${flip?-34:34} ${r}z" fill="#4fbf6a" stroke="#1f3550" stroke-width="3" stroke-linejoin="round"/>`;
+  let top='';
+  const stem = h => `<path d="M100 172 C 98 ${172-h*.5}, 103 ${172-h*.7}, 100 ${172-h}" stroke="#1f3550" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M100 172 C 98 ${172-h*.5}, 103 ${172-h*.7}, 100 ${172-h}" stroke="#4fbf6a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  const flower = (y,c,r=15) => `<g>${[0,72,144,216,288].map(a=>`<circle cx="${100+Math.cos(a*Math.PI/180)*r}" cy="${y+Math.sin(a*Math.PI/180)*r}" r="${r*.75}" fill="${c}" stroke="#1f3550" stroke-width="3"/>`).join('')}<circle cx="100" cy="${y}" r="${r*.6}" fill="#ffbd12" stroke="#1f3550" stroke-width="3"/></g>`;
+  switch(stage){
+    case 0: top = `<ellipse cx="100" cy="166" rx="11" ry="8" fill="#a8743f" stroke="#1f3550" stroke-width="3"/><path d="M100 158 q2 -6 6 -7" stroke="#4fbf6a" stroke-width="3" fill="none" stroke-linecap="round"/>`; break;
+    case 1: top = stem(22)+L(100,152,10,false); break;
+    case 2: top = stem(34)+L(100,140,14,false)+L(100,140,14,true); break;
+    case 3: top = stem(62)+L(100,150,14,true)+L(100,128,16,false)+L(100,112,12,true); break;
+    case 4: top = stem(80)+L(100,152,14,true)+L(100,132,16,false)+L(100,116,14,true)+`<ellipse cx="100" cy="86" rx="11" ry="15" fill="#f6857f" stroke="#1f3550" stroke-width="3"/>`; break;
+    case 5: top = stem(82)+L(100,152,14,true)+L(100,132,16,false)+L(100,116,14,true)+flower(84,'#f6857f'); break;
+    case 6: case 7: {
+      const crown = stage===7 ? '#ffd76b' : '#4fbf6a';
+      const fruit = stage===7 ? '⭐' : '';
+      top = `<path d="M94 172 q-2 -40 6 -70 q8 30 6 70z" fill="#a8743f" stroke="#1f3550" stroke-width="3"/>
+        <circle cx="100" cy="72" r="44" fill="${crown}" stroke="#1f3550" stroke-width="3"/>
+        <circle cx="66" cy="92" r="24" fill="${crown}" stroke="#1f3550" stroke-width="3"/>
+        <circle cx="134" cy="92" r="24" fill="${crown}" stroke="#1f3550" stroke-width="3"/>
+        ${[[82,62],[118,70],[100,94],[70,96],[132,98]].map(([x,y])=> stage===7
+          ? `<text x="${x}" y="${y+6}" font-size="16" text-anchor="middle">${fruit}</text>`
+          : `<circle cx="${x}" cy="${y}" r="7" fill="#ef5a5a" stroke="#1f3550" stroke-width="2.5"/>`).join('')}`;
+      break;
+    }
+  }
+  const vy = stage<=2 ? 100 : stage<=5 ? 56 : 18;
+  return `<svg viewBox="-10 ${vy} 220 ${242-vy}" aria-hidden="true">
+    <g class="sway">${top}</g>
+    <path d="M56 170 h88 l-10 60 h-68z" fill="#e98a5a" stroke="#1f3550" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="50" y="162" width="100" height="16" rx="5" fill="#f3a57a" stroke="#1f3550" stroke-width="3.5"/>
+    ${eyes}
+  </svg>`;
+}
+
+/* ================= 화면: 홈 ================= */
+function home(){
+  stopTimer();
+  const m = S.minutes, si = stageIndex(m), next = STAGES[si+1];
+  const pct = next ? ((m - STAGES[si].at) / (next.at - STAGES[si].at))*100 : 100;
+  const todayMin = S.days[todayKey()]||0;
+  const greet = todayMin>0 ? `오늘 벌써 ${todayMin}분 했어! 조금만 더 크게 해줄래?` : pick(START_LINES);
+  app.innerHTML = `<div class="screen">
+    <h1>딱 5분만<small>공부 말고, 시작만 하자</small></h1>
+    <div class="stats">
+      <div class="stat"><b>${streak()}🔥</b><span>연속 일수</span></div>
+      <div class="stat"><b>${todayMin}</b><span>오늘 분</span></div>
+      <div class="stat"><b>${m}</b><span>전체 분</span></div>
+    </div>
+    <div class="card plant-wrap">
+      <div class="bubble">${esc(greet)}</div>
+      <div style="height:6px"></div>
+      ${plantSVG(si)}
+      <div class="label">Lv.${si+1} ${STAGES[si].name}</div>
+      <div class="xpbar"><i style="width:${pct}%"></i></div>
+      <div class="muted">${next ? `${next.name}까지 ${next.at - m}분 남음` : '다 키웠어! 너 진짜 대단해 🌳'}</div>
+    </div>
+    ${whyCard()}
+    <button class="btn yellow big" id="go5">🌱 딱 5분만 해볼까?</button>
+    <div class="row">
+      <button class="btn ghost" id="go15">15분 집중</button>
+      <button class="btn ghost" id="go25">25분 집중</button>
+    </div>
+    <div class="tabs">
+      <button id="toBook">스티커 도감 ${S.tickets?`(캡슐 ${S.tickets}개!)`:''}</button>
+      <button id="toCal">공부 잔디</button>
+    </div>
+  </div>`;
+  bindWhy();
+  $('#go5').onclick = () => pickTask(5);
+  $('#go15').onclick = () => pickTask(15);
+  $('#go25').onclick = () => pickTask(25);
+  $('#toBook').onclick = book;
+  $('#toCal').onclick = calendar;
+}
+
+function whyCard(){
+  if(S.why) return `<div class="card why"><div class="label">내가 공부하는 이유</div>
+    <p class="quote" style="margin-top:10px">“${esc(S.why)}”</p>
+    <button class="chip" id="editWhy" style="margin-top:10px">고치기</button></div>`;
+  return `<div class="card why"><div class="label">나는 왜 공부할까?</div>
+    <p class="muted" style="margin:8px 0">거창하지 않아도 돼. "엄마한테 자랑하려고", "내가 고른 학교 가고 싶어서", "그냥 모르는 게 싫어서"도 좋아.</p>
+    <textarea id="whyIn" maxlength="80" placeholder="한 줄로 적어봐"></textarea>
+    <button class="btn mint" id="saveWhy" style="margin-top:10px;font-size:1.1rem;padding:10px">저장</button></div>`;
+}
+function bindWhy(){
+  const e=$('#editWhy'); if(e) e.onclick=()=>{ const v=S.why; S.why=''; home(); $('#whyIn').value=v; $('#whyIn').focus(); };
+  const s=$('#saveWhy'); if(s) s.onclick=()=>{ const v=$('#whyIn').value.trim(); if(!v){toast('한 줄만 적어줘!');return;} S.why=v; save(); home(); toast('힘들 때 이 말 다시 보여줄게 💛'); };
+}
+
+/* ================= 화면: 할 일 고르기 ================= */
+function pickTask(min){
+  app.innerHTML = `<div class="screen">
+    <span class="sub">${min}분 동안 뭐 할래?</span>
+    <div class="card">
+      <p class="muted" style="margin-bottom:10px">아주아주 작게 정하는 게 비결이야. "수학 공부" 말고 "문제 1개".</p>
+      <input class="task" id="task" maxlength="40" placeholder="예: 영어 단어 10개" value="${esc(S.lastTask)}">
+      <div class="chips" style="margin-top:12px">${TASKS.map(t=>`<button class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    </div>
+    <div class="card" style="background:#eef8ff">
+      <b>시작 전 체크 ✔</b>
+      <div class="chips" style="margin-top:10px">
+        <button class="chip ck">📱 폰 뒤집기</button><button class="chip ck">💧 물 한 컵</button><button class="chip ck">✏️ 펜 꺼내기</button>
+      </div>
+    </div>
+    <button class="btn big" id="start">시작! ⏱</button>
+    <button class="btn ghost" id="back">← 돌아가기</button>
+  </div>`;
+  app.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>{ $('#task').value=b.dataset.t; app.querySelectorAll('.chip[data-t]').forEach(x=>x.classList.toggle('on',x===b)); });
+  app.querySelectorAll('.ck').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+  $('#back').onclick = home;
+  $('#start').onclick = () => { const t=$('#task').value.trim()||'그냥 공부'; S.lastTask=t; save(); focus(min,t,0); };
+}
+
+/* ================= 화면: 집중 ================= */
+let timer=null, endAt=0, leftAt=0, hidden=false;
+function stopTimer(){ if(timer){clearInterval(timer);timer=null;} document.removeEventListener('visibilitychange',onVis); }
+function onVis(){
+  if(document.hidden){ leftAt=Date.now(); hidden=true; document.title='🥀 돌아와줘…'; }
+  else if(hidden){ hidden=false; document.title='딱 5분만';
+    if(Date.now()-leftAt>8000){ const w=$('.ring-wrap'); if(w){ w.classList.add('sad'); $('#line').textContent=pick(BACK_LINES); setTimeout(()=>w.classList.remove('sad'),2500);} }
+  }
+}
+function focus(min, task, chain){
+  stopTimer();
+  const total = min*60*1000; endAt = Date.now()+total;
+  const si = stageIndex(S.minutes);
+  const C = 2*Math.PI*112;
+  app.innerHTML = `<div class="screen">
+    <span class="sub cyan">지금 하는 것: ${esc(task)}</span>
+    <div class="card ring-wrap">
+      <div class="ring">
+        <svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" fill="none" stroke="#cfe3f5" stroke-width="18"/>
+          <circle id="arc" cx="130" cy="130" r="112" fill="none" stroke="#4fbf6a" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/>
+          <circle cx="130" cy="130" r="121" fill="none" stroke="#1f3550" stroke-width="3"/><circle cx="130" cy="130" r="103" fill="none" stroke="#1f3550" stroke-width="3"/></svg>
+        <div class="t"><b id="clock">${min}:00</b><div class="mini-plant">${plantSVG(si,'focus')}</div></div>
+      </div>
+      <div class="bubble" id="line" style="margin-top:14px">${chain? '오 5분 더! 너 이제 탄력 받았다 🚀' : pick(FOCUS_LINES)}</div>
+    </div>
+    ${S.why ? `<p class="center muted">“${esc(S.why)}”</p>` : ''}
+    <button class="btn ghost" id="quit">그만할래…</button>
+  </div>`;
+  const arc=$('#arc'), clock=$('#clock');
+  let lastLine=Date.now();
+  const tick = () => {
+    const left = Math.max(0,endAt-Date.now());
+    const s = Math.ceil(left/1000);
+    clock.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+    arc.setAttribute('stroke-dashoffset', C*(1-left/total));
+    if(!document.hidden) document.title = `${clock.textContent} · 딱 5분만`;
+    if(Date.now()-lastLine>60000){ lastLine=Date.now(); $('#line').textContent=pick(FOCUS_LINES); }
+    if(left<=0){ stopTimer(); document.title='🎉 해냈다!'; finish(min, task, chain); }
+  };
+  timer=setInterval(tick,250); tick();
+  document.addEventListener('visibilitychange',onVis);
+  $('#quit').onclick = () => {
+    const done = Math.floor((total-(endAt-Date.now()))/60000);
+    const msg = S.why ? `잠깐! 네가 그랬잖아:\n“${S.why}”\n\n그래도 그만할래?` : `벌써 ${done}분 했는데… 정말 그만할래?`;
+    if(confirm(msg)){
+      if(done>0){ addMinutes(done); toast(`${done}분도 소중해. 기록해 뒀어 🌱`); }
+      home();
+    }
+  };
+}
+
+function addMinutes(n){
+  const before = stageIndex(S.minutes);
+  S.minutes += n; S.days[todayKey()] = (S.days[todayKey()]||0) + n; save();
+  return stageIndex(S.minutes) > before;
+}
+
+/* ================= 화면: 완료 ================= */
+function finish(min, task, chain){
+  chime(); confetti();
+  const leveled = addMinutes(min);
+  S.sessions++; S.tickets++; save();
+  const si = stageIndex(S.minutes);
+  const praise = chain>=2 ? `${(chain+1)*min}분 연속! 이건 그냥 공부한 거야 😎`
+    : chain===1 ? '5분만 한다더니 10분 했네? 🤭'
+    : min===5 ? '봐, 5분 했잖아. 시작이 제일 어려운 거였어!' : `${min}분 집중 완료! 진짜 멋지다.`;
+  app.innerHTML = `<div class="screen">
+    <h1 style="font-size:2.8rem">해냈다!<small>${esc(task)} · +${min}분</small></h1>
+    <div class="card plant-wrap">
+      <div class="bubble">${praise}</div><div style="height:6px"></div>
+      ${plantSVG(si)}
+      ${leveled ? `<span class="sub">🎊 레벨 업! ${STAGES[si].name}(으)로 자랐어</span>` : `<div class="label">Lv.${si+1} ${STAGES[si].name}</div>`}
+    </div>
+    <div class="card gacha" id="gacha">
+      <p style="font-weight:700;margin-bottom:8px">칭찬 캡슐이 나왔어! 눌러서 열어봐</p>
+      <span class="capsule" id="cap">🥚</span>
+    </div>
+    <div class="row">
+      <button class="btn coral" id="more">5분만 더?</button>
+      <button class="btn ghost" id="done">오늘은 여기까지</button>
+    </div>
+    <p class="center muted">더 하고 싶을 때 멈추면, 내일 또 하고 싶어져.</p>
+  </div>`;
+  $('#cap').onclick = () => openCapsule($('#gacha'));
+  $('#more').onclick = () => focus(5, task, chain+1);
+  $('#done').onclick = home;
+}
+
+function rollSticker(){
+  let r=Math.random()*100, rar='일반';
+  for(const [k,v] of Object.entries(RAR)){ if(r<v.w){rar=k;break;} r-=v.w; }
+  return pick(STICKERS.filter(s=>s[3]===rar));
+}
+function openCapsule(box){
+  if(S.tickets<=0) return;
+  S.tickets--; const s=rollSticker(); const isNew=!S.stickers[s[0]];
+  S.stickers[s[0]]=(S.stickers[s[0]]||0)+1; save();
+  if(s[3]!=='일반') confetti(s[3]==='전설'?80:30);
+  box.innerHTML = `<span class="rar" style="background:${RAR[s[3]].c}">${s[3]}${isNew?' · NEW!':''}</span><br>
+    <span class="big-e">${s[1]}</span>
+    <p style="font-family:var(--font-display);font-size:1.6rem;margin-top:6px">${s[2]}</p>
+    <p class="muted">${s[4]}</p>`;
+}
+
+/* ================= 화면: 도감 ================= */
+function book(){
+  const have = STICKERS.filter(s=>S.stickers[s[0]]).length;
+  app.innerHTML = `<div class="screen">
+    <span class="sub">스티커 도감 ${have}/${STICKERS.length}</span>
+    ${S.tickets ? `<div class="card gacha" id="gacha"><p style="font-weight:700;margin-bottom:8px">안 연 캡슐 ${S.tickets}개!</p><span class="capsule" id="cap">🥚</span></div>` : ''}
+    <div class="card"><div class="grid">
+      ${STICKERS.map(s=>{const n=S.stickers[s[0]]; return n
+        ? `<div class="sticker ${RCLS[s[3]]}" title="${esc(s[2]+' — '+s[4])}" data-id="${s[0]}">${s[1]}${n>1?`<span class="n">${n}</span>`:''}</div>`
+        : `<div class="sticker no" title="${s[3]}">${s[1]}</div>`;}).join('')}
+    </div>
+    <p class="muted" style="margin-top:12px" id="desc">공부 한 번 끝낼 때마다 캡슐 1개. 스티커를 눌러봐.</p></div>
+    <button class="btn ghost" id="back">← 돌아가기</button>
+  </div>`;
+  const cap=$('#cap'); if(cap) cap.onclick=()=>{ openCapsule($('#gacha')); setTimeout(book,2200); };
+  app.querySelectorAll('.sticker[data-id]').forEach(el=>el.onclick=()=>{ const s=STICKERS.find(x=>x[0]===el.dataset.id); $('#desc').innerHTML=`<b>${s[1]} ${s[2]}</b> (${s[3]}) — ${esc(s[4])}`; });
+  $('#back').onclick=home;
+}
+
+/* ================= 화면: 잔디 ================= */
+function calendar(){
+  const cells=[]; const d=new Date(); d.setDate(d.getDate()-27);
+  for(let i=0;i<28;i++){ const k=todayKey(d), v=S.days[k]||0;
+    const l = v>=60?'l3':v>=20?'l2':v>0?'l1':'';
+    cells.push(`<div class="${l} ${k===todayKey()?'today':''}" title="${k}: ${v}분">${d.getDate()}</div>`); d.setDate(d.getDate()+1); }
+  const week = Object.entries(S.days).filter(([k])=>{ const t=new Date(k); return (Date.now()-t)/864e5 < 7; }).reduce((a,[,v])=>a+v,0);
+  app.innerHTML = `<div class="screen">
+    <span class="sub cyan">최근 4주 공부 잔디</span>
+    <div class="card"><div class="cal">${cells.join('')}</div>
+      <p class="muted" style="margin-top:12px">연한 초록 = 조금, 진한 초록 = 1시간 이상. 빈칸 하나 채우는 게 목표야.</p></div>
+    <div class="stats">
+      <div class="stat"><b>${week}</b><span>이번 주 분</span></div>
+      <div class="stat"><b>${S.sessions}</b><span>완료 횟수</span></div>
+      <div class="stat"><b>${streak()}🔥</b><span>연속 일수</span></div>
+    </div>
+    <button class="btn ghost" id="back">← 돌아가기</button>
+  </div>`;
+  $('#back').onclick=home;
+}
+
+home();
+</script>
+</body>
+</html>
