@@ -120,6 +120,10 @@ input.task{width:100%;font:inherit;font-size:1.1rem;padding:12px;border:3px soli
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:60;animation:enter .3s both;max-width:90vw;text-align:center}
 .tabs{display:flex;gap:8px;justify-content:center}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(10,12,20,.6);display:flex;align-items:center;justify-content:center;padding:20px;animation:enter .2s both}
+.modal .card{max-width:420px;width:100%;color:var(--ink)}
+.modal p{font-weight:600;line-height:1.6;font-size:1.05rem}
+body.tone-2 .modal .card{box-shadow:6px 6px 0 #ef3b3b}
 .home-link{display:block;text-align:center;font-weight:700;font-size:.9rem;color:var(--ink);opacity:.6;text-underline-offset:4px;padding:4px}
 body.tone-2 .home-link{color:#fff}
 body.tone-2 input.task{background:#fff;color:var(--ink)}
@@ -206,9 +210,9 @@ const S = Object.assign({
   dday: '',            // 시험 날짜 YYYY-MM-DD
   dname: '',           // 시험 이름
   phone: 0             // 하루 폰 사용 시간(시간)
-}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+}, (()=>{ try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ return {}; } })());
 if(S.tone===undefined || 'spicy' in S){ S.tone = S.spicy===false ? 0 : 2; delete S.spicy; }
-const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
 
 const STAGES = [
   {at:0,   name:'씨앗'},
@@ -407,6 +411,16 @@ function thud(){ try{ actx = actx || new (window.AudioContext||window.webkitAudi
   const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime; o.type='sine';
   o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(40,t+.25);
   g.gain.setValueAtTime(.5,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.32); }catch(e){} }
+/* 페이지 안 확인창 (confirm 대신) */
+function ask(msg, yes='그만할래', no='계속할래'){
+  return new Promise(res=>{
+    const m=document.createElement('div'); m.className='modal';
+    m.innerHTML=`<div class="card"><p>${esc(msg).replace(/\n/g,'<br>')}</p>
+      <div class="row" style="margin-top:16px"><button class="btn ghost" data-v="1">${esc(yes)}</button><button class="btn" data-v="0">${esc(no)}</button></div></div>`;
+    m.querySelectorAll('button').forEach(b=>b.onclick=()=>{ m.remove(); res(b.dataset.v==='1'); });
+    document.body.appendChild(m); m.querySelector('[data-v="0"]').focus();
+  });
+}
 let actx;
 function chime(){
   try{
@@ -513,6 +527,7 @@ function home(){
     <a class="home-link" href="index.html">← 금쪽같은 내 세포로 돌아가기</a>
   </div>`;
   bindWhy(); bindReality();
+  if(window.top!==window){ const hl=$('.home-link'); if(hl) hl.remove(); }
   $('#go5').onclick = () => pickTask(5);
   $('#go15').onclick = () => pickTask(15);
   $('#go25').onclick = () => pickTask(25);
@@ -636,11 +651,11 @@ function focus(min, task, chain){
   };
   timer=setInterval(tick,250); tick();
   document.addEventListener('visibilitychange',onVis);
-  $('#quit').onclick = () => {
+  $('#quit').onclick = async () => {
     const done = Math.floor((total-(endAt-Date.now()))/60000);
     const pre = S.why ? `네가 그랬잖아: “${S.why}”\n\n` : '';
     const msg = S.tone===2 ? pre + FIRE.quit(done,away) : S.tone===1 ? pre + HOT.quit(done) : S.why ? `잠깐! 네가 그랬잖아:\n“${S.why}”\n\n그래도 그만할래?` : `벌써 ${done}분 했는데… 정말 그만할래?`;
-    if(confirm(msg) && (S.tone<2 || confirm(FIRE.quit2))){
+    if(await ask(msg, S.tone===2?'도망갈래':'그만할래', S.tone===2?'다시 할게':'계속할래') && (S.tone<2 || await ask(FIRE.quit2,'후회 안 해','...다시 할게'))){
       if(done>0){ addMinutes(done); toast(S.tone===2?`${done}분만 기록함. 내일은 이거보다 길게.`:`${done}분도 소중해. 기록해 뒀어 🌱`); }
       home();
     }
