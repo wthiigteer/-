@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>지구 수비대 · 환경과 에너지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 지구 수비대: 통합과학2 Ⅱ단원(환경과 에너지) 복습 퀴즈 게임 */
+:root{
+  --sky:#e4f3ef; --ink:#1f3550; --paper:#fff; --line:#d5e4ee;
+  --s1:#2fbf8a; --s2:#f08a3e; --s3:#3d8fe0; --boss:#8e5cf0;
+  --ok:#22b07d; --bad:#ef5a5a; --yellow:#ffbd12;
+  --font-display:"Do Hyeon","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);color:var(--ink);background:var(--sky);min-height:100vh;
+  word-break:keep-all;overflow-wrap:break-word;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;min-height:100vh;padding:16px 16px 40px;
+  padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.screen{display:none;flex-direction:column;gap:14px;animation:in .25s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:var(--font-display);font-size:44px;line-height:1.05;text-align:center}
+h1 span{color:var(--s1)}
+h2{font-family:var(--font-display);font-size:26px;font-weight:400}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--ink);color:#fff}
+.center{text-align:center}
+.muted{opacity:.65;font-size:13px}
+.card{background:var(--paper);border-radius:20px;padding:18px;box-shadow:0 3px 0 var(--line)}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--ink);color:#fff;font-family:var(--font-display);
+  font-size:22px;padding:14px;cursor:pointer;box-shadow:0 4px 0 #0003;transition:transform .06s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+
+/* 지구 캐릭터 */
+.earth{width:120px;height:120px;margin:0 auto;display:block}
+.earth.small{width:64px;height:64px;margin:0}
+.bounce{animation:bounce 2.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* 홈 스테이지 목록 */
+.stage{display:flex;align-items:center;gap:14px;border:0;width:100%;text-align:left;background:#fff;border-radius:20px;
+  padding:16px;cursor:pointer;box-shadow:0 4px 0 var(--line);font-family:inherit;color:inherit;transition:transform .06s}
+.stage:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.stage .ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px}
+.stage b{display:block;font-family:var(--font-display);font-size:21px;font-weight:400}
+.stage small{display:block;font-size:12px;opacity:.65;margin-top:2px}
+.stage .stars{margin-left:auto;font-size:15px;letter-spacing:-1px;white-space:nowrap;color:var(--yellow)}
+.stage .stars i{font-style:normal;color:#d9e2ea}
+
+/* 정리 카드 */
+.ccard{background:#fff;border-radius:22px;padding:22px 20px;min-height:300px;box-shadow:0 4px 0 var(--line);
+  display:flex;flex-direction:column;gap:12px}
+.ccard h3{font-family:var(--font-display);font-size:26px;font-weight:400}
+.ccard ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55}
+.ccard li{padding-left:18px;position:relative}
+.ccard li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent,var(--s1))}
+.ccard em{font-style:normal;font-weight:700;background:linear-gradient(transparent 60%,#ffe48a 60%)}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#c6d6e2}
+.dots i.on{background:var(--ink);width:20px;border-radius:4px}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px;text-align:center}
+table.mini th{background:#f3f8fb}
+
+/* 퀴즈 */
+.qtop{display:flex;align-items:center;gap:12px}
+.qtop .meta{flex:1}
+.prog{height:10px;border-radius:5px;background:#fff;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--accent,var(--s1));transition:width .3s}
+.temp{font-family:var(--font-display);font-size:20px;white-space:nowrap}
+.qcard{background:#fff;border-radius:22px;padding:20px;box-shadow:0 4px 0 var(--line)}
+.qtype{font-size:12px;font-weight:700;color:var(--accent,var(--s1));margin-bottom:6px}
+.qtext{font-size:18px;font-weight:700;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font-size:15px;text-align:left;
+  font-family:inherit;color:inherit;cursor:pointer;line-height:1.45;transition:background .15s,border-color .15s}
+.opt:active{background:#f3f8fb}
+.opt.sel{border-color:var(--ink);background:#f3f8fb}
+.opt.right{border-color:var(--ok);background:#e3f8ef}
+.opt.wrong{border-color:var(--bad);background:#fde8e8}
+.opt .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;
+  font-size:13px;font-weight:700;margin-right:8px;vertical-align:1px}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ox .opt{font-family:var(--font-display);font-size:54px;text-align:center;padding:10px;line-height:1}
+.ox .o{color:var(--s3)}.ox .x{color:var(--bad)}
+.sortitem{border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.sortitem p{font-size:14.5px;line-height:1.45;margin-bottom:8px}
+.sortitem .row{gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 4px;font-size:13px;font-weight:600;
+  font-family:inherit;color:inherit;cursor:pointer}
+.chip.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.sortitem.right{border-color:var(--ok);background:#e3f8ef}
+.sortitem.wrong{border-color:var(--bad);background:#fde8e8}
+.feedback{border-radius:18px;padding:16px;line-height:1.6;font-size:14.5px;animation:in .2s}
+.feedback.ok{background:#e3f8ef}
+.feedback.no{background:#fde8e8}
+.feedback b.big{display:block;font-family:var(--font-display);font-size:24px;font-weight:400;margin-bottom:4px}
+.feedback .ans{font-weight:700;margin-bottom:4px}
+.combo{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);font-family:var(--font-display);font-size:38px;
+  color:var(--yellow);text-shadow:0 3px 0 var(--ink);opacity:0;pointer-events:none;z-index:9;white-space:nowrap}
+.combo.go{animation:pop .9s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+  70%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* 결과 */
+.bigstars{font-size:46px;text-align:center;letter-spacing:4px;color:var(--yellow)}
+.bigstars i{font-style:normal;color:#d0dbe4}
+.score{font-family:var(--font-display);font-size:60px;text-align:center;line-height:1}
+.wlist{display:flex;flex-direction:column;gap:10px}
+.witem{background:#fff;border-radius:16px;padding:14px;font-size:14px;line-height:1.55;box-shadow:0 3px 0 var(--line)}
+.witem .q{font-weight:700;margin-bottom:6px}
+.witem .a{color:var(--ok);font-weight:700}
+.witem .e{opacity:.8;margin-top:4px}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:8}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="combo" id="combo"></div>
+<div id="app">
+
+  <!-- 홈 -->
+  <section class="screen on" id="home">
+    <div class="center" style="margin-top:6px"><span class="tag">통합과학2 · Ⅱ. 환경과 에너지</span></div>
+    <div id="homeEarth"></div>
+    <h1>지구 <span>수비대</span></h1>
+    <p class="center muted" style="margin-top:-6px">문제를 틀리면 지구가 더워져! 시험 범위 정복하고 지구를 지켜줘 🌏</p>
+    <div id="stageList" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="row">
+      <button class="btn ghost" id="wrongBtn">📒 오답노트</button>
+      <button class="btn ghost" id="resetBtn" style="flex:.55;font-size:16px">기록 초기화</button>
+    </div>
+  </section>
+
+  <!-- 핵심 정리 -->
+  <section class="screen" id="study">
+    <div class="row" style="align-items:center">
+      <button class="btn ghost" style="flex:none;width:auto;padding:8px 14px;font-size:16px" data-home>← 홈</button>
+      <div style="flex:1;text-align:right"><span class="tag" id="studyTag"></span></div>
+    </div>
+    <div class="ccard" id="ccard"></div>
+    <div class="dots" id="dots"></div>
+    <div class="row">
+      <button class="btn ghost" id="prevCard">이전</button>
+      <button class="btn" id="nextCard">다음</button>
+    </div>
+    <button class="btn ghost" id="skipStudy" style="font-size:17px">정리 건너뛰고 바로 문제 풀기 →</button>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section class="screen" id="quiz">
+    <div class="qtop">
+      <div id="quizEarth"></div>
+      <div class="meta">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <b id="qnum" style="font-family:var(--font-display);font-size:20px;font-weight:400"></b>
+          <span class="temp" id="temp"></span>
+        </div>
+        <div class="prog"><i id="progBar"></i></div>
+        <div class="muted" style="margin-top:4px" id="scoreLine"></div>
+      </div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+    <div id="fb"></div>
+    <button class="btn" id="actionBtn" disabled>확인</button>
+    <button class="btn ghost" data-home style="font-size:16px;padding:10px">그만하고 홈으로</button>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="result">
+    <div id="resEarth"></div>
+    <div class="bigstars" id="resStars"></div>
+    <div class="score" id="resScore"></div>
+    <p class="center" id="resMsg" style="font-weight:700"></p>
+    <p class="center muted" id="resSub"></p>
+    <div class="row">
+      <button class="btn ghost" id="retryBtn">다시 도전</button>
+      <button class="btn" data-home>홈으로</button>
+    </div>
+    <h2 id="resWrongTitle" style="margin-top:8px">이번에 틀린 문제</h2>
+    <div class="wlist" id="resWrong"></div>
+  </section>
+
+  <!-- 오답노트 -->
+  <section class="screen" id="wrongs">
+    <div class="row" style="align-items:center">
+      <button class="btn ghost" style="flex:none;width:auto;padding:8px 14px;font-size:16px" data-home>← 홈</button>
+      <h2 style="flex:1;text-align:right">📒 오답노트</h2>
+    </div>
+    <p class="muted">틀린 문제가 모여 있어. 다시 풀어서 맞히면 노트에서 사라져!</p>
+    <button class="btn" id="wrongQuizBtn">오답만 다시 풀기</button>
+    <div class="wlist" id="wrongList"></div>
+  </section>
+</div>
+
+<script>
+/* ================= 문제 은행 =================
+   t: ox | mc | sort | order
+   ox    : a = true/false
+   mc    : o = 보기, a = 정답 인덱스
+   sort  : cats = 분류 이름 2개, items = [문장, 정답 분류 인덱스]
+   order : items = 올바른 순서
+*/
+const STAGES = [
+{
+  id:'s1', name:'생태계와 환경', icon:'🌿', color:'var(--s1)', bg:'#dcf5ea',
+  desc:'생태계 구성 · 생물과 환경 · 먹이 관계 · 생태계 평형',
+  cards:[
+    {h:'생태계의 구성', li:[
+      '생태계 = <em>생물적 요인</em> + <em>비생물적 요인</em>',
+      '생물적 요인: <em>생산자</em>(식물 등), <em>소비자</em>(동물), <em>분해자</em>(세균·곰팡이)',
+      '비생물적 요인: 빛, 온도, 물, 토양, 공기',
+      '개체 → <em>개체군</em>(같은 종의 무리) → <em>군집</em>(여러 개체군) → 생태계']},
+    {h:'생물과 환경의 관계', li:[
+      '<em>작용</em>: 비생물적 요인 → 생물 (예: 기온이 낮아져 단풍이 듦)',
+      '<em>반작용</em>: 생물 → 비생물적 요인 (예: 낙엽이 쌓여 토양이 비옥해짐, 광합성으로 산소 증가)',
+      '<em>상호 작용</em>: 생물 ↔ 생물 (예: 포식과 피식, 경쟁)']},
+    {h:'빛 · 온도 · 물과 생물', li:[
+      '빛: 강한 빛을 받는 <em>양엽은 두껍고 좁음</em>, 음엽은 얇고 넓음',
+      '빛: 바다 얕은 곳부터 <em>녹조류 → 갈조류 → 홍조류</em>',
+      '빛: 일조 시간이 개화 시기에 영향 (장일·단일 식물)',
+      '온도: 추운 곳 포유류는 <em>몸집이 크고 귀·꼬리가 작음</em>(북극여우) → 열 방출 줄임',
+      '물: 선인장 잎이 <em>가시</em>로 변함, 파충류의 비늘 → 수분 손실 줄임',
+      '공기: 고산 지대 사람은 적혈구 수가 많음']},
+    {h:'먹이 관계와 생태 피라미드', li:[
+      '먹이 사슬이 얽힌 것이 <em>먹이 그물</em> → 복잡할수록 생태계가 <em>안정</em>',
+      '생태 피라미드: 상위 영양 단계로 갈수록 <em>에너지양·개체 수·생물량 감소</em>',
+      '에너지는 각 단계에서 일부만 전달됨 → 대부분 <em>호흡으로 열</em>로 빠져나가고 일부는 사체·배설물로 분해자에게']},
+    {h:'생태계 평형', li:[
+      '평형: 생물 종류·개체 수·물질량이 비교적 일정하게 유지되는 상태',
+      '1차 소비자↑ → 생산자↓, 2차 소비자↑ → 1차 소비자↓ → 생산자↑, 2차 소비자↓ → <em>평형 회복</em>',
+      '평형을 깨는 원인: 무분별한 벌목, 도시화(<em>열섬 현상</em>), 외래종 유입, 환경 오염',
+      '보전 노력: <em>생태 통로</em>, 보호 구역 지정, 하천 복원']},
+  ],
+  qs:[
+    {t:'mc', q:'다음 중 생태계의 비생물적 요인이 아닌 것은?', o:['빛','온도','분해자','토양'], a:2,
+      e:'분해자(세균, 곰팡이 등)는 생물적 요인이야. 비생물적 요인은 빛, 온도, 물, 토양, 공기 등이야.'},
+    {t:'mc', q:'일정한 지역에 사는 같은 종의 개체들의 무리를 무엇이라고 할까?', o:['개체','개체군','군집','생태계'], a:1,
+      e:'같은 종이 모이면 개체군, 여러 개체군이 모이면 군집이야.'},
+    {t:'sort', q:'작용과 반작용으로 분류해 봐!', cats:['작용 (환경→생물)','반작용 (생물→환경)'], items:[
+      ['빛이 강한 곳의 식물은 잎이 두꺼워진다.',0],
+      ['낙엽이 쌓여 토양이 비옥해진다.',1],
+      ['가을에 기온이 낮아져 단풍이 든다.',0],
+      ['식물의 광합성으로 대기 중 산소가 늘어난다.',1],
+      ['지렁이가 흙을 파서 토양에 공기가 잘 통한다.',1]],
+      e:'비생물적 요인이 생물에게 영향을 주면 작용, 생물이 비생물적 요인을 바꾸면 반작용이야.'},
+    {t:'ox', q:'강한 빛을 받는 잎(양엽)은 약한 빛을 받는 잎(음엽)보다 얇고 넓다.', a:false,
+      e:'반대야! 양엽은 울타리 조직이 발달해 두껍고 좁아. 음엽은 적은 빛을 효율적으로 받으려고 얇고 넓어.'},
+    {t:'order', q:'바다의 얕은 곳에서 깊은 곳 순서로 주로 분포하는 해조류를 나열해 봐.', items:['녹조류','갈조류','홍조류'],
+      e:'깊이에 따라 도달하는 빛의 파장과 세기가 달라서 녹조류 → 갈조류 → 홍조류 순으로 분포해.'},
+    {t:'mc', q:'북극여우가 사막여우보다 몸집이 크고 귀가 작은 것과 가장 관련 깊은 환경 요인은?', o:['빛','온도','물','공기'], a:1,
+      e:'추운 곳에서는 몸집이 크고 말단 부위(귀, 꼬리)가 작아야 열 방출을 줄일 수 있어. 온도에 적응한 결과야.'},
+    {t:'mc', q:'선인장의 잎이 가시로 변한 것과 가장 관련 깊은 환경 요인은?', o:['빛','온도','물','토양'], a:2,
+      e:'잎이 가시로 변하면 증산 작용으로 잃는 물이 줄어. 건조한 환경(물)에 적응한 거야.'},
+    {t:'ox', q:'생태 피라미드에서 상위 영양 단계로 갈수록 에너지양이 감소한다.', a:true,
+      e:'각 영양 단계에서 에너지의 상당 부분이 호흡으로 열이 되어 빠져나가서 상위 단계로 갈수록 줄어들어.'},
+    {t:'order', q:'먹이 사슬 순서대로 나열해 봐.', items:['벼','메뚜기','개구리','뱀','매'],
+      e:'생산자(벼) → 1차 소비자(메뚜기) → 2차 소비자(개구리) → 3차 소비자(뱀) → 4차 소비자(매).'},
+    {t:'mc', q:'하위 영양 단계의 에너지가 상위 영양 단계로 모두 전달되지 않는 주된 까닭은?', o:[
+      '생물이 호흡으로 에너지를 열로 방출하고, 일부는 사체·배설물로 분해자에게 가기 때문',
+      '상위 영양 단계에서 에너지가 새로 만들어지기 때문',
+      '생산자는 빛에너지를 저장하지 못하기 때문',
+      '상위 영양 단계일수록 개체 수가 많기 때문'], a:0,
+      e:'에너지는 새로 생기지 않고, 각 단계에서 일부만 다음 단계로 전달돼. 나머지는 열로 방출되거나 분해자에게 가.'},
+    {t:'order', q:'1차 소비자가 일시적으로 늘어났을 때 생태계 평형이 회복되는 과정을 순서대로 나열해 봐.', items:[
+      '1차 소비자 수 일시 증가','생산자 감소, 2차 소비자 증가','1차 소비자 감소','생산자 증가, 2차 소비자 감소 → 평형 회복'],
+      e:'먹이(생산자)가 줄고 천적(2차 소비자)이 늘면서 1차 소비자가 다시 줄어들어 원래 상태로 돌아가.'},
+    {t:'ox', q:'먹이 그물이 단순할수록 생태계 평형이 잘 유지된다.', a:false,
+      e:'먹이 그물이 복잡하면 한 종이 사라져도 다른 먹이로 대체할 수 있어서 평형이 더 잘 유지돼.'},
+    {t:'mc', q:'다음 중 생태계 평형을 깨뜨리는 원인이 아닌 것은?', o:['무분별한 벌목','외래종 유입','무분별한 도시화','생태 통로 설치'], a:3,
+      e:'생태 통로는 도로 등으로 끊긴 서식지를 이어 주는 생태계 보전 방법이야.'},
+    {t:'ox', q:'도시는 건물과 포장도로, 인공 열 때문에 주변 지역보다 기온이 높은 열섬 현상이 나타날 수 있다.', a:true,
+      e:'맞아. 도시화는 기온, 바람, 물의 순환을 바꿔서 생물에게 영향을 줘.'},
+    {t:'mc', q:'분해자의 역할로 옳은 것은?', o:[
+      '빛에너지를 이용해 유기물을 만든다',
+      '생물의 사체나 배설물을 분해해 무기물로 되돌린다',
+      '다른 생물을 잡아먹어 개체 수를 조절한다',
+      '대기 중 이산화탄소를 직접 흡수해 저장한다'], a:1,
+      e:'세균, 곰팡이 같은 분해자는 유기물을 분해해 무기물로 되돌려서 물질이 순환하게 해.'},
+  ]
+},
+{
+  id:'s2', name:'지구 환경 변화', icon:'🌡️', color:'var(--s2)', bg:'#fde9d8',
+  desc:'온실 효과 · 지구 온난화 · 대기 대순환 · 엘니뇨 · 사막화',
+  cards:[
+    {h:'복사 평형과 온실 효과', li:[
+      '<em>복사 평형</em>: 흡수하는 태양 복사 에너지 = 방출하는 지구 복사 에너지 → 평균 기온 일정',
+      '<em>온실 효과</em>: 대기 중 온실 기체가 지표에서 나오는 <em>적외선(지구 복사)</em>을 흡수했다가 다시 방출해 지표를 더 따뜻하게 함',
+      '온실 기체: <em>수증기, 이산화 탄소, 메테인, 산화 이질소</em> 등 (질소·산소는 아님)',
+      '온실 효과 자체는 필요해! 없으면 지구 평균 기온이 약 -18℃']},
+    {h:'지구 온난화', li:[
+      '화석 연료 사용 ↑ → 대기 중 <em>CO₂ 농도 ↑</em> → 온실 효과 강화 → <em>평균 기온 상승</em>',
+      '해수면 상승: 빙하가 녹고 + <em>바닷물이 열팽창</em>',
+      '기상 이변(폭염, 폭우, 가뭄) 증가, 생물 분포 변화',
+      '한반도 <em>아열대화</em>: 농작물 재배지 북상, 난류성 어종 증가']},
+    {h:'대기 대순환', li:[
+      '원인: 위도에 따른 <em>에너지 불균형</em> + 지구 자전',
+      '3개의 순환 세포: 해들리 순환, 페렐 순환, 극순환',
+      '지표 바람: <em>무역풍</em>(0°~30°), <em>편서풍</em>(30°~60°), <em>극동풍</em>(60°~90°)',
+      '<em>30° 부근</em>: 하강 기류 → 고압대 → 건조 → <em>사막</em>이 많음',
+      '적도·60° 부근: 상승 기류 → 저압대 → 비가 많음']},
+    {h:'엘니뇨 vs 라니냐', table:true},
+    {h:'사막화', li:[
+      '사막 주변 지역이 점점 사막으로 변하는 현상',
+      '자연적 원인: <em>대기 대순환의 변화</em>로 강수량 감소',
+      '인위적 원인: <em>과잉 경작, 과잉 방목, 무분별한 삼림 벌채</em>',
+      '영향: 식량 부족, 생물 서식지 감소, <em>황사</em> 증가',
+      '대책: 나무 심기, 경작·방목 조절']},
+  ],
+  qs:[
+    {t:'ox', q:'온실 효과는 지구에 해롭기만 하므로 완전히 없어져야 한다.', a:false,
+      e:'온실 효과 덕분에 지구 평균 기온이 약 15℃로 유지돼. 없으면 약 -18℃야. 문제는 온실 효과가 지나치게 강해지는 거야.'},
+    {t:'mc', q:'온실 기체가 주로 흡수하는 것은?', o:['지표에서 방출하는 적외선','태양에서 오는 가시광선','태양에서 오는 X선','지구 내부의 지열'], a:0,
+      e:'온실 기체는 지표가 방출하는 적외선(지구 복사)을 흡수하고 다시 지표로 방출해.'},
+    {t:'mc', q:'다음 중 온실 기체가 아닌 것은?', o:['이산화 탄소','메테인','질소(N₂)','수증기'], a:2,
+      e:'대기의 대부분을 차지하는 질소(N₂)와 산소(O₂)는 온실 기체가 아니야.'},
+    {t:'mc', q:'최근 지구 온난화의 주된 원인으로 가장 적절한 것은?', o:[
+      '화석 연료 사용으로 대기 중 이산화 탄소 농도 증가','오존층 파괴','태양 흑점 수 감소','화산 활동 감소'], a:0,
+      e:'산업 혁명 이후 화석 연료 사용이 늘면서 대기 중 이산화 탄소 농도가 증가해 온실 효과가 강해졌어.'},
+    {t:'order', q:'지구 온난화가 일어나는 과정을 순서대로 나열해 봐.', items:[
+      '화석 연료 사용 증가','대기 중 이산화 탄소 농도 증가','온실 효과 강화','지구 평균 기온 상승','해수면 상승'],
+      e:'화석 연료 → CO₂ 증가 → 온실 효과 강화 → 기온 상승 → 빙하 융해·열팽창으로 해수면 상승.'},
+    {t:'sort', q:'지구 온난화의 영향인지 분류해 봐!', cats:['온난화 영향 O','온난화 영향 X'], items:[
+      ['해수면 상승',0],['극지방 빙하 감소',0],['우리나라 근해 아열대 어종 증가',0],['지진 발생 횟수 증가',1],['농작물 재배지 북상',0]],
+      e:'지진은 지각 운동 때문에 일어나는 현상이라 지구 온난화와 관계없어.'},
+    {t:'ox', q:'지구 온난화로 해수면이 높아지는 까닭에는 빙하가 녹는 것뿐 아니라 바닷물의 열팽창도 있다.', a:true,
+      e:'맞아! 물은 온도가 올라가면 부피가 커져서 해수면이 높아져.'},
+    {t:'ox', q:'지구가 복사 평형 상태이면 흡수하는 태양 복사 에너지양과 방출하는 지구 복사 에너지양이 같다.', a:true,
+      e:'흡수량 = 방출량이어서 지구의 연평균 기온이 일정하게 유지돼.'},
+    {t:'mc', q:'위도 30°~60° 사이의 지표 부근에서 부는 바람은?', o:['무역풍','편서풍','극동풍','계절풍'], a:1,
+      e:'0°~30°는 무역풍, 30°~60°는 편서풍, 60°~90°는 극동풍이야. 우리나라는 편서풍대에 있어.'},
+    {t:'mc', q:'위도 30° 부근에 사막이 많이 분포하는 까닭은?', o:[
+      '하강 기류가 발달해 고압대가 형성되기 때문','상승 기류가 발달해 저압대가 형성되기 때문','한류가 흐르기 때문','해발 고도가 높기 때문'], a:0,
+      e:'공기가 내려오는 고압대에서는 구름이 잘 생기지 않아 건조해져.'},
+    {t:'sort', q:'엘니뇨와 라니냐 중 어느 쪽인지 분류해 봐!', cats:['엘니뇨','라니냐'], items:[
+      ['무역풍이 평소보다 약해진다',0],['무역풍이 평소보다 강해진다',1],['동태평양 적도 부근 표층 수온이 높아진다',0],
+      ['페루 연안의 용승이 강해진다',1],['인도네시아·오스트레일리아에 가뭄이 든다',0],['인도네시아에 홍수가 잦아진다',1]],
+      e:'엘니뇨: 무역풍 약화 → 따뜻한 물이 동쪽으로 → 동태평양 수온↑·용승↓, 서태평양 가뭄. 라니냐는 반대!'},
+    {t:'ox', q:'엘니뇨 시기에는 페루 연안의 용승이 강해져 어획량이 늘어난다.', a:false,
+      e:'엘니뇨 때는 용승이 약해져 영양염류가 줄어들고, 그래서 어획량이 감소해.'},
+    {t:'mc', q:'사막화의 원인 중 인위적 원인이 아닌 것은?', o:['과잉 경작','과잉 방목','무분별한 삼림 벌채','대기 대순환의 변화'], a:3,
+      e:'대기 대순환의 변화로 강수량이 줄어드는 것은 자연적 원인이야.'},
+    {t:'ox', q:'사막화가 진행되면 우리나라에 영향을 주는 황사가 더 심해질 수 있다.', a:true,
+      e:'중국·몽골의 사막화가 진행되면 황사 발생이 늘어나 우리나라에도 영향을 줘.'},
+  ]
+},
+{
+  id:'s3', name:'에너지', icon:'⚡', color:'var(--s3)', bg:'#dcebfb',
+  desc:'에너지 전환·보존 · 효율 · 발전 · 태양 에너지 · 신재생',
+  cards:[
+    {h:'에너지 전환과 보존', li:[
+      '에너지는 형태가 바뀌어도 <em>총량은 일정</em> → <em>에너지 보존 법칙</em>',
+      '광합성: 빛 → 화학 에너지 / 전동기: 전기 → 운동 에너지 / 발전기: 운동 → 전기 에너지',
+      '전환될 때 일부는 <em>열에너지</em>로 흩어져 다시 쓰기 어려움']},
+    {h:'에너지 효율', li:[
+      '<em>효율(%) = 유용하게 쓰인 에너지 ÷ 공급한 에너지 × 100</em>',
+      '열기관 열효율 = 한 일 ÷ 공급한 열 = (Q₁ − Q₂) ÷ Q₁',
+      '예) 500 J 공급, 400 J 방출 → 한 일 100 J → 효율 20%',
+      '열기관은 반드시 열을 방출해서 <em>효율 100%는 불가능</em>',
+      '효율을 높이면 에너지 절약 + 온실 기체 감소 (예: LED 조명, 하이브리드차)']},
+    {h:'발전기와 전자기 유도', li:[
+      '<em>전자기 유도</em>: 코일 주변 자석이 움직여 코일을 지나는 자기장이 변하면 <em>유도 전류</em>가 흐름',
+      '발전기: <em>역학적 에너지 → 전기 에너지</em>',
+      '유도 전류 ↑: 자석을 <em>빠르게</em>, <em>센 자석</em>, 코일 <em>감은 수 많이</em>',
+      '자석이 가만히 있으면 자기장 변화가 없어 전류가 흐르지 않음',
+      '화력: 화학 → 열 → 운동 → 전기 / 수력: 위치 → 운동 → 전기 / 핵발전: 핵 → 열 → 운동 → 전기']},
+    {h:'태양 에너지', li:[
+      '태양 중심에서 <em>수소 핵융합</em> → 헬륨 생성',
+      '반응 후 <em>줄어든 질량</em>만큼 에너지 발생 (E = mc²)',
+      '태양 에너지가 근원인 것: <em>바람, 물의 순환(수력), 화석 연료, 광합성</em>',
+      '태양이 근원이 아닌 것: <em>조력</em>(달의 인력), <em>지열</em>(지구 내부), <em>핵에너지</em>']},
+    {h:'신재생 에너지', li:[
+      '<em>태양광</em>: 태양 전지로 빛 → 전기',
+      '<em>풍력</em>: 바람의 운동 에너지 → 전기',
+      '<em>수소 연료 전지</em>: 수소 + 산소 → 물 + 전기 (오염 물질 거의 없음)',
+      '그 밖에 지열, 조력, 파력, 바이오 에너지',
+      '장점: 고갈 걱정이 적고 온실 기체가 적음 / 단점: <em>날씨·지역에 따라 발전량 변화</em>, 초기 설치비']},
+  ],
+  qs:[
+    {t:'ox', q:'에너지가 다른 형태로 전환될 때 전체 에너지의 총량은 줄어든다.', a:false,
+      e:'에너지 보존 법칙! 총량은 일정해. 다만 일부가 열로 흩어져 다시 쓰기 어려워질 뿐이야.'},
+    {t:'mc', q:'전구에 100 J의 전기 에너지를 공급했더니 빛 15 J, 열 85 J로 전환되었다. 이 전구의 에너지 효율은?', o:['15%','85%','100%','1.5%'], a:0,
+      e:'효율 = 유용한 에너지(빛 15 J) ÷ 공급 에너지(100 J) × 100 = 15%.'},
+    {t:'mc', q:'어떤 열기관이 고열원에서 500 J의 열을 받아 저열원으로 400 J을 방출했다. 이 열기관의 열효율은?', o:['20%','80%','25%','100%'], a:0,
+      e:'한 일 = 500 − 400 = 100 J, 열효율 = 100 ÷ 500 × 100 = 20%.'},
+    {t:'ox', q:'마찰을 완전히 없애면 열효율이 100%인 열기관을 만들 수 있다.', a:false,
+      e:'열기관은 반드시 저열원으로 열을 방출해야 해서 열효율이 100%가 될 수 없어.'},
+    {t:'mc', q:'발전기에서 전기가 만들어지는 원리는?', o:['전자기 유도','핵융합','광합성','정전기 유도'], a:0,
+      e:'코일 속 자기장이 변하면 유도 전류가 흐르는 전자기 유도를 이용해.'},
+    {t:'mc', q:'코일과 자석으로 만든 발전기에서 유도 전류를 세게 하는 방법이 아닌 것은?', o:[
+      '자석을 더 빠르게 움직인다','더 센 자석을 사용한다','코일의 감은 수를 늘린다','자석을 코일 속에 가만히 둔다'], a:3,
+      e:'자석이 멈춰 있으면 자기장이 변하지 않아서 유도 전류가 아예 흐르지 않아.'},
+    {t:'order', q:'화력 발전소에서 일어나는 에너지 전환 순서를 나열해 봐.', items:['화학 에너지','열에너지','운동 에너지','전기 에너지'],
+      e:'연료를 태워(화학→열) 물을 끓이고, 증기가 터빈을 돌리고(열→운동), 발전기가 전기를 만들어(운동→전기).'},
+    {t:'mc', q:'수력 발전의 에너지 전환 과정으로 옳은 것은?', o:[
+      '위치 에너지 → 운동 에너지 → 전기 에너지','화학 에너지 → 열에너지 → 전기 에너지','빛에너지 → 전기 에너지','핵에너지 → 열에너지 → 전기 에너지'], a:0,
+      e:'높은 곳의 물(위치 에너지)이 떨어지며 터빈을 돌리고(운동 에너지), 발전기가 전기를 만들어.'},
+    {t:'mc', q:'태양이 에너지를 만들어 내는 방법은?', o:['수소 핵융합','우라늄 핵분열','석탄 연소','전자기 유도'], a:0,
+      e:'태양 중심의 높은 온도와 압력에서 수소 원자핵이 융합해 헬륨이 되면서 에너지가 나와.'},
+    {t:'ox', q:'태양에서 수소 핵융합이 일어나면 반응 후 질량이 반응 전보다 줄어들고, 그 차이만큼 에너지가 방출된다.', a:true,
+      e:'줄어든 질량(질량 결손)이 E = mc²에 따라 에너지로 바뀌어.'},
+    {t:'sort', q:'에너지의 근원이 태양인지 분류해 봐!', cats:['태양이 근원 O','태양이 근원 X'], items:[
+      ['바람(풍력)',0],['화석 연료',0],['수력(물의 순환)',0],['조력',1],['지열',1],['원자력(핵에너지)',1]],
+      e:'조력은 달의 인력, 지열은 지구 내부 에너지, 원자력은 원자핵 에너지라서 태양과 관계없어.'},
+    {t:'mc', q:'수소 연료 전지에서 전기를 만들 때 생성되는 물질은?', o:['물','이산화 탄소','메테인','질소 산화물'], a:0,
+      e:'수소와 산소가 반응해 물이 생기면서 전기 에너지가 나와. 그래서 친환경 에너지로 주목받아.'},
+    {t:'sort', q:'신재생 에너지와 화석 연료로 분류해 봐!', cats:['신재생 에너지','화석 연료'], items:[
+      ['풍력',0],['석탄',1],['태양광',0],['석유',1],['지열',0],['천연가스',1]],
+      e:'석탄, 석유, 천연가스는 묻혀 있던 생물의 유해에서 만들어진 화석 연료야.'},
+    {t:'mc', q:'태양 전지에서 일어나는 에너지 전환은?', o:['빛에너지 → 전기 에너지','열에너지 → 전기 에너지','운동 에너지 → 전기 에너지','화학 에너지 → 전기 에너지'], a:0,
+      e:'태양 전지는 빛을 받으면 바로 전기를 만들어 내.'},
+    {t:'ox', q:'태양광·풍력 발전은 날씨나 지역에 따라 발전량이 달라질 수 있다는 단점이 있다.', a:true,
+      e:'햇빛과 바람은 일정하지 않아서 에너지 저장 장치(ESS) 같은 기술이 함께 필요해.'},
+  ]
+}];
+
+const BOSS = {id:'boss', name:'보스전: 전 범위', icon:'👾', color:'var(--boss)', bg:'#ece3fd', desc:'세 단원에서 골고루 15문제 랜덤 출제'};
+STAGES.forEach(s => s.qs.forEach((q, i) => { q.id = s.id + '-' + i; q.stage = s; }));
+const ALLQ = STAGES.flatMap(s => s.qs);
+const QBYID = Object.fromEntries(ALLQ.map(q => [q.id, q]));
+
+/* ================= 저장 ================= */
+const KEY = 'earthGuard.v1';
+const store = Object.assign({stars:{}, wrong:[]}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+
+/* ================= 도우미 ================= */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const starHTML = n => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0); }
+
+// 지구 캐릭터: heat 0(쾌적) ~ 1(펄펄)
+function earthSVG(heat = 0, cls = ''){
+  const h = Math.max(0, Math.min(1, heat));
+  const sea = h < .5 ? '#4fb3ea' : h < .8 ? '#6aa9d8' : '#8f9fcf';
+  const mouth = h < .34 ? 'M40 66 Q50 76 60 66' : h < .67 ? 'M41 70 L59 70' : 'M40 73 Q50 63 60 73';
+  const sweat = h >= .34 ? `<path d="M78 34 q5 8 0 12 q-5 -4 0 -12z" fill="#7fd3ff" stroke="#1f3550" stroke-width="1.5"/>` : '';
+  const sweat2 = h >= .67 ? `<path d="M20 40 q5 8 0 12 q-5 -4 0 -12z" fill="#7fd3ff" stroke="#1f3550" stroke-width="1.5"/>` : '';
+  const glow = h > 0 ? `<circle cx="50" cy="52" r="40" fill="#ff5a3c" opacity="${(h * .35).toFixed(2)}"/>` : '';
+  return `<svg class="earth ${cls}" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="52" r="40" fill="${sea}" stroke="#1f3550" stroke-width="3"/>
+    <path d="M22 36 q10 -14 24 -10 q6 6 -2 12 q-8 2 -6 10 q-10 4 -16 -2 q-4 -6 0 -10z" fill="#5fcf8b"/>
+    <path d="M62 24 q14 2 20 16 q-6 4 -12 0 q-6 -2 -8 -8z" fill="#5fcf8b"/>
+    <path d="M60 78 q8 -10 18 -6 q-2 10 -14 12z" fill="#5fcf8b"/>
+    ${glow}
+    <circle cx="38" cy="52" r="4.5" fill="#1f3550"/><circle cx="62" cy="52" r="4.5" fill="#1f3550"/>
+    <circle cx="39.5" cy="50.5" r="1.5" fill="#fff"/><circle cx="63.5" cy="50.5" r="1.5" fill="#fff"/>
+    <ellipse cx="30" cy="62" rx="5" ry="3" fill="#ff9aa2" opacity=".7"/><ellipse cx="70" cy="62" rx="5" ry="3" fill="#ff9aa2" opacity=".7"/>
+    <path d="${mouth}" fill="none" stroke="#1f3550" stroke-width="3" stroke-linecap="round"/>
+    ${sweat}${sweat2}
+  </svg>`;
+}
+
+/* ================= 소리 ================= */
+let ac;
+function tone(f, d = .1, type = 'sine', v = .12, delay = 0){
+  try{
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
+  }catch(e){}
+}
+const sfx = {
+  ok(c){ const b = 600 + Math.min(c, 8) * 40; tone(b, .09, 'triangle'); tone(b * 1.5, .14, 'triangle', .1, .08); },
+  no(){ tone(200, .2, 'sawtooth', .07); tone(150, .25, 'sawtooth', .07, .1); },
+  win(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, .18, 'triangle', .12, i * .1)); },
+};
+
+/* ================= 폭죽 ================= */
+const fx = $('fx'), fctx = fx.getContext('2d'); let parts = [], fxOn = false;
+function confetti(n = 80){
+  fx.width = innerWidth; fx.height = innerHeight;
+  const cols = ['#2fbf8a', '#f08a3e', '#3d8fe0', '#ffbd12', '#8e5cf0', '#ef5a5a'];
+  for (let i = 0; i < n; i++) parts.push({x: innerWidth / 2, y: innerHeight * .3, vx: (Math.random() - .5) * 12, vy: -Math.random() * 10 - 3,
+    r: Math.random() * 6 + 3, c: cols[i % cols.length], a: Math.random() * 6, life: 1});
+  if (!fxOn){ fxOn = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop(){
+  fctx.clearRect(0, 0, fx.width, fx.height);
+  parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .3; p.vx *= .99; p.a += .2; p.life -= .008;
+    fctx.save(); fctx.globalAlpha = Math.max(0, p.life); fctx.translate(p.x, p.y); fctx.rotate(p.a); fctx.fillStyle = p.c;
+    fctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); fctx.restore(); });
+  parts = parts.filter(p => p.life > 0 && p.y < fx.height + 20);
+  if (parts.length) requestAnimationFrame(fxLoop); else { fxOn = false; fctx.clearRect(0, 0, fx.width, fx.height); }
+}
+
+/* ================= 홈 ================= */
+function renderHome(){
+  const total = Object.values(store.stars).reduce((a, b) => a + b, 0);
+  $('homeEarth').innerHTML = earthSVG(0, 'bounce');
+  const list = [...STAGES, BOSS];
+  $('stageList').innerHTML = list.map((s, i) => `
+    <button class="stage" data-stage="${s.id}">
+      <span class="ico" style="background:${s.bg}">${s.icon}</span>
+      <span><b>${i < 3 ? (i + 1) + '. ' : ''}${s.name}</b><small>${s.desc}</small></span>
+      <span class="stars">${starHTML(store.stars[s.id] || 0)}</span>
+    </button>`).join('') +
+    `<p class="center muted">모은 별 ${total} / 12 · 오답노트 ${store.wrong.length}문제</p>`;
+  document.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => {
+    const id = b.dataset.stage;
+    if (id === 'boss') startQuiz(BOSS, shuffle(STAGES.flatMap(s => shuffle(s.qs).slice(0, 5))));
+    else openStudy(STAGES.find(s => s.id === id));
+  });
+}
+
+/* ================= 핵심 정리 ================= */
+let study = {s: null, i: 0};
+function openStudy(s){
+  study = {s, i: 0};
+  document.documentElement.style.setProperty('--accent', s.color);
+  $('studyTag').textContent = s.icon + ' ' + s.name + ' 핵심 정리';
+  show('study'); renderCard();
+}
+function renderCard(){
+  const {s, i} = study, c = s.cards[i];
+  let body;
+  if (c.table){
+    body = `<table class="mini">
+      <tr><th></th><th>엘니뇨</th><th>라니냐</th></tr>
+      <tr><th>무역풍</th><td><em>약해짐</em></td><td><em>강해짐</em></td></tr>
+      <tr><th>동태평양 표층 수온</th><td>높아짐 ↑</td><td>낮아짐 ↓</td></tr>
+      <tr><th>동태평양 용승</th><td>약해짐</td><td>강해짐</td></tr>
+      <tr><th>동태평양(페루)</th><td>강수↑ 홍수, 어획량↓</td><td>가뭄</td></tr>
+      <tr><th>서태평양(인도네시아·호주)</th><td>가뭄, 산불</td><td>강수↑ 홍수</td></tr>
+    </table>
+    <ul><li>평상시: 무역풍이 따뜻한 표층수를 서쪽으로 밀어 동태평양에서 차가운 물이 <em>용승</em></li>
+    <li>외우기 팁: <em>엘니뇨 = 무역풍 약 = 동쪽이 따뜻</em></li></ul>`;
+  } else body = '<ul>' + c.li.map(x => `<li>${x}</li>`).join('') + '</ul>';
+  $('ccard').innerHTML = `<div class="muted">${i + 1} / ${s.cards.length}</div><h3>${c.h}</h3>${body}`;
+  $('dots').innerHTML = s.cards.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+  $('prevCard').disabled = i === 0;
+  $('nextCard').textContent = i === s.cards.length - 1 ? '문제 풀러 가기 →' : '다음';
+}
+$('prevCard').onclick = () => { if (study.i > 0){ study.i--; renderCard(); } };
+$('nextCard').onclick = () => {
+  if (study.i < study.s.cards.length - 1){ study.i++; renderCard(); }
+  else startQuiz(study.s, shuffle(study.s.qs).slice(0, 10));
+};
+$('skipStudy').onclick = () => startQuiz(study.s, shuffle(study.s.qs).slice(0, 10));
+// 좌우 스와이프로 카드 넘기기
+(() => { let x0 = null; const el = $('ccard');
+  el.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+  el.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx < -50 && study.i < study.s.cards.length - 1){ study.i++; renderCard(); }
+    else if (dx > 50 && study.i > 0){ study.i--; renderCard(); } }, {passive: true});
+})();
+
+/* ================= 퀴즈 ================= */
+let Q = null; // {stage, list, i, right, combo, best, score, wrongs, answered, pick}
+function startQuiz(stage, list){
+  document.documentElement.style.setProperty('--accent', stage.color);
+  Q = {stage, list, i: 0, right: 0, combo: 0, best: 0, score: 0, wrongs: [], answered: false, pick: null};
+  show('quiz'); renderQ();
+}
+const heatOf = () => Q.wrongs.length / Math.max(4, Q.list.length * .5);
+function renderHUD(){
+  const n = Q.list.length;
+  $('qnum').textContent = `문제 ${Q.i + 1} / ${n}`;
+  $('progBar').style.width = (Q.i / n * 100) + '%';
+  const t = (15 + Q.wrongs.length * .5).toFixed(1);
+  $('temp').textContent = '🌡️ ' + t + '℃';
+  $('temp').style.color = Q.wrongs.length ? 'var(--bad)' : 'var(--ok)';
+  $('scoreLine').textContent = `점수 ${Q.score} · 콤보 ${Q.combo}`;
+  $('quizEarth').innerHTML = earthSVG(heatOf(), 'small');
+}
+function renderQ(){
+  const q = Q.list[Q.i];
+  Q.answered = false; Q.pick = null;
+  renderHUD();
+  $('fb').innerHTML = '';
+  const btn = $('actionBtn'); btn.textContent = '확인'; btn.disabled = true;
+  const label = {ox: 'OX 퀴즈', mc: '객관식', sort: '분류하기', order: '순서 맞히기'}[q.t];
+  let h = `<div class="qtype">${q.stage.icon} ${q.stage.name} · ${label}</div><div class="qtext">${q.q}</div>`;
+  if (q.t === 'ox'){
+    h += `<div class="ox"><button class="opt o" data-v="1">O</button><button class="opt x" data-v="0">X</button></div>`;
+  } else if (q.t === 'mc'){
+    Q.order = shuffle(q.o.map((_, k) => k));
+    h += '<div class="opts">' + Q.order.map((k, n) => `<button class="opt" data-v="${k}"><span class="n">${n + 1}</span>${q.o[k]}</button>`).join('') + '</div>';
+  } else if (q.t === 'sort'){
+    Q.order = shuffle(q.items.map((_, k) => k)); Q.pick = {};
+    h += '<div class="opts">' + Q.order.map(k => `<div class="sortitem" data-k="${k}"><p>${q.items[k][0]}</p><div class="row">` +
+      q.cats.map((c, ci) => `<button class="chip" data-k="${k}" data-c="${ci}">${c}</button>`).join('') + '</div></div>').join('') + '</div>';
+  } else if (q.t === 'order'){
+    Q.order = shuffle(q.items.map((_, k) => k));
+    if (Q.order.every((k, n) => k === n)) Q.order.reverse();
+    Q.pick = [];
+    h += '<p class="muted" style="margin-top:8px">첫 번째부터 차례대로 눌러 봐. 다시 누르면 취소돼.</p><div class="opts">' +
+      Q.order.map(k => `<button class="opt" data-k="${k}"><span class="n" style="background:#c6d6e2">·</span>${q.items[k]}</button>`).join('') + '</div>';
+  }
+  $('qcard').innerHTML = h;
+  bindQ(q);
+}
+function bindQ(q){
+  const card = $('qcard');
+  if (q.t === 'ox' || q.t === 'mc'){
+    card.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (Q.answered) return;
+      Q.pick = +b.dataset.v;
+      card.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b));
+      $('actionBtn').disabled = false;
+    });
+  } else if (q.t === 'sort'){
+    card.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+      if (Q.answered) return;
+      const k = b.dataset.k; Q.pick[k] = +b.dataset.c;
+      card.querySelectorAll(`.chip[data-k="${k}"]`).forEach(x => x.classList.toggle('sel', x === b));
+      $('actionBtn').disabled = Object.keys(Q.pick).length < q.items.length;
+    });
+  } else if (q.t === 'order'){
+    card.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (Q.answered) return;
+      const k = +b.dataset.k, at = Q.pick.indexOf(k);
+      if (at >= 0) Q.pick.splice(at, 1); else Q.pick.push(k);
+      card.querySelectorAll('.opt').forEach(x => {
+        const p = Q.pick.indexOf(+x.dataset.k), n = x.querySelector('.n');
+        x.classList.toggle('sel', p >= 0);
+        n.textContent = p >= 0 ? p + 1 : '·'; n.style.background = p >= 0 ? '' : '#c6d6e2';
+      });
+      $('actionBtn').disabled = Q.pick.length < q.items.length;
+    });
+  }
+}
+function grade(){
+  const q = Q.list[Q.i], card = $('qcard');
+  let ok, answer;
+  if (q.t === 'ox'){
+    ok = (Q.pick === 1) === q.a; answer = q.a ? 'O' : 'X';
+    card.querySelectorAll('.opt').forEach(b => { const v = +b.dataset.v === 1;
+      if (v === q.a) b.classList.add('right'); else if (+b.dataset.v === Q.pick) b.classList.add('wrong'); });
+  } else if (q.t === 'mc'){
+    ok = Q.pick === q.a; answer = q.o[q.a];
+    card.querySelectorAll('.opt').forEach(b => { const v = +b.dataset.v;
+      if (v === q.a) b.classList.add('right'); else if (v === Q.pick) b.classList.add('wrong'); });
+  } else if (q.t === 'sort'){
+    ok = q.items.every(([, c], k) => Q.pick[k] === c);
+    card.querySelectorAll('.sortitem').forEach(el => { const k = el.dataset.k;
+      el.classList.add(Q.pick[k] === q.items[k][1] ? 'right' : 'wrong'); });
+    answer = q.cats.map((c, ci) => `${c}: ${q.items.filter(it => it[1] === ci).map(it => it[0]).join(', ')}`).join('<br>');
+  } else {
+    ok = Q.pick.every((k, n) => k === n);
+    card.querySelectorAll('.opt').forEach(b => { const k = +b.dataset.k;
+      b.classList.add(Q.pick.indexOf(k) === k ? 'right' : 'wrong'); });
+    answer = q.items.join(' → ');
+  }
+  Q.answered = true;
+  if (ok){
+    Q.right++; Q.combo++; Q.best = Math.max(Q.best, Q.combo);
+    Q.score += 100 + Math.min(Q.combo - 1, 5) * 20;
+    store.wrong = store.wrong.filter(id => id !== q.id);
+    sfx.ok(Q.combo);
+    if (Q.combo >= 2){ const c = $('combo'); c.textContent = Q.combo + ' 콤보! 🔥'; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); }
+    if (Q.combo % 5 === 0) confetti(40);
+  } else {
+    Q.combo = 0; Q.wrongs.push(q); $('combo').classList.remove('go');
+    if (!store.wrong.includes(q.id)) store.wrong.push(q.id);
+    sfx.no(); navigator.vibrate && navigator.vibrate(80);
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  }
+  save();
+  const praise = ['정답! 👏', '맞았어! ✨', '완벽해! 💯', '역시! 😎'];
+  $('fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'no'}">
+    <b class="big">${ok ? praise[Math.random() * praise.length | 0] : '아쉬워! 지구가 0.5℃ 더워졌어 🥵'}</b>
+    ${ok ? '' : `<div class="ans">정답: ${answer}</div>`}${q.e}</div>`;
+  renderHUD();
+  $('progBar').style.width = ((Q.i + 1) / Q.list.length * 100) + '%';
+  const btn = $('actionBtn');
+  btn.textContent = Q.i === Q.list.length - 1 ? '결과 보기' : '다음 문제 →';
+  btn.disabled = false;
+  $('fb').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+$('actionBtn').onclick = () => {
+  if (!Q) return;
+  if (!Q.answered) grade();
+  else if (Q.i < Q.list.length - 1){ Q.i++; renderQ(); }
+  else finish();
+};
+
+/* ================= 결과 ================= */
+function finish(){
+  const n = Q.list.length, r = Q.right, rate = r / n;
+  const stars = rate === 1 ? 3 : rate >= .8 ? 2 : rate >= .6 ? 1 : 0;
+  const sid = Q.stage.id;
+  if (sid !== 'wrong') store.stars[sid] = Math.max(store.stars[sid] || 0, stars);
+  save();
+  $('resEarth').innerHTML = earthSVG(heatOf(), 'bounce');
+  $('resStars').innerHTML = starHTML(stars);
+  $('resScore').textContent = `${r} / ${n}`;
+  const msg = rate === 1 ? '완벽해! 지구가 시원하게 웃고 있어 🌏💚'
+    : rate >= .8 ? '거의 다 왔어! 틀린 것만 다시 보면 만점각 🔥'
+    : rate >= .6 ? '좋아, 기본은 잡았어! 정리 카드 한 번 더 보자 📖'
+    : '지구가 너무 더워 🥵 정리 카드부터 차근차근 다시 가자!';
+  $('resMsg').textContent = msg;
+  $('resSub').textContent = `점수 ${Q.score}점 · 최대 콤보 ${Q.best} · 지구 온도 ${(15 + Q.wrongs.length * .5).toFixed(1)}℃`;
+  $('resWrongTitle').style.display = Q.wrongs.length ? '' : 'none';
+  $('resWrong').innerHTML = Q.wrongs.map(wItem).join('');
+  show('result');
+  if (stars >= 2){ sfx.win(); confetti(stars === 3 ? 140 : 70); }
+}
+function answerText(q){
+  if (q.t === 'ox') return q.a ? 'O' : 'X';
+  if (q.t === 'mc') return q.o[q.a];
+  if (q.t === 'order') return q.items.join(' → ');
+  return q.cats.map((c, ci) => `${c}: ${q.items.filter(it => it[1] === ci).map(it => it[0]).join(', ')}`).join(' / ');
+}
+const wItem = q => `<div class="witem"><div class="muted">${q.stage.icon} ${q.stage.name}</div>
+  <div class="q">${q.q}</div><div class="a">정답: ${answerText(q)}</div><div class="e">${q.e}</div></div>`;
+$('retryBtn').onclick = () => {
+  const s = Q.stage;
+  if (s.id === 'boss') startQuiz(BOSS, shuffle(STAGES.flatMap(x => shuffle(x.qs).slice(0, 5))));
+  else if (s.id === 'wrong') openWrongs();
+  else startQuiz(s, shuffle(s.qs).slice(0, 10));
+};
+
+/* ================= 오답노트 ================= */
+function openWrongs(){
+  const qs = store.wrong.map(id => QBYID[id]).filter(Boolean);
+  $('wrongQuizBtn').disabled = !qs.length;
+  $('wrongList').innerHTML = qs.length ? qs.map(wItem).join('')
+    : '<div class="witem center">아직 틀린 문제가 없어! 스테이지를 먼저 풀어 봐 🙌</div>';
+  show('wrongs');
+}
+$('wrongBtn').onclick = openWrongs;
+$('wrongQuizBtn').onclick = () => {
+  const qs = store.wrong.map(id => QBYID[id]).filter(Boolean);
+  if (qs.length) startQuiz({id: 'wrong', name: '오답 다시 풀기', icon: '📒', color: 'var(--bad)'}, shuffle(qs));
+};
+$('resetBtn').onclick = () => {
+  if (confirm('별과 오답노트 기록을 모두 지울까?')){ store.stars = {}; store.wrong = []; save(); renderHome(); }
+};
+document.querySelectorAll('[data-home]').forEach(b => b.onclick = () => { renderHome(); show('home'); });
+
+renderHome();
+</script>
+</body>
+</html>
