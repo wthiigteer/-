@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e4eff9">
 <title>딱 5분만</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +121,69 @@ input.task{width:100%;font:inherit;font-size:1.1rem;padding:12px;border:3px soli
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:60;animation:enter .3s both;max-width:90vw;text-align:center}
 .tabs{display:flex;gap:8px;justify-content:center}
 .tabs button{font:inherit;font-weight:700;background:none;border:none;color:var(--ink);opacity:.6;cursor:pointer;padding:6px 8px;text-decoration:underline;text-underline-offset:4px}
+
+/* ===================== 맛별 테마 ===================== */
+body,.card,.stat,.btn,.bubble,h1{transition:background-color .4s,color .4s,box-shadow .4s}
+
+/* 🌶 매운맛: 주황 경고 */
+body.tone-1{--blue:#f2662b;--yellow:#ffb020;--leaf:#f2662b;--sky-2:#ffe0c4;
+  background-color:#fff1e0;
+  background-image:radial-gradient(circle at 85% 8%,rgba(255,120,40,.22) 0 90px,transparent 91px),
+    radial-gradient(circle at 10% 70%,rgba(255,176,32,.18) 0 70px,transparent 71px),
+    radial-gradient(rgba(242,102,43,.16) 2px,transparent 2.5px);
+  background-size:auto,auto,24px 24px}
+body.tone-1 h1{color:#ff7a2f}
+body.tone-1 .sub.cyan{background:#f2662b}
+body.tone-1 .arc{stroke:#f2662b}
+body.tone-1 .btn.big{background:linear-gradient(180deg,#ffb020,#ff8a1f)}
+
+/* 🔥 불닭맛: 검정·빨강 경고 포스터 */
+body.tone-2{--sky:#141419;--sky-2:#3a2a2e;--blue:#ef3b3b;--yellow:#ffd21f;--leaf:#ff4d2e;--coral:#ff5a3c;--paper:#fffaf3;
+  color:#fff;background-color:#141419;
+  background-image:
+    radial-gradient(ellipse 120% 55% at 50% -8%,rgba(239,59,59,.55),transparent 62%),
+    radial-gradient(ellipse 90% 40% at 50% 108%,rgba(255,120,30,.35),transparent 65%),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 16px,transparent 16px 32px);
+  background-size:auto;background-attachment:fixed}
+body.tone-2::before{content:"";position:fixed;left:0;right:0;top:0;height:12px;z-index:5;
+  background:repeating-linear-gradient(-45deg,#ffd21f 0 16px,#141419 16px 32px);border-bottom:2px solid #000}
+body.tone-2 #app{padding-top:26px}
+body.tone-2 h1{color:#ff3b30;-webkit-text-stroke:3px #000;text-shadow:4px 4px 0 #ffd21f,0 0 30px rgba(255,59,48,.6);
+  font-family:"Black Han Sans",var(--font-display);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+body.tone-2 h1 small{color:#ffd21f;font-family:var(--font-display);letter-spacing:1px}
+body.tone-2 .card,body.tone-2 .stat{color:var(--ink);box-shadow:5px 5px 0 #ef3b3b;border-color:#000}
+body.tone-2 .stat{box-shadow:3px 3px 0 #ef3b3b}
+body.tone-2 .btn{border-color:#000;box-shadow:0 5px 0 #000}
+body.tone-2 .btn.big{background:#ef3b3b;color:#fff;font-family:"Black Han Sans",var(--font-display);
+  box-shadow:0 6px 0 #000,0 0 0 4px #ffd21f,0 0 28px rgba(255,59,48,.55);animation:alarm 1.6s ease-in-out infinite}
+@keyframes alarm{0%,100%{box-shadow:0 6px 0 #000,0 0 0 4px #ffd21f,0 0 18px rgba(255,59,48,.35)}50%{box-shadow:0 6px 0 #000,0 0 0 4px #ffd21f,0 0 38px rgba(255,59,48,.85)}}
+body.tone-2 .btn.big:active{transform:translateY(4px)}
+body.tone-2 .btn.coral{background:#ef3b3b;color:#fff}
+body.tone-2 .sub{border-color:#000;box-shadow:3px 3px 0 #ef3b3b}
+body.tone-2 .sub.cyan{background:#ffd21f;color:#000}
+body.tone-2 .label{background:#000;color:#ffd21f}
+body.tone-2 .bubble{border-color:#000}
+body.tone-2 .xpbar{border-color:#000}
+body.tone-2 .xpbar i{background:repeating-linear-gradient(-45deg,#ff4d2e 0 10px,#ff7a2f 10px 20px)}
+body.tone-2 .arc{stroke:#ef3b3b}
+body.tone-2 .ring-wrap{background:#fffaf3}
+body.tone-2 .screen>p.muted,body.tone-2 .screen>p.center{color:#ffd8cf;opacity:.85}
+body.tone-2 .tabs button{color:#fff;opacity:.75}
+body.tone-2 .reality{background:#1d1d26;color:#fff;border-color:#ef3b3b;box-shadow:5px 5px 0 #ffd21f}
+body.tone-2 .reality .fact{font-size:1.15rem}
+body.tone-2 .reality .fact b{color:#ffd21f;background:none;text-decoration:underline 3px #ef3b3b;text-underline-offset:4px}
+body.tone-2 .reality .muted{color:#ddd}
+body.tone-2 .reality .btn.ghost{background:#2a2a35;color:#fff;border-color:#ef3b3b}
+body.tone-2 .why{background:#fff4c2}
+body.tone-2 .toast{background:#ef3b3b;border:2px solid #000}
+body.tone-2 .cal div{border-color:#000}
+body.tone-2 .cal .l1{background:#ffd1b8}.cal .l2{}body.tone-2 .cal .l2{background:#ff8a5c}body.tone-2 .cal .l3{background:#ef3b3b}
+#embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#embers i{position:absolute;bottom:-10px;border-radius:50%;background:#ffb020;box-shadow:0 0 8px 2px rgba(255,90,40,.8);opacity:0;animation:ember linear infinite}
+@keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(30px,-105vh);opacity:0}}
+#app{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){body.tone-2 h1,body.tone-2 .btn.big,#embers i{animation:none}#embers{display:none}}
 </style>
 </head>
 <body>
@@ -389,18 +453,36 @@ function plantSVG(stage, face='happy'){
     <path d="M56 170 h88 l-10 60 h-68z" fill="#e98a5a" stroke="#1f3550" stroke-width="3.5" stroke-linejoin="round"/>
     <rect x="50" y="162" width="100" height="16" rx="5" fill="#f3a57a" stroke="#1f3550" stroke-width="3.5"/>
     ${eyes}
+    ${S.tone===2 && face!=='sad' ? `<path d="M83 188 l11 3 M117 188 l-11 3" stroke="#1f3550" stroke-width="3.5" stroke-linecap="round"/>` : ''}
+    ${S.tone===2 ? `<g><path d="M144 166 q14 -2 20 -14 M144 170 q16 4 24 -4" stroke="#ef3b3b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="51" y="160" width="98" height="20" rx="4" fill="#fff" stroke="#1f3550" stroke-width="3"/>
+      <circle cx="100" cy="170" r="6.5" fill="#ef3b3b"/>
+      <text x="76" y="176" font-size="13" font-weight="900" text-anchor="middle" fill="#ef3b3b" font-family="Black Han Sans,sans-serif">필</text>
+      <text x="124" y="176" font-size="13" font-weight="900" text-anchor="middle" fill="#ef3b3b" font-family="Black Han Sans,sans-serif">승</text></g>` : ''}
   </svg>`;
 }
 
 /* ================= 화면: 홈 ================= */
+function applyTone(){
+  document.body.classList.remove('tone-0','tone-1','tone-2'); document.body.classList.add('tone-'+S.tone);
+  document.querySelector('meta[name=theme-color]').content = ['#e4eff9','#fff1e0','#141419'][S.tone];
+  let e=document.getElementById('embers');
+  if(S.tone===2 && !e){ e=document.createElement('div'); e.id='embers';
+    for(let i=0;i<18;i++){ const x=document.createElement('i'); x.style.left=Math.random()*100+'vw';
+      x.style.animationDuration=(6+Math.random()*7)+'s'; x.style.animationDelay=(-Math.random()*10)+'s';
+      const z=3+Math.random()*5; x.style.width=x.style.height=z+'px'; e.appendChild(x); }
+    document.body.prepend(e); }
+  if(S.tone!==2 && e) e.remove();
+}
 function home(){
+  applyTone();
   stopTimer(); clearInterval(idleT);
   const m = S.minutes, si = stageIndex(m), next = STAGES[si+1];
   const pct = next ? ((m - STAGES[si].at) / (next.at - STAGES[si].at))*100 : 100;
   const todayMin = S.days[todayKey()]||0;
   const greet = todayMin>0 ? `오늘 벌써 ${todayMin}분 했어! 조금만 더 크게 해줄래?` : pick(L('start'));
   app.innerHTML = `<div class="screen">
-    <h1>딱 5분만<small>공부 말고, 시작만 하자</small></h1>
+    <h1>딱 5분만<small>${["공부 말고, 시작만 하자","핑계 말고, 일단 5분","변명은 시험 끝나고 해"][S.tone]}</small></h1>
     <div class="stats">
       <div class="stat"><b>${streak()}🔥</b><span>연속 일수</span></div>
       <div class="stat"><b>${todayMin}</b><span>오늘 분</span></div>
@@ -416,7 +498,7 @@ function home(){
     </div>
     ${realityCard()}
     ${whyCard()}
-    <button class="btn yellow big" id="go5">🌱 딱 5분만 해볼까?</button>
+    <button class="btn yellow big" id="go5">${["🌱 딱 5분만 해볼까?","🌶 일단 5분 가자","🔥 지금 당장 5분"][S.tone]}</button>
     <div class="row">
       <button class="btn ghost" id="go15">15분 집중</button>
       <button class="btn ghost" id="go25">25분 집중</button>
@@ -528,7 +610,7 @@ function focus(min, task, chain){
     <div class="card ring-wrap">
       <div class="ring">
         <svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" fill="none" stroke="#cfe3f5" stroke-width="18"/>
-          <circle id="arc" cx="130" cy="130" r="112" fill="none" stroke="#4fbf6a" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/>
+          <circle id="arc" cx="130" cy="130" r="112" fill="none" stroke="#4fbf6a" stroke-width="18" stroke-linecap="round" class="arc" stroke-dasharray="${C}" stroke-dashoffset="0"/>
           <circle cx="130" cy="130" r="121" fill="none" stroke="#1f3550" stroke-width="3"/><circle cx="130" cy="130" r="103" fill="none" stroke="#1f3550" stroke-width="3"/></svg>
         <div class="t"><b id="clock">${min}:00</b><div class="mini-plant">${plantSVG(si,'focus')}</div></div>
       </div>
@@ -659,6 +741,7 @@ function calendar(){
   $('#back').onclick=home;
 }
 
+applyTone();
 home();
 </script>
 </body>
