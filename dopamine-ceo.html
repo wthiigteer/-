@@ -134,6 +134,16 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .item.owned{border-color:#1f5a40}
 .whistle{border:1px dashed #555;border-radius:12px;padding:10px 12px;font-size:.82rem;color:var(--dim);line-height:1.5;background:none;text-align:left;width:100%}
 .whistle b{color:var(--ink)}
+/* 플레이어에게 보내는 메시지 */
+.meta{position:fixed;inset:0;background:rgba(5,5,12,.88);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10;animation:in .5s}
+.meta-card{max-width:380px;width:100%;background:#0b1030;border:1px solid #2b3570;border-radius:22px;padding:26px 20px 18px;text-align:center;box-shadow:0 0 60px rgba(90,110,255,.25)}
+.meta-card .moon{font-size:3.6rem;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.meta-card h2{font-family:var(--fd);font-weight:400;font-size:1.6rem;margin:8px 0 10px;line-height:1.3}
+.meta-card p{font-size:.92rem;line-height:1.7;color:#c9cdf0;margin-bottom:16px}
+.meta-card p b{color:var(--gold)}
+.meta-card .big{background:#4d5cff;margin-bottom:8px}
+.meta-card .tiny{background:none;border:0;color:#6b70a0;font-size:.82rem;padding:8px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -233,7 +243,22 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   <div class="foot" id="fFoot"></div>
 </section>
 
+<!-- 플레이어 전용 -->
+<section class="screen center hide" id="sleepS">
+  <div class="end-face">🌙</div>
+  <div class="end-title">잘 자요.</div>
+  <div class="memo" id="sleepText" style="text-align:center"></div>
+  <div class="unlock" id="sleepUnlock"></div>
+  <button class="big ghost" id="sleepHome">…그래도 도감만 보고 잘게</button>
+</section>
 </div>
+<div class="meta hide" id="meta"><div class="meta-card">
+  <div class="moon" id="metaIcon">🌙</div>
+  <h2 id="metaTitle"></h2>
+  <p id="metaText"></p>
+  <button class="big" id="metaSleep">알겠어, 잘게</button>
+  <button class="tiny" id="metaMore">한 판만 더…</button>
+</div></div>
 <script>
 "use strict";
 {
@@ -456,6 +481,7 @@ const DEX = [
   ["conscience", "🌅", "양심 엔딩"], ["pay", "💳", "결제 완료"], ["normal", "😵‍💫", "무난한 새벽"], ["deleted", "🗑️", "앱 삭제"],
   ["f_fired", "📦", "시즌: 해고"], ["f_whistle", "📢", "시즌: 내부고발"], ["f_hearing", "🏛️", "시즌: 청문회"],
   ["f_ipo", "🛥️", "시즌: 상장 대박"], ["f_contract", "📎", "시즌: 계약 연장"], ["f_saint", "🕯️", "시즌: 성자"],
+  ["p_sleep", "🛌", "플레이어 숙면"], ["p_zombie", "🫠", "플레이어 좀비"],
 ];
 let saved = { got: [], met: [], best: 0 };
 try { saved = Object.assign(saved, JSON.parse(localStorage.getItem("dpm-ceo") || "{}")); } catch (e) {}
@@ -474,14 +500,50 @@ const DAYS = ["월요일", "화요일", "수요일", "목요일"];
 const TARGET = [140, 185, 225, 270];
 const ROUNDS = 12;
 let C, S;
-function show(id) { ["intro", "pick", "game", "night", "shopS", "final"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0, 0); }
+function show(id) { ["intro", "pick", "game", "night", "shopS", "final", "sleepS"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0, 0); }
 const has = id => C.ups.includes(id);
 
-function newSeason() {
+/* ===== 플레이어 체류시간 ===== */
+const ss = { get(k, d) { try { return JSON.parse(sessionStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const t0 = ss.get("dpm-t0", Date.now()); ss.set("dpm-t0", t0);
+let played = ss.get("dpm-played", 0), ignored = ss.get("dpm-ignored", 0);
+const playMin = () => Math.max(1, Math.round((Date.now() - t0) / 60000));
+const nowStr = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const META = [
+  ["이제 그만 자요.<br>내일 봐요.", () => `방금 시즌을 <b>${played}번</b> 연속으로 돌렸어요. 이 게임을 <b>${playMin()}분째</b> 하고 있고, 지금은 <b>${nowStr()}</b>이에요.<br><br>민수도, 순자 할머니도 결국 잠들었어요. 이번엔 당신 차례예요.`],
+  ["…또 왔네요.", () => `지금 <b>${nowStr()}</b>. 벌써 <b>${playMin()}분</b>이에요.<br><br>이 게임도 '한 판만 더'를 누르게 만들려고 설계된 건 맞아요. 그래도 자라고 하는 건 진심이에요.`],
+  ["알겠어요. 안 말릴게요.", () => `<b>${playMin()}분.</b> 이사회가 당신의 데이터를 보고 박수를 치고 있어요.<br><br>"드디어 말 잘 듣는 사용자를 찾았군요."`],
+];
+function newSeason(force) {
+  if (!force && played >= 3) return askPlayer();
   fresh = [];
   C = { day: 0, stock: 10000, budget: 20000, strikes: 0, ups: [], nights: [], usedEv: [], met: [] };
   goPick();
+  C.metaNote = ignored > 0 && played >= 3;
 }
+function askPlayer() {
+  const [t, txt] = META[Math.min(ignored, META.length - 1)];
+  $("metaTitle").innerHTML = t; $("metaText").innerHTML = txt();
+  $("metaIcon").textContent = ignored >= 2 ? "🫠" : "🌙";
+  $("metaSleep").textContent = ignored >= 2 ? "…아니야, 잘게" : "알겠어, 잘게";
+  $("metaMore").textContent = ignored >= 2 ? "계속하기" : ignored ? "진짜 한 판만…" : "한 판만 더…";
+  $("meta").classList.remove("hide");
+}
+$("metaSleep").onclick = () => {
+  $("meta").classList.add("hide");
+  played = 0; ignored = 0; ss.set("dpm-played", 0); ss.set("dpm-ignored", 0);
+  fresh = []; const isNew = unlock("p_sleep");
+  $("sleepText").innerHTML = `오늘 이 게임을 <b>${playMin()}분</b> 했어요.<br>이 화면이 이 게임에서 제일 좋은 엔딩이에요.<br><br>폰 내려놓고, 내일 봐요. 👋`;
+  $("sleepUnlock").textContent = isNew ? "📚 숨겨진 엔딩 해금: 플레이어 숙면" : "";
+  show("sleepS");
+};
+$("metaMore").onclick = () => {
+  $("meta").classList.add("hide");
+  ignored++; ss.set("dpm-ignored", ignored);
+  if (ignored >= 3) unlock("p_zombie");
+  newSeason(true);
+};
+$("sleepHome").onclick = () => { renderDex(); show("intro"); };
 function goPick() {
   $("pickDay").textContent = `${DAYS[C.day]} 밤 (${C.day + 1}/4)`;
   $("pickMemo").innerHTML = `<div class="from">📩 이사회</div>오늘 밤 목표 체류시간은 <b>${TARGET[C.day]}분</b>입니다.${C.strikes ? ` 경고가 <b>${C.strikes}회</b> 있습니다. 한 번만 더 못 채우면 끝입니다.` : ""}`;
@@ -510,7 +572,7 @@ function startNight(P) {
   $("thought").textContent = P.hi;
   $("feed").innerHTML = `<div><span class="em">📱</span>앱을 켰습니다</div>`;
   $("upsBar").innerHTML = C.ups.map(id => { const u = UPS.find(x => x.id === id); return `<span>${u.e} ${u.n}</span>`; }).join("");
-  setBoard(`오늘의 타깃은 ${P.n}. 목표는 ${TARGET[C.day]}분. 오늘 밤 트렌드는 <b>📈 ${S.trend}</b>입니다.`);
+  if (C.metaNote) { C.metaNote = false; setBoard(`📈 <b>플레이어 체류시간 신기록!</b> 실제로 ${playMin()}분째 플레이 중. 이사회: "${ignored >= 3 ? "이 플레이어, 우리 회사에 입사시키죠." : "이 플레이어, 우리 회사에 딱이네요."}"`); } else setBoard(`오늘의 타깃은 ${P.n}. 목표는 ${TARGET[C.day]}분. 오늘 밤 트렌드는 <b>📈 ${S.trend}</b>입니다.`);
   show("game"); render(); deal();
 }
 
@@ -760,6 +822,7 @@ $("whistle").onclick = () => finale("whistle");
 
 /* ===== 시즌 엔딩 ===== */
 function finale(force) {
+  played++; ss.set("dpm-played", played);
   const ruined = C.nights.filter(n => ["zombie", "pay", "normal", "bored"].includes(n.key)).length;
   const savedN = C.nights.filter(n => ["slept", "conscience"].includes(n.key)).length;
   const totalMin = C.nights.reduce((a, n) => a + n.min, 0);
@@ -806,8 +869,8 @@ function finale(force) {
   show("final");
 }
 
-$("start").onclick = newSeason;
-$("again").onclick = newSeason;
+$("start").onclick = () => newSeason();
+$("again").onclick = () => newSeason();
 $("home").onclick = () => { renderDex(); show("intro"); };
 renderDex();
 window.__dpm = { get S() { return S; }, get C() { return C; } };
