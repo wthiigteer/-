@@ -323,6 +323,32 @@ body.danger .stage{box-shadow:0 0 0 2px var(--red),0 0 50px rgba(255,77,109,.55)
 .dexcard.got.bad{border-color:#ff8fa3}
 .dexcard.got.time{border-color:var(--amber)}
 .newend{font:800 .8rem var(--mono);letter-spacing:.1em;color:var(--lime)}
+
+/* ===== 스토리 5 ===== */
+.story .st-art.e{background:linear-gradient(135deg,#ff8fb8,#c6ff5e)}
+.checks{display:flex;gap:6px;justify-content:space-between;padding:0 2px}
+.checks span{flex:1;text-align:center;font-size:.74rem;font-weight:700;padding:7px 4px;border-radius:12px;border:1px dashed var(--line);color:var(--mute)}
+.checks span.ok{border-style:solid;border-color:var(--lime);color:var(--lime);background:rgba(198,255,94,.08)}
+#etimer{font-family:var(--mono);min-width:64px;text-align:right}
+#etimer.urgent{color:var(--red);animation:blinkd .6s infinite}
+.dlg .top{display:flex;align-items:center;gap:8px;justify-content:center}
+.dlgbar{display:inline-block;width:110px;height:7px;border-radius:999px;background:#14102b22;overflow:hidden}
+.dlgbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ffbf5f);transition:width .9s linear}
+.replies{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.replies .opt{background:#fff;color:#14102b;border:1px solid #14102b20;border-radius:16px 16px 4px 16px;align-self:flex-end;max-width:92%}
+.bgame{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bgame svg{width:220px;height:auto}
+.bcount{font:800 .9rem var(--mono);color:var(--amber)}
+.bmsg{font-size:.9rem;text-align:center;min-height:1.4em}
+.bbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.bbtns .btn{padding:16px 10px}
+.c42pad{grid-template-columns:1fr 1.3fr}
+.c42pad .pbtn{height:72px;font-size:1rem}
+.c42pad .pbtn small{display:block;font-size:.7rem;color:var(--mute)}
+#doorTxt{min-width:76px;text-align:right;font-size:.8rem}
+#doorTxt.approach,#doorTxt.leave{color:var(--amber)}
+#doorTxt.stand,#doorTxt.handle{color:var(--red);animation:blinkd .4s infinite}
+#doorTxt.open{color:var(--lime);animation:blinkd .2s infinite}
 </style>
 </head>
 <body>
@@ -372,6 +398,11 @@ const ITEMS = {
   basket3:{e:'🧺', n:'빨래바구니', d:'튼튼한 빨래바구니. 줄만 있으면 엘리베이터가 될 상.'},
   rope3: {e:'🪢', n:'등산 로프', d:'룸메 캐리어에서 나온 20m 로프. 바구니랑 합치자!'},
   elevator:{e:'🛗', n:'치킨 엘리베이터', d:'바구니+로프. 창문에서 내려 치킨을 받자!'},
+  scissors:{e:'✂️', n:'가위', d:'택배 상자 테이프 자르기용.'},
+  garland:{e:'🎊', n:'생일 가랜드', d:'HAPPY BIRTHDAY 가랜드. 창가 커튼봉에 걸자.'},
+  bag:   {e:'🎈', n:'풍선 봉지', d:'파티 풍선. 커튼봉에서 불자! (두 번 누르면 바로 불기)'},
+  cake:  {e:'🎂', n:'생일 케이크', d:'서윤이 생일 케이크. 서윤이 책상에 세팅하자.'},
+  lighter:{e:'🔥', n:'라이터', d:'초 켜기용 라이터. 가스는 넉넉하지 않다.'},
   tissue:{e:'🧻', n:'휴지', d:'404호 수납장에서 챙긴 휴지. 뭔가 닦을 때 쓰자.'},
   key404:{e:'🗝️', n:'404호 열쇠', d:'금고에서 나온 녹슨 열쇠. 입구 문에 쓰자.'},
   phone4:{e:'📱', n:'내 폰', d:'벌칙 인증샷용. 두 번 누르면 단톡방 확인.'},
@@ -424,12 +455,16 @@ function fresh(story='A'){
   const s = freshBase();
   ITEMS.phone.d = '완전 방전. 화면이 안 켜진다 🪫';
   Object.assign(s, {story, eye:0, sup:{st:'doze', t:12}, guard:0, nextGuard:22, hid:false});
+  s.e = {timer:170, sus:0, balloons:0, pops:0, nextDlg:18, dlgIdx:0, dlgT:0};
+  Object.assign(s.f, {calE:false, box:false, garland:false, bag:false, cakeTaken:false, cakeSet:false, scissors:false, drawerE:false});
   Object.assign(s, {batt:100, heart:0, lx:200, ly:150, knockT:12, flick:0});
   Object.assign(s.f, {graffitiD:false, tissue:false, mirror:false, photoD:false, bear:false, safe:false});
   Object.assign(s.f, {board3:false, view:false, keytag:false, pillow3:false, basket:false, luggage:false, request:false, cheese:false});
   Object.assign(s.f, {board:false, book:false, bday:false, phonebox:false, friend:false, lockerH:false, keyB:false, router:false, seniornote:false, stick:false});
   if(story === 'B'){ s.ch = 11; s.t0 = 20*3600; s.span = 3600; s.limit = 12*60;
     s.msg = '오후 8시, 자습실. 사각사각… 9시 라이브까지 딱 1시간! 감독쌤이 조는 틈을 노리자. 😴'; }
+  else if(story === 'E'){ s.ch = 41; s.t0 = 23*3600; s.span = 3600; s.limit = 12*60;
+    s.msg = '밤 11시, 207호. 서윤이는 샤워하러 갔다. 🧴 돌아오기 전에 깜짝 파티 준비 끝내자!!'; }
   else if(story === 'D'){ s.ch = 31; s.t0 = 3*3600; s.span = 3600 + 44*60; s.limit = 10*60; s.light = false; s.items = ['phone4'];
     s.msg = '새벽 3시, 4층 404호 안. 문이 등 뒤에서 <b>쾅</b> 닫혔다… 🔦 화면을 터치해서 비춰보자.'; }
   else if(story === 'C'){ s.ch = 21; s.t0 = 22*3600; s.span = 40*60; s.limit = 10*60;
@@ -801,6 +836,7 @@ function invTap(k){
     if(k==='phone' && S.f.charged) return openPhone();
     if(k==='myphone2') return openLive();
     if(k==='phone4') return openGroupChat();
+    if(k==='bag' && S.e.balloons < 3) return openBalloon();
     if(k==='note') return openNote(); say(`${ITEMS[k].e} ${ITEMS[k].d}`); return render();
   }
   S.sel = k;
@@ -812,6 +848,7 @@ function invTap(k){
    모달들
    ========================================================= */
 function openModal(html, onClose){
+  clearInterval(balloonIv);
   $('#modalCard').innerHTML = `<button class="xbtn" aria-label="닫기">✕</button>` + html;
   $('#modal').classList.add('show');
   const close = () => { closeModal(); onClose && onClose(); };
@@ -951,6 +988,7 @@ function tick(){
   if(S.ch===3) ch3Tick();
   if(S.ch===11) tickB1();
   if(S.ch===31) tickD1();
+  if(S.ch===41) tickE1();
   if(S.ch===12) tickB2();
   if(S.over) return;
   if(S.elapsed >= S.limit) return timeEnding();
@@ -960,7 +998,7 @@ function tick(){
 /* =========================================================
    엔딩
    ========================================================= */
-function stopGame(){ S.over = true; clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
+function stopGame(){ S.over = true; clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
 
 function endScreen({emo, head, color, body, good}){
   const isBest = good && bestTime(S.story)===S.elapsed;
@@ -996,6 +1034,7 @@ function caughtEnding(){
 }
 function timeEnding(){
   stopGame(); sfx.bad();
+  if(S.story === 'E') return endScreen({emo:'🕛', head:'TIME OVER · 자정 넘김', body:'시계가 00:00을 넘어버렸다…<br>서윤이 생일이… 끝나버렸다. 🥲<br>내년엔 꼭.'});
   if(S.story === 'D') return endScreen({emo:'🌅', head:'TIME OVER · 새벽 4시 44분', body:'시계가 <b>4:44</b>를 가리키는 순간, 손전등이 픽 꺼졌다…<br>…그리고 아침. 404호에서 잠든 채로 발견되었다. 😶'});
   if(S.story === 'C') return endScreen({emo:'⏰', head:'TIME OVER · 22:40 점호', body:'점호 방송이 울린다… 기사님은 결국 치킨을 <b>경비실</b>에 맡기고 떠났다.<br>다음 날 아침, 사감실에서 식은 치킨 냄새가 났다고 한다. 🍗🥲'});
   if(S.story === 'B') return endScreen({emo:'⌛', head:'TIME OVER · 라이브 시작', body:'21:00… 라이브가 시작돼버렸다.<br>하늘이가 보내준 직캠 짤로 컴백 무대를 봤다. 🥲<br>…다음 컴백 땐 꼭.'});
@@ -1406,9 +1445,9 @@ function hintB(){
 /* =========================================================
    챕터 전환 · 체크포인트
    ========================================================= */
-const CH_NAMES = {1:'CH.1 1207호', 2:'CH.2 1층 복도', 3:'CH.3 사감실', 11:'S2 · 자습실', 12:'S2 · 옥상 계단', 21:'S3 · 305호', 22:'S3 · 치킨 작전', 31:'S4 · 404호', 32:'S4 · 4층 복도'};
+const CH_NAMES = {1:'CH.1 1207호', 2:'CH.2 1층 복도', 3:'CH.3 사감실', 11:'S2 · 자습실', 12:'S2 · 옥상 계단', 21:'S3 · 305호', 22:'S3 · 치킨 작전', 31:'S4 · 404호', 32:'S4 · 4층 복도', 41:'S5 · 207호', 42:'S5 · 서프라이즈'};
 const WALLS3 = ['🖥️ 책상', '🗄️ 보관함'];
-const walls = () => ({1:WALLS, 3:WALLS3, 11:WALLS_B1, 12:WALLS_B2, 21:WALLS_C1, 31:WALLS_D1})[S.ch] || WALLS;
+const walls = () => ({1:WALLS, 3:WALLS3, 11:WALLS_B1, 12:WALLS_B2, 21:WALLS_C1, 31:WALLS_D1, 41:WALLS_E1})[S.ch] || WALLS;
 const KEYBOX_CODE = '0512';   // 고양이 나비 생일 5/12
 
 function checkpoint(){ S.cp = null; S.cp = JSON.stringify(S); }
@@ -1416,7 +1455,7 @@ function retryChapter(){
   const cp = S.cp; S = JSON.parse(cp); S.cp = cp; S.over = false; S.paused = false;
   $('#modal').classList.remove('show');
   clearInterval(loop); loop = setInterval(tick, 1000);
-  buildUI(); if(S.ch===2) startCh2Loop(); if(S.ch===22) startC22Loop(); if(S.ch===32) startC32Loop(); render();
+  buildUI(); if(S.ch===2) startCh2Loop(); if(S.ch===22) startC22Loop(); if(S.ch===32) startC32Loop(); if(S.ch===42) startC42Loop(); render();
 }
 
 function chapterCard(n){
@@ -1439,6 +1478,10 @@ function chapterCard(n){
         tips:['🔦 화면 터치 = 그쪽 비추기, 한 번 더 = 조사','🪫 손전등 배터리는 계속 닳는다','💓 무서운 일이 생기면 심박 UP','심박 100 = 기절!']},
     32:{emo:'🌫️', title:'4층 복도', badge:'STORY 04 · CH.2', body:`404호를 빠져나왔다. 복도 끝 우리 방 <b>401호</b>까지 30m.<br>그런데… 401호 앞에 <b>하얀 무언가</b>가 서 있다.<br>단톡방 태오 말이 떠오른다. <b>"등 돌렸을 때만 움직여."</b>`,
         tips:['🚶 버튼을 꾹 누르면 걷기','"끼익" 소리 + ⚠ = 곧 돌아봄','👁 보는 중에 움직이면 들킴 (3번 = 끝)','한 번도 안 들키면…?']},
+    41:{emo:'🎂', title:'룸메 깜짝 생일파티', badge:'STORY 05 · CH.1', body:`밤 11시, 207호. 오늘은 룸메 <b>서윤이 생일</b>!<br>서윤이가 샤워하러 간 사이 <b>깜짝 파티</b>를 준비하자.<br>풍선, 가랜드, 케이크, 라이터… 서윤이가 돌아오기 전에! 그리고 카톡 답장은 <b>신중하게.</b> 🤫`,
+        tips:['⏳ 서윤 귀환 타이머','💬 카톡 8초 안에 답장 (말실수 = 의심 UP)','🎈 풍선은 초록 구간에서 묶기','💥 터트리면 소음 + 의심']},
+    42:{emo:'🤫', title:'서프라이즈!', badge:'STORY 05 · CH.2', body:`불 끄고, 다들 침대 뒤에 숨었다.<br>이제 문 밖 <b>발소리</b>와 문 유리 <b>실루엣</b>에 집중!<br>서윤이일 때만 초를 켜고, 문이 <b>열리는 순간</b> 외치자. "서프라이즈!!"`,
+        tips:['🩴 찍찍 슬리퍼 + 수건 머리 = 서윤','📋 뚜벅뚜벅 + 뽀글머리 = 사감쌤 (촛불 금지!)','🐱 타다닥 + 고양이 후드 = 옆방','🕯️ 초는 약 10초면 녹는다 (라이터 2번)']},
   }[n];
   openModal(`<div class="ending chcard">
     <span class="end-badge">${C.badge || 'CHAPTER '+n}</span>
@@ -1448,7 +1491,7 @@ function chapterCard(n){
     <ul class="tips">${C.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
     <button class="btn" id="chGo">계속하기 →</button></div>`);
   $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
-  $('#chGo').onclick = () => { $('#modal').classList.remove('show'); S.paused = false; ({2:enterCh2, 3:enterCh3, 11:enterB1, 12:enterB2, 21:enterC1, 22:enterC22, 31:enterD1, 32:enterD2})[n](); };
+  $('#chGo').onclick = () => { $('#modal').classList.remove('show'); S.paused = false; ({2:enterCh2, 3:enterCh3, 11:enterB1, 12:enterB2, 21:enterC1, 22:enterC22, 31:enterD1, 32:enterD2, 41:enterE1, 42:enterE2})[n](); };
 }
 
 /* =========================================================
@@ -1823,7 +1866,8 @@ function finalEnding(){
 function hintCh(){
   const f = S.f, c = S.c2;
   let t;
-  if(S.ch>=31){ t = hintD(); }
+  if(S.ch>=41){ t = hintE(); }
+  else if(S.ch>=31){ t = hintD(); }
   else if(S.ch>=21){ t = hintC(); }
   else if(S.ch===11 || S.ch===12){ t = hintB(); }
   else if(S.ch===2){
@@ -2190,9 +2234,11 @@ const ENDINGS = [
   ['B','🌟','TRUE END · 옥상 콘서트'],['B','📱','HAPPY END · 최애 라이브 사수!'],['B','📋','BAD END · 교무실 직행'],['B','🔦','BAD END · 경비아저씨 손전등'],['B','⌛','TIME OVER · 라이브 시작'],
   ['C','🧀','TRUE END · 치즈볼까지 완벽'],['C','🍗','HAPPY END · 미션 컴플리트'],['C','🏢','BAD END · 경비실 경유'],['C','🚪','BAD END · 현관 앞 배달'],
   ['C','🪟','BAD END · 창밖의 바구니'],['C','👃','BAD END · 냄새 적발'],['C','⏰','TIME OVER · 22:40 점호'],
+  ['E','🥹','TRUE END · 인생 최고의 생일'],['E','🎂','HAPPY END · 서프라이즈 성공!'],['E','🕵️','BAD END · 눈치 100단'],['E','🎈','BAD END · 준비 덜 됨'],['E','😱','BAD END · 사감쌤한테 서프라이즈'],
+  ['E','🕯️','BAD END · 새어 나간 촛불'],['E','🙃','BAD END · 엉뚱한 사람'],['E','🤐','BAD END · 스포일러'],['E','💡','BAD END · 타이밍 실패'],['E','🕛','TIME OVER · 자정 넘김'],
   ['D','👻','TRUE END · 괴담의 정체'],['D','📸','HAPPY END · 인증 완료'],['D','😵','BAD END · 기절'],['D','👁️','BAD END · 눈이 마주쳤다'],['D','🌅','TIME OVER · 새벽 4시 44분'],
 ];
-const STORY_NAMES = {A:'🍜 새벽 1시 야식런', B:'🎤 야자 탈출: 최애 컴백', C:'🍗 치킨 배달 007', D:'👻 기숙사 괴담: 404호'};
+const STORY_NAMES = {A:'🍜 새벽 1시 야식런', B:'🎤 야자 탈출: 최애 컴백', C:'🍗 치킨 배달 007', D:'👻 기숙사 괴담: 404호', E:'🎂 룸메 깜짝 생일파티'};
 const seenEndings = () => { try{ return JSON.parse(localStorage.getItem('dormEscapeEndings') || '[]'); }catch(e){ return []; } };
 function recordEnding(head){
   const s = seenEndings(); const isNew = !s.includes(head);
@@ -2529,18 +2575,405 @@ function hintD(){
 }
 
 /* =========================================================
+   STORY 05 · 룸메 깜짝 생일파티
+   S5-1 207호 파티 준비 (ch 41): 귀환 타이머 + 카톡 답장 + 풍선 미니게임
+   S5-2 서프라이즈! (ch 42): 발소리·실루엣 보고 타이밍 맞추기
+   ========================================================= */
+const DRAWER_E = '1130';        // 오늘 날짜 11월 30일 = 서윤 생일
+const WALLS_E1 = ['🚪 문', '🛏️ 룸메 자리', '🪟 창가'];
+let c42loop = null, balloonIv = null;
+
+const E_DIALOGS = [
+  {q:'나 샤워 끝!! 이제 방 간다~ 🧴', opts:[
+    ['헉 잠깐!! 편의점에서 바나나우유 좀 사다줄래? 🍌 내가 쏠게', {time:40, msg:'서윤: "오 웬일? ㅋㅋ 알겠어~" 시간 벌었다! ⏳'}],
+    ['ㅇㅇ 와~', {time:-50, msg:'…앗. 너무 쉽게 오라고 했다. 시간이 확 줄었다! 😱'}],
+    ['왜 벌써 와?? 더 씻고 와', {sus:30, msg:'서윤: "…? 나 더러워?" 의심 증가 🤨'}]]},
+  {q:'근데 옆방 애가 우리 방에서 이상한 소리 난대 ㅋㅋ 뭐함?', opts:[
+    ['옆방 애들 파티하나 봐~ 시끄럽더라', {msg:'서윤: "아 그래? ㅋㅋ" 휴… 😮‍💨'}],
+    ['소리?? 무슨 소리?? 아무 소리 안 나는데???', {sus:35, msg:'…너무 티 났다. 🤨'}],
+    ['나 폐활량 운동 중 🫁', {sus:10, msg:'서윤: "?? 갑자기?ㅋㅋ" 살짝 수상해한다.'}]]},
+  {q:'너… 오늘 무슨 날인지 알아? 🥺', opts:[
+    ['몰라? 무슨 날인데?', {msg:'서윤: "…아냐 ㅎ" (미안해 서윤아 😭) 완벽한 연기!'}],
+    ['당연하지!! 생일이잖아!! 🎉', {sus:45, msg:'서윤: "오~ 그럼 뭐 준비했어? ㅋㅋ" 기대감 폭발… 의심 급상승!'}],
+    ['월요일?', {msg:'서윤: "…ㅋㅋㅋ 그치 월요일이지" 들키진 않았다.'}]]},
+  {q:'나 이제 진짜 간다! 너 방에 있어?', opts:[
+    ['나 자습실! 15분 뒤에 들어가~', {time:25, msg:'서윤: "ㅇㅋ 천천히 가야지~" 시간 벌었다! ⏳'}],
+    ['ㅇㅇ 빨리 와!', {time:-40, msg:'서윤 걸음이 빨라졌다!! 😱'}],
+    ['방 비번 바꿨어 ㅋ', {sus:25, time:10, msg:'서윤: "?? 왜??" 의심 증가 🤨'}]]},
+];
+
+function enterE1(){ S.ch = 41; checkpoint(); buildUI(); render(); }
+function enterE2(){
+  S.ch = 42; S.sel = null; S.items = S.items.filter(k => k === 'lighter');
+  const decoys = ['sagam','neighbor', Math.random() < .5 ? 'sagam' : 'neighbor'].sort(() => Math.random() - .5);
+  S.c5 = { queue:[...decoys, 'roommate'], cur:null, phase:'idle', t:2500, candle:0, uses:2, stepT:0 };
+  say('불 끄고, 다들 침대 뒤에 숨었다. 🤫 <b>발소리를 잘 들어.</b> 서윤이가 오면 초 켜고, 문이 열리는 순간 서프라이즈!');
+  checkpoint(); buildUI(); startC42Loop(); render();
+}
+function startC42Loop(){ clearInterval(c42loop); c42loop = setInterval(c42Step, 50); }
+
+/* ---------- CH.1 ---------- */
+function addSus(n){
+  S.e.sus = Math.min(100, S.e.sus + n);
+  if(S.e.sus >= 100){ render(); susEnd(); return true; }
+  return false;
+}
+function tickE1(){
+  const e = S.e;
+  if(e.dlgT > 0){
+    e.dlgT--; const b = $('#dlgBar'); if(b) b.style.width = (e.dlgT/8*100) + '%';
+    if(e.dlgT <= 0){ $('#modal').classList.remove('show'); say('…읽씹해버렸다. 서윤: "왜 답 안 해? 🤨"'); if(addSus(25)) return; }
+    return render();
+  }
+  e.timer--;
+  if(e.timer <= 0) return lateEnd1();
+  if(e.timer === 30){ say('⏳ 서윤 도착까지 30초!!! 서둘러!!'); sfx.bad(); }
+  if(--e.nextDlg <= 0 && e.dlgIdx < E_DIALOGS.length){ e.nextDlg = 30 + Math.floor(Math.random()*10); openDialog(); }
+  render();
+}
+function openDialog(){
+  const e = S.e, d = E_DIALOGS[e.dlgIdx++];
+  e.dlgT = 8; beep(1200,.06,'sine',.06); beep(1500,.08,'sine',.06,.1);
+  const opts = d.opts.map((o,i)=>[o,i]).sort(() => Math.random() - .5);
+  openModal(`<h3>💬 서윤 🎂</h3><div class="phone dlg"><div class="top">답장까지 <span class="dlgbar"><i id="dlgBar"></i></span></div>
+    <div class="who">서윤</div><div class="bubble">${d.q}</div>
+    <div class="replies">${opts.map(([o,i])=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div></div>`);
+  $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
+  $('#modalCard').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const ef = d.opts[+b.dataset.i][1]; e.dlgT = 0; $('#modal').classList.remove('show'); sfx.tap();
+    if(ef.time) e.timer = Math.max(5, e.timer + ef.time);
+    say(ef.msg);
+    if(ef.sus && addSus(ef.sus)) return;
+    render();
+  });
+}
+function prepDone(){
+  const f = S.f;
+  return S.e.balloons >= 3 && f.garland && f.cakeSet && has('lighter');
+}
+function checkPrep(){
+  if(!prepDone() || S.paused || S.over) return false;
+  S.paused = true; sfx.ok();
+  say('🎈🎊🎂🔥 준비 완료!!! 옆방 친구들도 몰래 합류했다. 불 끄고 숨자!');
+  render(); setTimeout(() => chapterCard(42), 900);
+  return true;
+}
+function openBalloon(){
+  let s = 20, msg = '😮‍💨 "후!"를 연타해서 <b>초록 구간</b>에서 묶기!';
+  const draw = () => {
+    const r = s*0.62, col = ['#ff6fb5','#4fe3ff','#ffbf5f','#8b7bff','#3ddc97'][(S.e.balloons + S.e.pops) % 5];
+    $('#bsvg').innerHTML = `<circle cx="100" cy="92" r="${68*0.62}" fill="none" stroke="#c6ff5e" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>
+      <circle cx="100" cy="92" r="${86*0.62}" fill="none" stroke="#c6ff5e" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>
+      <circle cx="100" cy="92" r="${100*0.62}" fill="none" stroke="#ff4d6d" stroke-width="1" opacity=".5"/>
+      <ellipse cx="100" cy="92" rx="${r}" ry="${r*1.12}" fill="${col}"/>
+      <ellipse cx="${100-r*.35}" cy="${92-r*.45}" rx="${r*.18}" ry="${r*.28}" fill="#fff" opacity=".5"/>
+      <path d="M100 ${92+r*1.12} l-4 7 h8z" fill="${col}"/><path d="M100 ${99+r*1.12} q6 14 -4 26" stroke="#f4f1ff" fill="none"/>`;
+    $('#bmsg').innerHTML = msg;
+    $('#bcount').textContent = `🎈 ${S.e.balloons}/3 · 💥 ${S.e.pops}`;
+  };
+  openModal(`<h3>🎈 풍선 불기</h3><div class="bgame"><svg viewBox="0 0 200 180" id="bsvg"></svg>
+    <p id="bcount" class="bcount"></p><p id="bmsg" class="bmsg"></p>
+    <div class="bbtns"><button class="btn ghost" id="blow">😮‍💨 후!</button><button class="btn" id="tie">🎀 묶기</button></div></div>`);
+  clearInterval(balloonIv);
+  balloonIv = setInterval(() => { if(!$('#bsvg')) return clearInterval(balloonIv); s = Math.max(15, s - 0.5); draw(); }, 100);
+  $('#blow').onclick = () => {
+    s += 7 + Math.random()*5; beep(180+s*3,.06,'sine',.04);
+    if(s > 100){
+      S.e.pops++; s = 20; msg = '💥 <b>펑!!!</b> …터졌다. 옆방까지 들렸을 것 같다. 😨';
+      [0,.03].forEach(w=>beep(60,.25,'square',.2,w)); if(navigator.vibrate) navigator.vibrate(200);
+      if(addSus(8)) return;
+    }
+    draw();
+  };
+  $('#tie').onclick = () => {
+    if(s >= 68 && s <= 86){
+      S.e.balloons++; sfx.get(); s = 20;
+      if(S.e.balloons >= 3){ clearInterval(balloonIv); closeModal(); say(`풍선 3개 완성! 🎈🎈🎈 커튼봉에 매달았다.${S.e.pops ? '' : ' (하나도 안 터트렸다 👍)'}`); render(); checkPrep(); return; }
+      msg = `🎀 완벽! 다음 풍선 (${S.e.balloons}/3)`;
+    } else msg = s < 68 ? '너무 작아… 쭈글쭈글 😕 더 불어!' : '이미 너무 빵빵해…!';
+    draw();
+  };
+  draw();
+}
+function drawE1Door(){
+  return `${roomBase('#6b4a7f','#3d2a55')}
+  ${garland(10)}
+  ${shadow(200,236,72)}
+  ${hs('doorE',`<rect x="140" y="38" width="122" height="194" rx="5" fill="#f4f1ff"/><rect x="146" y="44" width="110" height="188" rx="4" fill="#ffd6e7"/>
+     <rect x="166" y="58" width="70" height="60" rx="4" fill="#c9d6f0" opacity=".8"/>
+     <rect x="176" y="126" width="50" height="16" rx="8" fill="#14102b"/><text x="201" y="137.5" font-size="9" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" fill="#4fe3ff">207</text>
+     <rect x="234" y="150" width="14" height="30" rx="4" fill="#14102b"/><rect x="237" y="154" width="8" height="9" rx="1.5" fill="#3ddc97"/>`)}
+  ${shadow(86,236,46)}
+  ${hs('parcel',`<rect x="44" y="184" width="86" height="48" rx="3" fill="#c98952"/><rect x="44" y="184" width="86" height="10" fill="#b37444"/>
+     ${S.f.box ? '<path d="M44 184 l-10 -16 h40 l10 16z M130 184 l10 -16 h-40 l-10 16z" fill="#dcae78"/>' : '<rect x="80" y="184" width="14" height="48" fill="#e6c08f"/>'}
+     <rect x="54" y="204" width="40" height="14" fill="#f4f1ff"/><text x="74" y="214" font-size="6" text-anchor="middle" font-weight="800" fill="#14102b">파티용품 📦</text>`, has('scissors') && !S.f.box)}
+  ${hs('shoesE',`<rect x="290" y="198" width="90" height="34" rx="4" fill="#3d2a55"/><path d="M298 216 q0-10 12-10 h8 q4 6 14 6 v4z" fill="#f4f1ff"/><path d="M340 216 q3-8 15-8 q14 0 22 8z" fill="#ff6fb5"/>`)}
+  ${fx()}`;
+}
+function drawE1Mate(){
+  return `${roomBase('#6b4a7f','#3d2a55')}
+  ${hs('calE',`<rect x="40" y="28" width="78" height="82" rx="6" fill="#f4f1ff"/><path d="M40 34 a6 6 0 0 1 6 -6 h66 a6 6 0 0 1 6 6 v14 h-78z" fill="#ff6fb5"/>
+     <text x="79" y="43" font-size="10" text-anchor="middle" font-weight="800" fill="#fff">11월 NOV</text>
+     ${Array.from({length:20},(_,i)=>`<rect x="${46+(i%5)*14}" y="${54+Math.floor(i/5)*13}" width="11" height="9" rx="2" fill="#efe9fb"/>`).join('')}
+     <circle cx="${46+4*14+5.5}" cy="${54+3*13+4.5}" r="8" fill="none" stroke="#ff4d6d" stroke-width="2"/><text x="118" y="104" font-size="10">🎂</text>`, !S.f.calE)}
+  ${shadow(230,236,150)}
+  <rect x="150" y="104" width="230" height="10" rx="4" fill="#5f53a3"/><rect x="150" y="152" width="230" height="44" rx="6" fill="#8b7bff"/>
+  <rect x="160" y="136" width="210" height="20" rx="8" fill="#ffd6e7"/><ellipse cx="190" cy="138" rx="22" ry="8" fill="#f4f1ff"/>
+  <circle cx="340" cy="124" r="12" fill="#f4f1ff"/><circle cx="332" cy="114" r="5" fill="#f4f1ff"/><circle cx="348" cy="114" r="5" fill="#f4f1ff"/><circle cx="336" cy="123" r="1.5" fill="#14102b"/><circle cx="344" cy="123" r="1.5" fill="#14102b"/>
+  <text x="265" y="98" font-size="8" text-anchor="middle" font-weight="800" fill="#ffffff70">서윤 침대 ♡</text>
+  ${hs('mateDesk',`<rect x="26" y="152" width="112" height="10" rx="3" fill="#dc9d63"/><rect x="34" y="162" width="8" height="70" fill="#a86d3c"/><rect x="122" y="162" width="8" height="70" fill="#a86d3c"/>
+     ${S.f.cakeSet ? `<rect x="52" y="128" width="60" height="24" rx="5" fill="#ffd6e7"/><rect x="52" y="120" width="60" height="10" rx="5" fill="#f4f1ff"/>
+        ${[0,1,2,3,4].map(i=>`<rect x="${58+i*11}" y="110" width="3" height="11" fill="${['#ff6fb5','#4fe3ff','#ffbf5f','#3ddc97','#8b7bff'][i]}"/>`).join('')}
+        <circle cx="66" cy="138" r="2.5" fill="#ff4d6d"/><circle cx="82" cy="140" r="2.5" fill="#ff4d6d"/><circle cx="98" cy="138" r="2.5" fill="#ff4d6d"/>`
+      : '<rect x="44" y="134" width="40" height="18" rx="2" fill="#f4f1ff"/><path d="M48 140h30M48 146h22" stroke="#cfc8ee" stroke-width="2"/>'}
+     <rect x="20" y="96" width="124" height="136" fill="transparent"/>`, has('cake') && !S.f.cakeSet)}
+  ${shadow(176,236,26)}
+  ${hs('fridgeE',`<rect x="150" y="196" width="54" height="36" rx="6" fill="#9ee6cf"/><rect x="194" y="202" width="4" height="12" rx="2" fill="#f4f1ff"/>
+     <rect x="156" y="202" width="26" height="14" fill="#fff27a" transform="rotate(-6 169 209)"/><path d="M159 207h20M159 212h14" stroke="#b9a84a" stroke-width="1.2" transform="rotate(-6 169 209)"/>`, S.f.calE && !S.f.cakeTaken)}
+  ${fx()}`;
+}
+function drawE1Win(){
+  const n = S.e.balloons, cols = ['#ff6fb5','#4fe3ff','#ffbf5f'];
+  return `${roomBase('#6b4a7f','#3d2a55')}
+  <rect x="120" y="34" width="170" height="110" rx="3" fill="#0b0f3a"/><circle cx="250" cy="62" r="11" fill="#fff4d6"/><circle cx="256" cy="58" r="10" fill="#0b0f3a"/>
+  <rect x="120" y="34" width="170" height="110" rx="3" fill="none" stroke="#f4f1ff" stroke-width="5"/><path d="M205 34v110" stroke="#f4f1ff" stroke-width="3"/>
+  <path d="M112 26 Q104 90 116 150 L132 150 L132 28Z" fill="#ff8fb8"/><path d="M298 26 Q306 90 294 150 L278 150 L278 28Z" fill="#ff8fb8"/>
+  ${hs('rod',`<rect x="100" y="20" width="210" height="7" rx="3.5" fill="#f4f1ff"/>
+     ${S.f.garland ? Array.from({length:9},(_,i)=>`<path d="M${108+i*22} 27 l11 16 l11 -16z" fill="${['#ff6fb5','#4fe3ff','#ffbf5f','#c6ff5e','#8b7bff'][i%5]}"/>`).join('') + '<path d="M108 27 Q205 40 306 27" stroke="#f4f1ff" stroke-width="1" fill="none"/>' : ''}
+     ${Array.from({length:n},(_,i)=>`<line x1="${130+i*22}" y1="27" x2="${130+i*22}" y2="70" stroke="#f4f1ff"/><ellipse cx="${130+i*22}" cy="${58-i%2*6}" rx="13" ry="15" fill="${cols[i]}"/>`).join('')}
+     <rect x="96" y="10" width="218" height="30" fill="transparent"/>`, (has('garland') && !S.f.garland) || (has('bag') && S.e.balloons < 3))}
+  ${hs('shelfE',`<rect x="312" y="42" width="78" height="38" rx="6" fill="transparent"/><rect x="314" y="70" width="74" height="6" rx="2" fill="#dc9d63"/>
+     ${S.f.bag ? '' : '<rect x="324" y="50" width="30" height="20" rx="3" fill="#ff6fb5"/><text x="339" y="63" font-size="9" text-anchor="middle">🎈</text>'}
+     <rect x="360" y="52" width="10" height="18" rx="2" fill="#4fe3ff"/>`)}
+  ${shadow(200,236,170)}
+  <rect x="40" y="160" width="320" height="10" rx="4" fill="#dc9d63"/><rect x="40" y="168" width="320" height="4" fill="#a86d3c"/><rect x="50" y="172" width="8" height="60" fill="#a86d3c"/>
+  ${hs('pencaseE',`<rect x="60" y="128" width="66" height="36" rx="6" fill="transparent"/><rect x="70" y="146" width="44" height="14" rx="7" fill="#b8a1ff"/>${S.f.scissors ? '' : '<path d="M106 142 l10 -8 M106 150 l10 8" stroke="#c6c6d6" stroke-width="2.5"/><circle cx="104" cy="142" r="3" fill="none" stroke="#ff4d6d" stroke-width="2"/><circle cx="104" cy="150" r="3" fill="none" stroke="#ff4d6d" stroke-width="2"/>'}`)}
+  ${hs('drawerE',`<rect x="250" y="172" width="104" height="40" rx="5" fill="#c98952"/><rect x="290" y="188" width="26" height="7" rx="3.5" fill="#5f53a3"/>
+     <rect x="262" y="180" width="20" height="12" rx="2" fill="#14102b"/><text x="272" y="188.5" font-size="5" text-anchor="middle" fill="${S.f.drawerE?'#c6ff5e':'#ff4d6d'}" font-family="JetBrains Mono,monospace">${S.f.drawerE?'OPEN':'****'}</text>`, S.f.calE && !S.f.drawerE)}
+  ${fx()}`;
+}
+const DRAWE1 = [drawE1Door, drawE1Mate, drawE1Win];
+
+function actE1(id){
+  if(S.over) return;
+  const sel = S.sel; sfx.tap();
+  const nope = () => { say(`${ITEMS[sel].n}은(는) 여기에 쓸 수 없을 것 같다. 🤔`); S.sel=null; };
+  switch(id){
+    case 'doorE': say('문은 잠가뒀다. 서윤이는 비번 누르고 들어올 거다. 그 전에 끝내야 해! 🔐'); break;
+    case 'shoesE': say('서윤이 슬리퍼가 없다. 아직 샤워장에 있다는 뜻! 🩴'); break;
+    case 'parcel':
+      if(S.f.box){ say('빈 택배 상자. 뽁뽁이는 내가 터트리고 싶다… (참자, 소음 주의)'); break; }
+      if(sel === 'scissors'){ S.f.box = true; take('scissors'); give('garland'); say('슥— 상자 오픈! <b>생일 가랜드 🎊</b> 획득. 창가 커튼봉에 걸자!'); break; }
+      if(sel){ nope(); break; }
+      say('미리 주문한 파티용품 택배. 테이프가 칭칭… 가위가 필요하다. ✂️'); break;
+    case 'calE': S.f.calE = true; say('11월 달력. <b>30일</b>에 동그라미 + 🎂 "서윤 생일!!" …바로 <b>오늘</b>이다. (11월 30일)'); break;
+    case 'fridgeE':
+      if(S.f.cakeTaken){ say('냉장고엔 서윤이 바나나우유만 남았다.'); break; }
+      S.f.cakeTaken = true; give('cake'); say('냉장고 속 메모 "서윤 꺼 건드리지 마" …사실 서윤이 <b>생일 케이크 🎂</b>다 ㅋㅋ 초도 들어 있다!'); break;
+    case 'mateDesk':
+      if(sel === 'cake'){ S.f.cakeSet = true; take('cake'); sfx.ok(); say('서윤이 책상 정중앙에 케이크 세팅 완료! 🎂 초 5개도 꽂았다.'); render(); return checkPrep(); }
+      if(sel){ nope(); break; }
+      say(S.f.cakeSet ? '케이크 세팅 완료. 완벽하다. 🎂' : '서윤이 책상. 여기에 케이크를 놓으면 딱이다.'); break;
+    case 'rod':
+      if(sel === 'garland' && !S.f.garland){ S.f.garland = true; take('garland'); sfx.ok(); say('커튼봉에 가랜드 쫙! 🎊 갑자기 파티 분위기!'); render(); return checkPrep(); }
+      if(sel === 'bag'){ S.sel = null; return openBalloon(); }
+      if(sel){ nope(); break; }
+      say(S.e.balloons >= 3 ? '풍선 3개 + 가랜드. 완벽. 🎈' : '커튼봉. 가랜드랑 풍선 달기 딱 좋은 자리다.'); break;
+    case 'shelfE':
+      if(S.f.bag){ say('선반엔 서윤이 향수랑 핸드크림. 🧴'); break; }
+      S.f.bag = true; give('bag'); say('선반 위 <b>풍선 봉지 🎈</b> 득템! 커튼봉에서 불자. (터트리면 옆방이 들음!)'); break;
+    case 'pencaseE':
+      if(S.f.scissors){ say('필통엔 형광펜뿐.'); break; }
+      S.f.scissors = true; give('scissors'); say('필통에서 <b>가위 ✂️</b>를 꺼냈다.'); break;
+    case 'drawerE':
+      if(sel){ nope(); break; }
+      if(S.f.drawerE){ say('빈 서랍이다.'); break; }
+      return openKeypad('🗄️ 내 책상 서랍', DRAWER_E, '4자리 자물쇠. 비번을 "기념일"로 해뒀던 것 같은데…',
+        () => { S.f.drawerE = true; give('lighter'); say('철컥! 서랍에서 <b>라이터 🔥</b>를 챙겼다. 초 켤 준비 완료!'); render(); checkPrep(); },
+        () => { say('삐빅! 틀렸다. 내가 정한 비번인데…'); render(); });
+  }
+  render();
+}
+
+/* ---------- CH.2 서프라이즈 ---------- */
+const STEP = {
+  roommate:{iv:330, f:()=>{beep(1300,.03,'square',.02); beep(1100,.03,'square',.02,.08);}, msg:'찍찍… 찍찍… <b>슬리퍼 끄는 소리</b>. 흥얼흥얼 콧노래도 들린다? 🎶'},
+  sagam:   {iv:520, f:()=>{beep(70,.16,'sine',.25);}, msg:'뚜벅… 뚜벅… <b>무거운 발소리</b>. 클립보드 넘기는 소리…'},
+  neighbor:{iv:180, f:()=>{beep(320,.03,'triangle',.05);}, msg:'타다다닥! <b>뛰어오는 발소리</b>…'},
+};
+function c42Step(){
+  if(!S || S.over || S.ch !== 42 || S.paused) return;
+  const c = S.c5, dt = 50;
+  c.t -= dt;
+  if(c.candle > 0){ c.candle -= 0.5; if(c.candle <= 0){ c.candle = 0; say('앗… 초가 다 녹아버렸다. 촛농 범벅 🫠 (라이터가 남았으면 다시 켤 수 있다)'); render(); } }
+  if((c.phase === 'approach' || c.phase === 'leave') && (c.stepT -= dt) <= 0){ c.stepT = STEP[c.cur].iv; STEP[c.cur].f(); }
+  if(c.t <= 0){
+    if(c.phase === 'idle'){ c.cur = c.queue.shift(); c.phase = 'approach'; c.t = 2600; c.stepT = 0; say(STEP[c.cur].msg); render(); }
+    else if(c.phase === 'approach'){
+      if(c.cur === 'roommate'){ c.phase = 'handle'; c.t = 1100; [0,.12,.24,.36].forEach(w=>beep(1600,.05,'square',.03,w)); say('삑삑삑삑… <b>도어락 누르는 소리!</b>'); }
+      else if(c.cur === 'sagam'){ c.phase = 'stand'; c.t = 2800; beep(200,.1,'square',.08); beep(200,.1,'square',.08,.25); say('똑똑. <b>"207호, 자니?"</b> …숨 참아!!! 🤫'); }
+      else { c.phase = 'stand'; c.t = 1600; say('"…어? 여기 206호 아니네 ㅋㅋ" (옆방 애가 방을 잘못 찾아왔다)'); }
+      render();
+    }
+    else if(c.phase === 'stand'){ c.phase = 'leave'; c.t = 1500; render(); }
+    else if(c.phase === 'leave'){ c.phase = 'idle'; c.t = 1600 + Math.random()*1600; say('…조용해졌다. 다음 발소리를 기다리자. 🤫'); render(); }
+    else if(c.phase === 'handle'){ c.phase = 'open'; c.t = 1400; beep(500,.2,'triangle',.05); say('<b>문이 열린다!!! 지금이야!!!</b>'); render(); }
+    else if(c.phase === 'open'){ return lateEnd2(); }
+  }
+  if(c.cur === 'sagam' && c.candle > 0 && (c.phase === 'stand' || (c.phase === 'approach' && c.t < 1300))) return candleEnd();
+  updateC42();
+}
+function lightCandle(){
+  const c = S.c5; if(!c || S.over || S.paused) return;
+  if(c.candle > 0){ say('이미 촛불이 켜져 있다. 🕯️'); return render(); }
+  if(c.uses <= 0){ say('라이터 가스가 다 떨어졌다… 🔥❌'); return render(); }
+  c.uses--; c.candle = 100; beep(900,.05,'triangle',.04); beep(600,.12,'sawtooth',.02,.05);
+  say(c.uses ? '치익— 촛불 ON 🕯️ 녹기 전에 서프라이즈해야 해!' : '치익— 촛불 ON 🕯️ (라이터 마지막 가스였다!)'); render();
+}
+function doSurprise(){
+  const c = S.c5; if(!c || S.over || S.paused) return;
+  const p = c.phase;
+  if(p === 'idle'){ say('…아무도 없는데 소리 지를 뻔했다. 🫢 친구들이 키득거린다.'); return render(); }
+  if(c.cur === 'roommate'){ if(p === 'open') return finalE(); return earlyEnd(); }
+  if(c.cur === 'sagam') return sagamEnd();
+  return wrongEnd();
+}
+function buildC42(){
+  return `<svg id="c42svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="enter">
+  <defs>
+    <linearGradient id="c42w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f40"/><stop offset="1" stop-color="#170f26"/></linearGradient>
+    <clipPath id="glassClip"><rect x="166" y="58" width="70" height="60" rx="4"/></clipPath>
+    <radialGradient id="cGlow"><stop offset="0" stop-color="#ffbf5f" stop-opacity=".7"/><stop offset="1" stop-color="#ffbf5f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f0ff"/><stop offset="1" stop-color="#9fb3e0"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="400" height="232" fill="url(#c42w)"/><rect y="232" width="400" height="68" fill="#120b1e"/>
+  ${S.f.garland ? Array.from({length:12},(_,i)=>`<path d="M${10+i*33} 8 l14 18 l14 -18z" fill="${['#ff6fb5','#4fe3ff','#ffbf5f','#c6ff5e','#8b7bff'][i%5]}" opacity=".55"/>`).join('') : ''}
+  <rect x="140" y="38" width="122" height="194" rx="5" fill="#3d2f55"/>
+  <polygon id="c42spill" points="146,232 256,232 330,300 80,300" fill="#dfe8ff" opacity="0"/>
+  <rect id="c42doorway" x="146" y="44" width="110" height="188" fill="url(#hall)" opacity="0"/>
+  <g id="c42girl" opacity="0">
+    <ellipse cx="201" cy="92" rx="22" ry="14" fill="#f4f1ff"/><circle cx="201" cy="110" r="15" fill="#ffd9b8"/>
+    <circle cx="195" cy="110" r="2" fill="#14102b"/><circle cx="207" cy="110" r="2" fill="#14102b"/><ellipse cx="201" cy="118" rx="4" ry="3" fill="#14102b"/>
+    <rect x="180" y="126" width="42" height="70" rx="14" fill="#ff8fb8"/><path d="M180 140 h42" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>
+    <rect x="186" y="196" width="12" height="36" fill="#ff8fb8"/><rect x="204" y="196" width="12" height="36" fill="#ff8fb8"/>
+  </g>
+  <g id="c42door">
+    <rect x="146" y="44" width="110" height="188" rx="4" fill="#5a4878"/>
+    <rect x="166" y="58" width="70" height="60" rx="4" fill="#3a4a6a"/>
+    <rect x="166" y="58" width="70" height="60" rx="4" fill="#cfe0ff" id="c42glass" opacity=".25"/>
+    <g clip-path="url(#glassClip)">
+      <g id="silR" opacity="0"><ellipse cx="201" cy="78" rx="16" ry="10" fill="#1b1430"/><circle cx="201" cy="90" r="11" fill="#1b1430"/><rect x="182" y="100" width="38" height="30" rx="12" fill="#1b1430"/></g>
+      <g id="silS" opacity="0">${[[190,76],[198,72],[206,72],[213,77],[194,84],[210,84]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#1b1430"/>`).join('')}<circle cx="201" cy="88" r="11" fill="#1b1430"/><rect x="180" y="98" width="42" height="32" rx="12" fill="#1b1430"/><rect x="220" y="96" width="12" height="18" fill="#1b1430"/></g>
+      <g id="silN" opacity="0"><path d="M188 76 l4 -12 l6 8z M214 76 l-4 -12 l-6 8z" fill="#1b1430"/><circle cx="201" cy="86" r="13" fill="#1b1430"/><rect x="182" y="96" width="38" height="34" rx="12" fill="#1b1430"/></g>
+    </g>
+    <rect x="176" y="128" width="50" height="16" rx="8" fill="#14102b"/><text x="201" y="139.5" font-size="9" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" fill="#4fe3ff">207</text>
+    <g id="c42handle"><rect x="234" y="150" width="14" height="30" rx="4" fill="#14102b"/><rect x="237" y="154" width="8" height="9" rx="1.5" fill="#3ddc97"/></g>
+    <rect id="c42gap" x="146" y="229" width="110" height="3" fill="#ffbf5f" opacity="0"/>
+  </g>
+  ${Array.from({length:S.e.balloons},(_,i)=>`<line x1="${40+i*24}" y1="60" x2="${44+i*20}" y2="150" stroke="#f4f1ff" opacity=".4"/><ellipse cx="${40+i*24}" cy="${54-i%2*8}" rx="15" ry="18" fill="${['#ff6fb5','#4fe3ff','#ffbf5f'][i]}" opacity=".75"/>`).join('')}
+  <rect x="10" y="190" width="120" height="50" rx="10" fill="#3d2a55"/>
+  ${[[40,'#ffbf5f'],[78,'#4fe3ff']].map(([x,c])=>`<circle cx="${x}" cy="184" r="13" fill="#2a2045"/><path d="M${x-8} 174 l8 -18 l8 18z" fill="${c}"/><circle cx="${x}" cy="156" r="2.5" fill="#fff27a"/><circle cx="${x-4}" cy="185" r="1.6" fill="#fff"/><circle cx="${x+4}" cy="185" r="1.6" fill="#fff"/>`).join('')}
+  <ellipse id="c42glow" cx="330" cy="196" rx="90" ry="60" fill="url(#cGlow)" opacity="0"/>
+  <rect x="270" y="236" width="130" height="10" rx="3" fill="#a86d3c"/>
+  <rect x="296" y="208" width="68" height="28" rx="6" fill="#ffd6e7"/><rect x="296" y="200" width="68" height="12" rx="6" fill="#f4f1ff"/>
+  <circle cx="310" cy="220" r="3" fill="#ff4d6d"/><circle cx="330" cy="224" r="3" fill="#ff4d6d"/><circle cx="350" cy="220" r="3" fill="#ff4d6d"/>
+  <g id="c42candles">${[0,1,2,3,4].map(i=>`<rect class="cnd" x="${304+i*12}" y="186" width="4" height="14" fill="${['#ff6fb5','#4fe3ff','#ffbf5f','#3ddc97','#8b7bff'][i]}"/>`).join('')}</g>
+  <g id="c42flames" opacity="0">${[0,1,2,3,4].map(i=>`<ellipse class="flm" cx="${306+i*12}" cy="180" rx="2.6" ry="5" fill="#ffbf5f"><animate attributeName="ry" values="5;6.5;4.5;5" dur="${.5+i*.07}s" repeatCount="indefinite"/></ellipse>`).join('')}</g>
+  <rect width="400" height="300" fill="#000" opacity=".25" pointer-events="none"/>
+  </svg>`;
+}
+function updateC42(){
+  const c = S.c5; if(!c || !$('#c42svg')) return;
+  const prog = c.phase==='approach' ? Math.min(1, (2600 - c.t)/2600) : c.phase==='leave' ? Math.max(0, c.t/1500) : (c.phase==='stand' || c.phase==='handle') ? 1 : 0;
+  $('#silR').setAttribute('opacity', c.cur==='roommate' ? prog : 0);
+  $('#silS').setAttribute('opacity', c.cur==='sagam' ? prog : 0);
+  $('#silN').setAttribute('opacity', c.cur==='neighbor' ? prog : 0);
+  $('#c42glass').setAttribute('opacity', (.25 + prog*.35).toFixed(2));
+  const open = c.phase === 'open';
+  $('#c42door').setAttribute('opacity', open ? 0 : 1);
+  $('#c42doorway').setAttribute('opacity', open ? 1 : 0);
+  $('#c42girl').setAttribute('opacity', open ? 1 : 0);
+  $('#c42spill').setAttribute('opacity', open ? .35 : 0);
+  $('#c42handle').setAttribute('transform', c.phase==='handle' ? `rotate(${Math.sin(Date.now()/60)*8} 241 165)` : '');
+  const lit = c.candle > 0;
+  $('#c42flames').setAttribute('opacity', lit ? 1 : 0);
+  $('#c42glow').setAttribute('opacity', lit ? .9 : 0);
+  $('#c42gap').setAttribute('opacity', lit ? .9 : 0);
+  document.querySelectorAll('#c42candles .cnd').forEach(r => { const h = 4 + (c.candle > 0 ? c.candle/100*10 : (c.uses < 2 ? 3 : 10)); r.setAttribute('height', h.toFixed(1)); r.setAttribute('y', (200 - h).toFixed(1)); });
+  document.querySelectorAll('#c42flames .flm').forEach(f => f.setAttribute('cy', (196 - (4 + c.candle/100*10) - 4).toFixed(1)));
+  const cb = $('#candleBar'); if(cb){ cb.style.width = c.candle + '%'; cb.className = c.candle > 0 && c.candle <= 30 ? 'hot' : c.candle > 0 && c.candle <= 60 ? 'warm' : ''; }
+  const dt = $('#doorTxt'); if(dt){ dt.textContent = {idle:'🤫 조용…', approach:'👣 발소리', stand:'✊ 똑똑', leave:'👣 멀어짐', handle:'🔢 삑삑삑', open:'🚪 열림!!'}[c.phase]; dt.className = c.phase; }
+  const lb = $('#candleB'); if(lb) lb.innerHTML = `🕯️ 초 켜기 <small>🔥×${c.uses}</small>`;
+  const sb = $('#surpB'); if(sb) sb.classList.toggle('ready', open);
+}
+function bindC42Pad(){
+  $('#candleB').onclick = lightCandle;
+  $('#surpB').onclick = doSurprise;
+}
+
+/* ---------- 엔딩 ---------- */
+function susEnd(){ stopGame(); sfx.bad();
+  endScreen({emo:'🕵️', head:'BAD END · 눈치 100단', body:'서윤: <b>"너… 혹시 나 몰래 뭐 준비해? ㅋㅋㅋ"</b><br>문 열기도 전에 다 들켜버렸다.<br>서프라이즈가 그냥 <b>"프라이즈"</b>가 되었다. 🎁😅'}); }
+function lateEnd1(){ stopGame(); sfx.bad();
+  endScreen({emo:'🎈', head:'BAD END · 준비 덜 됨', body:'삑삑삑삑, 철컥. 문이 열렸다.<br>볼이 빵빵한 채로 풍선 부는 나와 눈이 마주친 서윤…<br><b>"…뭐 해?"</b> 🎈😮'}); }
+function sagamEnd(){ stopGame(); sfx.bad(); updateC42();
+  endScreen({emo:'😱', head:'BAD END · 사감쌤한테 서프라이즈', body:'<b>"서프라이즈~!!!!"</b><br>…문 앞에 서 있던 건 사감쌤이었다.<br>"…그래, 아주 놀랐다. 다들 벌점 3점씩." 🎉📋'}); }
+function candleEnd(){ stopGame(); sfx.bad(); updateC42();
+  endScreen({emo:'🕯️', head:'BAD END · 새어 나간 촛불', body:'문틈으로 일렁이는 불빛을 사감쌤이 놓칠 리 없다.<br><b>"207호! 방에서 촛불?! 불나면 어쩌려고!"</b><br>케이크는 사감실 냉장고로 압수… 🎂😭'}); }
+function wrongEnd(){ stopGame(); sfx.bad(); updateC42();
+  endScreen({emo:'🙃', head:'BAD END · 엉뚱한 사람', body:'<b>"서프라이즈~!!!"</b><br>…방 잘못 찾아온 옆방 애가 비명을 질렀다. "으아아악!!!"<br>그 비명에 사감쌤까지 출동. 대참사. 😵'}); }
+function earlyEnd(){ stopGame(); sfx.bad(); updateC42();
+  endScreen({emo:'🤐', head:'BAD END · 스포일러', body:'문 열리기도 전에 <b>"서프라이즈!!"</b>를 외쳐버렸다.<br>문 너머 서윤: <b>"…? 다 들렸는데 ㅋㅋㅋㅋ"</b><br>감동 반, 웃음 반. 타이밍이 생명이다.'}); }
+function lateEnd2(){ stopGame(); sfx.bad(); updateC42();
+  endScreen({emo:'💡', head:'BAD END · 타이밍 실패', body:'서윤이 불을 켰다. 딸깍.<br>바닥에 엎드려 있는 우리를 보고 한 마디.<br><b>"…다들 왜 바닥에 누워 있어?"</b> 🫠'}); }
+function finalE(){
+  stopGame(); S.c5.phase = 'open'; updateC42();
+  const prev = bestTime('E'); if(!prev || S.elapsed < prev) localStorage.setItem(bestKey('E'), S.elapsed);
+  [523,523,587,523,698,659].forEach((f,i)=>beep(f,.25,'triangle',.07,i*.28));
+  for(let i=0;i<44;i++){
+    const c = document.createElement('div'); c.className='confetti';
+    c.textContent = ['🎉','🎂','🎈','🎊','✨','🥳','💖'][i%7];
+    c.style.left = Math.random()*100+'vw'; c.style.animationDuration = (2+Math.random()*2)+'s'; c.style.animationDelay = Math.random()*.8+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
+  }
+  const lit = S.c5.candle > 0, t = lit && S.e.pops === 0;
+  setTimeout(()=>endScreen({emo: t?'🥹':'🎂', good:true,
+    head: t ? 'TRUE END · 인생 최고의 생일' : 'HAPPY END · 서프라이즈 성공!',
+    body: (t ? '<b>"서프라이즈~!!! 생일 축하해 서윤아!!!"</b><br>촛불 다섯 개, 풍선 세 개, 가랜드, 그리고 친구들.<br>서윤이가 수건 쓴 채로 엉엉 울었다. 🥹<br><b>"…너네 진짜 최고야."</b><br>소원 빌고, 후— 🕯️ 인생 최고의 생일 완성.'
+             : '<b>"서프라이즈~!!! 생일 축하해!!!"</b><br>서윤이가 깜짝 놀라 수건을 떨어뜨렸다 ㅋㅋㅋ<br>다 같이 소리 죽여 생일 축하 노래 🎶<br><small>' + (!lit ? '(촛불이 켜져 있었으면 더 완벽했을 텐데…)' : '(풍선을 하나도 안 터트렸으면…?)') + '</small>')}), 900);
+}
+function hintE(){
+  const f = S.f, e = S.e;
+  if(S.ch === 42) return '발소리를 들어! 찍찍 슬리퍼 = 서윤 🩴, 뚜벅뚜벅 = 사감쌤, 타다닥 = 옆방. 문 유리 실루엣도 봐 (수건 머리 = 서윤). 서윤일 때 초 켜고, <b>문이 열리는 순간</b> 서프라이즈! 사감쌤 앞에서 촛불은 금지!';
+  const list = [
+    [!f.calE, '🛏️ 룸메 자리 달력부터 봐. 오늘이 무슨 날?'],
+    [!f.box && !has('scissors'), '🪟 창가 내 책상 필통에 가위가 있다.'],
+    [!f.box, '✂️ 가위를 선택하고 🚪 문 앞 택배 상자를 열자.'],
+    [!f.garland, '🎊 가랜드를 선택하고 🪟 창가 커튼봉에 걸자.'],
+    [!f.bag, '🪟 창가 오른쪽 선반에 풍선 봉지가 있다.'],
+    [e.balloons < 3, '🎈 풍선 봉지를 선택하고 커튼봉을 눌러! "후!" 연타 → <b>초록 점선 사이</b>에서 묶기. 터지면 소음!'],
+    [!f.cakeTaken, '룸메 자리 미니 냉장고에 케이크가 있다. 🎂'],
+    [!f.cakeSet, '🎂 케이크를 선택하고 룸메 책상에 올려.'],
+    [!has('lighter'), '🪟 창가 서랍 비번 = 오늘 날짜 (월월일일 4자리)!'],
+    [true, '준비 완료!'],
+  ];
+  return list.find(x=>x[0])[1] + ' <small>(카톡 답장은 신중하게!)</small>';
+}
+
+/* =========================================================
    화면
    ========================================================= */
 function showTitle(){
-  clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop);
-  const bA = bestTime('A'), bB = bestTime('B'), bC = bestTime('C'), bD = bestTime('D');
+  clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv);
+  const bA = bestTime('A'), bB = bestTime('B'), bC = bestTime('C'), bD = bestTime('D'), bE = bestTime('E');
   const nSeen = ENDINGS.filter(e=>seenEndings().includes(e[2])).length;
-  const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 야자 탈출 ✦ 최애 컴백 라이브 🎤 ✦ 옥상 와이파이 📶 ✦ 치킨 배달 007 🍗 ✦ 404호 괴담 👻 ✦ ';
+  const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 야자 탈출 ✦ 최애 컴백 라이브 🎤 ✦ 옥상 와이파이 📶 ✦ 치킨 배달 007 🍗 ✦ 404호 괴담 👻 ✦ 깜짝 생일파티 🎂 ✦ ';
   app.innerHTML = `<div class="title">
-    <div class="chips"><span class="chip live"><i></i>LIVE · TONIGHT</span><span class="chip">ESCAPE ROOM</span><span class="chip">4 STORIES</span></div>
+    <div class="chips"><span class="chip live"><i></i>LIVE · TONIGHT</span><span class="chip">ESCAPE ROOM</span><span class="chip">5 STORIES</span></div>
     <div class="logo-wrap">
       <h1 class="logo"><span>기숙사</span><span class="grad">탈출</span></h1>
-      <span class="sticker s1">404호<br>👻</span>
+      <span class="sticker s1">생일<br>파티🎂</span>
       <span class="sticker s2">사감 주의!</span>
     </div>
     <p class="tagline">통금, 야자, 폰 수거, 외부음식 금지…<br>오늘 밤, <b>기숙사에서 탈출</b>합니다.</p>
@@ -2551,8 +2984,13 @@ function showTitle(){
         <div class="st-txt"><em>STORY 01 · 3 CH</em><b>새벽 1시 야식런</b><span>1207호 → 1층 복도 → 사감실</span>
           ${bA ? `<small>🏆 ${fmtTime(bA)}</small>` : ''}</div><i>→</i>
       </button>
-      <button class="story glass" data-s="D">
+      <button class="story glass" data-s="E">
         <span class="newtag">NEW</span>
+        <div class="st-art e">🎂</div>
+        <div class="st-txt"><em>STORY 05 · 2 CH</em><b>룸메 깜짝 생일파티</b><span>207호 파티 준비 → 서프라이즈!</span>
+          ${bE ? `<small>🏆 ${fmtTime(bE)}</small>` : ''}</div><i>→</i>
+      </button>
+      <button class="story glass" data-s="D">
         <div class="st-art d">👻</div>
         <div class="st-txt"><em>STORY 04 · 2 CH · 호러</em><b>기숙사 괴담: 404호</b><span>폐쇄된 404호 → 무궁화 꽃 복도</span>
           ${bD ? `<small>🏆 ${fmtTime(bD)}</small>` : ''}</div><i>→</i>
@@ -2570,9 +3008,9 @@ function showTitle(){
     </div>
     <button class="dexbtn glass" id="dexBtn"><span>🏅 엔딩 도감</span><b>${nSeen} / ${ENDINGS.length}</b></button>
     <div class="bento">
-      <div class="glass cell"><b class="num">4</b><span>스토리</span></div>
-      <div class="glass cell"><b class="num">9<small>ch</small></b><span>챕터 ·<br>체크포인트</span></div>
-      <div class="glass cell"><b class="num">25</b><span>멀티<br>엔딩</span></div>
+      <div class="glass cell"><b class="num">5</b><span>스토리</span></div>
+      <div class="glass cell"><b class="num">11<small>ch</small></b><span>챕터 ·<br>체크포인트</span></div>
+      <div class="glass cell"><b class="num">35</b><span>멀티<br>엔딩</span></div>
     </div>
   </div>`;
   app.querySelectorAll('.story').forEach(b => b.onclick = () => startGame(b.dataset.s));
@@ -2583,13 +3021,14 @@ function showTitle(){
 function startGame(story){
   story = story || (S && S.story) || 'A';
   S = fresh(story);
-  clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop);
+  clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv);
   loop = setInterval(tick, 1000);
   try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); actx.resume(); }catch(e){}
   buildUI(); render();
   if(story === 'B') chapterCard(11);
   if(story === 'C') chapterCard(21);
   if(story === 'D') chapterCard(31);
+  if(story === 'E') chapterCard(41);
 }
 
 function buildUI(){
@@ -2606,15 +3045,19 @@ function buildUI(){
     </header>
     <div class="stage-wrap">
       <div class="stage" id="stage"></div>
-      ${S.ch===2 || S.ch===22 || S.ch===32 ? '' : `<button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
+      ${S.ch===2 || S.ch===22 || S.ch===32 || S.ch===42 ? '' : `<button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
       <button class="nav r" id="navR" aria-label="오른쪽으로 돌기">›</button>`}
     </div>
     ${S.ch===3 ? `<div class="meter glass"><span>🤫 소음</span><div class="bar"><i id="noiseBar"></i></div><span id="alarmTxt"></span></div>` : ''}
+    ${S.ch===41 ? `<div class="meter glass"><span>🤨 의심</span><div class="bar"><i id="susBar"></i></div><span id="etimer"></span></div><div class="checks" id="checks"></div>` : ''}
+    ${S.ch===42 ? `<div class="meter glass"><span>🕯️</span><div class="bar"><i id="candleBar"></i></div><span id="doorTxt"></span></div>` : ''}
     ${S.ch===31 ? `<div class="meter glass"><span>🔦</span><div class="bar"><i id="battBar"></i></div><span>💓</span><div class="bar"><i id="heartBar"></i></div></div>` : ''}
     ${S.ch===32 ? `<div class="meter glass"><span>💓 심박</span><div class="bar"><i id="heartBar"></i></div><span id="figTxt"></span></div>` : ''}
     ${S.ch===22 ? `<div class="meter glass"><span>👃 냄새</span><div class="bar"><i id="smellBar"></i></div><span id="curTxt"></span></div>` : ''}
     ${S.ch===11 ? `<div class="meter glass"><span>👀 눈치</span><div class="bar"><i id="eyeBar"></i></div><span id="supTxt"></span></div>` : ''}
-    ${S.ch===32
+    ${S.ch===42
+      ? `<div class="pad c42pad"><button class="pbtn" id="candleB">🕯️ 초 켜기</button><button class="pbtn act" id="surpB">🎉 서프라이즈!</button></div>`
+      : S.ch===32
       ? `<div class="pad c32pad"><div class="pstat" id="c32stat"></div><button class="pbtn" id="walkB">🚶 꾹 눌러서 걷기</button></div>`
       : S.ch===22
       ? `<div class="pad c22pad"><button class="pbtn" id="upB">⬆ 올리기</button><div class="pstat" id="c22stat"></div><button class="pbtn" id="dnB">⬇ 내리기</button></div>`
@@ -2628,7 +3071,9 @@ function buildUI(){
       <div class="inv" id="inv"></div>
     </section>`;
   document.onkeyup = null;
-  if(S.ch===32){
+  if(S.ch===42){
+    bindC42Pad();
+  } else if(S.ch===32){
     bindC32Pad();
     document.onkeyup = e => { if(S.c4 && (e.key===' ' || e.key==='ArrowUp')) S.c4.hold = 0; };
   } else if(S.ch===22){
@@ -2644,7 +3089,7 @@ function buildUI(){
     $('#tabs').onclick = e => { const b = e.target.closest('[data-w]'); if(b) goWall(+b.dataset.w); };
   }
   $('#hintBtn').onclick = () => S.ch===1 ? hint() : hintCh();
-  const ACTS = {1:act, 3:act3, 11:actB1, 12:actB2, 21:actC1, 31:actD1};
+  const ACTS = {1:act, 3:act3, 11:actB1, 12:actB2, 21:actC1, 31:actD1, 41:actE1};
   $('#muteBtn').onclick = e => { muted=!muted; e.currentTarget.textContent = muted?'🔇':'🔊'; };
   $('#stage').addEventListener('click', e => {
     const g = e.target.closest('[data-hs]');
@@ -2665,6 +3110,11 @@ function buildUI(){
   });
   document.onkeydown = e => {
     if(!S || S.over || S.paused || $('#modal').classList.contains('show')) return;
+    if(S.ch===42){
+      if(e.key==='c' || e.key==='ArrowDown'){ e.preventDefault(); lightCandle(); }
+      if(e.key===' ' || e.key==='Enter' || e.key==='ArrowUp'){ e.preventDefault(); doSurprise(); }
+      return;
+    }
     if(S.ch===32){
       if(e.key===' ' || e.key==='ArrowUp'){ e.preventDefault(); S.c4.hold = 1; }
       return;
@@ -2687,7 +3137,7 @@ function buildUI(){
 let lastTap = null, lastWall = -1, lastSvg = '';
 
 function goWall(w){
-  if(S.over || S.ch===2 || S.ch===22 || S.ch===32) return;
+  if(S.over || S.ch===2 || S.ch===22 || S.ch===32 || S.ch===42) return;
   const n = walls().length;
   S.wall = (w + n) % n; sfx.tap();
   if(S.ch===1 && S.patrol && S.light) say(S.wall===0 ? '여기다! 스위치 눌러!!' : '여기 아니야!! 🚪 문 쪽으로!!');
@@ -2700,7 +3150,10 @@ const turn = d => goWall(S.wall + d);
 let lastMsg = '';
 function render(){
   if(!S || !$('#stage')) return;
-  if(S.ch===32){
+  if(S.ch===42){
+    if(!$('#c42svg')) $('#stage').innerHTML = buildC42();
+    updateC42();
+  } else if(S.ch===32){
     if(!$('#c32svg')) $('#stage').innerHTML = buildC32();
     updateC32();
   } else if(S.ch===22){
@@ -2711,7 +3164,7 @@ function render(){
     updateCh2();
   } else {
     const changed = lastWall !== S.wall; lastWall = S.wall;
-    const draw = {1:DRAW, 3:DRAW3, 11:DRAWB1, 12:DRAWB2, 21:DRAWC1, 31:DRAWD1}[S.ch];
+    const draw = {1:DRAW, 3:DRAW3, 11:DRAWB1, 12:DRAWB2, 21:DRAWC1, 31:DRAWD1, 41:DRAWE1}[S.ch];
     const inner = draw[S.wall]();
     if(changed || inner !== lastSvg){
       $('#stage').innerHTML = `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="${changed?'enter':''}">${inner}</svg>`;
@@ -2739,6 +3192,13 @@ function render(){
     const st = S.sup.st; $('#supTxt').textContent = st==='doze' ? '😴 조는 중' : st==='warn' ? '⚠ 깨는 중' : '👀 감시 중';
     $('#supTxt').className = st;
   }
+  if(S.ch===41 && $('#susBar')){
+    const sb = $('#susBar'); sb.style.width = S.e.sus + '%'; sb.className = S.e.sus >= 60 ? 'hot' : S.e.sus >= 30 ? 'warm' : '';
+    const et = $('#etimer'); et.textContent = `⏳ ${Math.floor(S.e.timer/60)}:${String(S.e.timer%60).padStart(2,'0')}`; et.classList.toggle('urgent', S.e.timer <= 30);
+    const f = S.f;
+    $('#checks').innerHTML = [[`🎈 ${Math.min(3,S.e.balloons)}/3`, S.e.balloons>=3], ['🎊 가랜드', f.garland], ['🎂 케이크', f.cakeSet], ['🔥 라이터', has('lighter')]]
+      .map(([t,ok])=>`<span class="${ok?'ok':''}">${ok?'✓ ':''}${t}</span>`).join('');
+  }
   if(S.ch===31 && $('#battBar')){
     const bb = $('#battBar'); bb.style.width = S.batt + '%'; bb.className = S.batt <= 20 ? 'hot' : S.batt <= 45 ? 'warm' : '';
     const hb = $('#heartBar'); hb.style.width = S.heart + '%'; hb.className = S.heart >= 70 ? 'hot' : S.heart >= 40 ? 'warm' : '';
@@ -2746,7 +3206,7 @@ function render(){
   $('#hudClock').textContent = fmtClock();
   const m = $('#msg');
   if(S.msg !== lastMsg){
-    const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 || (S.ch===11 && S.sup.st!=='doze' && S.wall!==0) || (S.ch===12 && S.guard && !S.hid) || (S.ch===22 && S.c3 && S.c3.cur!=='closed' && inBand(S.c3)) || (S.ch===31 && S.heart>=60) || (S.ch===32 && S.c4 && S.c4.st!=='away') ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : '🫠';
+    const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 || (S.ch===11 && S.sup.st!=='doze' && S.wall!==0) || (S.ch===12 && S.guard && !S.hid) || (S.ch===22 && S.c3 && S.c3.cur!=='closed' && inBand(S.c3)) || (S.ch===31 && S.heart>=60) || (S.ch===32 && S.c4 && S.c4.st!=='away') || (S.ch===41 && (S.e.timer<=30 || S.e.sus>=60)) || (S.ch===42 && S.c5 && ['stand','handle','open'].includes(S.c5.phase)) ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : '🫠';
     m.innerHTML = `<span class="av">${av}</span><p>${S.msg}</p>`; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); lastMsg = S.msg;
   }
   const slots = [...S.items, ...Array(Math.max(0,10-S.items.length)).fill(null)];
