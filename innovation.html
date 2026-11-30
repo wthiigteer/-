@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>혁신은 슬라이드에서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 풍자 카드 게임: 스타트업 대표가 되어 좌/우 선택으로 4개 지표를 버티는 게임 */
+:root{
+  --bg:#f3efe6; --paper:#fffdf8; --ink:#1d1d1f; --mute:#77736a;
+  --accent:#ff5a36; --blue:#2c6bed; --green:#1fa971; --yellow:#ffc531; --purple:#8b5cf6;
+  --font-display:"Do Hyeon","Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);
+  background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);
+  background-size:24px 24px;display:flex;justify-content:center;overflow:hidden;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;
+  padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;border:none;-webkit-tap-highlight-color:transparent}
+.screen{display:none;flex:1;flex-direction:column;min-height:0}
+.screen.on{display:flex}
+
+/* 타이틀 */
+#title{justify-content:center;align-items:center;text-align:center;gap:14px}
+.badge{display:inline-block;font-family:var(--font-display);font-size:14px;background:var(--ink);color:var(--yellow);padding:4px 10px;border-radius:4px;letter-spacing:.5px}
+.logo{font-family:"Black Han Sans",var(--font-display);font-size:44px;line-height:1.05;letter-spacing:-1px}
+.logo em{font-style:normal;color:var(--accent);display:block}
+.slide{background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:18px 18px 16px;text-align:left;width:100%;font-size:14.5px;line-height:1.6}
+.slide h3{font-family:var(--font-display);font-size:18px;margin-bottom:6px}
+.slide ul{padding-left:18px}
+.slide li{margin:2px 0}
+.big-btn{font-family:var(--font-display);font-size:22px;background:var(--accent);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px 22px;box-shadow:4px 4px 0 var(--ink);width:100%;transition:transform .08s,box-shadow .08s}
+.big-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.small{font-size:12px;color:var(--mute)}
+.best{font-family:var(--font-display);font-size:15px;color:var(--mute)}
+
+/* 게이지 */
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.co{font-family:var(--font-display);font-size:17px;line-height:1.1}
+.co small{display:block;font-family:var(--font-body);font-size:11px;color:var(--mute);font-weight:600}
+.week{font-family:var(--font-display);font-size:15px;background:var(--ink);color:#fff;padding:4px 10px;border-radius:999px}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px 8px 8px;box-shadow:4px 4px 0 var(--ink)}
+.g{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.dot{height:10px;display:flex;align-items:center;justify-content:center}
+.dot i{display:block;border-radius:50%;background:var(--ink);transition:width .15s,height .15s;width:0;height:0}
+.dot i.s{width:6px;height:6px}.dot i.l{width:10px;height:10px}
+.tube{width:34px;height:64px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;position:relative;background:#eee9dd}
+.fill{position:absolute;left:0;right:0;bottom:0;transition:height .45s cubic-bezier(.3,1.4,.5,1)}
+.tube::before,.tube::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(0,0,0,.18);z-index:1}
+.tube::before{top:15%}.tube::after{bottom:15%}
+.g .ic{font-size:18px;line-height:1;position:absolute;top:32px;z-index:2;filter:drop-shadow(0 1px 0 #fff)}
+.g label{font-size:11.5px;font-weight:700}
+.g.flash .tube{animation:flash .5s}
+@keyframes flash{30%{transform:scale(1.12)}}
+.g.danger .tube{animation:warn 1s infinite}
+@keyframes warn{50%{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,54,.35)}}
+
+/* 카드 */
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;min-height:0;padding:12px 0}
+.speaker{text-align:center;margin-bottom:10px;min-height:44px}
+.speaker b{font-family:var(--font-display);font-size:19px;display:block}
+.speaker span{font-size:12px;color:var(--mute)}
+.card-wrap{position:relative;width:100%;max-width:330px;aspect-ratio:1/1.08}
+.card{position:absolute;inset:0;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden;touch-action:none;cursor:grab;will-change:transform}
+.card.back{transform:translate(6px,6px) rotate(2deg);background:#e9e3d4;box-shadow:none;cursor:default}
+.card .face{flex:1;display:flex;align-items:center;justify-content:center;font-size:96px;background:var(--cbg,#fde8c8);border-bottom:2.5px solid var(--ink);position:relative}
+.card .txt{padding:14px 16px 16px;font-size:15.5px;line-height:1.55;font-weight:600;min-height:118px;display:flex;align-items:center}
+.choice{position:absolute;top:14px;max-width:62%;font-family:var(--font-display);font-size:17px;line-height:1.2;padding:8px 11px;background:var(--ink);color:#fff;border-radius:8px;opacity:0;transition:opacity .1s;pointer-events:none}
+.choice.l{left:12px;transform:rotate(-4deg)}
+.choice.r{right:12px;text-align:right;transform:rotate(4deg);background:var(--accent)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:16px}
+.btns button{font-family:var(--font-display);font-size:16px;line-height:1.25;padding:12px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:3px 3px 0 var(--ink);min-height:62px}
+.btns button.r{background:var(--accent);color:#fff}
+.btns button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.hint{font-size:11.5px;color:var(--mute);text-align:center;margin-top:8px}
+.toast{position:absolute;left:50%;top:8px;transform:translateX(-50%) translateY(-10px);background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:6px 12px;font-family:var(--font-display);font-size:15px;opacity:0;transition:.25s;white-space:nowrap;z-index:5;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 엔딩 */
+#end{justify-content:center;gap:14px;text-align:center}
+.end-emoji{font-size:84px;line-height:1}
+.end-title{font-family:"Black Han Sans",var(--font-display);font-size:30px;line-height:1.15}
+.headline{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:12px 14px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.headline .src{font-size:11px;color:var(--mute);font-weight:700;border-bottom:1px solid #ddd;padding-bottom:5px;margin-bottom:7px;display:flex;justify-content:space-between}
+.headline h4{font-family:var(--font-display);font-size:20px;line-height:1.25;margin-bottom:6px}
+.headline p{font-size:14px;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:16px;font-family:var(--font-display);font-size:16px}
+.stats div span{display:block;font-size:30px;color:var(--accent)}
+.row{display:flex;gap:10px}
+.row .big-btn{font-size:18px;padding:12px}
+.row .big-btn.alt{background:var(--paper);color:var(--ink)}
+.quote{font-size:13px;color:var(--mute);font-style:italic}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 타이틀 -->
+  <section id="title" class="screen on">
+    <span class="badge">CONFIDENTIAL · IR 자료</span>
+    <div class="logo">혁신은<em>슬라이드에서</em></div>
+    <div class="slide">
+      <h3>📊 1p. 당신은 누구인가</h3>
+      당신은 방금 '김밥 배달 앱' 스타트업의 대표가 되었습니다.
+      제품은 아직 없지만, 비전은 있습니다. 비전만 있습니다.
+      <ul style="margin-top:8px">
+        <li>카드를 <b>좌/우로 넘겨</b> 결정하세요.</li>
+        <li>💰투자금 😵팀 사기 📣화제성 🛠제품 — 넷 중 하나라도 <b>바닥나거나 넘치면</b> 끝.</li>
+        <li>네, 넘쳐도 끝납니다. 그게 업계입니다.</li>
+      </ul>
+    </div>
+    <button class="big-btn" id="startBtn">🚀 법인 설립하기</button>
+    <div class="best" id="bestTxt"></div>
+    <div class="small">※ 등장하는 회사·인물은 모두 허구입니다. 아마도요.</div>
+  </section>
+
+  <!-- 게임 -->
+  <section id="game" class="screen">
+    <div class="hud">
+      <div class="co" id="coName">김밥 주식회사<small>시리즈 0 · 기업가치 측정 불가</small></div>
+      <div class="week" id="weekTxt">1주차</div>
+    </div>
+    <div class="gauges" id="gauges"></div>
+    <div class="stage">
+      <div class="toast" id="toast"></div>
+      <div class="speaker"><b id="spName"></b><span id="spRole"></span></div>
+      <div class="card-wrap">
+        <div class="card back"></div>
+        <div class="card" id="card">
+          <div class="face" id="face"><div class="choice l" id="chL"></div><div class="choice r" id="chR"></div><span id="emoji"></span></div>
+          <div class="txt" id="txt"></div>
+        </div>
+      </div>
+      <div class="btns"><button id="bL"></button><button class="r" id="bR"></button></div>
+      <div class="hint">카드를 끌면 영향받는 지표에 점이 생겨요 (방향은 비밀)</div>
+    </div>
+  </section>
+
+  <!-- 엔딩 -->
+  <section id="end" class="screen">
+    <div class="end-emoji" id="endEmoji"></div>
+    <div class="end-title" id="endTitle"></div>
+    <div class="headline">
+      <div class="src"><span>📰 판교경제신문</span><span id="endDate"></span></div>
+      <h4 id="endHead"></h4>
+      <p id="endBody"></p>
+    </div>
+    <div class="stats">
+      <div><span id="endWeeks">0</span>주 생존</div>
+      <div><span id="endRank" style="font-size:20px;line-height:36px">-</span>최종 직함</div>
+    </div>
+    <div class="quote" id="endQuote"></div>
+    <div class="row">
+      <button class="big-btn alt" id="shareBtn">📋 결과 복사</button>
+      <button class="big-btn" id="againBtn">🔁 재창업</button>
+    </div>
+  </section>
+</div>
+
+<script>
+// ───────── 지표 ─────────
+const G = [
+  {k:'money',  ic:'💰', name:'투자금', color:'var(--yellow)'},
+  {k:'morale', ic:'😵', name:'팀 사기', color:'var(--green)'},
+  {k:'hype',   ic:'📣', name:'화제성', color:'var(--purple)'},
+  {k:'prod',   ic:'🛠', name:'제품',   color:'var(--blue)'},
+];
+
+// ───────── 카드 ─────────
+// e: [투자금, 사기, 화제성, 제품]  set: 플래그 설정  need: 필요 플래그
+const CARDS = [
+ {who:'박 심사역',role:'VC · 패딩조끼 착용',e:'🦺',bg:'#e7efff',
+  t:'요즘 AI 안 붙이면 투자 안 합니다. 회사 이름에 AI 넣으시죠.',
+  L:['우린 김밥 배달인데요',[-10,5,-5,0]], R:['오늘부터 김밥AI',[15,-5,10,-5],'ai']},
+ {who:'최 팀장',role:'개발팀 · 3일째 같은 후드티',e:'🧑‍💻',bg:'#e3f6ec',
+  t:'이 일정은 물리적으로 불가능합니다. 3개월만 더 주세요.',
+  L:['애자일하게 내일까지',[0,-15,5,-5]], R:['그래요, 3개월',[-10,10,-5,15]]},
+ {who:'한 매니저',role:'마케팅 · 성수동 거주',e:'📣',bg:'#fde8f1',
+  t:'제품은 없지만 런칭 파티부터 하죠. 성수동 팝업으로요. 포토존 필수.',
+  L:['제품부터 만들자',[0,0,-10,10]], R:['샴페인 주문해',[-15,5,15,0]]},
+ {who:'HR 담당자',role:'People & Culture & Vibe',e:'🧘',bg:'#f1ecff',
+  t:'수평적 문화를 위해 전원 영어 이름을 쓰면 어떨까요? 비용은 0원입니다.',
+  L:['그냥 월급을 올리자',[-15,15,0,0]], R:['오늘부터 나는 Daniel',[0,2,5,0]]},
+ {who:'인턴 지훈',role:'입사 2주차',e:'🐣',bg:'#fff4cc',
+  t:'AI로 코드를 다 짰는데요… 아무도 이해를 못 해요. 근데 돌아가요.',
+  L:['돌아가면 배포',[0,5,5,-10]], R:['처음부터 다시',[-5,-5,0,10]]},
+ {who:'성공학 유튜버',role:'구독자 87만 · 람보르기니 렌트 중',e:'🎥',bg:'#ffe3d9',
+  t:'썸네일에 "월 1억 버는 비결" 넣어도 되죠? 실제 매출은 상관없어요.',
+  L:['거짓말은 좀…',[0,0,-10,0]], R:['10억으로 가시죠',[5,-5,20,-5]]},
+ {who:'건물주',role:'임대인 · 갓물주',e:'🏢',bg:'#eceae4',
+  t:'임대료 30% 인상입니다. 대신 루프탑을 쓰게 해드릴게요. 감성 있잖아요?',
+  L:['재택근무 전환',[10,5,-5,-5]], R:['루프탑이면 OK',[-15,10,5,0]]},
+ {who:'이사회',role:'다들 골프 치다 옴',e:'👔',bg:'#e7efff',
+  t:'경쟁사가 메타버스 사업에서 철수했습니다. 우리는 어쩌죠?',
+  L:['우린 들어간 적도 없는데',[0,0,-5,0]], R:['철수 기자회견 열자',[-5,0,15,0]]},
+ {who:'시니어 개발자',role:'회사에서 유일하게 서버 앎',e:'🧔',bg:'#e3f6ec',
+  t:'저 이직합니다. 대기업에서 연봉 2배 제안 받았어요.',
+  L:['행복하세요 🙏',[0,-10,0,-15]], R:['3배 줄게',[-20,5,0,5]]},
+ {who:'컨퍼런스 주최측',role:'참가비 99만원',e:'🎤',bg:'#f1ecff',
+  t:'기조연설 부탁드려요. 주제는 "실패를 두려워하지 마라"입니다.',
+  L:['아직 성공도 안 했는데요',[0,0,-5,0]], R:['실패라면 자신 있죠',[0,-5,15,-5]]},
+ {who:'회계팀',role:'유일한 어른',e:'🧾',bg:'#eceae4',
+  t:'법인카드에 "팀 빌딩"이라는 명목으로 골프가 12번 찍혀 있습니다.',
+  L:['앞으로 금지',[10,-10,0,0]], R:['골프도 소통이야',[-10,5,0,0]]},
+ {who:'전략 컨설턴트',role:'슬라이드 87장 지참',e:'📊',bg:'#e7efff',
+  t:'팀을 "스쿼드"로, 회의를 "싱크"로 부르면 조직이 혁신됩니다. 컨설팅비는 5억.',
+  L:['됐습니다',[0,5,-5,0]], R:['이게 혁신이지',[-20,-5,10,0]]},
+ {who:'직원 일동',role:'단톡방 대표',e:'🙋',bg:'#e3f6ec',
+  t:'주 4일제를 도입해 주세요.',
+  L:['대신 하루 14시간',[0,-15,5,5]], R:['좋아, 하자',[-5,15,10,-10]]},
+ {who:'경제지 기자',role:'"청년 창업가" 시리즈',e:'📰',bg:'#eceae4',
+  t:'"밤을 잊은 청년들" 기사 쓸 건데요, 새벽 3시에 다 같이 일하는 사진 좀 찍을게요.',
+  L:['우린 칼퇴합니다',[0,5,-10,0]], R:['다들 다시 출근해',[0,-15,15,0]]},
+ {who:'엔젤 투자자',role:'회장님 · 조카 바보',e:'👴',bg:'#fff4cc',
+  t:'내 조카 좀 CTO로 써주게. 코딩은 몰라도 열정은 있어.',
+  L:['정중히 거절',[-15,5,0,0]], R:['열정 환영합니다',[20,-10,0,-10]]},
+ {who:'고객 리뷰',role:'★☆☆☆☆',e:'😡',bg:'#ffe3d9',
+  t:'"앱이 안 열려요. 김밥은 언제 와요? 애초에 김밥을 팔긴 하나요?"',
+  L:['고객님 폰 문제입니다',[0,0,-10,-5]], R:['밤새 고친다',[0,-10,5,10]]},
+ {who:'뷰티 인플루언서',role:'팔로워 120만',e:'💅',bg:'#fde8f1',
+  t:'협찬 안 해주시면 "솔직 리뷰" 올릴 거예요. 진짜 솔직하게요.',
+  L:['솔직하게 해주세요',[0,5,-15,0]], R:['협찬 드릴게요',[-10,0,10,0]]},
+ {who:'ESG 담당자',role:'명함이 재생지',e:'🌱',bg:'#e3f6ec',
+  t:'탄소중립 선언합시다. 종이컵을 텀블러로 바꾸고 보도자료 3개 내면 돼요.',
+  L:['진짜로 줄여보자',[-10,5,-5,0]], R:['보도자료 5개로',[-5,-5,15,0]]},
+ {who:'직원 일동',role:'회의실 예약 0건 성공',e:'💤',bg:'#eceae4',
+  t:'회의가 너무 많습니다. 회의를 줄이는 방법에 대해 회의하시죠.',
+  L:['회의 금지령',[0,10,-5,5]], R:['회의 개선 TF 출범',[0,-10,5,-5]]},
+ {who:'박 심사역',role:'VC · 패딩조끼 2벌째',e:'🦄',bg:'#e7efff',
+  t:'유니콘이 되려면 적자가 더 커야 합니다. 돈을 태우세요. 장작처럼.',
+  L:['흑자가 좋은데요',[10,0,-10,0]], R:['마케팅비 10배',[-20,0,20,0]]},
+ {who:'법무팀',role:'외주 · 시간당 과금',e:'⚖️',bg:'#eceae4',
+  t:'약관에 "고객의 영혼까지 수집한다"고 적혀 있는데 괜찮을까요?',
+  L:['당장 지우자',[-5,5,0,5]], R:['글씨를 더 작게',[10,-5,-5,0]]},
+ {who:'사내 문화팀',role:'펀(Fun) 경영 담당',e:'🍕',bg:'#fff4cc',
+  t:'사기 진작을 위해 피자 파티를 엽시다! 대신 올해 성과급은 없습니다.',
+  L:['성과급 줘',[-15,15,0,0]], R:['피자 2판 추가',[-2,-5,5,0]]},
+ {who:'정부 지원사업',role:'공고문 47페이지',e:'🏛️',bg:'#e7efff',
+  t:'서류 300장만 내시면 지원금 5천만 원! 증빙은 영수증 원본으로.',
+  L:['그 시간에 개발',[-5,5,0,10]], R:['전 직원 서류 모드',[15,-10,0,-10]]},
+ {who:'경쟁사 대표',role:'우리 기능 그대로 복붙',e:'🦊',bg:'#ffe3d9',
+  t:'"영감을 받았을 뿐입니다. 사실 저희가 먼저 생각했어요. 마음속으로."',
+  L:['더 잘 만들면 돼',[-5,-5,0,10]], R:['SNS로 저격',[0,-5,15,-5]]},
+ {who:'데이터팀',role:'엑셀 장인',e:'📈',bg:'#f1ecff',
+  t:'지표가 안 좋은데요, 기준을 "지난주 화요일 오후 3시"로 바꾸면 성장률 400%입니다.',
+  L:['있는 그대로 보고',[-5,5,-10,0]], R:['400% 발표!',[15,0,10,-5]]},
+ {who:'비서',role:'대표님 일정 담당',e:'📅',bg:'#e3f6ec',
+  t:'"번아웃 극복 명상 앱" 광고 섭외가 왔어요. 근데 대표님 지금 번아웃이시잖아요.',
+  L:['일단 좀 쉬자',[0,10,-10,0]], R:['웃으며 촬영',[10,-5,10,0]]},
+ {who:'이사회',role:'다들 요트 타다 옴',e:'🛎️',bg:'#e7efff',
+  t:'상장합시다! 매출은… 비전으로 대체하면 됩니다.',
+  L:['아직 이릅니다',[0,5,-10,5]], R:['가즈아 IPO',[20,0,15,-10],'ipo']},
+ {who:'직원 수진',role:'경영지원팀',e:'🙇',bg:'#fde8f1',
+  t:'대표님 SNS에 "직원은 가족"이라고 쓰셨던데, 그럼 명절 보너스는요?',
+  L:['가족끼리 돈 얘기는…',[5,-15,0,0]], R:['보너스 지급',[-15,15,0,0]]},
+ {who:'미래전략실',role:'트렌드 예언가',e:'🔮',bg:'#f1ecff',
+  t:'다음 대세는 "양자 블록체인 AI 메타버스 김밥"입니다. 확신합니다.',
+  L:['그게 대체 뭔데',[0,5,-5,0]], R:['전사 피벗!',[10,-15,15,-15],'pivot']},
+ {who:'거울 속의 나',role:'링크드인 작성 중',e:'🪞',bg:'#fff4cc',
+  t:'오늘 링크드인에 뭐라고 쓸까?',
+  L:['아무것도 안 쓴다',[0,5,-5,0]], R:['"택시기사님께 배운 리더십"',[0,-5,10,0]]},
+ {who:'최 팀장',role:'개발팀 · 눈이 빨갛다',e:'🔥',bg:'#ffe3d9',
+  t:'서버가 터졌습니다! 트래픽 폭주예요!',
+  L:['서버 증설',[-15,0,5,10]], R:['"인기 폭발로 점검 중" 공지',[0,-5,10,-10]]},
+ {who:'어머니',role:'카톡 · 읽음 1',e:'👩‍🦳',bg:'#fde8f1',
+  t:'아들딸~ 회사는 잘 되니? 그래서 월급은 받니?',
+  L:['…곧 받을 거예요',[0,-5,0,0]], R:['엄마 나 대표야',[0,0,5,0]]},
+ {who:'QA 담당',role:'버그 수집가',e:'🐛',bg:'#e3f6ec',
+  t:'버그를 "숨겨진 기능"이라고 부르면 버그가 0개가 됩니다.',
+  L:['그냥 고치자',[-5,-5,0,10]], R:['신기능 출시!',[0,0,10,-10]]},
+ {who:'OKR 코치',role:'포스트잇 300장',e:'🎯',bg:'#fff4cc',
+  t:'목표: 세상을 바꾼다. 핵심 결과: 세상이 바뀐다. 완벽하죠?',
+  L:['좀 구체적으로…',[0,5,-5,5]], R:['감동입니다',[-5,-5,10,0]]},
+ {who:'신입 지원자',role:'면접 중',e:'🎓',bg:'#e7efff',
+  t:'신입 공고에 "경력 5년 이상"이라고 써 있던데, 이거 오타인가요?',
+  L:['오타 맞아요, 죄송',[0,5,0,5]], R:['열정페이 가능?',[5,-10,-5,0]]},
+ {who:'워크숍 진행자',role:'강원도 펜션',e:'🏕️',bg:'#e3f6ec',
+  t:'1박 2일 팀 워크숍! 주말에, 자율 참석인데, 불참하면 기록됩니다.',
+  L:['그냥 하루 쉬게 하자',[0,10,0,-5]], R:['자율 강제 참석',[-5,-10,5,0]]},
+ {who:'박 심사역',role:'VC · 패딩조끼 3벌째',e:'💸',bg:'#e7efff',
+  t:'브릿지 투자 가능합니다. 조건은 지분 40%와 대표님 영혼 약간.',
+  L:['영혼은 안 돼요',[-5,5,0,0]], R:['영혼 정도야 뭐',[25,-10,0,0]]},
+ {who:'디자이너',role:'폰트 12종 설치',e:'🎨',bg:'#fde8f1',
+  t:'로고를 바꾸면 매출이 오를 거예요. 동그라미를 1px 더 둥글게.',
+  L:['기능부터 고치자',[0,-5,0,10]], R:['브랜드 리뉴얼!',[-10,5,10,0]]},
+
+ // ── 조건부 카드 ──
+ {need:'ai',who:'AI 윤리위원회',role:'설립 3일차',e:'🤖',bg:'#f1ecff',
+  t:'김밥AI가 "참치에게도 감정이 있다"며 주문을 거부하기 시작했습니다.',
+  L:['버그로 처리',[0,0,-5,5]], R:['"윤리적 AI"로 홍보',[0,0,15,-5]]},
+ {need:'ai',who:'최 팀장',role:'개발팀 · 속삭이는 중',e:'🤫',bg:'#e3f6ec',
+  t:'대표님… 솔직히 우리 "AI"는 알바 세 명이 손으로 답장하는 거잖아요.',
+  L:['그건 비밀이야',[5,-15,0,-5]], R:['진짜 AI를 만들자',[-20,0,0,15]]},
+ {need:'pivot',who:'최 팀장',role:'개발팀 · 해탈',e:'🌀',bg:'#ffe3d9',
+  t:'양자 블록체인 AI 메타버스 김밥… 구체적으로 뭘 만들면 되나요?',
+  L:['나도 몰라',[0,-15,0,-10]], R:['일단 로고부터',[-10,-5,10,0]]},
+ {need:'ipo',who:'개인 투자자',role:'종토방 상주',e:'📉',bg:'#ffe3d9',
+  t:'상장 첫날 대비 주가가 반토막인데요? 설명하세요!',
+  L:['장기적 관점에서…',[0,0,-10,0]], R:['자사주 매입 쇼',[-15,0,10,0]]},
+];
+
+// ───────── 엔딩 ─────────
+// [지표][0=바닥,1=넘침]
+const ENDINGS = {
+ money:[
+  {e:'🪦',t:'법인 통장 잔고 0원',h:'"혁신의 아이콘" {co}, 마지막 회식은 각자 계산',
+   b:'대표는 "우리는 실패한 게 아니라 시장이 준비되지 않았던 것"이라며 다음 주 새 법인을 설립할 예정이라고 밝혔다.'},
+  {e:'🏦',t:'돈이 너무 많다',h:'투자금 과다로 "할 일 없는 회사" 등극',
+   b:'통장에 돈이 넘치자 아무도 일할 이유를 찾지 못했다. 이사회는 "성장에 대한 갈망이 사라졌다"며 대표를 해임하고 그 돈으로 골프장을 샀다.'}],
+ morale:[
+  {e:'🪴',t:'전원 퇴사',h:'"직원은 가족" 외치던 대표, 가족 전원 이탈',
+   b:'사무실에는 대표와 화분 하나만 남았다. 화분도 물을 안 줘서 곧 떠날 예정. 퇴사자 단톡방은 오늘도 활발하다.'},
+  {e:'🏖️',t:'너무 행복한 회사',h:'직원 만족도 100%… 출근률 3%',
+   b:'직원들은 회사를 너무 사랑한 나머지 일하지 않고 사내 동호회만 14개 만들었다. 제품은 없지만 탁구 실력은 국가대표 수준.'}],
+ hype:[
+  {e:'👻',t:'아무도 모르는 회사',h:'"그 회사요? 처음 듣는데요"',
+   b:'검색해도 나오지 않는 회사가 되었다. 투자자들은 존재하지 않는 회사에 투자할 수 없다며 떠났다. 대표의 어머니도 회사 이름을 모른다.'},
+  {e:'🎈',t:'과대광고 폭발',h:'"세상을 바꿀 김밥" 공개 당일, 그냥 김밥이었다',
+   b:'기대감이 너무 커진 나머지 실제 제품 공개 순간 실망이 폭발했다. 시연 영상은 밈이 되었고, 대표는 "그것도 마케팅"이라고 주장 중.'}],
+ prod:[
+  {e:'🫥',t:'제품이 없다는 게 들켰다',h:'3년간 "베타 준비 중"… 실체는 PPT 412장',
+   b:'고객 한 명이 끈질기게 김밥을 주문하는 데 성공하면서 진실이 밝혀졌다. 김밥은 대표가 직접 편의점에서 사다 날랐던 것으로 드러났다.'},
+  {e:'💎',t:'제품이 너무 완벽함',h:'"더 개선할 게 없다"… 투자자 "성장 스토리 부재"로 이탈',
+   b:'완벽한 김밥 배달 앱이 완성되었다. 그러나 개선할 점이 없다는 이유로 다음 투자 라운드에 실패했다. 업계는 이를 "완벽의 저주"라 부른다.'}],
+};
+const RANKS = [[0,'명함만 대표'],[8,'예비창업자'],[16,'시드 라운드 생존자'],[26,'시리즈 A의 꿈'],[38,'판교의 신화'],[52,'살아있는 유니콘'],[70,'창조경제 그 자체']];
+const QUOTES = ['"실패는 성공의 어머니, 투자금은 성공의 아버지"','"우리는 김밥을 파는 게 아니라 경험을 팝니다"','"수평적 조직입니다. 결정은 제가 합니다"','"가족 같은 회사, 명절엔 각자 집으로"','"저희는 아직 프리-레비뉴 단계입니다"','"이건 실패가 아니라 피벗입니다"'];
+
+// ───────── 상태 ─────────
+let S, deck, cur, busy=false;
+const $ = id => document.getElementById(id);
+
+function buildGauges(){
+  $('gauges').innerHTML = G.map((g,i)=>`
+    <div class="g" id="g${i}"><div class="dot"><i id="d${i}"></i></div>
+    <div class="tube"><div class="fill" id="f${i}" style="background:${g.color}"></div></div>
+    <span class="ic">${g.ic}</span><label>${g.name}</label></div>`).join('');
+}
+function coName(){return S.flags.pivot ? '양자블록체인AI김밥' : S.flags.ai ? '김밥AI 주식회사' : '김밥 주식회사'}
+function render(){
+  G.forEach((g,i)=>{
+    const v=S.v[i]; $('f'+i).style.height=v+'%';
+    $('g'+i).classList.toggle('danger', v<=15||v>=85);
+  });
+  $('weekTxt').textContent = `${S.week}주차`;
+  const name = coName();
+  const stage = S.flags.ipo ? '상장사 · 시총 롤러코스터' : S.week<10 ? '시리즈 0 · 기업가치 측정 불가' : S.week<25 ? '시리즈 A · 기업가치 "비전 기반"' : '시리즈 B · 기업가치 "느낌상 1조"';
+  $('coName').innerHTML = `${name}<small>${stage}</small>`;
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function refill(){
+  deck = shuffle(CARDS.filter(c=>!c.need || S.flags[c.need]).filter(c=>c!==cur));
+}
+function nextCard(){
+  // 조건부 카드가 새로 열렸으면 우선 등장 확률 높이기
+  const fresh = CARDS.filter(c=>c.need && S.flags[c.need] && !S.seen.has(c));
+  if(fresh.length && Math.random()<.5){ cur=fresh[0]; deck=deck.filter(c=>c!==cur); }
+  else { if(!deck.length) refill(); cur=deck.pop(); }
+  S.seen.add(cur);
+  $('spName').textContent=cur.who; $('spRole').textContent=cur.role;
+  $('emoji').textContent=cur.e; $('face').style.setProperty('--cbg',cur.bg);
+  $('txt').textContent=cur.t;
+  $('chL').textContent=cur.L[0]; $('chR').textContent=cur.R[0];
+  $('bL').textContent='◀ '+cur.L[0]; $('bR').textContent=cur.R[0]+' ▶';
+  const card=$('card'); card.style.transition='none';
+  card.style.transform='translateY(-30px) scale(.96)'; card.style.opacity='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    card.style.transition='transform .3s cubic-bezier(.3,1.4,.5,1), opacity .2s';
+    card.style.transform=''; card.style.opacity='1';
+  }));
+  busy=false;
+}
+function preview(side){
+  G.forEach((g,i)=>{
+    const d=$('d'+i); d.className='';
+    if(!side) return;
+    const v=Math.abs(cur[side][1][i]);
+    if(v) d.className = v>=15?'l':'s';
+  });
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
+
+function choose(side){
+  if(busy) return; busy=true;
+  const opt=cur[side];
+  const card=$('card');
+  card.style.transition='transform .35s ease-in, opacity .35s';
+  card.style.transform=`translateX(${side==='L'?-140:140}%) rotate(${side==='L'?-25:25}deg)`;
+  card.style.opacity='0';
+  preview(null);
+  opt[1].forEach((d,i)=>{
+    if(!d) return;
+    S.v[i]=Math.max(0,Math.min(100,S.v[i]+d));
+    const g=$('g'+i); g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash');
+  });
+  if(opt[2] && !S.flags[opt[2]]){
+    S.flags[opt[2]]=true;
+    toast({ai:'🤖 회사명 변경: 김밥AI',pivot:'🌀 전사 피벗 완료',ipo:'🔔 상장 완료!'}[opt[2]]);
+  }
+  S.week++;
+  render();
+  const dead = S.v.findIndex(v=>v<=0||v>=100);
+  setTimeout(()=> dead>=0 ? gameOver(dead) : nextCard(), 420);
+}
+
+function gameOver(i){
+  const g=G[i], over=S.v[i]>=100?1:0, E=ENDINGS[g.k][over];
+  const weeks=S.week-1;
+  const rank=[...RANKS].reverse().find(r=>weeks>=r[0])[1];
+  $('endEmoji').textContent=E.e; $('endTitle').textContent=E.t;
+  const head=E.h.replace('{co}',coName());
+  $('endHead').textContent=head; $('endBody').textContent=E.b;
+  $('endWeeks').textContent=weeks; $('endRank').textContent=rank;
+  $('endQuote').textContent='대표의 마지막 한마디: '+QUOTES[Math.random()*QUOTES.length|0];
+  const d=new Date(); $('endDate').textContent=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+  const best=+localStorage.getItem('innov_best')||0;
+  if(weeks>best){localStorage.setItem('innov_best',weeks)}
+  S.result=`📊 혁신은 슬라이드에서\n${E.e} ${E.t} — ${weeks}주 생존\n최종 직함: ${rank}\n"${head}"`;
+  show('end');
+}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function start(){
+  S={v:[50,50,50,50],week:1,flags:{},seen:new Set()};
+  cur=null; refill(); render(); show('game'); nextCard();
+}
+function showBest(){const b=+localStorage.getItem('innov_best')||0;$('bestTxt').textContent=b?`🏆 최장 생존: ${b}주`:''}
+
+// ───────── 드래그 ─────────
+(function(){
+  const card=$('card'); let sx=0,dx=0,drag=false;
+  card.addEventListener('pointerdown',e=>{ if(busy) return; drag=true; sx=e.clientX; dx=0; card.setPointerCapture(e.pointerId); card.style.transition='none'; });
+  card.addEventListener('pointermove',e=>{
+    if(!drag) return; dx=e.clientX-sx;
+    card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    const side = dx<-25?'L':dx>25?'R':null;
+    $('chL').style.opacity = side==='L'?1:0; $('chR').style.opacity = side==='R'?1:0;
+    preview(side);
+  });
+  const end=()=>{
+    if(!drag) return; drag=false;
+    $('chL').style.opacity=0; $('chR').style.opacity=0;
+    if(Math.abs(dx)>90) choose(dx<0?'L':'R');
+    else { card.style.transition='transform .25s'; card.style.transform=''; preview(null); }
+  };
+  card.addEventListener('pointerup',end); card.addEventListener('pointercancel',end);
+  for(const s of ['L','R']){
+    const b=$('b'+s);
+    b.addEventListener('pointerenter',()=>!busy&&preview(s));
+    b.addEventListener('pointerleave',()=>preview(null));
+    b.addEventListener('click',()=>choose(s));
+  }
+  document.addEventListener('keydown',e=>{
+    if(!$('game').classList.contains('on')) return;
+    if(e.key==='ArrowLeft') choose('L'); if(e.key==='ArrowRight') choose('R');
+  });
+})();
+
+$('startBtn').onclick=start;
+$('againBtn').onclick=()=>{showBest(); start();};
+$('shareBtn').onclick=async()=>{
+  try{await navigator.clipboard.writeText(S.result+'\n'+location.href); $('shareBtn').textContent='✅ 복사됨';}
+  catch{ $('shareBtn').textContent='❌ 복사 실패'; }
+  setTimeout(()=>$('shareBtn').textContent='📋 결과 복사',1500);
+};
+buildGauges(); showBest();
+</script>
+</body>
+</html>
