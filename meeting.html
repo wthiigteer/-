@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light">
+<title>이 회의 언제 끝나요</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap">
+<style>
+/*
+VOICE: 사무실 블랙코미디 — 밝고 정신없는데 씁쓸함
+IDEA: 회의실 화이트보드. 상사 말풍선이 보드 위로 떠오르고, 플레이어는 마커 대신 손가락으로 헛소리를 터뜨린다
+PICTURE: 마커 낙서가 된 화이트보드 + 회의 테이블에 앉은 상사 4명(SVG)
+COLOUR/TYPE: 보드 흰색 #fbfaf6, 마커 파랑·빨강·초록, 나무 테이블 갈색 / 손글씨 Gaegu + 말풍선 Jua
+LAYOUT: 위 상태바(요일·업무 포스트잇) → 회의 시간 바 → 보드(플레이 영역) → 테이블
+*/
+:root{
+  --board:#fbfaf6; --frame:#c9ccd3; --ink:#23262e; --mute:#7b7f8a;
+  --blue:#1f5fd6; --red:#e0382b; --green:#1e9e5a; --gold:#ffbf2e;
+  --wood:#9a6440; --wood2:#7d4f31; --wall:#dfe6ea;
+  --hand:"Gaegu",cursive; --pop:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--pop);color:var(--ink);background:var(--wall);display:flex;justify-content:center;
+  -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+#app{position:relative;width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;
+  background:linear-gradient(#e7edf0,#d6dfe4);padding-top:env(safe-area-inset-top)}
+
+/* 상단 */
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px}
+.day{font-family:var(--hand);font-size:24px;line-height:1}
+.day small{display:block;font-family:var(--pop);font-size:12px;color:var(--mute);margin-top:3px}
+.notes{display:flex;gap:4px;align-items:center}
+.notes span{font-size:11px;color:var(--mute);margin-right:2px;text-align:right;line-height:1.2}
+.note{width:26px;height:26px;background:#eef0f2;border:1.5px dashed #b9bec7;border-radius:3px;transition:.3s}
+.note.on{background:#ffe56b;border:none;transform:rotate(-6deg);box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.note.on::after{content:"!";display:grid;place-items:center;height:100%;font-family:var(--hand);font-size:20px;color:var(--red)}
+.score{font-size:13px;color:var(--mute);text-align:center}
+.score b{font-size:18px;color:var(--ink)}
+
+/* 회의 시간 바 */
+.meter{margin:4px 14px 8px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px}
+.bar{position:relative;height:22px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
+.bar .zone{position:absolute;right:0;top:0;bottom:0;width:22%;background:repeating-linear-gradient(-45deg,#ffd9d4 0 6px,#fff 6px 12px)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:11px;transition:width .3s,background .3s}
+.bar .fill.hot{background:var(--red)}
+.bar .lbl{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.bar .lbl b{font-weight:400;font-size:12.5px;background:#fff;padding:1px 9px;border-radius:9px;box-shadow:0 0 0 1.5px var(--ink)}
+.meter .end{color:var(--green)}.meter .lim{color:var(--red)}
+
+/* 화이트보드 */
+.board{position:relative;flex:1;margin:0 10px;background:var(--board);border:8px solid #e9ebef;border-bottom:none;
+  border-radius:10px 10px 0 0;box-shadow:inset 0 0 0 1px var(--frame),0 4px 0 #c3c8cf;overflow:hidden}
+.doodle{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.doodle text{font-family:var(--hand)}
+#field{position:absolute;inset:0}
+.bub{position:absolute;left:0;top:0;padding:9px 13px;font-size:16px;line-height:1.25;background:#fff;border:2.5px solid var(--c,#23262e);
+  border-radius:18px;white-space:nowrap;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.12);will-change:transform}
+.bub::after{content:"";position:absolute;left:18px;bottom:-9px;width:12px;height:12px;background:inherit;border-right:2.5px solid var(--c,#23262e);
+  border-bottom:2.5px solid var(--c,#23262e);transform:rotate(45deg) skew(10deg,10deg)}
+.bub.work{background:#fff1a8;border:none;border-radius:2px;padding:10px 12px 9px 24px;box-shadow:0 3px 6px rgba(0,0,0,.18);font-size:15px}
+.bub.work::after{content:"";left:7px;top:-6px;bottom:auto;width:8px;height:22px;border:2px solid #8a8f99;border-radius:5px;background:none;transform:rotate(8deg)}
+.bub.urgent{--c:var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{border-color:#ff9c90}}
+.bub.lunch{background:var(--gold);--c:#b07800}
+.bub.coffee{background:#f3e3d0;--c:#7a4a22}
+.bub.pop{animation:popout .22s ease-out forwards;pointer-events:none}
+@keyframes popout{to{opacity:0;scale:1.35}}
+.fx{position:absolute;font-family:var(--hand);font-size:24px;pointer-events:none;animation:rise .8s ease-out forwards;white-space:nowrap;text-shadow:0 0 4px #fff}
+@keyframes rise{to{transform:translateY(-46px);opacity:0}}
+.combo{position:absolute;right:10px;top:8px;font-family:var(--hand);font-size:22px;color:var(--red);transform:rotate(6deg);opacity:0;transition:opacity .2s}
+.combo.on{opacity:1}
+.slow{position:absolute;left:10px;top:8px;font-size:13px;background:#7a4a22;color:#fff;padding:4px 9px;border-radius:10px;opacity:0;transition:.2s}
+.slow.on{opacity:1}
+.toast{position:absolute;left:50%;top:38%;transform:translateX(-50%) rotate(-2deg);width:86%;background:#fff1a8;padding:12px 14px;
+  font-size:15px;line-height:1.4;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transition:.25s;pointer-events:none;z-index:5}
+.toast.on{opacity:1;transform:translateX(-50%) rotate(-2deg) scale(1.03)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* 테이블 + 상사들 */
+.room{position:relative;height:clamp(120px,19vh,150px);margin-top:-62px;pointer-events:none;z-index:2}
+.bosses{position:absolute;left:10px;right:10px;bottom:52px;display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
+.boss{width:min(84px,20vw);position:relative}
+.boss svg{display:block;width:100%;overflow:visible}
+.boss .mo{display:none}.boss.talk .mo{display:block}.boss.talk .mc{display:none}
+.boss.talk svg{animation:nod .3s}
+@keyframes nod{50%{transform:translateY(-3px) rotate(-2deg)}}
+.table{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(var(--wood),var(--wood2));border-top:4px solid #b9805a;
+  border-radius:14px 14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);align-items:start;padding:8px 10px 0;
+  padding-bottom:env(safe-area-inset-bottom)}
+.table span{justify-self:center;font-size:11.5px;color:#f6e7da;background:rgba(0,0,0,.22);padding:3px 8px;border-radius:8px}
+
+/* 모달 */
+.modal{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(35,38,46,.55)}
+.modal.on{display:flex}
+.sheet{width:100%;background:var(--board);border-radius:16px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);
+  max-height:100%;overflow:auto;position:relative}
+.sheet .tape{position:absolute;top:-10px;left:50%;width:90px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,229,107,.85)}
+.h1{font-family:var(--hand);font-size:44px;line-height:1.02;text-align:center}
+.h1 em{font-style:normal;color:var(--red);display:block}
+.lead{text-align:center;font-size:15px;color:var(--mute);margin:10px 0 16px;line-height:1.5}
+.how{display:grid;gap:10px;margin-bottom:16px}
+.how div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:14px;line-height:1.35}
+.how .bub{position:relative;justify-self:start;font-size:14px;cursor:default}
+.how small{display:block;color:var(--mute);font-size:12px}
+.go{display:block;width:100%;min-height:54px;border-radius:14px;background:var(--blue);color:#fff;font-size:20px;box-shadow:0 4px 0 #143f8f}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #143f8f}
+.best{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+.big-emoji{font-size:64px;text-align:center;line-height:1.1}
+.kicker{text-align:center;font-size:13px;color:var(--mute);margin-top:6px}
+.quote{font-family:var(--hand);font-size:22px;text-align:center;margin:10px 0 4px;line-height:1.3}
+.body{font-size:14.5px;line-height:1.6;text-align:center;margin:8px 0 16px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.res div{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;color:var(--mute)}
+.res b{display:block;font-size:20px;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.ghost{min-height:54px;border-radius:14px;background:#fff;border:2px solid var(--ink);font-size:16px}
+@media (max-height:640px){.h1{font-size:36px}.how div{grid-template-columns:130px 1fr}.lead{margin:6px 0 10px}}
+@media (prefers-reduced-motion:reduce){.bub.urgent{animation:none}.boss.talk svg{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="day" id="dayName">월요일<small id="dayTitle">주간 회의</small></div>
+    <div class="score">점수<br><b id="scoreTxt">0</b></div>
+    <div class="notes"><span>떠맡은<br>업무</span><i class="note"></i><i class="note"></i><i class="note"></i></div>
+  </div>
+  <div class="meter">
+    <span class="end">퇴근</span>
+    <div class="bar"><div class="zone"></div><div class="fill" id="fill"></div><div class="lbl"><b id="clock">남은 회의 20분</b></div></div>
+    <span class="lim">60분</span>
+  </div>
+
+  <div class="board" id="board">
+    <svg class="doodle" viewBox="0 0 360 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-width="3">
+        <path d="M30 150 L30 60 M30 150 L160 150" stroke="#23262e"/>
+        <path d="M38 140 C70 138 90 132 110 120 S140 70 155 40" stroke="#1e9e5a"/>
+        <path d="M142 44 L156 38 L158 54" stroke="#1e9e5a"/>
+        <ellipse cx="262" cy="90" rx="74" ry="30" stroke="#e0382b" transform="rotate(-6 262 90)"/>
+        <path d="M230 290 h90 v56 h-90z" stroke="#1f5fd6"/>
+        <path d="M30 300 c30 -30 60 30 90 0" stroke="#1f5fd6"/>
+        <path d="M122 300 l20 0 m-8 -8 l8 8 l-8 8" stroke="#1f5fd6"/>
+      </g>
+      <text x="44" y="50" font-size="20" fill="#1e9e5a">매출 (희망)</text>
+      <text x="206" y="98" font-size="25" fill="#e0382b">SYNERGY!!</text>
+      <text x="250" y="325" font-size="20" fill="#1f5fd6">고객?</text>
+      <text x="30" y="336" font-size="18" fill="#1f5fd6">일단 해봄</text>
+      <text x="40" y="218" font-size="22" fill="#23262e">이번 분기 목표: 혁신</text>
+      <text x="170" y="410" font-size="18" fill="#e0382b">지우지 마시오 (2019)</text>
+    </svg>
+    <div id="field"></div>
+    <div class="combo" id="combo"></div>
+    <div class="slow" id="slow">☕ 커피 타임 · 느려짐</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="room">
+    <div class="bosses" id="bosses"></div>
+    <div class="table" id="nameplates"></div>
+  </div>
+
+  <div class="modal on" id="modal"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+/* ── 등장인물 ── */
+const BOSSES=[
+  {name:'박 부장',c:'#1f5fd6',skin:'#f3c9a5',hair:'#3a3a3a',suit:'#3b4a63',tie:'#e0382b',style:'bald',glasses:true},
+  {name:'대표님',c:'#e0382b',skin:'#eebf98',hair:'#1d1d1d',suit:'#2c2c2c',tie:null,style:'short',vest:true},
+  {name:'컨설턴트',c:'#7b3fd1',skin:'#f6d2b4',hair:'#4a2e1f',suit:'#5b6470',tie:'#ffbf2e',style:'slick'},
+  {name:'신사업 TF장',c:'#1e9e5a',skin:'#f1c6a3',hair:'#2b1b12',suit:'#2f6f5a',tie:null,style:'pony',glasses:true},
+];
+function bossSVG(b){
+  const hair={
+    bald:`<path d="M27 40 q-4 -14 4 -20 M73 40 q4 -14 -4 -20" stroke="${b.hair}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    short:`<path d="M26 38 q0 -24 24 -24 q24 0 24 24 q-6 -12 -24 -12 q-18 0 -24 12z" fill="${b.hair}"/>`,
+    slick:`<path d="M26 40 q-2 -26 26 -26 q22 0 22 20 q-14 -10 -40 -4 q-6 4 -8 10z" fill="${b.hair}"/>`,
+    pony:`<path d="M25 44 q-2 -30 25 -30 q27 0 25 30 q-4 -18 -25 -18 q-21 0 -25 18z" fill="${b.hair}"/><path d="M74 30 q16 6 10 30 q-8 -10 -10 -20z" fill="${b.hair}"/>`,
+  }[b.style];
+  return `<svg viewBox="0 0 100 112">
+    <path d="M10 112 q0 -38 40 -40 q40 2 40 40z" fill="${b.suit}"/>
+    ${b.vest?`<path d="M28 80 q22 10 44 0 l6 32 h-56z" fill="#555c66"/><path d="M50 82 v30" stroke="#3b4148" stroke-width="2"/>`:''}
+    <path d="M40 72 l10 12 l10 -12z" fill="#fff"/>
+    ${b.tie?`<path d="M47 80 h6 l3 20 l-6 8 l-6 -8z" fill="${b.tie}"/>`:''}
+    <rect x="43" y="60" width="14" height="16" rx="5" fill="${b.skin}"/>
+    <ellipse cx="50" cy="42" rx="24" ry="27" fill="${b.skin}"/>
+    <ellipse cx="26" cy="45" rx="4" ry="6" fill="${b.skin}"/><ellipse cx="74" cy="45" rx="4" ry="6" fill="${b.skin}"/>
+    ${hair}
+    <circle cx="41" cy="44" r="2.6" fill="#23262e"/><circle cx="59" cy="44" r="2.6" fill="#23262e"/>
+    <path d="M35 36 l10 1 M55 37 l10 -1" stroke="#23262e" stroke-width="2.2" stroke-linecap="round"/>
+    ${b.glasses?`<g fill="none" stroke="#23262e" stroke-width="2"><circle cx="41" cy="44" r="7"/><circle cx="59" cy="44" r="7"/><path d="M48 44 h4"/></g>`:''}
+    <path class="mc" d="M43 57 q7 3 14 0" stroke="#7a3b2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <ellipse class="mo" cx="50" cy="57" rx="6" ry="5" fill="#7a3b2a"/>
+    <ellipse cx="34" cy="52" rx="4" ry="2.5" fill="#f39b8a" opacity=".5"/><ellipse cx="66" cy="52" rx="4" ry="2.5" fill="#f39b8a" opacity=".5"/>
+  </svg>`;
+}
+$('bosses').innerHTML=BOSSES.map((b,i)=>`<div class="boss" id="boss${i}">${bossSVG(b)}</div>`).join('');
+$('nameplates').innerHTML=BOSSES.map(b=>`<span>${b.name}</span>`).join('');
+
+/* ── 대사 ── */
+const BUZZ=['시너지를 극대화해서','애자일하게 갑시다','일단 AI 붙여봐','MZ 감성으로 한번','이거 바이럴 되겠는데?','고객 경험을 재정의','판을 바꾸는 게임체인저',
+ '린하게 검증해봐','우리 DNA에 맞게','본질에 집중합시다','그거 내가 예전에 다 해봤어','디테일은 알아서 잘','주인의식을 가지고','수평적으로 말해봐요, 근데',
+ '임팩트 있게 한 장으로','글로벌 스탠다드로','패러다임 시프트','생각을 박스 밖으로','느낌 알지?','빠르게 실패하자','이건 기회야','얼라인 맞추고',
+ '레버리지해서','인사이트 좀 뽑아봐','블록체인은 어때?','메타버스도 넣고','우리 때는 말이야','숫자보다 비전','확장성 있게','원팀으로 가자','피벗 고려해볼까',
+ '에코시스템 구축','ESG도 녹여보고','하이퍼 개인화','초격차!','뭔가 킥이 없어','좀 더 힙하게','실리콘밸리처럼','결론부터 말하면… 음','큰 그림을 보자고',
+ '이건 마치 우버 같은 거지','데이터 드리븐으로','오너십 있게','제로베이스에서 다시','한 끗 차이야','이해했지? 질문 없지?','다 같이 열정 한 스푼'];
+const WORK=['서버 비용 결제 오늘까지','고객 환불 요청 12건','보안 점검 담당자 필요','회의록 누가 쓸래요?','엑셀 정리해줄 사람','다음 회의 자료 준비',
+ '버그 리포트 확인 좀','세금계산서 발행','주말 서버 당직','신입 온보딩 담당','이 건 누가 맡을래?','대표님 발표 PPT 수정','법인카드 영수증 정리','고객사 사과 메일'];
+
+/* ── 요일 ── */
+const DAYS=[
+  {d:'월요일',t:'주간 회의',q:'"이번 주도 으쌰으쌰 해봅시다"',start:18,gap:1.45,spd:44,work:.16},
+  {d:'화요일',t:'브레인스토밍',q:'"나쁜 아이디어는 없어요. 제 아이디어 빼고요"',start:22,gap:1.2,spd:52,work:.2},
+  {d:'수요일',t:'전사 타운홀',q:'"자유롭게 질문하세요. 실명으로"',start:26,gap:1.0,spd:60,work:.23},
+  {d:'목요일',t:'회의를 위한 사전 회의',q:'"내일 회의 안건을 정하는 회의입니다"',start:30,gap:.86,spd:68,work:.26},
+  {d:'금요일',t:'오후 5시 50분 긴급 회의',q:'"금방 끝나요. 진짜로"',start:34,gap:.74,spd:76,work:.3},
+];
+const LIMIT=60;
+
+/* ── 상태 ── */
+let S=null,raf=0,last=0;
+const field=$('field');
+
+function setHud(){
+  const t=Math.max(0,S.time);
+  $('fill').style.width=Math.min(100,t/LIMIT*100)+'%';
+  $('fill').classList.toggle('hot',t>LIMIT*.78);
+  $('clock').textContent=`남은 회의 ${Math.ceil(t)}분`;
+  $('scoreTxt').textContent=S.score;
+  document.querySelectorAll('.note').forEach((n,i)=>n.classList.toggle('on',i<S.strikes));
+  $('combo').textContent=`콤보 ×${S.combo}`;
+  $('combo').classList.toggle('on',S.combo>=3);
+}
+function fx(x,y,txt,color){
+  const e=document.createElement('div');e.className='fx';e.textContent=txt;e.style.color=color;
+  e.style.left=x+'px';e.style.top=y+'px';field.appendChild(e);setTimeout(()=>e.remove(),800);
+}
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1700)}
+function pick(a){return a[Math.random()*a.length|0]}
+
+function spawn(){
+  const day=DAYS[S.day], r=Math.random(), bi=Math.random()*4|0, b=BOSSES[bi];
+  let kind='buzz',text=pick(BUZZ);
+  if(r<day.work){kind='work';text=pick(WORK)}
+  else if(r<day.work+.05){kind='urgent';text='후속 회의 잡을게요'}
+  else if(r<day.work+.08){kind='lunch';text='점심 먹고 할까요?'}
+  else if(r<day.work+.105){kind='coffee';text='☕ 커피 사올게요'}
+  const el=document.createElement('div');
+  el.className='bub '+kind; el.textContent=text; el.style.setProperty('--c',b.c);
+  field.appendChild(el);
+  const W=field.clientWidth,H=field.clientHeight,w=el.offsetWidth;
+  const cx=(bi+.5)/4*W;
+  const o={el,kind,text,w,x:Math.max(6,Math.min(W-w-6,cx-w/2)),y:H-118,vx:(Math.random()-.5)*26,ph:Math.random()*6,spd:day.spd*(.85+Math.random()*.3)*(kind==='work'?.9:1)};
+  el.style.transform=`translate(${o.x}px,${o.y}px)`;
+  el.addEventListener('pointerdown',ev=>{ev.preventDefault();hit(o)});
+  S.bubs.push(o);
+  const bo=$('boss'+bi);bo.classList.add('talk');setTimeout(()=>bo.classList.remove('talk'),350);
+}
+
+function remove(o){S.bubs=S.bubs.filter(b=>b!==o)}
+function hit(o){
+  if(!S.running||o.dead)return; o.dead=true; remove(o);
+  o.el.classList.add('pop'); setTimeout(()=>o.el.remove(),230);
+  const x=o.x+o.w/2-20,y=o.y;
+  if(o.kind==='work'){
+    S.strikes++;S.combo=0;
+    toast(`📎 축하합니다! '${o.text}' 담당자가 되셨습니다`);
+    $('board').classList.remove('shake');void $('board').offsetWidth;$('board').classList.add('shake');
+    fx(x,y,'제가요?!','#e0382b');
+    if(S.strikes>=3){setHud();return over('work')}
+  }else{
+    S.combo++;S.popped++;
+    const mult=1+Math.floor(S.combo/5);
+    let dt= o.kind==='lunch'?6 : o.kind==='urgent'?3 : 1;
+    if(o.kind==='buzz'&&S.combo>=8)dt=2;
+    S.time-=dt; S.score+=10*mult*(o.kind==='buzz'?1:3);
+    if(o.kind==='coffee'){S.slowUntil=performance.now()+4500;fx(x,y,'느긋~','#7a4a22')}
+    else fx(x,y,o.kind==='lunch'?'점심이다! -6분':`펑! -${dt}분`,o.kind==='lunch'?'#b07800':'#1e9e5a');
+  }
+  setHud();
+  if(S.time<=0)clear();
+}
+function expire(o){
+  o.dead=true;remove(o);o.el.remove();
+  if(o.kind==='work'||o.kind==='coffee'||o.kind==='lunch')return;
+  const dt=o.kind==='urgent'?6:2;
+  S.time+=dt;S.combo=0;fx(Math.max(10,o.x),26,`+${dt}분 😩`,'#e0382b');
+  setHud();
+  if(S.time>=LIMIT)over('time');
+}
+
+function loop(now){
+  if(!S||!S.running)return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const slow=now<S.slowUntil?.45:1;
+  $('slow').classList.toggle('on',slow<1);
+  S.spawnT-=dt*slow;
+  if(S.spawnT<=0){spawn();S.spawnT=DAYS[S.day].gap*(.7+Math.random()*.6)}
+  const W=field.clientWidth;
+  for(const o of [...S.bubs]){
+    o.ph+=dt*2.2;o.y-=o.spd*dt*slow;o.x+=(o.vx+Math.sin(o.ph)*18)*dt*slow;
+    o.x=Math.max(4,Math.min(W-o.w-4,o.x));
+    o.el.style.transform=`translate(${o.x}px,${o.y}px)`;
+    if(o.y<-50)expire(o);
+    if(!S.running)return;
+  }
+  raf=requestAnimationFrame(loop);
+}
+
+function clearField(){S.bubs.forEach(o=>o.el.remove());S.bubs=[];field.querySelectorAll('.fx').forEach(e=>e.remove())}
+function startDay(){
+  const d=DAYS[S.day];
+  S.time=d.start;S.combo=0;S.spawnT=.4;S.slowUntil=0;clearField();
+  $('dayName').innerHTML=`${d.d}<small>${d.t}</small>`;
+  setHud();modal(null);
+  S.running=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function clear(){
+  S.running=false;clearField();
+  if(S.day===DAYS.length-1)return over('win');
+  S.day++;
+  const d=DAYS[S.day];
+  modal(`<div class="big-emoji">🚪</div><div class="kicker">${DAYS[S.day-1].d} 회의 탈출 성공</div>
+    <div class="h1" style="font-size:36px;margin-top:8px">${d.d}<em>${d.t}</em></div>
+    <div class="quote">${d.q}</div>
+    <p class="body">헛소리가 더 빠르고 더 자주 나와요.<br>떠맡은 업무 ${S.strikes}/3 · 점수 ${S.score}</p>
+    <button class="go" id="nextBtn">회의실 입장</button>`);
+  $('nextBtn').onclick=startDay;
+}
+function over(kind){
+  S.running=false;cancelAnimationFrame(raf);
+  const E={
+    work:{e:'📎',t:'야근 확정',b:'회의 중에 고개를 끄덕인 죄로 업무 3개를 떠안았습니다. 오늘 밤 사무실 불은 당신이 끕니다.'},
+    time:{e:'🕰️',t:'끝나지 않는 회의',b:'회의는 점심을 넘기고, 저녁을 넘기고, 분기를 넘겼습니다. 다음 안건은 "회의 효율화 방안"입니다.'},
+    win:{e:'🍻',t:'금요일 생존!',b:'5일 연속 회의 탈출에 성공했습니다. 그리고 방금, 월요일 오전 8시 30분 "주간 회의 사전 회의" 초대장이 도착했습니다.'},
+  }[kind];
+  const best=+store.get('meeting_best')||0, nb=S.score>best;
+  if(nb)store.set('meeting_best',S.score);
+  const daysOk=kind==='win'?5:S.day;
+  S.share=`🗣️ 이 회의 언제 끝나요\n${E.e} ${E.t} — ${daysOk}/5일 탈출\n헛소리 ${S.popped}개 격파 · ${S.score}점`;
+  setTimeout(()=>{
+    clearField();
+    modal(`<div class="big-emoji">${E.e}</div><div class="kicker">${kind==='win'?'축하합니다':DAYS[S.day].d+' '+DAYS[S.day].t+'에서'}</div>
+      <div class="h1" style="font-size:40px;margin-top:4px">${E.t}</div>
+      <p class="body">${E.b}</p>
+      <div class="res"><div><b>${daysOk}/5</b>탈출한 날</div><div><b>${S.popped}</b>격파한 헛소리</div><div><b>${S.score}</b>${nb?'최고 기록!':'점수'}</div></div>
+      <div class="row"><button class="ghost" id="shareBtn">결과 복사</button><button class="go" id="againBtn">다시 출근</button></div>`);
+    $('againBtn').onclick=newGame;
+    $('shareBtn').onclick=async()=>{const b=$('shareBtn');try{await navigator.clipboard.writeText(S.share);b.textContent='복사됨 ✓'}catch{b.textContent='복사 안 됨'}};
+  },kind==='work'?900:300);
+}
+function modal(html){
+  if(!html){$('modal').classList.remove('on');return}
+  $('sheet').innerHTML='<i class="tape"></i>'+html;$('modal').classList.add('on');
+}
+function newGame(){S={day:0,score:0,strikes:0,popped:0,combo:0,bubs:[],running:false,time:DAYS[0].start};startDay()}
+function title(){
+  const best=+store.get('meeting_best')||0;
+  modal(`<div class="h1">이 회의<em>언제 끝나요?</em></div>
+    <p class="lead">상사 말풍선 중 <b style="color:var(--ink)">헛소리는 터뜨리고</b>, <b style="color:var(--ink)">진짜 일은 못 본 척</b>하세요.<br>회의 시간을 0분으로 만들면 탈출!</p>
+    <div class="how">
+      <div><span class="bub" style="--c:#1f5fd6">시너지를 극대화</span><span>톡! 터뜨리기<small>-1분. 놓치면 +2분</small></span></div>
+      <div><span class="bub work">회의록 누가 써요?</span><span>절대 누르지 마세요<small>누르면 그 일 당신 거. 3개면 끝</small></span></div>
+      <div><span class="bub lunch">점심 먹고 할까요?</span><span>보너스<small>-6분</small></span></div>
+      <div><span class="bub urgent">후속 회의 잡을게요</span><span>최우선 격파<small>놓치면 +6분</small></span></div>
+    </div>
+    <button class="go" id="startBtn">월요일 회의 들어가기</button>
+    <div class="best">${best?`최고 기록 ${best}점 · `:''}회의 시간이 60분을 넘으면 끝나요</div>`);
+  $('startBtn').onclick=newGame;
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!S)return;
+  if(document.hidden&&S.running){S.running=false;S.paused=true;cancelAnimationFrame(raf)}
+  else if(!document.hidden&&S.paused){S.paused=false;S.running=true;last=performance.now();raf=requestAnimationFrame(loop)}
+});
+title();
+}
+</script>
+</body>
+</html>
