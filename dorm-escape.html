@@ -101,8 +101,8 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .stage .hs:hover{filter:brightness(1.15)}
 .stage .hs.pulse{animation:hsP 1.4s ease-in-out infinite}
 @keyframes hsP{50%{filter:brightness(1.3) drop-shadow(0 0 6px #c6ff5e)}}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,9,24,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;z-index:3;display:grid;place-items:center;padding-bottom:3px}
-.nav:active{transform:translateY(-50%) scale(.9)}
+.nav{position:absolute;bottom:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,9,24,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;z-index:3;display:grid;place-items:center;padding-bottom:3px}
+.nav:active{transform:scale(.9)}
 .nav.l{left:10px}.nav.r{right:10px}
 .tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:999px}
 .tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 0;font-weight:700;font-size:.82rem;color:var(--mute);cursor:pointer;transition:color .25s;border-radius:999px}
@@ -269,6 +269,31 @@ body.danger .stage{box-shadow:0 0 0 2px var(--red),0 0 50px rgba(255,77,109,.55)
 .chalk .y{color:#fff27a;font-size:1.2rem}
 .chalk .p{color:#ffb3d1;font-size:1.05rem}
 .chalk .s{font-size:.8rem;opacity:.85;margin-top:8px;line-height:1.6}
+
+/* ===== 스토리 3 ===== */
+.story .st-art.c{background:linear-gradient(135deg,#ff4d6d,#ffbf5f)}
+.mission{display:flex;flex-direction:column;gap:8px}
+.mission p{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.9rem;line-height:1.55}
+.mission span{display:block;font:700 .64rem var(--mono);letter-spacing:.16em;color:var(--lime);margin-bottom:2px}
+.app{display:flex;flex-direction:column;gap:8px}
+.app .order{background:linear-gradient(135deg,#ff4d6d,#ffbf5f);color:#14102b;border-radius:18px;padding:14px}
+.app .order b{font-size:1.05rem}
+.app .order p{font-size:.85rem;margin-top:4px;color:#14102b}
+.app .order .st{font-weight:800}
+.app .order .svc{background:#14102b;color:#fff27a;display:inline-block;padding:3px 9px;border-radius:999px;font-weight:800}
+.app .q{font-weight:800;margin-top:6px}
+.app .done{font-weight:800;color:var(--lime)}
+.opt{text-align:left;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);font-size:.9rem;font-weight:600;line-height:1.45;cursor:pointer}
+.opt:active{background:rgba(255,255,255,.16);transform:scale(.98)}
+.c22pad{grid-template-columns:1fr 1fr 1fr}
+.c22pad .pbtn{height:72px;font-size:1.05rem;user-select:none;-webkit-user-select:none;touch-action:none}
+.c22pad .pbtn.on{background:var(--grad);color:#14102b;border:0;transform:scale(.96)}
+.pstat{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.pstat b{font:800 1.1rem var(--mono)}
+.pstat small{font-size:.72rem;color:var(--mute)}
+#curTxt{min-width:70px;text-align:right;font-size:.8rem}
+#curTxt.warn{color:var(--amber);animation:blinkd .3s infinite}
+#curTxt.open{color:var(--red)}
 </style>
 </head>
 <body>
@@ -315,6 +340,10 @@ const ITEMS = {
   myphone2:{e:'📲', n:'충전된 폰', d:'충전 중 ⚡ 두 번 누르면 알림 확인. 어두운 곳에선 손전등!'},
   doorkey:{e:'🗝️', n:'뒷문 열쇠', d:'감독쌤 열쇠고리에서 슬쩍한 교실 뒷문 열쇠.'},
   stick: {e:'🌟', n:'NOVA 응원봉', d:'누가 청소도구함에 숨겨둔 응원봉. 운명이다.'},
+  basket3:{e:'🧺', n:'빨래바구니', d:'튼튼한 빨래바구니. 줄만 있으면 엘리베이터가 될 상.'},
+  rope3: {e:'🪢', n:'등산 로프', d:'룸메 캐리어에서 나온 20m 로프. 바구니랑 합치자!'},
+  elevator:{e:'🛗', n:'치킨 엘리베이터', d:'바구니+로프. 창문에서 내려 치킨을 받자!'},
+  coupon:{e:'🎟️', n:'리뷰 쿠폰', d:'"리뷰 이벤트: 치즈볼 서비스" 배달앱(폰)에 쓰자!'},
 };
 
 let S, loop = null;
@@ -363,9 +392,12 @@ function fresh(story='A'){
   const s = freshBase();
   ITEMS.phone.d = '완전 방전. 화면이 안 켜진다 🪫';
   Object.assign(s, {story, eye:0, sup:{st:'doze', t:12}, guard:0, nextGuard:22, hid:false});
+  Object.assign(s.f, {board3:false, view:false, keytag:false, pillow3:false, basket:false, luggage:false, request:false, cheese:false});
   Object.assign(s.f, {board:false, book:false, bday:false, phonebox:false, friend:false, lockerH:false, keyB:false, router:false, seniornote:false, stick:false});
   if(story === 'B'){ s.ch = 11; s.t0 = 20*3600; s.span = 3600; s.limit = 12*60;
     s.msg = '오후 8시, 자습실. 사각사각… 9시 라이브까지 딱 1시간! 감독쌤이 조는 틈을 노리자. 😴'; }
+  else if(story === 'C'){ s.ch = 21; s.t0 = 22*3600; s.span = 40*60; s.limit = 10*60;
+    s.msg = '밤 10시, 305호. 치킨 주문은 이미 끝났다. 🍗 이제 받는 게 문제다… 작전 보드부터 보자.'; }
   else { s.t0 = 3600; s.span = 4*3600; s.limit = GAME_SEC; }
   return s;
 }
@@ -375,7 +407,7 @@ function fmtClock(){
   return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
 }
 function fmtTime(s){ return `${Math.floor(s/60)}분 ${String(s%60).padStart(2,'0')}초`; }
-const bestKey = st => 'dormEscapeBest' + (st === 'B' ? 'B' : '');
+const bestKey = st => 'dormEscapeBest' + (st === 'A' ? '' : st);
 function bestTime(st){ return +localStorage.getItem(bestKey(st || (S && S.story) || 'A')) || 0; }
 
 /* =========================================================
@@ -715,6 +747,11 @@ function invTap(k){
       say('시트 끝에 줄넘기를 꽉꽉 묶었다! <b>탈출 밧줄 🪢</b> 완성! 이 정도면 2층은 내려갈 수 있다.');
       return render();
     }
+    if(pair==='basket3+rope3'){
+      take('basket3'); take('rope3'); give('elevator'); S.sel = 'elevator'; sfx.ok();
+      say('바구니 손잡이에 로프를 꽉꽉! <b>치킨 엘리베이터 🛗</b> 완성. 이제 창문에서 내리기만 하면 된다.');
+      return render();
+    }
     if(pair==='battery+myphone'){
       take('battery'); take('myphone'); give('myphone2'); S.sel = null; sfx.ok();
       say('보조배터리 연결! ⚡ <b>충전된 폰 📲</b> 완성. 두 번 누르면 알림 확인, 어두운 곳에선 손전등!');
@@ -885,7 +922,7 @@ function tick(){
 /* =========================================================
    엔딩
    ========================================================= */
-function stopGame(){ S.over = true; clearInterval(loop); clearInterval(c2loop); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
+function stopGame(){ S.over = true; clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
 
 function endScreen({emo, head, color, body, good}){
   const isBest = good && bestTime(S.story)===S.elapsed;
@@ -919,6 +956,7 @@ function caughtEnding(){
 }
 function timeEnding(){
   stopGame(); sfx.bad();
+  if(S.story === 'C') return endScreen({emo:'⏰', head:'TIME OVER · 22:40 점호', body:'점호 방송이 울린다… 기사님은 결국 치킨을 <b>경비실</b>에 맡기고 떠났다.<br>다음 날 아침, 사감실에서 식은 치킨 냄새가 났다고 한다. 🍗🥲'});
   if(S.story === 'B') return endScreen({emo:'⌛', head:'TIME OVER · 라이브 시작', body:'21:00… 라이브가 시작돼버렸다.<br>하늘이가 보내준 직캠 짤로 컴백 무대를 봤다. 🥲<br>…다음 컴백 땐 꼭.'});
   endScreen({emo:'🌅', head:'TIME OVER · 새벽 5시',
     body:'창밖이 밝아온다… 기상 점호 준비하는 소리가 들린다.<br>편의점은 다음 생에… 일단 2시간이라도 자자. 😴'});
@@ -1327,9 +1365,9 @@ function hintB(){
 /* =========================================================
    챕터 전환 · 체크포인트
    ========================================================= */
-const CH_NAMES = {1:'CH.1 1207호', 2:'CH.2 1층 복도', 3:'CH.3 사감실', 11:'S2 · 자습실', 12:'S2 · 옥상 계단'};
+const CH_NAMES = {1:'CH.1 1207호', 2:'CH.2 1층 복도', 3:'CH.3 사감실', 11:'S2 · 자습실', 12:'S2 · 옥상 계단', 21:'S3 · 305호', 22:'S3 · 치킨 작전'};
 const WALLS3 = ['🖥️ 책상', '🗄️ 보관함'];
-const walls = () => ({1:WALLS, 3:WALLS3, 11:WALLS_B1, 12:WALLS_B2})[S.ch] || WALLS;
+const walls = () => ({1:WALLS, 3:WALLS3, 11:WALLS_B1, 12:WALLS_B2, 21:WALLS_C1})[S.ch] || WALLS;
 const KEYBOX_CODE = '0512';   // 고양이 나비 생일 5/12
 
 function checkpoint(){ S.cp = null; S.cp = JSON.stringify(S); }
@@ -1337,7 +1375,7 @@ function retryChapter(){
   const cp = S.cp; S = JSON.parse(cp); S.cp = cp; S.over = false; S.paused = false;
   $('#modal').classList.remove('show');
   clearInterval(loop); loop = setInterval(tick, 1000);
-  buildUI(); if(S.ch===2) startCh2Loop(); render();
+  buildUI(); if(S.ch===2) startCh2Loop(); if(S.ch===22) startC22Loop(); render();
 }
 
 function chapterCard(n){
@@ -1352,6 +1390,10 @@ function chapterCard(n){
         tips:['😴 감독쌤이 졸 때 움직이기','"흠흠" 하면 📖 내 자리로 복귀','👀 감시 중에 딴짓하면 눈치 게이지 UP','게이지 꽉 차면 교무실 직행']},
     12:{emo:'🌌', title:'옥상 계단', badge:'STORY 02 · CH.2', body:`뒷문으로 빠져나와 옥상 계단에 도착. 그런데… 깜깜하다.<br>옥상문은 <b>번호 자물쇠</b>로 잠겨 있고, 아래층에선 <b>경비아저씨</b>가 순찰 중이다.`,
         tips:['📲 충전된 폰 = 손전등','🔦 경비가 오면 6초 안에 청소도구함으로','선배들 낙서에 힌트가 있음','🌟 보너스 아이템 있음']},
+    21:{emo:'🍗', title:'치킨 배달 007', badge:'STORY 03 · CH.1', body:`밤 10시, 305호. 외부음식 반입 금지인 기숙사에서… 룸메들이랑 <b>치킨을 시켜버렸다.</b><br>정문엔 경비실, 1층 현관 옆엔 사감실. 정문 배달은 자살 행위다.<br><b>작전명: 황금 날개 🕶️</b> 3층 창문에서 바구니를 내려 치킨을 몰래 받아내자!`,
+        tips:['🗺️ 작전 보드로 상황 파악','🧺 수송 장치를 조립하자','📱 배달 요청사항은 신중하게!','🎟️ 숨은 쿠폰 = 서비스?']},
+    22:{emo:'🛗', title:'치킨 엘리베이터', badge:'STORY 03 · CH.2', body:`창틀에 로프를 묶고 바구니 투하 준비 완료.<br>문제는 바로 아래 <b>2층 사감실</b>. 가끔 사감쌤이 커튼을 걷고 밖을 본다.<br>그리고 치킨을 실으면… <b>냄새</b>가 퍼지기 시작한다. 👃`,
+        tips:['⬇ ⬆ 버튼을 꾹 누르고 있기','⚠ 커튼이 들썩이면 사감실 창문 앞에서 피하기','바닥에서 기사님이 실을 때까지 대기','🍗 실은 뒤엔 냄새 게이지 주의 (올릴 땐 느림)']},
   }[n];
   openModal(`<div class="ending chcard">
     <span class="end-badge">${C.badge || 'CHAPTER '+n}</span>
@@ -1361,7 +1403,7 @@ function chapterCard(n){
     <ul class="tips">${C.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
     <button class="btn" id="chGo">계속하기 →</button></div>`);
   $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
-  $('#chGo').onclick = () => { $('#modal').classList.remove('show'); S.paused = false; ({2:enterCh2, 3:enterCh3, 11:enterB1, 12:enterB2})[n](); };
+  $('#chGo').onclick = () => { $('#modal').classList.remove('show'); S.paused = false; ({2:enterCh2, 3:enterCh3, 11:enterB1, 12:enterB2, 21:enterC1, 22:enterC22})[n](); };
 }
 
 /* =========================================================
@@ -1736,7 +1778,8 @@ function finalEnding(){
 function hintCh(){
   const f = S.f, c = S.c2;
   let t;
-  if(S.ch===11 || S.ch===12){ t = hintB(); }
+  if(S.ch>=21){ t = hintC(); }
+  else if(S.ch===11 || S.ch===12){ t = hintB(); }
   else if(S.ch===2){
     t = c.hidden ? '부사감이 지나갈 때까지 기다렸다가, <b>등 뒤</b>로 살금살금 따라가!'
       : '👁 HIDE 칸(정수기·빨래 카트·기둥·화분)에서 숨고, 부사감이 지나가면 등 뒤로 이동. 7번 칸 삐걱 바닥은 부사감이 멀리 있을 때 밟기!';
@@ -1755,20 +1798,358 @@ function hintCh(){
 }
 
 /* =========================================================
+   STORY 03 · 치킨 배달 007
+   S3-1 305호 작전 준비 (ch 21) · S3-2 치킨 엘리베이터 (ch 22, 실시간)
+   ========================================================= */
+const LUGGAGE_CODE = [3,0,5];   // 방 호수 305
+const WALLS_C1 = ['🪟 창문', '🛏️ 침대', '🧳 룸메 자리'];
+let c22loop = null;
+
+function enterC1(){ S.ch = 21; checkpoint(); buildUI(); render(); }
+function enterC22(){
+  S.ch = 22; S.sel = null;
+  S.c3 = { y:0, hold:0, chicken:false, load:0, smell:0, cur:'closed', ct:5200, rider:false, riderT:2500 };
+  say('작전 개시! 🕶️ <b>⬇ 꾹 눌러서</b> 바구니를 내려. 2층 사감실 커튼이 열릴 땐 창문 앞에 있으면 안 돼!');
+  checkpoint(); buildUI(); startC22Loop(); render();
+}
+function startC22Loop(){ clearInterval(c22loop); c22loop = setInterval(c22Step, 50); }
+
+/* ---------- 실시간: 바구니 ---------- */
+const inBand = c => c.y > 5 && c.y < 51;      // 2층 사감실 창문 앞 구간
+function c22Step(){
+  if(!S || S.over || S.ch !== 22 || S.paused) return;
+  const c = S.c3, dt = 50;
+  if(!c.rider){ c.riderT -= dt; if(c.riderT <= 0){ c.rider = true; beep(140,.25,'sawtooth',.05); beep(180,.25,'sawtooth',.05,.2);
+    say('부릉부릉 🛵 기사님 도착! 담장 너머에서 엄지척 👍 바구니를 <b>끝까지</b> 내려!'); render(); } }
+  if(c.hold){
+    const sp = c.hold > 0 ? 2.4 : (c.chicken ? 1.0 : 2.0);
+    const ny = Math.max(0, Math.min(100, c.y + c.hold*sp));
+    if(ny !== c.y && Math.random() < .25) beep(c.chicken?180:260, .03, 'triangle', .015);
+    c.y = ny;
+  }
+  if(!c.chicken){
+    if(c.y >= 99 && c.rider){
+      if(c.load === 0) { say('기사님이 치킨을 싣는 중… 🍗 <b>움직이지 마!</b>'); render(); }
+      c.load += dt/2000*100;
+      if(c.load >= 100){ c.chicken = true; c.load = 100; sfx.get();
+        say('치킨 탑승 완료!! 🍗 이제 <b>⬆ 꾹 눌러서</b> 올려! 무거워서 느리다. 냄새 조심!'); render(); }
+    } else if(c.load > 0){ c.load = 0; say('앗, 아직 덜 실었는데 올리면 어떡해! 다시 끝까지 내려!'); render(); }
+    else if(c.y >= 99 && !c.rider && !c.waitSaid){ c.waitSaid = true; say('바닥 도착! 기사님은 아직… 🛵 조금만 기다리자.'); render(); }
+  } else {
+    c.smell += 0.22;
+    if(c.smell >= 100) return smellEnd();
+    if(c.smell >= 70 && !c.smellSaid){ c.smellSaid = true; say('냄새가 너무 퍼진다… 👃 서둘러!!'); render(); }
+  }
+  c.ct -= dt;
+  if(c.ct <= 0){
+    if(c.cur === 'closed'){ c.cur = 'warn'; c.ct = 1300; sfx.step();
+      say(inBand(c) ? '⚠ 커튼이 들썩인다!! <b>창문 앞에서 비켜!!</b>' : '⚠ 2층 커튼이 들썩인다… 창문 앞은 지나가지 마!'); render(); }
+    else if(c.cur === 'warn'){ c.cur = 'open'; c.ct = 2500 + Math.random()*1000; render(); }
+    else { c.cur = 'closed'; c.ct = 4500 + Math.random()*3500; S.dodged++; say('…커튼이 다시 닫혔다. 지금이야! 🏃'); render(); }
+  }
+  if(c.cur === 'open' && inBand(c)) return spottedEnd();
+  if(c.chicken && c.y <= 0) return finalC();
+  updateC22();
+}
+
+function buildC22(){
+  const bricks = Array.from({length:14},(_,r)=>`<path d="M110 ${r*20+10}H310" stroke="#ffffff0d"/>`).join('');
+  return `<svg id="c22svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="enter">
+  <defs>
+    <linearGradient id="c22sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f3a"/><stop offset="1" stop-color="#2e2470"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <radialGradient id="lamp"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05031a" stop-opacity=".6"/></radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#c22sky)"/>
+  <circle cx="50" cy="40" r="14" fill="#fff4d6"/><circle cx="56" cy="35" r="12" fill="#0e1240"/>
+  ${[[20,90],[80,70],[340,30],[380,80],[30,150],[360,130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#fff"/>`).join('')}
+  <rect x="110" y="0" width="200" height="270" fill="#3b3570"/>${bricks}
+  <rect x="104" y="0" width="6" height="270" fill="#2a2350"/>
+  <!-- 3층 -->
+  <rect x="134" y="20" width="50" height="46" rx="3" fill="#1c1840"/>
+  <rect x="214" y="18" width="62" height="50" rx="3" fill="#ffd98a"/>
+  <circle cx="232" cy="44" r="9" fill="#2a2350"/><rect x="223" y="52" width="18" height="16" rx="6" fill="#2a2350"/>
+  <circle cx="258" cy="42" r="9" fill="#2a2350"/><rect x="249" y="50" width="18" height="18" rx="6" fill="#2a2350"/>
+  <path d="M226 32 l-6 -8 M264 30 l6 -8" stroke="#2a2350" stroke-width="4" stroke-linecap="round"/>
+  <rect x="210" y="66" width="70" height="6" rx="2" fill="#f4f1ff"/>
+  <text x="245" y="12" font-size="8" text-anchor="middle" font-weight="800" fill="#c6ff5e">305호 👀</text>
+  <!-- 2층 사감실 -->
+  <rect x="134" y="104" width="50" height="46" rx="3" fill="#1c1840"/>
+  <rect id="c22band" x="196" y="96" width="98" height="72" rx="6" fill="#ffbf5f" opacity="0"/>
+  <rect x="204" y="102" width="82" height="58" rx="3" fill="#ffcf73"/>
+  <g id="c22sagam" opacity="0"><circle cx="245" cy="124" r="11" fill="#5a3d2b"/><rect x="230" y="134" width="30" height="26" rx="10" fill="#5a3d2b"/>
+    <circle cx="241" cy="122" r="2" fill="#fff"/><circle cx="249" cy="122" r="2" fill="#fff"/></g>
+  <rect id="c22cl" x="204" y="102" width="41" height="58" fill="#e8729e"/>
+  <rect id="c22cr" x="245" y="102" width="41" height="58" fill="#e8729e"/>
+  <rect x="200" y="98" width="90" height="5" rx="2" fill="#f4f1ff"/><rect x="200" y="159" width="90" height="5" rx="2" fill="#f4f1ff"/>
+  <text x="245" y="178" font-size="7.5" text-anchor="middle" font-weight="800" fill="#ff8fa3">사감실 ⚠</text>
+  <!-- 1층 -->
+  <rect x="134" y="188" width="50" height="46" rx="3" fill="#1c1840"/><rect x="214" y="192" width="62" height="42" rx="3" fill="#1c1840"/>
+  <rect y="266" width="400" height="34" fill="#1a1636"/>
+  <!-- 골목 + 담장 -->
+  <ellipse cx="368" cy="250" rx="46" ry="34" fill="url(#lamp)"/><rect x="366" y="120" width="4" height="148" fill="#5f53a3"/><path d="M368 122 q-14 0 -18 10" stroke="#5f53a3" stroke-width="4" fill="none"/>
+  <circle cx="350" cy="134" r="5" fill="#ffe7a8"/>
+  <g id="c22rider" opacity=".25">
+    <rect x="322" y="238" width="38" height="16" rx="7" fill="#ff4d6d"/><circle cx="326" cy="258" r="7" fill="#14102b"/><circle cx="356" cy="258" r="7" fill="#14102b"/>
+    <rect x="336" y="226" width="16" height="12" rx="2" fill="#ffbf5f"/>
+    <circle cx="302" cy="214" r="10" fill="#3a86ff"/><rect x="292" y="212" width="20" height="4" fill="#14102b"/>
+    <rect x="293" y="222" width="18" height="24" rx="7" fill="#ffbf5f"/>
+    <path id="c22arm" d="M294 228 L278 234" stroke="#ffbf5f" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <rect x="270" y="244" width="130" height="24" fill="#6b4f6e"/>
+  ${Array.from({length:6},(_,i)=>`<path d="M${270+i*22} 244v24" stroke="#00000030"/>`).join('')}<path d="M270 256H400" stroke="#00000030"/>
+  <text x="335" y="262" font-size="7" text-anchor="middle" font-weight="800" fill="#ffffff60">뒷담장</text>
+  <!-- 바구니 -->
+  <line id="c22rope" x1="250" y1="70" x2="250" y2="74" stroke="#f4f1ff" stroke-width="2" stroke-dasharray="4 2"/>
+  <g id="c22basket">
+    <g id="c22steam" opacity="0">
+      <path d="M-8 -16 q-4 -6 0 -12 q4 -6 0 -12" stroke="#fff" stroke-width="2" fill="none" opacity=".7"><animate attributeName="opacity" values=".8;.1;.8" dur="1.2s" repeatCount="indefinite"/></path>
+      <path d="M6 -18 q-4 -6 0 -12 q4 -6 0 -12" stroke="#fff" stroke-width="2" fill="none" opacity=".7"><animate attributeName="opacity" values=".1;.8;.1" dur="1.2s" repeatCount="indefinite"/></path>
+    </g>
+    <path d="M-14 -4 L0 -20 L14 -4" stroke="#f4f1ff" stroke-width="1.5" fill="none"/>
+    <g id="c22box" opacity="0"><rect x="-11" y="-14" width="22" height="12" rx="2" fill="#ff4d6d"/><text x="0" y="-5.5" font-size="6" text-anchor="middle" font-weight="900" fill="#fff">치킨</text></g>
+    <path d="M-15 -4 h30 l-4 18 h-22z" fill="#dc9d63"/><path d="M-13 2h26M-12 8h24" stroke="#a86d3c" stroke-width="1.5"/>
+    <text id="c22load" x="22" y="6" font-size="9" font-weight="800" fill="#c6ff5e"></text>
+  </g>
+  <rect width="400" height="300" fill="url(#vig)" pointer-events="none"/>
+  </svg>`;
+}
+function updateC22(){
+  const c = S.c3; if(!c || !$('#c22svg')) return;
+  const by = 74 + c.y*1.8;
+  $('#c22basket').setAttribute('transform', `translate(250,${by.toFixed(1)})`);
+  $('#c22rope').setAttribute('y2', (by-20).toFixed(1));
+  const half = c.cur==='closed' ? 41 : c.cur==='warn' ? 34 : 9;
+  $('#c22cl').setAttribute('width', half); $('#c22cr').setAttribute('width', half); $('#c22cr').setAttribute('x', 286-half);
+  $('#c22sagam').setAttribute('opacity', c.cur==='closed' ? 0 : c.cur==='warn' ? .45 : 1);
+  const band = $('#c22band');
+  band.setAttribute('opacity', c.cur==='open' ? .55 : c.cur==='warn' ? .25 : 0);
+  band.setAttribute('fill', c.cur==='open' && inBand(c) ? '#ff4d6d' : '#ffbf5f');
+  $('#c22rider').setAttribute('opacity', c.rider ? 1 : .25);
+  $('#c22arm').setAttribute('d', c.load > 0 && !c.chicken ? 'M294 228 L264 216' : 'M294 228 L278 234');
+  $('#c22box').setAttribute('opacity', c.chicken || c.load > 50 ? 1 : 0);
+  $('#c22steam').setAttribute('opacity', c.chicken ? Math.min(1, .3 + c.smell/100) : 0);
+  $('#c22load').textContent = c.load > 0 && !c.chicken ? `🍗${Math.floor(c.load)}%` : '';
+  const sb = $('#smellBar'); if(sb){ sb.style.width = c.smell + '%'; sb.className = c.smell >= 70 ? 'hot' : c.smell >= 40 ? 'warm' : ''; }
+  const ct = $('#curTxt'); if(ct){ ct.textContent = c.cur==='closed' ? '🪟 닫힘' : c.cur==='warn' ? '⚠ 들썩' : '👀 열림!'; ct.className = c.cur; }
+  const st = $('#c22stat'); if(st) st.innerHTML = `<b>${c.chicken ? '🍗' : '🧺'} ${Math.round((100-c.y)/100*9)}m</b><small>${c.chicken ? '올려!!' : c.y>=99 ? (c.rider ? '싣는 중' : '대기') : '내려!'}</small>`;
+}
+function bindC22Pad(){
+  const hold = (el, v) => {
+    el.addEventListener('pointerdown', e => { e.preventDefault(); if(S.c3) S.c3.hold = v; el.classList.add('on'); });
+    ['pointerup','pointerleave','pointercancel'].forEach(t => el.addEventListener(t, () => { if(S.c3 && S.c3.hold === v) S.c3.hold = 0; el.classList.remove('on'); }));
+    el.addEventListener('contextmenu', e => e.preventDefault());
+  };
+  hold($('#upB'), -1); hold($('#dnB'), 1);
+}
+
+/* ---------- 그림: 305호 ---------- */
+function drawC1Win(){
+  const ready = has('elevator') && S.f.request;
+  return `${roomBase('#2e5c70','#1b3949')}
+  ${hs('board3',`<rect x="16" y="28" width="104" height="112" rx="4" fill="#c98952"/><rect x="20" y="32" width="96" height="104" rx="2" fill="#dcb07c"/>
+     <rect x="26" y="40" width="30" height="26" fill="#f4f1ff" transform="rotate(-6 41 53)"/><rect x="30" y="44" width="22" height="16" fill="#3a86ff" transform="rotate(-6 41 53)"/>
+     <rect x="76" y="42" width="30" height="26" fill="#f4f1ff" transform="rotate(5 91 55)"/><rect x="80" y="46" width="22" height="16" fill="#ff8fb8" transform="rotate(5 91 55)"/>
+     <rect x="48" y="92" width="34" height="28" fill="#f4f1ff" transform="rotate(-3 65 106)"/><text x="65" y="111" font-size="14" text-anchor="middle">🍗</text>
+     <path d="M41 60 L65 98 L91 62" stroke="#e63946" stroke-width="1.5" fill="none"/>
+     <rect x="24" y="122" width="88" height="12" fill="#fff27a"/><text x="68" y="131" font-size="6.5" text-anchor="middle" font-weight="900" fill="#14102b">작전명: 황금 날개</text>`, !S.f.board3)}
+  <rect x="136" y="16" width="186" height="6" rx="3" fill="#14243a"/>
+  <path d="M142 20 Q134 95 146 176 L160 176 L160 22Z" fill="#3ddc97" opacity=".8"/><path d="M316 20 Q324 95 312 176 L298 176 L298 22Z" fill="#3ddc97" opacity=".8"/>
+  ${hs('win3',`<defs><linearGradient id="c1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f3a"/><stop offset="1" stop-color="#33287a"/></linearGradient></defs>
+     <rect x="156" y="26" width="146" height="140" rx="3" fill="url(#c1sky)"/>
+     <circle cx="276" cy="48" r="10" fill="#fff4d6"/><circle cx="281" cy="44" r="9" fill="#101546"/>
+     <rect x="156" y="118" width="146" height="48" fill="#1c1838"/>
+     <rect x="226" y="124" width="76" height="18" fill="#6b4f6e"/><path d="M226 133H302M244 124v18M264 124v18M284 124v18" stroke="#00000035"/>
+     <rect x="288" y="78" width="3" height="46" fill="#5f53a3"/><circle cx="284" cy="80" r="3.5" fill="#ffe7a8"/><ellipse cx="284" cy="130" rx="26" ry="12" fill="#ffe7a8" opacity=".25"/>
+     <rect x="160" y="146" width="44" height="20" fill="#ffcf73"/><rect x="160" y="146" width="18" height="20" fill="#e8729e"/><rect x="190" y="146" width="14" height="20" fill="#e8729e"/>
+     <text x="182" y="144" font-size="6" text-anchor="middle" font-weight="800" fill="#ff8fa3">2층 사감실</text>
+     <text x="264" y="118" font-size="6.5" text-anchor="middle" font-weight="800" fill="#c6ff5e">뒷골목 🛵</text>
+     <rect x="156" y="26" width="146" height="140" rx="3" fill="none" stroke="#f4f1ff" stroke-width="6"/><path d="M229 26v140" stroke="#f4f1ff" stroke-width="4"/>
+     <rect x="148" y="164" width="162" height="8" rx="3" fill="#f4f1ff"/>`, ready)}
+  ${shadow(352,236,30)}
+  <path d="M336 202 h32 l-5 30 h-22z" fill="#ffbf5f"/><ellipse cx="344" cy="186" rx="6" ry="16" fill="#2bb37f" transform="rotate(-22 344 186)"/><ellipse cx="360" cy="184" rx="6" ry="18" fill="#3ddc97" transform="rotate(18 360 184)"/>
+  <ellipse cx="220" cy="270" rx="150" ry="18" fill="#3ddc97" opacity=".15"/>
+  ${fx()}`;
+}
+function drawC1Bed(){
+  return `${roomBase('#2e5c70','#1b3949')}
+  ${hs('keytag',`<rect x="40" y="56" width="18" height="5" rx="2.5" fill="#cfc8ee"/><path d="M49 61v6" stroke="#cfc8ee" stroke-width="2"/>
+     <circle cx="49" cy="72" r="5" fill="none" stroke="#ffd27a" stroke-width="2.5"/><rect x="47.5" y="76" width="3" height="12" fill="#ffd27a"/>
+     <rect x="54" y="68" width="22" height="13" rx="3" fill="#ff6fb5" transform="rotate(12 65 74)"/>
+     <text x="65" y="77.5" font-size="7" text-anchor="middle" font-weight="900" fill="#fff" transform="rotate(12 65 74)">305</text>
+     <rect x="30" y="50" width="56" height="44" fill="transparent"/>`)}
+  <rect x="110" y="30" width="72" height="48" rx="4" fill="#14102b"/><text x="146" y="50" font-size="8" text-anchor="middle" font-weight="900" fill="#ff6fb5">DORM</text><text x="146" y="64" font-size="8" text-anchor="middle" font-weight="900" fill="#4fe3ff">FRIED CLUB</text>
+  ${shadow(230,236,170)}
+  <rect x="64" y="40" width="14" height="192" rx="5" fill="#5f53a3"/><rect x="372" y="40" width="14" height="192" rx="5" fill="#5f53a3"/>
+  <rect x="70" y="92" width="310" height="14" rx="5" fill="#6c5fd0"/><rect x="76" y="80" width="298" height="14" rx="6" fill="#bfe0ff"/>
+  <rect x="300" y="70" width="64" height="14" rx="6" fill="#ff8fb8"/>
+  <rect x="70" y="182" width="310" height="16" rx="5" fill="#6c5fd0"/><rect x="76" y="168" width="298" height="16" rx="6" fill="#efe9dc"/>
+  <rect x="200" y="156" width="170" height="22" rx="8" fill="#3ddc97"/><rect x="200" y="156" width="170" height="22" rx="8" fill="url(#dots)"/>
+  ${hs('pillow3',`<ellipse cx="124" cy="164" rx="40" ry="13" fill="#f4f1ff"/><path d="M104 160 q10 4 20 0" stroke="#d9d3f0" stroke-width="2" fill="none"/>
+     ${S.f.pillow3 ? '' : '<rect x="140" y="154" width="14" height="9" rx="2" fill="#fff27a" transform="rotate(-14 147 158)"/>'}`)}
+  <rect x="70" y="198" width="310" height="34" fill="#0d0a22"/>
+  ${hs('underbed',`<rect x="150" y="200" width="120" height="32" fill="transparent"/>
+     ${has('basket3') || has('elevator') ? '' : `<path d="M180 206 h60 l-6 24 h-48z" fill="#dc9d63"/><path d="M184 214h52M186 222h48" stroke="#a86d3c" stroke-width="2"/>
+       <ellipse cx="226" cy="206" rx="9" ry="4" fill="#f4f1ff"/><ellipse cx="200" cy="205" rx="7" ry="3" fill="#ff8fb8"/>`}
+     <text x="210" y="228" font-size="6" text-anchor="middle" fill="#ffffff40">침대 밑</text>`)}
+  ${fx()}`;
+}
+function drawC1Mate(){
+  return `${roomBase('#2e5c70','#1b3949')}
+  <rect x="40" y="30" width="110" height="8" rx="3" fill="#14243a"/>
+  ${[['#ff6fb5',10,24],['#4fe3ff',8,20],['#ffbf5f',12,26],['#8b7bff',9,22]].map(([c,w,h],i)=>`<rect x="${48+i*16}" y="${30-h}" width="${w}" height="${h}" rx="1.5" fill="${c}"/>`).join('')}
+  <rect x="120" y="14" width="22" height="16" rx="2" fill="#c6ff5e"/>
+  ${shadow(160,236,140)}
+  <rect x="26" y="150" width="270" height="12" rx="4" fill="#dc9d63"/><rect x="26" y="160" width="270" height="4" fill="#a86d3c"/>
+  <rect x="36" y="164" width="10" height="68" rx="2" fill="#a86d3c"/><rect x="276" y="164" width="10" height="68" rx="2" fill="#a86d3c"/>
+  <rect x="60" y="80" width="96" height="62" rx="5" fill="#14102b"/><rect x="65" y="85" width="86" height="50" rx="3" fill="#2a2455"/>
+  <text x="108" y="114" font-size="9" text-anchor="middle" font-weight="900" fill="#c6ff5e">GAME OVER?</text><rect x="100" y="142" width="16" height="8" fill="#14102b"/>
+  ${hs('mate_note',`<rect x="176" y="118" width="40" height="30" fill="#fff27a" transform="rotate(-6 196 133)"/>
+     <path d="M182 128h28M182 135h22M182 142h26" stroke="#b9a84a" stroke-width="1.6" transform="rotate(-6 196 133)"/>`)}
+  ${hs('phone3',`<rect x="226" y="140" width="34" height="10" rx="3" fill="#2a2350"/>
+     <rect x="232" y="104" width="22" height="40" rx="5" fill="#14102b"/><rect x="234" y="108" width="18" height="32" rx="3" fill="${S.f.request?'#3ddc97':'#ff6fb5'}"/>
+     <text x="243" y="128" font-size="11" text-anchor="middle">🍗</text>
+     ${S.f.request ? '' : '<circle cx="254" cy="104" r="5" fill="#ff4d6d"><animate attributeName="r" values="4;6;4" dur="1s" repeatCount="indefinite"/></circle>'}
+     <rect x="222" y="96" width="44" height="58" fill="transparent"/>`, !S.f.request && (S.f.view || has('elevator')))}
+  ${shadow(346,236,40)}
+  ${hs('luggage',`<rect x="314" y="102" width="64" height="122" rx="10" fill="#4fe3ff"/><rect x="314" y="102" width="64" height="122" rx="10" fill="none" stroke="#2cb6d4" stroke-width="3"/>
+     <path d="M330 104v118M362 104v118" stroke="#2cb6d4" stroke-width="2"/><rect x="334" y="86" width="24" height="18" rx="4" fill="none" stroke="#14102b" stroke-width="4"/>
+     <circle cx="326" cy="228" r="5" fill="#14102b"/><circle cx="366" cy="228" r="5" fill="#14102b"/>
+     <rect x="322" y="130" width="30" height="20" rx="3" fill="#ff6fb5" transform="rotate(-8 337 140)"/><text x="337" y="143" font-size="6" text-anchor="middle" font-weight="800" fill="#fff" transform="rotate(-8 337 140)">비번=호수ㅋ</text>
+     ${S.f.luggage ? '' : '<rect x="344" y="160" width="20" height="16" rx="3" fill="#ffd27a"/><rect x="347" y="165" width="14" height="6" rx="1.5" fill="#14102b"/>'}`, S.f.keytag && !S.f.luggage)}
+  ${fx()}`;
+}
+const DRAWC1 = [drawC1Win, drawC1Bed, drawC1Mate];
+
+function actC1(id){
+  if(S.over) return;
+  const sel = S.sel; sfx.tap();
+  const nope = () => { say(`${ITEMS[sel].n}은(는) 여기에 쓸 수 없을 것 같다. 🤔`); S.sel=null; };
+  switch(id){
+    case 'board3': S.f.board3 = true; return openMission();
+    case 'win3':
+      if(sel === 'elevator'){
+        if(!S.f.request){ say('잠깐! 기사님한테 어디로 오라고 했더라? 📱 <b>배달 요청사항</b>부터 정하자.'); S.sel = null; break; }
+        take('elevator'); sfx.ok(); say('창틀에 로프를 단단히 묶었다. 작전 개시까지 3, 2, 1… 🕶️'); S.paused = true; render();
+        return setTimeout(() => chapterCard(22), 700);
+      }
+      if(sel){ nope(); break; }
+      S.f.view = true;
+      say('창밖: 담장 너머 <b>뒷골목</b> 🛵 배달 오토바이가 서기 딱 좋다. …근데 바로 아래 <b>2층 사감실</b> 불이 켜져 있다. 😨 바구니가 저 창문 앞을 지나가야 한다.');
+      break;
+    case 'keytag': S.f.keytag = true; say('방 열쇠에 달린 태그: <b>"305"</b>. 우리 방 호수다.'); break;
+    case 'pillow3':
+      if(sel){ nope(); break; }
+      if(!S.f.pillow3){ S.f.pillow3 = true; give('coupon'); say('베개 커버 속에서 <b>리뷰 이벤트 쿠폰 🎟️</b> 발견! "치즈볼 서비스" …이건 대박이다.'); }
+      else say('푹신한 베개. 치킨 먹고 여기서 기절할 예정. 😪');
+      break;
+    case 'underbed':
+      if(sel){ nope(); break; }
+      if(!has('basket3') && !has('elevator') && !S.f.basket){ S.f.basket = true; give('basket3'); say('침대 밑에서 <b>빨래바구니 🧺</b>를 꺼냈다. 양말은… 일단 빼두자. 🧦'); }
+      else say('침대 밑엔 먼지랑 잃어버린 양말 한 짝뿐.');
+      break;
+    case 'mate_note': say('룸메 도윤이 메모: <b>"치킨 주문 완료!! 🍗 요청사항 꼭 써라. 정문 = 경비실 = 사감 = 사망"</b>'); break;
+    case 'phone3':
+      if(sel === 'coupon'){ take('coupon'); S.f.cheese = true; sfx.ok(); say('리뷰 이벤트 쿠폰 등록 완료! 🧀 <b>치즈볼 서비스</b> 추가됐다!!'); break; }
+      if(sel){ nope(); break; }
+      return openDelivery();
+    case 'luggage':
+      if(sel){ nope(); break; }
+      if(S.f.luggage){ say('룸메 캐리어. 제주도 기념품 냄새가 난다. 🍊'); break; }
+      return openDialsGeneric('🧳 룸메 캐리어 (TSA 자물쇠)', '스티커: "비번 = 우리 방 호수 ㅋ"', LUGGAGE_CODE,
+        () => { S.f.luggage = true; give('rope3'); say('찰칵! 캐리어 속에서 <b>등산 로프 20m 🪢</b> 발견. 룸메 너 뭐 하는 애야…'); });
+  }
+  render();
+}
+function openMission(){
+  openModal(`<h3>🕶️ 작전명: 황금 날개</h3>
+    <div class="mission">
+      <p><span>TARGET</span>🍗 후라이드 반 + 양념 반 (+콜라)</p>
+      <p><span>PROBLEM</span>정문 = 경비실 → 사감 직통 ☠️<br>1층 현관 = 사감실 바로 옆 ☠️</p>
+      <p><span>PLAN</span>3층 창문에서 <b>바구니</b>를 내려 뒷담장에서 수령</p>
+      <p><span>RISK</span>2층 사감실 창문 · 치킨 냄새 👃</p>
+      <p><span>TODO</span>① 수송 장치 조립 ② 배달 요청사항 입력</p>
+    </div>`);
+}
+function openDelivery(){
+  openModal(`<h3>📱 배달앱 · 주문 #305</h3>
+    <div class="app">
+      <div class="order"><b>🍗 바삭치킨 기숙사점</b><p>후라이드 반 + 양념 반 · 콜라 1.25L</p><p class="st">🍳 조리 중 → 🛵 곧 출발!</p>
+        ${S.f.cheese ? '<p class="svc">🧀 리뷰이벤트 적용: 치즈볼 서비스!</p>' : ''}</div>
+      ${S.f.request ? '<p class="done">✅ 요청사항: 기숙사 뒤편 담장 · 3층 창문 아래</p>' : `
+      <p class="q">요청사항을 선택해 주세요</p>
+      <button class="opt" data-o="gate">🏢 정문 경비실에 맡겨주세요</button>
+      <button class="opt" data-o="wall">🧱 기숙사 뒤편 담장, 3층 창문 아래로 와주세요 (바구니 내려갈게요 🧺)</button>
+      <button class="opt" data-o="front">🚪 1층 현관 앞으로 와주세요</button>`}
+    </div>`);
+  $('#modalCard').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const o = b.dataset.o; $('#modal').classList.remove('show');
+    if(o === 'gate') return gateEnd();
+    if(o === 'front') return frontEnd();
+    S.f.request = true; sfx.ok(); say('요청사항 전송 완료! 📨 기사님: "넵 뒷담장으로 갈게요 ㅋㅋ 바구니 기대할게요"'); render();
+  });
+}
+
+/* ---------- 엔딩 ---------- */
+function gateEnd(){ stopGame(); sfx.bad();
+  endScreen({emo:'🏢', head:'BAD END · 경비실 경유', body:'"학생~ 치킨 왔어요~" 경비실 아저씨가 너무 친절하게<br><b>사감실로 전화</b>를 걸어주셨다.<br>치킨은 사감실 야식이 되었다. 🍗😇'}); }
+function frontEnd(){ stopGame(); sfx.bad();
+  endScreen({emo:'🚪', head:'BAD END · 현관 앞 배달', body:'"배달 왔습니다~ 305호 맞으시죠?"<br>문을 연 사람: <b>사감쌤.</b><br>세상에서 제일 비싼 치킨이 되었다. 벌점 +10'}); }
+function spottedEnd(){ stopGame(); sfx.bad(); updateC22();
+  endScreen({emo:'🪟', head:'BAD END · 창밖의 바구니', body:'커튼을 걷은 사감쌤과 바구니가 눈이 마주쳤다.<br><b>"…바구니가 왜 날아다니니?"</b><br>작전 실패. 305호 전원 반성문 🫠'}); }
+function smellEnd(){ stopGame(); sfx.bad(); updateC22();
+  endScreen({emo:'👃', head:'BAD END · 냄새 적발', body:'바삭한 치킨 냄새가 기숙사 전체에 퍼졌다…<br>2층 창문이 벌컥 열리며 <b>"어디서 치킨 냄새가?!"</b><br>코는 속일 수 없었다.'}); }
+function finalC(){
+  stopGame(); updateC22();
+  const prev = bestTime('C'); if(!prev || S.elapsed < prev) localStorage.setItem(bestKey('C'), S.elapsed);
+  [0,.15,.3,.45,.6].forEach((w,i)=>beep([523,659,784,1046,1318][i],.2,'triangle',.07,w));
+  for(let i=0;i<40;i++){
+    const c = document.createElement('div'); c.className='confetti';
+    c.textContent = ['🍗','🍗','🧀','🥤','✨','🕶️','🎉'][i%7];
+    c.style.left = Math.random()*100+'vw'; c.style.animationDuration = (2+Math.random()*2)+'s'; c.style.animationDelay = Math.random()*.8+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
+  }
+  const t = S.f.cheese;
+  setTimeout(()=>endScreen({emo: t?'🧀':'🍗', good:true,
+    head: t ? 'TRUE END · 치즈볼까지 완벽' : 'HAPPY END · 미션 컴플리트',
+    body: t ? '스르륵… 바구니 무사 귀환! 🧺🍗<br>반반 치킨 + 콜라 + <b>서비스 치즈볼</b>까지!<br>룸메들과 이불 속 소리 없는 치킨 파티.<br>작전명 황금 날개, <b>임무 완수.</b> 🕶️'
+            : '스르륵… 바구니 무사 귀환! 🧺🍗<br>반반 치킨 + 콜라. 룸메들과 소리 없는 환호 🙌<br><b>작전명 황금 날개, 임무 완수.</b><br><small>(리뷰 이벤트 쿠폰이 어딘가 있었다던데…?)</small>'}), 900);
+}
+function hintC(){
+  const f = S.f;
+  if(S.ch === 22) return S.c3.chicken
+    ? '2층 커튼이 <b>닫혀 있을 때</b> 한 번에 창문 앞을 지나가! ⚠ 들썩이면 창문 아래에서 대기. 냄새 게이지도 주의!'
+    : '⬇ 꾹 눌러 바닥까지 내리고, 기사님이 실을 때까지 가만히! 커튼이 열릴 땐 창문 앞(사감실 높이)에 있으면 안 돼.';
+  const list = [
+    [!f.board3, '🪟 창문 옆 작전 보드부터 확인하자.'],
+    [!f.view, '창밖을 내다봐. 수령 지점이랑 위험 요소가 보인다.'],
+    [!has('basket3') && !has('elevator'), '🛏️ 침대 밑을 뒤져봐.'],
+    [!f.keytag, '침대 쪽 벽 열쇠 태그에 방 호수가 적혀 있다.'],
+    [!f.luggage, '🧳 룸메 캐리어 비번 = 우리 방 호수 (3자리)'],
+    [!has('elevator'), '빨래바구니를 선택한 채로 로프를 눌러 조립!'],
+    [!f.request, '📱 룸메 자리 폰 배달앱에서 요청사항 선택. 수령 지점은 창밖에서 봤지? (정문/현관은 함정!)'],
+    [!f.cheese, '(보너스) 침대 베개에 뭔가 끼어 있다? 🎟️ 쿠폰을 폰에 쓰면 서비스!'],
+    [true, '🛗 치킨 엘리베이터를 선택하고 창문을 눌러 작전 개시!'],
+  ];
+  return list.find(x=>x[0])[1];
+}
+
+/* =========================================================
    화면
    ========================================================= */
 function showTitle(){
-  clearInterval(loop); clearInterval(c2loop);
-  const bA = bestTime('A'), bB = bestTime('B');
-  const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 야자 탈출 ✦ 최애 컴백 라이브 🎤 ✦ 옥상 와이파이 📶 ✦ ';
+  clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop);
+  const bA = bestTime('A'), bB = bestTime('B'), bC = bestTime('C');
+  const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 야자 탈출 ✦ 최애 컴백 라이브 🎤 ✦ 옥상 와이파이 📶 ✦ 치킨 배달 007 🍗 ✦ ';
   app.innerHTML = `<div class="title">
-    <div class="chips"><span class="chip live"><i></i>LIVE · TONIGHT</span><span class="chip">ESCAPE ROOM</span><span class="chip">2 STORIES</span></div>
+    <div class="chips"><span class="chip live"><i></i>LIVE · TONIGHT</span><span class="chip">ESCAPE ROOM</span><span class="chip">3 STORIES</span></div>
     <div class="logo-wrap">
       <h1 class="logo"><span>기숙사</span><span class="grad">탈출</span></h1>
-      <span class="sticker s1">NEW<br>STORY</span>
+      <span class="sticker s1">치킨<br>🍗007</span>
       <span class="sticker s2">사감 주의!</span>
     </div>
-    <p class="tagline">통금, 야자, 폰 수거…<br>오늘 밤, <b>기숙사에서 탈출</b>합니다.</p>
+    <p class="tagline">통금, 야자, 폰 수거, 외부음식 금지…<br>오늘 밤, <b>기숙사에서 탈출</b>합니다.</p>
     <div class="marquee"><div><span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span></div></div>
     <div class="stories">
       <button class="story glass" data-s="A">
@@ -1776,17 +2157,22 @@ function showTitle(){
         <div class="st-txt"><em>STORY 01 · 3 CH</em><b>새벽 1시 야식런</b><span>1207호 → 1층 복도 → 사감실</span>
           ${bA ? `<small>🏆 ${fmtTime(bA)}</small>` : ''}</div><i>→</i>
       </button>
-      <button class="story glass" data-s="B">
+      <button class="story glass" data-s="C">
         <span class="newtag">NEW</span>
+        <div class="st-art c">🍗</div>
+        <div class="st-txt"><em>STORY 03 · 2 CH</em><b>치킨 배달 007</b><span>305호 작전 준비 → 치킨 엘리베이터</span>
+          ${bC ? `<small>🏆 ${fmtTime(bC)}</small>` : ''}</div><i>→</i>
+      </button>
+      <button class="story glass" data-s="B">
         <div class="st-art b">🎤</div>
         <div class="st-txt"><em>STORY 02 · 2 CH</em><b>야자 탈출: 최애 컴백</b><span>자습실 → 옥상 계단</span>
           ${bB ? `<small>🏆 ${fmtTime(bB)}</small>` : ''}</div><i>→</i>
       </button>
     </div>
     <div class="bento">
-      <div class="glass cell"><b class="num">2</b><span>스토리</span></div>
-      <div class="glass cell"><b class="num">5<small>ch</small></b><span>챕터 ·<br>체크포인트</span></div>
-      <div class="glass cell"><b class="num">13</b><span>멀티<br>엔딩</span></div>
+      <div class="glass cell"><b class="num">3</b><span>스토리</span></div>
+      <div class="glass cell"><b class="num">7<small>ch</small></b><span>챕터 ·<br>체크포인트</span></div>
+      <div class="glass cell"><b class="num">20</b><span>멀티<br>엔딩</span></div>
     </div>
   </div>`;
   app.querySelectorAll('.story').forEach(b => b.onclick = () => startGame(b.dataset.s));
@@ -1795,11 +2181,12 @@ function showTitle(){
 function startGame(story){
   story = story || (S && S.story) || 'A';
   S = fresh(story);
-  clearInterval(loop); clearInterval(c2loop);
+  clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop);
   loop = setInterval(tick, 1000);
   try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); actx.resume(); }catch(e){}
   buildUI(); render();
   if(story === 'B') chapterCard(11);
+  if(story === 'C') chapterCard(21);
 }
 
 function buildUI(){
@@ -1807,7 +2194,7 @@ function buildUI(){
   const ws = walls();
   app.innerHTML = `
     <header class="hud glass">
-      <div class="time"><i class="rec"></i><span id="hudClock">01:00</span><small>${S.story==='B'?'PM':'AM'}</small></div>
+      <div class="time"><i class="rec"></i><span id="hudClock">01:00</span><small>${S.story==='A'?'AM':'PM'}</small></div>
       <span class="chap">${CH_NAMES[S.ch]}</span>
       <div class="hud-r">
         <button class="ib" id="hintBtn">💡 힌트</button>
@@ -1816,12 +2203,15 @@ function buildUI(){
     </header>
     <div class="stage-wrap">
       <div class="stage" id="stage"></div>
-      ${S.ch===2 ? '' : `<button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
+      ${S.ch===2 || S.ch===22 ? '' : `<button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
       <button class="nav r" id="navR" aria-label="오른쪽으로 돌기">›</button>`}
     </div>
     ${S.ch===3 ? `<div class="meter glass"><span>🤫 소음</span><div class="bar"><i id="noiseBar"></i></div><span id="alarmTxt"></span></div>` : ''}
+    ${S.ch===22 ? `<div class="meter glass"><span>👃 냄새</span><div class="bar"><i id="smellBar"></i></div><span id="curTxt"></span></div>` : ''}
     ${S.ch===11 ? `<div class="meter glass"><span>👀 눈치</span><div class="bar"><i id="eyeBar"></i></div><span id="supTxt"></span></div>` : ''}
-    ${S.ch===2
+    ${S.ch===22
+      ? `<div class="pad c22pad"><button class="pbtn" id="upB">⬆ 올리기</button><div class="pstat" id="c22stat"></div><button class="pbtn" id="dnB">⬇ 내리기</button></div>`
+      : S.ch===2
       ? `<div class="c2map" id="c2map"></div>
          <div class="pad"><button class="pbtn" id="mvL" aria-label="왼쪽">◀</button><button class="pbtn act" id="mvA">🫣 숨기</button><button class="pbtn" id="mvR" aria-label="오른쪽">▶</button></div>`
       : `<nav class="tabs glass" id="tabs" style="grid-template-columns:repeat(${ws.length},1fr);--n:${ws.length}">${ws.map((w,i)=>`<button data-w="${i}">${w}</button>`).join('')}<i class="ind"></i></nav>`}
@@ -1830,7 +2220,11 @@ function buildUI(){
       <div class="inv-head"><b>INVENTORY</b><small>탭 선택 · 두 번 살펴보기 · 겹치면 조합</small></div>
       <div class="inv" id="inv"></div>
     </section>`;
-  if(S.ch===2){
+  document.onkeyup = null;
+  if(S.ch===22){
+    bindC22Pad();
+    document.onkeyup = e => { if(S.c3 && (e.key==='ArrowUp' || e.key==='ArrowDown')) S.c3.hold = 0; };
+  } else if(S.ch===2){
     $('#mvL').onclick = () => ch2Move(-1);
     $('#mvR').onclick = () => ch2Move(1);
     $('#mvA').onclick = ch2Action;
@@ -1840,16 +2234,21 @@ function buildUI(){
     $('#tabs').onclick = e => { const b = e.target.closest('[data-w]'); if(b) goWall(+b.dataset.w); };
   }
   $('#hintBtn').onclick = () => S.ch===1 ? hint() : hintCh();
-  const ACTS = {1:act, 3:act3, 11:actB1, 12:actB2};
+  const ACTS = {1:act, 3:act3, 11:actB1, 12:actB2, 21:actC1};
   $('#muteBtn').onclick = e => { muted=!muted; e.currentTarget.textContent = muted?'🔇':'🔊'; };
   $('#stage').addEventListener('click', e => {
     const g = e.target.closest('[data-hs]'); if(!g) return;
     const r = $('#stage').getBoundingClientRect();
     lastTap = {x:e.clientX-r.left, y:e.clientY-r.top};
-    ACTS[S.ch](g.dataset.hs);
+    if(ACTS[S.ch]) ACTS[S.ch](g.dataset.hs);
   });
   document.onkeydown = e => {
     if(!S || S.over || S.paused || $('#modal').classList.contains('show')) return;
+    if(S.ch===22){
+      if(e.key==='ArrowUp'){ e.preventDefault(); S.c3.hold = -1; }
+      if(e.key==='ArrowDown'){ e.preventDefault(); S.c3.hold = 1; }
+      return;
+    }
     if(S.ch===2){
       if(e.key==='ArrowLeft') ch2Move(-1);
       if(e.key==='ArrowRight') ch2Move(1);
@@ -1863,7 +2262,7 @@ function buildUI(){
 let lastTap = null, lastWall = -1, lastSvg = '';
 
 function goWall(w){
-  if(S.over || S.ch===2) return;
+  if(S.over || S.ch===2 || S.ch===22) return;
   const n = walls().length;
   S.wall = (w + n) % n; sfx.tap();
   if(S.ch===1 && S.patrol && S.light) say(S.wall===0 ? '여기다! 스위치 눌러!!' : '여기 아니야!! 🚪 문 쪽으로!!');
@@ -1876,12 +2275,15 @@ const turn = d => goWall(S.wall + d);
 let lastMsg = '';
 function render(){
   if(!S || !$('#stage')) return;
-  if(S.ch===2){
+  if(S.ch===22){
+    if(!$('#c22svg')) $('#stage').innerHTML = buildC22();
+    updateC22();
+  } else if(S.ch===2){
     if(!$('#c2svg')) $('#stage').innerHTML = buildCh2();
     updateCh2();
   } else {
     const changed = lastWall !== S.wall; lastWall = S.wall;
-    const draw = {1:DRAW, 3:DRAW3, 11:DRAWB1, 12:DRAWB2}[S.ch];
+    const draw = {1:DRAW, 3:DRAW3, 11:DRAWB1, 12:DRAWB2, 21:DRAWC1}[S.ch];
     const inner = draw[S.wall]();
     if(changed || inner !== lastSvg){
       $('#stage').innerHTML = `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="${changed?'enter':''}">${inner}</svg>`;
@@ -1911,7 +2313,7 @@ function render(){
   $('#hudClock').textContent = fmtClock();
   const m = $('#msg');
   if(S.msg !== lastMsg){
-    const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 || (S.ch===11 && S.sup.st!=='doze' && S.wall!==0) || (S.ch===12 && S.guard && !S.hid) ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : '🫠';
+    const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 || (S.ch===11 && S.sup.st!=='doze' && S.wall!==0) || (S.ch===12 && S.guard && !S.hid) || (S.ch===22 && S.c3 && S.c3.cur!=='closed' && inBand(S.c3)) ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : '🫠';
     m.innerHTML = `<span class="av">${av}</span><p>${S.msg}</p>`; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); lastMsg = S.msg;
   }
   const slots = [...S.items, ...Array(Math.max(0,10-S.items.length)).fill(null)];
