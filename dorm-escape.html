@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0918">
-<title>기숙사 탈출: 새벽 1시 야식런</title>
+<title>기숙사 탈출: 새벽 1시 야식런 (3 Chapters)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=JetBrains+Mono:wght@500;700;800&display=swap">
@@ -211,6 +211,41 @@ body.danger .stage{box-shadow:0 0 0 2px var(--red),0 0 50px rgba(255,77,109,.55)
 .confetti{position:fixed;top:-20px;font-size:1.4rem;z-index:45;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* ===== 챕터 확장 ===== */
+.chap{font:700 .66rem var(--mono);letter-spacing:.06em;color:var(--lime);border:1px solid rgba(198,255,94,.35);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.tabs .ind{width:calc((100% - 8px)/var(--n,4))}
+.chlist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.chlist li{display:flex;flex-direction:column;gap:1px;padding-left:12px;border-left:2px solid var(--vio)}
+.chlist li b{font-size:.92rem}
+.chlist li span{font-size:.78rem}
+.tips{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}
+.tips li{font-size:.78rem;line-height:1.45;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#d6d1f3}
+.chcard .end-badge{color:var(--cyan);border-color:var(--cyan)}
+.chcard .head{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pad{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.pbtn{height:64px;border-radius:20px;border:1px solid var(--line);background:var(--glass-2);font-size:1.4rem;font-weight:800;cursor:pointer;color:var(--txt);touch-action:manipulation;transition:transform .1s}
+.pbtn:active{transform:scale(.94);background:rgba(255,255,255,.2)}
+.pbtn.act{font-size:1.05rem}
+.pbtn.act:disabled{opacity:.35;cursor:default}
+.pbtn.act.ready{background:var(--grad);color:#14102b;border:0;box-shadow:0 10px 24px -8px rgba(255,111,181,.7)}
+.c2map{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;padding:0 4px}
+.c2map i{height:8px;border-radius:4px;background:rgba(255,255,255,.1)}
+.c2map i.h{background:rgba(198,255,94,.35)}
+.c2map i.d{background:var(--amber)}
+.c2map i.w{background:#3a86ff;box-shadow:0 0 8px #3a86ff}
+.c2map i.me{background:var(--pink);box-shadow:0 0 8px var(--pink);transform:scaleY(1.6)}
+#c2world{transition:transform .25s ease}
+#c2me{transition:transform .16s ease-out}
+#c2warden{transition:transform .58s linear}
+#c2meIn{transition:opacity .2s}
+.meter{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:18px;font-size:.8rem;font-weight:700}
+.meter .bar{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--mint,#3ddc97);background:linear-gradient(90deg,#3ddc97,#c6ff5e);transition:width .4s ease}
+.meter .bar i.warm{background:linear-gradient(90deg,#c6ff5e,#ffbf5f)}
+.meter .bar i.hot{background:linear-gradient(90deg,#ffbf5f,#ff4d6d);animation:blinkd .5s infinite}
+#alarmTxt{font-family:var(--mono);min-width:64px;text-align:right}
+#alarmTxt.urgent{color:var(--red);animation:blinkd .6s infinite}
 </style>
 </head>
 <body>
@@ -237,7 +272,7 @@ const DOOR_CODE = '7021';   // 방 번호 1207 거꾸로
 const LAPTOP_CODE = '0327'; // 룸메 생일 3/27
 const CLOSET_CODE = [2,5,3]; // 포스터 별: 빨2 파5 노3
 const PATROL_SEC = 7;
-const GAME_SEC = 15*60;     // 01:00 → 05:00
+const GAME_SEC = 20*60;     // 01:00 → 05:00
 
 const ITEMS = {
   key:   {e:'🗝️', n:'작은 열쇠', d:'베개 밑에서 찾은 조그만 열쇠. 서랍용 같은데?'},
@@ -249,6 +284,9 @@ const ITEMS = {
   dryer: {e:'💨', n:'드라이기', d:'룸메 드라이기. 엄청 시끄럽다.'},
   driver:{e:'🪛', n:'드라이버', d:'십자 드라이버! 나사 풀 때 딱이다.'},
   rope:  {e:'🪢', n:'탈출 밧줄', d:'시트+줄넘기 콤보. 2층 정도는 내려갈 수 있을 듯!'},
+  key2:  {e:'🔑', n:'압수함 열쇠', d:'사감쌤 서랍에서 나온 열쇠. 라벨: "압수함"'},
+  card:  {e:'💳', n:'마스터 카드키', d:'정문을 여는 마스터 카드키! 로비 문 리더기에 찍자.'},
+  ramen2:{e:'🍜', n:'압수 컵라면', d:'되찾은 내 컵라면 12개. 자유의 맛.'},
 };
 
 let S, loop = null;
@@ -257,8 +295,10 @@ function fresh(){
   return {
     wall:0, light:true, items:[], sel:null, elapsed:0, hints:0, dodged:0,
     nextPatrol:40, patrol:0, over:false, newItem:null,
+    ch:1, noise:0, alarm:100, c2:null, cp:null, paused:false,
     f:{ key:false, drawer:false, phone:false, sheet:false, plugged:false, charged:false, readPhone:false,
-        laptop:false, closet:false, dryer:false, jump:false, ice:false, driver:false, screen:false, rope:false },
+        laptop:false, closet:false, dryer:false, jump:false, ice:false, driver:false, screen:false, rope:false,
+        alarmOff:false, postit:false, photo:false, drawer3:false, keybox:false, confisc:false },
     msg:'새벽 1시. 배에서 꼬르륵… 편의점 가고 싶다. 방을 둘러보자! (화살표로 회전, 물건을 터치)'
   };
 }
@@ -661,7 +701,7 @@ function openModal(html, onClose){
 }
 function closeModal(){ $('#modal').classList.remove('show'); render(); }
 
-function openKeypad(title, code, desc, onOk){
+function openKeypad(title, code, desc, onOk, onFail){
   let v = '';
   openModal(`<h3>${title}</h3><p style="margin-bottom:10px;font-size:.9rem">${desc}</p>
     <div class="keypad"><div class="disp" id="kd">----</div>
@@ -674,7 +714,7 @@ function openKeypad(title, code, desc, onOk){
     if(k==='del'){ v=v.slice(0,-1); beep(400,.04); }
     else if(k==='ok'){
       if(v===code){ sfx.ok(); disp.textContent='OPEN'; setTimeout(()=>{ closeModal(); onOk(); }, 350); return; }
-      sfx.bad(); disp.textContent='ERROR'; disp.classList.add('err');
+      sfx.bad(); onFail && onFail(); disp.textContent='ERROR'; disp.classList.add('err');
       $('#modalCard').classList.add('shake'); setTimeout(()=>$('#modalCard').classList.remove('shake'),450);
       v=''; return setTimeout(show, 600);
     }
@@ -784,10 +824,12 @@ function patrolTick(){
 }
 
 function tick(){
-  if(S.over) return;
+  if(!S || S.over || S.paused) return;
   S.elapsed++;
-  if(S.patrol) patrolTick();
-  else if(--S.nextPatrol <= 0) startPatrol(false);
+  if(S.ch===1){ if(S.patrol) patrolTick(); else if(--S.nextPatrol <= 0) startPatrol(false); }
+  if(S.over) return;
+  if(S.ch===3) ch3Tick();
+  if(S.over) return;
   if(S.elapsed >= GAME_SEC) return timeEnding();
   const c = $('#hudClock'); if(c) c.textContent = fmtClock();
 }
@@ -795,10 +837,11 @@ function tick(){
 /* =========================================================
    엔딩
    ========================================================= */
-function stopGame(){ S.over = true; clearInterval(loop); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
+function stopGame(){ S.over = true; clearInterval(loop); clearInterval(c2loop); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
 
 function endScreen({emo, head, color, body, good}){
   const isBest = good && bestTime()===S.elapsed;
+  const canRetry = !good && S.cp;
   openModal(`<div class="ending ${good?'good':'bad'}">
     <span class="end-badge">${good?'ESCAPED':'GAME OVER'}</span>
     <div class="emo">${emo}</div>
@@ -806,10 +849,12 @@ function endScreen({emo, head, color, body, good}){
     <p class="body">${body}</p>
     <div class="stats"><div><b>${fmtTime(S.elapsed)}</b><span>플레이 타임</span></div><div><b>${S.dodged}회</b><span>순찰 회피</span></div><div><b>${S.hints}회</b><span>힌트</span></div></div>
     ${isBest ? '<p class="record">🏆 NEW BEST RECORD</p>' : ''}
-    <button class="btn" id="again">${good?'한 번 더 탈출 🌙':'다시 도전 🔁'}</button>
+    ${canRetry ? `<button class="btn" id="retryCh">↩ CH.${S.ch} 체크포인트부터</button>` : ''}
+    <button class="btn ${canRetry?'ghost':''}" id="again">${good?'한 번 더 탈출 🌙':canRetry?'처음부터 다시':'다시 도전 🔁'}</button>
     <button class="btn ghost" id="toTitle">처음 화면</button></div>`);
   $('#modalCard .xbtn').remove();
   $('#modal').onclick = null;
+  if(canRetry) $('#retryCh').onclick = retryChapter;
   $('#again').onclick = () => { $('#modal').classList.remove('show'); startGame(); };
   $('#toTitle').onclick = () => { $('#modal').classList.remove('show'); showTitle(); };
 }
@@ -830,17 +875,9 @@ function timeEnding(){
     body:'창밖이 밝아온다… 기상 점호 준비하는 소리가 들린다.<br>편의점은 다음 생에… 일단 2시간이라도 자자. 😴'});
 }
 function escapeEnding(){
-  stopGame(); S.f.rope=true; take('rope'); render();
-  const prev = bestTime(); if(!prev || S.elapsed < prev) localStorage.setItem('dormEscapeBest', S.elapsed);
-  [0,.15,.3,.45].forEach((w,i)=>beep([523,659,784,1046][i],.18,'triangle',.07,w));
-  for(let i=0;i<36;i++){
-    const c = document.createElement('div'); c.className='confetti';
-    c.textContent = ['🌟','🍙','🍜','🧃','🍫','✨','🌙'][i%7];
-    c.style.left = Math.random()*100+'vw'; c.style.animationDuration = (2+Math.random()*2)+'s'; c.style.animationDelay = Math.random()*.8+'s';
-    document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
-  }
-  setTimeout(()=>endScreen({emo:'🏪', head:'HAPPY END · 야식 탈출 성공!', color:'#2a9d8f', good:true,
-    body:'침대 다리에 밧줄을 묶고 스르륵… 착지 성공! 🦶<br>새벽 공기를 가르며 편의점으로 전력 질주.<br>삼각김밥 🍙 + 컵라면 🍜 + 바나나우유 🥛<br><b>이 맛에 기숙사 산다.</b>'}), 900);
+  S.paused = true; S.f.rope = true; take('rope'); sfx.ok();
+  say('침대 다리에 밧줄을 꽉 묶고… 창밖으로 스르륵 🪢'); render();
+  setTimeout(()=>chapterCard(2), 800);
 }
 
 /* =========================================================
@@ -871,24 +908,455 @@ function hint(){
 /* =========================================================
    화면
    ========================================================= */
+/* =========================================================
+   챕터 전환 · 체크포인트
+   ========================================================= */
+const CH_NAMES = {1:'CH.1 1207호', 2:'CH.2 1층 복도', 3:'CH.3 사감실'};
+const WALLS3 = ['🖥️ 책상', '🗄️ 보관함'];
+const walls = () => S.ch===3 ? WALLS3 : WALLS;
+const KEYBOX_CODE = '0512';   // 고양이 나비 생일 5/12
+
+function checkpoint(){ S.cp = null; S.cp = JSON.stringify(S); }
+function retryChapter(){
+  const cp = S.cp; S = JSON.parse(cp); S.cp = cp; S.over = false; S.paused = false;
+  $('#modal').classList.remove('show');
+  clearInterval(loop); loop = setInterval(tick, 1000);
+  buildUI(); if(S.ch===2) startCh2Loop(); render();
+}
+
+function chapterCard(n){
+  S.paused = true; S.patrol = 0;
+  $('#patrol').classList.remove('show'); document.body.classList.remove('danger');
+  const C = {
+    2:{emo:'🏃', title:'1층 복도', body:`밧줄을 타고 스르륵… 근데 밧줄이 짧다! <b>1층 복도 창문턱</b>에 겨우 착지했다.<br>안뜰은 담장으로 막혀 있고, 나갈 길은 <b>로비 정문</b>뿐. 정문은 <b>마스터 카드키</b>가 있어야 열린다.<br>카드키는 복도 끝 <b>사감실</b>에 있다. 그런데 복도엔 손전등을 든 <b>당직 부사감</b>이 순찰 중이다.`,
+        tips:['◀ ▶ 로 한 칸씩 이동','👁 표시 칸에서 🫣 숨기','손전등 빛 안에 오래 있으면 들킴','⚠ 삐걱 바닥을 밟으면 부사감이 돌아본다']},
+    3:{emo:'🤫', title:'사감실 잠입', body:`문을 살짝 열자… 책상에 엎드려 자는 사감쌤. 드르렁…<br>마스터 카드키는 이 방 어딘가에 있다. <b>소음 게이지</b>가 꽉 차면 사감쌤이 깬다!<br>그런데 책상 위 알람시계가… <b>03:00</b>에 맞춰져 있다?!`,
+        tips:['소음은 시간이 지나면 천천히 줄어듦','⏰ 알람이 울리기 전에 끄기','틀린 비번 = 삑삑 소음','보너스 아이템이 숨어 있음 🍜']},
+  }[n];
+  openModal(`<div class="ending chcard">
+    <span class="end-badge">CHAPTER ${n}</span>
+    <div class="emo">${C.emo}</div>
+    <h2 class="head">${C.title}</h2>
+    <p class="body">${C.body}</p>
+    <ul class="tips">${C.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    <button class="btn" id="chGo">계속하기 →</button></div>`);
+  $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
+  $('#chGo').onclick = () => { $('#modal').classList.remove('show'); S.paused = false; n===2 ? enterCh2() : enterCh3(); };
+}
+
+/* =========================================================
+   CH.2 1층 복도 (실시간 잠입)
+   칸 0 = 창문(시작), 13 = 사감실 문. 부사감은 3~12 칸을 왕복.
+   ========================================================= */
+const C2 = { N:14, W:70, FLOOR:258, door:13, squeak:7, pMin:3, pMax:12, range:3,
+  hides:{2:'정수기', 5:'빨래 카트', 8:'기둥', 11:'화분'} };
+let c2loop = null;
+
+function enterCh2(){
+  S.ch = 2; S.wall = 0; S.sel = null;
+  S.items = S.items.filter(k => k==='phone' || k==='note');
+  S.c2 = { x:0, face:1, hidden:false, px:9, dir:-1, wait:2, sus:0, lastMove:0 };
+  say('1층 복도 착지! 🦶 저 끝에 <b>사감실</b>이 보인다. 손전등 불빛을 피해서 가자.');
+  checkpoint(); buildUI(); startCh2Loop(); render();
+}
+function startCh2Loop(){ clearInterval(c2loop); c2loop = setInterval(ch2Step, 600); }
+
+function ch2Step(){
+  if(!S || S.over || S.ch!==2 || S.paused) return;
+  const c = S.c2;
+  if(c.wait > 0) c.wait--;
+  else if(Math.random() < .1){ c.dir *= -1; c.wait = 1; }
+  else {
+    const nx = c.px + c.dir;
+    if(nx < C2.pMin || nx > C2.pMax){ c.dir *= -1; c.wait = 2; }
+    else { c.px = nx; if(Math.random()<.5) beep(110,.06,'sine',.08); }
+  }
+  detect2(); if(!S.over) updateCh2();
+}
+const inCone = c => { const d = (c.x - c.px) * c.dir; return d >= 0 && d <= C2.range; };
+function detect2(){
+  const c = S.c2;
+  if(c.hidden){
+    c.sus = 0;
+    if(Math.abs(c.x - c.px) <= 1){ beep(70,.08,'sine',.2); beep(70,.08,'sine',.2,.16); }
+    return;
+  }
+  if(c.x === c.px) return caught2();
+  if(inCone(c)){
+    c.sus++; c.wait = Math.max(c.wait, 1);
+    if(c.sus >= 3) return caught2();
+    if(c.sus === 1){ sfx.bad(); say('❓ "…거기 누구 있니?" 손전등이 이쪽을 비춘다!! <b>빨리 숨거나 벗어나!</b>'); render(); }
+  } else if(c.sus){ c.sus = 0; say('…휴. 못 본 것 같다. 😮‍💨'); render(); }
+}
+function ch2Move(d){
+  if(S.over || S.paused) return;
+  const c = S.c2;
+  if(c.hidden){ say('숨어 있을 땐 못 움직여. 🫣 먼저 <b>나오기</b>!'); return render(); }
+  const now = Date.now(); if(now - c.lastMove < 170) return; c.lastMove = now;
+  const nx = c.x + d; c.face = d;
+  if(nx < 0){ say('창문으로 다시 올라갈 순 없다. 앞으로 가자!'); return render(); }
+  if(nx > C2.door) return;
+  c.x = nx; beep(300,.03,'triangle',.02);
+  if(nx === C2.squeak){
+    beep(900,.15,'sawtooth',.05); beep(700,.2,'sawtooth',.05,.1);
+    c.dir = Math.sign(c.x - c.px) || c.dir; c.wait = Math.max(c.wait,1);
+    say('끼이이익—!! 바닥이 울었다! 부사감이 이쪽을 돌아본다!!');
+  }
+  else if(C2.hides[nx]) say(`<b>${C2.hides[nx]}</b> 옆이다. 여기선 🫣 숨을 수 있다!`);
+  else if(nx === C2.door) say('사감실 문 앞! 문틈으로 드르렁… 코 고는 소리가 들린다. <b>🚪 잠입</b> 버튼!');
+  else if(!c.sus) say('살금… 살금… 🐾');
+  detect2(); if(!S.over) render();
+}
+function ch2Action(){
+  if(S.over || S.paused) return;
+  const c = S.c2;
+  if(c.x === C2.door && !c.hidden){ sfx.ok(); return chapterCard(3); }
+  if(!C2.hides[c.x]){ say('여긴 숨을 데가 없어!! 👀'); return render(); }
+  c.hidden = !c.hidden; c.sus = 0; sfx.click();
+  say(c.hidden ? `${C2.hides[c.x]} 뒤에 쏙 🫣 숨 참는 중…` : '살금살금 나왔다.');
+  detect2(); if(!S.over) render();
+}
+
+function buildCh2(){
+  const W = C2.W, F = C2.FLOOR, X = i => i*W + W/2, total = C2.N*W;
+  const doors = {1:'101',4:'103',6:'104',9:'106',12:'108'};
+  let world = `
+    <rect width="${total}" height="222" fill="url(#c2wall)"/>
+    <rect y="222" width="${total}" height="78" fill="url(#c2tile)"/>
+    <rect y="218" width="${total}" height="5" fill="#5f53a3"/>
+    <rect y="0" width="${total}" height="10" fill="#120f28"/>`;
+  for(let i=1;i<C2.N;i+=2){
+    const flick = i===5 ? '<animate attributeName="opacity" values=".9;.2;.9;.9;.3;.9" dur="3s" repeatCount="indefinite"/>' : '';
+    world += `<g opacity=".9">${flick}<rect x="${X(i)-16}" y="10" width="32" height="5" rx="2" fill="#fff6dc"/>
+      <polygon points="${X(i)-16},15 ${X(i)+16},15 ${X(i)+50},222 ${X(i)-50},222" fill="#fff2c8" opacity=".06"/></g>`;
+  }
+  // 0: 들어온 창문 + 비상구
+  world += `<rect x="8" y="60" width="54" height="90" rx="3" fill="#0b0f3a" stroke="#f4f1ff" stroke-width="4"/>
+    <circle cx="44" cy="82" r="8" fill="#fff4d6"/><circle cx="48" cy="79" r="7" fill="#0b0f3a"/>
+    <path d="M30 60 Q34 100 28 150" stroke="#f4f1ff" stroke-width="3" fill="none" stroke-dasharray="5 3"/>
+    <rect x="10" y="22" width="50" height="16" rx="3" fill="#3ddc97"/><text x="35" y="34" font-size="9" text-anchor="middle" font-weight="800" fill="#06281b">🏃 비상구</text>`;
+  for(const [i,n] of Object.entries(doors)){
+    const x = i*W + 13;
+    world += `<rect x="${x}" y="100" width="44" height="118" rx="4" fill="#4a4194"/><rect x="${x+4}" y="104" width="36" height="110" rx="3" fill="#554ba6"/>
+      <rect x="${x+10}" y="112" width="24" height="11" rx="5" fill="#14102b"/><text x="${x+22}" y="120.5" font-size="7.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" fill="#4fe3ff">${n}</text>
+      <circle cx="${x+36}" cy="164" r="3" fill="#ffd27a"/>
+      ${i==='4'||i==='9' ? `<rect x="${x}" y="216" width="44" height="3" fill="#ffbf5f"/><rect x="${x-6}" y="214" width="56" height="10" fill="#ffbf5f" opacity=".25" filter="url(#soft)"/>` : ''}`;
+  }
+  // 3: 공지 게시판, 10: 창문
+  world += `<rect x="${3*W+10}" y="80" width="50" height="62" rx="4" fill="#c98952"/>
+    <rect x="${3*W+15}" y="86" width="20" height="24" fill="#f4f1ff" transform="rotate(-4 ${3*W+25} 98)"/><rect x="${3*W+37}" y="88" width="18" height="20" fill="#fff27a"/>
+    <rect x="${3*W+16}" y="114" width="38" height="22" fill="#ff8fb8" transform="rotate(3 ${3*W+35} 125)"/>
+    <text x="${3*W+35}" y="128" font-size="6.5" text-anchor="middle" font-weight="800" fill="#14102b" transform="rotate(3 ${3*W+35} 125)">야식 금지!!</text>
+    <rect x="${10*W+10}" y="60" width="50" height="80" rx="3" fill="#0b0f3a" stroke="#f4f1ff" stroke-width="4"/>
+    <circle cx="${10*W+22}" cy="80" r="1.5" fill="#fff"/><circle cx="${10*W+44}" cy="96" r="1" fill="#fff"/><circle cx="${10*W+30}" cy="116" r="1.5" fill="#fff"/>`;
+  // 숨는 곳
+  const hideMark = i => `<g opacity=".9"><rect x="${X(i)-18}" y="276" width="36" height="14" rx="7" fill="#c6ff5e" opacity=".18"/>
+    <text x="${X(i)}" y="286.5" font-size="8" text-anchor="middle" font-weight="800" fill="#c6ff5e">👁 HIDE</text></g>`;
+  world += `
+    <g><rect x="${X(2)-16}" y="${F-62}" width="32" height="62" rx="5" fill="#dfe7ff"/><rect x="${X(2)-12}" y="${F-40}" width="24" height="10" rx="2" fill="#9fb3e0"/>
+      <rect x="${X(2)-12}" y="${F-92}" width="24" height="32" rx="10" fill="#4fe3ff" opacity=".75"/></g>${hideMark(2)}
+    <g><rect x="${X(5)-28}" y="${F-46}" width="56" height="38" rx="4" fill="#8b7bff"/>
+      <ellipse cx="${X(5)-10}" cy="${F-48}" rx="16" ry="9" fill="#ff8fb8"/><ellipse cx="${X(5)+12}" cy="${F-50}" rx="14" ry="10" fill="#f4f1ff"/><ellipse cx="${X(5)+2}" cy="${F-56}" rx="10" ry="7" fill="#ffbf5f"/>
+      <circle cx="${X(5)-20}" cy="${F-3}" r="5" fill="#14102b"/><circle cx="${X(5)+20}" cy="${F-3}" r="5" fill="#14102b"/></g>${hideMark(5)}
+    <g><rect x="${X(8)-19}" y="10" width="38" height="${F-6}" fill="#3a3373"/><rect x="${X(8)-19}" y="10" width="7" height="${F-6}" fill="#ffffff10"/>
+      <rect x="${X(8)-10}" y="140" width="20" height="30" rx="3" fill="#ff4d6d"/><text x="${X(8)}" y="159" font-size="7" text-anchor="middle" font-weight="800" fill="#fff">소화기</text></g>${hideMark(8)}
+    <g><path d="M${X(11)-16} ${F-30} h32 l-5 30 h-22z" fill="#ff6fb5"/>
+      <ellipse cx="${X(11)-14}" cy="${F-62}" rx="10" ry="30" fill="#2bb37f" transform="rotate(-25 ${X(11)-14} ${F-62})"/>
+      <ellipse cx="${X(11)+14}" cy="${F-64}" rx="10" ry="32" fill="#3ddc97" transform="rotate(22 ${X(11)+14} ${F-64})"/>
+      <ellipse cx="${X(11)}" cy="${F-72}" rx="9" ry="38" fill="#4ee8a8"/></g>${hideMark(11)}`;
+  // 삐걱 바닥
+  world += `<g><rect x="${C2.squeak*W+4}" y="236" width="${W-8}" height="40" rx="4" fill="#3a2f63"/>
+    <path d="M${C2.squeak*W+14} 246 l10 8 l-6 6 l12 8 M${C2.squeak*W+44} 244 l-6 10 l8 4" stroke="#ff4d6d" stroke-width="1.5" fill="none" opacity=".7"/>
+    <text x="${X(C2.squeak)}" y="288" font-size="8" text-anchor="middle" font-weight="800" fill="#ff8fa3">⚠ 삐걱</text></g>`;
+  // 13: 사감실 문
+  const dx = C2.door*W + 6;
+  world += `<rect x="${dx-4}" y="92" width="66" height="130" rx="4" fill="#2a2350"/>
+    <rect x="${dx}" y="96" width="58" height="122" rx="4" fill="#c98952"/><rect x="${dx+6}" y="104" width="46" height="16" rx="3" fill="#f4f1ff"/>
+    <text x="${dx+29}" y="115.5" font-size="9" text-anchor="middle" font-weight="800" fill="#14102b">사감실</text>
+    <circle cx="${dx+48}" cy="162" r="3.5" fill="#ffd27a"/>
+    <rect x="${dx-6}" y="214" width="70" height="12" fill="#ffbf5f" opacity=".45" filter="url(#soft)"/><rect x="${dx}" y="216" width="58" height="3" fill="#ffbf5f"/>
+    <text x="${dx+40}" y="88" font-size="12" font-weight="800" fill="#c6ff5e">Z<animate attributeName="y" values="90;76;90" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></text>
+    <text x="${dx+52}" y="74" font-size="9" font-weight="800" fill="#c6ff5e">z<animate attributeName="y" values="76;62;76" dur="2.4s" begin=".6s" repeatCount="indefinite"/></text>`;
+
+  const me = `<g id="c2me"><g id="c2meIn" transform="translate(0,${F})">
+    <ellipse cx="0" cy="0" rx="14" ry="3" fill="#000" opacity=".35"/>
+    <g id="c2meFlip"><g transform="scale(1.35)">
+      <rect x="-8" y="-17" width="6" height="17" rx="3" fill="#3b3270"/><rect x="2" y="-17" width="6" height="17" rx="3" fill="#3b3270"/>
+      <rect x="-12" y="-42" width="24" height="28" rx="9" fill="#ff6fb5"/><path d="M-12 -34 q12 6 24 0" stroke="#e0559b" stroke-width="2" fill="none"/>
+      <circle cx="0" cy="-53" r="11" fill="#ffd9b8"/><path d="M-11 -55 q2 -13 13 -11 q10 2 9 10 q-8 -5 -22 1z" fill="#2a2350"/>
+      <circle cx="4" cy="-53" r="1.6" fill="#14102b"/><circle cx="9" cy="-53" r="1.6" fill="#14102b"/>
+    </g></g></g></g>`;
+  const warden = `<g id="c2warden"><g transform="translate(0,${F})">
+    <g id="c2wFlip">
+      <polygon id="c2cone" points="26,-72 ${C2.range*W+W/2},-112 ${C2.range*W+W/2},14" fill="url(#c2cone)"/>
+      <g transform="scale(1.35)"><ellipse cx="0" cy="0" rx="16" ry="3" fill="#000" opacity=".35"/>
+      <rect x="-9" y="-22" width="7" height="22" rx="3" fill="#1d1840"/><rect x="2" y="-22" width="7" height="22" rx="3" fill="#1d1840"/>
+      <rect x="-14" y="-54" width="28" height="36" rx="10" fill="#3a86ff"/><rect x="-14" y="-50" width="4" height="30" fill="#f4f1ff"/>
+      <rect x="4" y="-50" width="14" height="7" rx="3.5" fill="#3a86ff"/><rect x="14" y="-54" width="10" height="9" rx="2" fill="#14102b"/>
+      <circle cx="0" cy="-66" r="12" fill="#ffd9b8"/><path d="M-12 -68 q0 -14 13 -13 q11 1 11 11 q-12 -4 -24 2z" fill="#4a4a5a"/>
+      <circle cx="5" cy="-66" r="3.5" fill="none" stroke="#14102b" stroke-width="1.5"/><circle cx="-3" cy="-66" r="3.5" fill="none" stroke="#14102b" stroke-width="1.5"/></g>
+    </g>
+    <text id="c2bub" x="0" y="-112" font-size="22" font-weight="900" text-anchor="middle" fill="#ffbf5f"></text>
+  </g></g>`;
+  return `<svg id="c2svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="enter">
+    <defs>
+      <linearGradient id="c2wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3a78"/><stop offset="1" stop-color="#1c2252"/></linearGradient>
+      <pattern id="c2tile" width="35" height="20" patternUnits="userSpaceOnUse"><rect width="35" height="20" fill="#221d47"/><rect width="17.5" height="10" fill="#2a2455"/><rect x="17.5" y="10" width="17.5" height="10" fill="#2a2455"/></pattern>
+      <linearGradient id="c2cone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2a8" stop-opacity=".6"/><stop offset="1" stop-color="#fff2a8" stop-opacity="0"/></linearGradient>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+      <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05031a" stop-opacity=".65"/></radialGradient>
+    </defs>
+    <g id="c2world">${world}${warden}${me}</g>
+    <rect width="400" height="300" fill="url(#vig)" pointer-events="none"/>
+  </svg>`;
+}
+function updateCh2(){
+  const c = S.c2; if(!c || !$('#c2svg')) return;
+  const X = i => i*C2.W + C2.W/2;
+  const cam = Math.max(0, Math.min(X(c.x) - 200, C2.N*C2.W - 400));
+  $('#c2world').style.transform = `translateX(${-cam}px)`;
+  $('#c2me').style.transform = `translateX(${X(c.x)}px)`;
+  $('#c2meFlip').setAttribute('transform', `scale(${c.face<0?-1:1},1)`);
+  $('#c2meIn').style.opacity = c.hidden ? .3 : 1;
+  $('#c2meIn').setAttribute('transform', `translate(0,${C2.FLOOR + (c.hidden?6:0)})`);
+  $('#c2warden').style.transform = `translateX(${X(c.px)}px)`;
+  $('#c2wFlip').setAttribute('transform', `scale(${c.dir},1)`);
+  $('#c2bub').textContent = c.sus >= 2 ? '‼' : c.sus ? '?' : '';
+  $('#c2bub').setAttribute('fill', c.sus >= 2 ? '#ff4d6d' : '#ffbf5f');
+  $('#c2cone').style.opacity = c.sus ? 1 : .75;
+  const a = $('#mvA'); if(a){
+    a.disabled = !(c.x===C2.door || C2.hides[c.x]);
+    a.textContent = c.x===C2.door && !c.hidden ? '🚪 잠입' : c.hidden ? '🙋 나오기' : '🫣 숨기';
+    a.classList.toggle('ready', !a.disabled);
+  }
+  const ms = $('#c2map'); if(ms) ms.innerHTML = Array.from({length:C2.N},(_,i)=>
+    `<i class="${i===c.x?'me':''}${i===c.px?' w':''}${C2.hides[i]?' h':''}${i===C2.door?' d':''}"></i>`).join('');
+}
+
+/* =========================================================
+   CH.3 사감실 잠입 (소음 게이지 + 알람)
+   ========================================================= */
+function enterCh3(){
+  clearInterval(c2loop);
+  S.ch = 3; S.wall = 0; S.sel = null; S.noise = 0; S.alarm = 100;
+  say('끼이익… 문을 살짝 열었다. 드르렁~ 사감쌤 숙면 중. 💤 <b>⏰ 알람시계</b>가 째깍거린다…');
+  checkpoint(); buildUI(); render();
+}
+function ch3Tick(){
+  S.noise = Math.max(0, S.noise - 3);
+  if(!S.f.alarmOff){
+    S.alarm--;
+    if(S.alarm <= 0) return alarmEnding();
+    if(S.alarm === 30){ say('⏰ 알람 30초 전!!! 빨리 꺼야 해!!'); sfx.bad(); }
+    if(S.alarm <= 10) beep(1500,.04,'square',.03);
+  }
+  render();
+}
+function addNoise(n){
+  S.noise = Math.min(100, S.noise + n);
+  beep(200+n*6,.1,'triangle',.05);
+  if(S.noise >= 100){ render(); wokeEnding(); return true; }
+  if(S.noise >= 65) S.msg += ' <small>…사감쌤이 뒤척인다 😰 "음냐…"</small>';
+  return false;
+}
+const fmtAlarm = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+function drawWDesk(){
+  const al = S.f.alarmOff;
+  return `${roomBase('#5b3f72','#34244a')}
+  <rect x="40" y="26" width="76" height="56" rx="4" fill="#f4f1ff"/><rect x="40" y="26" width="76" height="14" rx="4" fill="#3a86ff"/>
+  <text x="78" y="36" font-size="8" text-anchor="middle" font-weight="800" fill="#fff">사감 수칙</text>
+  <path d="M48 50h58M48 60h50M48 70h54" stroke="#cfc8ee" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="120" cy="150" rx="110" ry="34" fill="url(#amber)" pointer-events="none"/>
+  ${shadow(200,236,170)}
+  <rect x="64" y="150" width="62" height="70" rx="14" fill="#2a2350"/>
+  ${hs('warden',`<rect x="74" y="112" width="74" height="46" rx="22" fill="#3d9970"/>
+     <ellipse cx="112" cy="150" rx="44" ry="11" fill="#45a97c"/>
+     <circle cx="104" cy="132" r="17" fill="#ffd9b8"/>
+     <circle cx="92" cy="122" r="7" fill="#7d7d8f"/><circle cx="102" cy="116" r="7.5" fill="#8a8a9c"/><circle cx="113" cy="118" r="7" fill="#7d7d8f"/><circle cx="118" cy="128" r="6" fill="#8a8a9c"/><circle cx="90" cy="132" r="6" fill="#8a8a9c"/>
+     <path d="M98 138 q3 2 6 0 M108 138 q3 2 6 0" stroke="#14102b" stroke-width="1.5" fill="none"/>
+     <text x="128" y="104" font-size="14" font-weight="900" fill="#c6ff5e">Z<animate attributeName="y" values="106;90;106" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.2s" repeatCount="indefinite"/></text>
+     <text x="142" y="90" font-size="10" font-weight="900" fill="#c6ff5e">z<animate attributeName="y" values="92;78;92" dur="2.2s" begin=".7s" repeatCount="indefinite"/></text>`)}
+  <rect x="28" y="156" width="344" height="12" rx="4" fill="#8a6a4a"/><rect x="28" y="166" width="344" height="4" fill="#6b4f36"/>
+  <rect x="40" y="170" width="10" height="62" rx="2" fill="#6b4f36"/>
+  ${hs('monitor',`<rect x="166" y="66" width="104" height="72" rx="6" fill="#2a2350"/><rect x="172" y="72" width="92" height="58" rx="3" fill="#0a0918"/>
+     ${[[174,74],[220,74],[174,102],[220,102]].map(([x,y])=>`<rect x="${x}" y="${y}" width="42" height="26" fill="#1d2a5e"/><rect x="${x+2}" y="${y+18}" width="38" height="6" fill="#2a2455"/>`).join('')}
+     <circle cx="198" cy="94" r="2" fill="#ff6fb5"/><text x="258" y="80" font-size="5" fill="#777" font-family="JetBrains Mono,monospace">●REC</text>
+     <rect x="210" y="138" width="16" height="12" fill="#2a2350"/><rect x="198" y="148" width="40" height="5" rx="2" fill="#2a2350"/>`)}
+  ${hs('postit',`<rect x="254" y="60" width="26" height="24" fill="#fff27a" transform="rotate(8 267 72)"/>
+     <path d="M258 68h16M258 74h12M258 80h14" stroke="#c9b84a" stroke-width="1.6" transform="rotate(8 267 72)"/>`, !S.f.postit)}
+  ${hs('mug',`<rect x="146" y="136" width="16" height="18" rx="3" fill="#f4f1ff"/><path d="M162 141 q7 0 7 6 q0 6 -7 6" stroke="#f4f1ff" stroke-width="2.5" fill="none"/>
+     <text x="154" y="148" font-size="5" text-anchor="middle" font-weight="800" fill="#ff4d6d">BEST</text>`)}
+  ${hs('alarm',`<circle cx="292" cy="124" r="7" fill="${al?'#6b6390':'#ff4d6d'}"/><circle cx="316" cy="124" r="7" fill="${al?'#6b6390':'#ff4d6d'}"/>
+     <circle cx="304" cy="138" r="17" fill="${al?'#6b6390':'#ff4d6d'}"/><circle cx="304" cy="138" r="13" fill="#f4f1ff"/>
+     <text x="304" y="142" font-size="9" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" fill="${al?'#6b6390':(S.alarm<=30?'#ff4d6d':'#14102b')}">${al?'OFF':fmtAlarm(S.alarm)}</text>
+     <rect x="294" y="153" width="4" height="4" fill="#14102b"/><rect x="310" y="153" width="4" height="4" fill="#14102b"/>`, !al)}
+  ${hs('drawer3',`<rect x="252" y="170" width="108" height="40" rx="5" fill="#7a5a3e"/>
+     <rect x="292" y="${S.f.drawer3?194:184}" width="30" height="7" rx="3.5" fill="#c98952"/>
+     ${S.f.drawer3?'<rect x="256" y="202" width="100" height="10" rx="3" fill="#2a1b10"/>':''}`)}
+  <rect x="352" y="210" width="10" height="22" rx="2" fill="#6b4f36"/>
+  ${fx()}`;
+}
+function drawWWall(){
+  return `${roomBase('#553b6c','#312246')}
+  ${hs('keybox',`<rect x="36" y="44" width="96" height="108" rx="8" fill="#9aa3b5"/><rect x="36" y="44" width="96" height="108" rx="8" fill="none" stroke="#6f788c" stroke-width="3"/>
+     <rect x="48" y="56" width="72" height="16" rx="3" fill="#0a0918"/>
+     <text x="84" y="67.5" font-size="8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" fill="${S.f.keybox?'#c6ff5e':'#ff4d6d'}">${S.f.keybox?'OPEN':'LOCKED'}</text>
+     ${Array.from({length:12},(_,i)=>`<rect x="${52+(i%3)*22}" y="${80+Math.floor(i/3)*16}" width="18" height="12" rx="3" fill="#dfe3ec"/>`).join('')}
+     <text x="84" y="40" font-size="7" text-anchor="middle" font-weight="800" fill="#f4f1ff">🔑 열쇠 보관함</text>`, S.f.postit && !S.f.keybox)}
+  ${hs('photo',`<rect x="160" y="38" width="64" height="76" rx="4" fill="#dc9d63"/><rect x="166" y="44" width="52" height="56" fill="#ffe9c7"/>
+     <circle cx="192" cy="76" r="15" fill="#ffaa4c"/><path d="M180 66 l2 -12 l8 8z M204 66 l-2 -12 l-8 8z" fill="#ffaa4c"/>
+     <circle cx="187" cy="74" r="2" fill="#14102b"/><circle cx="197" cy="74" r="2" fill="#14102b"/><path d="M189 80 q3 3 6 0" stroke="#14102b" fill="none"/>
+     <text x="192" y="110" font-size="7" text-anchor="middle" font-weight="800" fill="#14102b">나비 🎂</text>`, S.f.postit && !S.f.photo)}
+  ${shadow(310,236,60)}
+  ${hs('backdoor',`<rect x="254" y="36" width="108" height="196" rx="5" fill="#2a2350"/><rect x="260" y="42" width="96" height="190" rx="4" fill="#6c5fd0"/>
+     <rect x="268" y="18" width="80" height="16" rx="8" fill="#c6ff5e"/><text x="308" y="29.5" font-size="8.5" text-anchor="middle" font-weight="800" fill="#14102b">로비 · 정문 →</text>
+     <rect x="336" y="112" width="14" height="24" rx="3" fill="#14102b"/><circle cx="343" cy="119" r="3" fill="${has('card')?'#c6ff5e':'#ff4d6d'}"/>
+     <rect x="338" y="126" width="10" height="2" fill="#555"/><circle cx="330" cy="150" r="4" fill="#ffd27a"/>`, has('card'))}
+  ${shadow(85,236,52)}
+  ${hs('confisc',`<rect x="36" y="186" width="98" height="48" rx="3" fill="#c98952"/><rect x="36" y="186" width="98" height="8" fill="#b37444"/>
+     <rect x="78" y="186" width="14" height="48" fill="#e6c08f" opacity=".6"/>
+     <text x="64" y="218" font-size="10" text-anchor="middle" font-weight="900" fill="#c1121f" transform="rotate(-6 64 214)">압수품</text>
+     ${S.f.confisc ? '' : `<rect x="104" y="204" width="14" height="12" rx="2" fill="#ffd27a"/><path d="M107 204 v-4 a4 4 0 0 1 8 0 v4" stroke="#ffd27a" stroke-width="2" fill="none"/>`}`)}
+  ${shadow(196,238,40)}
+  ${hs('cat',`<ellipse cx="196" cy="230" rx="40" ry="10" fill="#ff8fb8"/>
+     <ellipse cx="196" cy="218" rx="24" ry="13" fill="#ffaa4c"/><circle cx="178" cy="212" r="10" fill="#ffaa4c"/>
+     <path d="M170 206 l1 -9 l6 6z M184 204 l2 -9 l4 7z" fill="#ffaa4c"/>
+     <path d="M173 212 q3 2 6 0 M181 212 q2 2 4 0" stroke="#14102b" stroke-width="1.3" fill="none"/>
+     <path d="M218 222 q16 2 10 -14" stroke="#ffaa4c" stroke-width="6" fill="none" stroke-linecap="round"/>
+     <path d="M192 212 h14 M190 220 h18" stroke="#e08a2e" stroke-width="2"/>`)}
+  ${fx()}`;
+}
+const DRAW3 = [drawWDesk, drawWWall];
+
+function act3(id){
+  if(S.over) return;
+  const sel = S.sel; sfx.tap();
+  const nope = () => { say(`${ITEMS[sel].n}은(는) 여기에 쓸 수 없을 것 같다. 🤔`); S.sel=null; };
+  switch(id){
+    case 'warden':
+      if(sel){ nope(); break; }
+      say('…절대 건드리면 안 된다. 숨소리만 들어도 무섭다. 😨'); if(addNoise(35)) return; break;
+    case 'alarm':
+      if(sel){ nope(); break; }
+      if(S.f.alarmOff){ say('알람은 꺼뒀다. 휴…'); break; }
+      S.f.alarmOff = true; say('딸깍. 알람을 껐다! ⏰❌ 03:00 순찰 알람이었다… 큰일 날 뻔했다.'); if(addNoise(12)) return; break;
+    case 'postit':
+      S.f.postit = true; say('포스트잇: <b>"보관함 비번 = 우리 나비 생일 🐱 (또 까먹으면 안 됨!!)"</b>'); break;
+    case 'monitor': say('CCTV 화면에 복도가 나온다. 녹화 표시등은 꺼져 있다. 다행이다… 📹'); break;
+    case 'mug': say('"BEST 사감" 머그컵. 식은 믹스커피 냄새가 난다. ☕'); break;
+    case 'drawer3':
+      if(sel){ nope(); break; }
+      if(!S.f.drawer3){ S.f.drawer3 = true; give('key2'); say('스르륵… 서랍에서 <b>작은 열쇠 🔑</b>를 찾았다. 라벨: "압수함"'); if(addNoise(30)) return; }
+      else say('서랍엔 결재 서류뿐이다.');
+      break;
+    case 'photo': S.f.photo = true; return openPhoto();
+    case 'cat':
+      if(sel){ nope(); break; }
+      say('사감쌤 고양이 "나비"가 자고 있다 🐈 …눈을 살짝 떴다. 「냐아…」'); if(addNoise(22)) return; break;
+    case 'keybox':
+      if(sel){ nope(); break; }
+      if(S.f.keybox){ say('빈 보관함이다.'); break; }
+      return openKeypad('🗄️ 열쇠 보관함', KEYBOX_CODE, '전자식 보관함. 틀리면 <b>삐빅!</b> 소리가 크게 난다…',
+        () => { S.f.keybox = true; give('card'); say('철컥! <b>마스터 카드키 💳</b> 획득!! 이제 정문으로!'); render(); },
+        () => { say('삐빅!! 비번이 틀렸다… 소리가 너무 컸다.'); if(!addNoise(18)) render(); });
+    case 'confisc':
+      if(S.f.confisc){ say('텅 빈 압수품 박스. 다른 방 애들 거는 양심상 두고 간다.'); break; }
+      if(sel==='key2'){ S.f.confisc = true; take('key2'); give('ramen2'); sfx.ok();
+        say('압수품 박스 오픈! "1207호 컵라면 12개"… <b>내 거다!!</b> <b>압수 컵라면 🍜</b> 탈환!'); }
+      else if(sel) nope();
+      else say('"압수품" 박스에 자물쇠가 걸려 있다. 안에서 익숙한 컵라면 냄새가…? 🍜');
+      break;
+    case 'backdoor':
+      if(sel==='card') return finalEnding();
+      if(sel){ nope(); break; }
+      say(has('card') ? '카드키를 선택하고 리더기에 찍자! 💳' : '로비·정문으로 이어지는 문. <b>카드 리더기 🔴</b>가 달려 있다.');
+      break;
+  }
+  render();
+}
+function openPhoto(){
+  openModal(`<h3>🖼️ 액자 속 고양이</h3>
+    <div class="zoom"><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#ffe9c7"/>
+      <circle cx="150" cy="110" r="56" fill="#ffaa4c"/><path d="M106 76 l6 -46 l32 30z M194 76 l-6 -46 l-32 30z" fill="#ffaa4c"/>
+      <circle cx="130" cy="104" r="7" fill="#14102b"/><circle cx="170" cy="104" r="7" fill="#14102b"/><circle cx="132" cy="101" r="2" fill="#fff"/><circle cx="172" cy="101" r="2" fill="#fff"/>
+      <path d="M140 124 q10 10 20 0" stroke="#14102b" stroke-width="3" fill="none"/><path d="M110 120 h-30 M110 128 h-28 M190 120 h30 M190 128 h28" stroke="#14102b" stroke-width="2"/>
+      <path d="M128 48 l22 -30 l22 30z" fill="#ff6fb5"/><circle cx="150" cy="18" r="5" fill="#fff27a"/>
+      <rect x="0" y="180" width="300" height="40" fill="#14102b"/>
+      <text x="150" y="206" font-size="16" text-anchor="middle" font-weight="800" fill="#fff">나비 첫 생일 🎂 2021. 05. 12</text></svg></div>
+    <p class="mt">뒷면: "우리 나비 생일은 절대 안 까먹지 ♡"</p>`);
+}
+
+/* =========================================================
+   CH.2·3 엔딩 & 최종 엔딩
+   ========================================================= */
+function caught2(){ stopGame(); sfx.bad(); render();
+  endScreen({emo:'🔦', head:'BAD END · 손전등에 딱', body:'눈부신 손전등 불빛이 얼굴을 비췄다.<br><b>"…1207호? 너 2층 아니니?"</b><br>부사감쌤 손에 이끌려 방으로 강제 귀환. 벌점 +10.'}); }
+function wokeEnding(){ stopGame(); sfx.bad();
+  endScreen({emo:'😤', head:'BAD END · 사감쌤 기상', body:'"음… 누구…야?" 사감쌤이 부스스 고개를 들었다.<br>눈이 마주친 1초가 1시간 같았다.<br>압수품 박스에 내 이름이 하나 더 추가됐다. 📦'}); }
+function alarmEnding(){ stopGame(); for(let i=0;i<8;i++) beep(1800,.08,'square',.05,i*.12);
+  endScreen({emo:'⏰', head:'BAD END · 새벽 3시 알람', body:'따르르르릉!!! 알람이 울리자 사감쌤이 벌떡 일어났다.<br><b>"순찰 시간이네… 응? 넌 뭐니?"</b>'}); }
+function finalEnding(){
+  stopGame(); take('card'); render();
+  const prev = bestTime(); if(!prev || S.elapsed < prev) localStorage.setItem('dormEscapeBest', S.elapsed);
+  [0,.15,.3,.45,.6].forEach((w,i)=>beep([523,659,784,1046,1318][i],.2,'triangle',.07,w));
+  for(let i=0;i<40;i++){
+    const c = document.createElement('div'); c.className='confetti';
+    c.textContent = ['🌟','🍙','🍜','🧃','🍫','✨','🌙'][i%7];
+    c.style.left = Math.random()*100+'vw'; c.style.animationDuration = (2+Math.random()*2)+'s'; c.style.animationDelay = Math.random()*.8+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
+  }
+  const t = has('ramen2');
+  setTimeout(()=>endScreen({emo: t?'🍜':'🏪', good:true,
+    head: t ? 'TRUE END · 컵라면 대탈환' : 'HAPPY END · 야식 탈출 성공!',
+    body: t ? '삑— 정문 열림! 🔓 압수당했던 컵라면 12개를 품에 안고 탈출!<br>편의점에서 뜨거운 물만 받아서 벤치에 앉았다.<br>새벽 3시의 컵라면 🍜 + 별빛 ✨<br><b>이게 바로 자유의 맛이다.</b>'
+            : '삑— 정문 열림! 🔓 새벽 공기를 가르며 편의점으로 전력 질주.<br>삼각김밥 🍙 + 컵라면 🍜 + 바나나우유 🥛<br><b>이 맛에 기숙사 산다.</b><br><small>(사감실 어딘가에 뭔가 더 있었던 것 같은데…?)</small>'}), 900);
+}
+
+function hintCh(){
+  const f = S.f, c = S.c2;
+  let t;
+  if(S.ch===2){
+    t = c.hidden ? '부사감이 지나갈 때까지 기다렸다가, <b>등 뒤</b>로 살금살금 따라가!'
+      : '👁 HIDE 칸(정수기·빨래 카트·기둥·화분)에서 숨고, 부사감이 지나가면 등 뒤로 이동. 7번 칸 삐걱 바닥은 부사감이 멀리 있을 때 밟기!';
+  } else {
+    const list = [
+      [!f.alarmOff, '⏰ 책상 위 빨간 알람시계부터 꺼! 울리면 끝장이다.'],
+      [!f.postit, '모니터 옆 노란 포스트잇을 읽어봐.'],
+      [!f.photo && !f.keybox, '보관함 벽에 걸린 고양이 액자를 살펴봐.'],
+      [!f.keybox, '나비 생일(월월일일 4자리)로 열쇠 보관함을 열자. 틀리면 삑 소리 = 소음!'],
+      [!f.confisc, '카드키는 챙겼다! 근데… 책상 서랍(소음 주의)에 압수품 박스 열쇠가 있을지도? 🍜 아니면 바로 정문으로!'],
+      [true, '💳 카드키를 선택하고 <b>로비·정문</b> 문을 눌러!'],
+    ];
+    t = list.find(x=>x[0])[1];
+  }
+  S.hints++; sfx.tap(); say('💡 ' + t); render();
+}
+
+/* =========================================================
+   화면
+   ========================================================= */
 function showTitle(){
-  clearInterval(loop);
+  clearInterval(loop); clearInterval(c2loop);
   const best = bestTime();
-  const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ LIGHTS OFF ✦ 2층에서 탈출 ✦ 🍙 삼각김밥 ✦ ';
+  const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 1층 복도 잠입 ✦ 사감실 털기 ✦ 🍙 삼각김밥 ✦ ';
   app.innerHTML = `<div class="title">
-    <div class="chips"><span class="chip live"><i></i>LIVE · 01:00 AM</span><span class="chip">ESCAPE ROOM</span><span class="chip">1207호</span></div>
+    <div class="chips"><span class="chip live"><i></i>LIVE · 01:00 AM</span><span class="chip">ESCAPE ROOM</span><span class="chip">3 CHAPTERS</span></div>
     <div class="logo-wrap">
       <h1 class="logo"><span>기숙사</span><span class="grad">탈출</span></h1>
       <span class="sticker s1">야식런<br>🍜</span>
       <span class="sticker s2">사감 주의!</span>
     </div>
-    <p class="tagline">통금은 밤 11시, 지금은 새벽 1시.<br>컵라면 하나 먹으려고 <b>방 탈출</b> 들어갑니다.</p>
+    <p class="tagline">통금은 밤 11시, 지금은 새벽 1시.<br>컵라면 하나 먹으려고 <b>기숙사 탈출</b>합니다.</p>
     <div class="marquee"><div><span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span></div></div>
     <div class="bento">
-      <div class="glass cell wide"><em>HOW TO PLAY</em><p>방 4면을 돌며 단서를 모으고, 아이템은 <b>탭해서 선택 → 쓸 곳 터치</b>. 한 번 더 탭하면 살펴보기, 선택한 채로 다른 아이템을 탭하면 <b>조합</b>.</p></div>
-      <div class="glass cell"><b class="num">7<small>s</small></b><span>순찰 오면<br>불 끄기</span></div>
-      <div class="glass cell"><b class="num">15<small>m</small></b><span>새벽 5시 전<br>탈출하기</span></div>
-      <div class="glass cell"><b class="num">4</b><span>멀티<br>엔딩</span></div>
+      <div class="glass cell wide"><em>STORY</em>
+        <ol class="chlist"><li><b>CH.1 1207호</b><span>단서를 모아 방 탈출 · 순찰 오면 불 끄기</span></li>
+        <li><b>CH.2 1층 복도</b><span>손전등 피해 숨어서 잠입</span></li>
+        <li><b>CH.3 사감실</b><span>자는 사감 옆에서 카드키 털기</span></li></ol></div>
+      <div class="glass cell"><b class="num">3<small>ch</small></b><span>챕터<br>체크포인트</span></div>
+      <div class="glass cell"><b class="num">20<small>m</small></b><span>새벽 5시 전<br>탈출하기</span></div>
+      <div class="glass cell"><b class="num">8</b><span>멀티<br>엔딩</span></div>
     </div>
     ${best ? `<div class="best glass"><span>🏆 BEST RECORD</span><b>${fmtTime(best)}</b></div>` : ''}
     <button class="btn cta" id="start"><span>탈출 시작하기</span><i>→</i></button>
@@ -898,13 +1366,19 @@ function showTitle(){
 
 function startGame(){
   S = fresh();
-  clearInterval(loop);
+  clearInterval(loop); clearInterval(c2loop);
   loop = setInterval(tick, 1000);
-  lastMsg = ''; lastWall = -1;
   try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); actx.resume(); }catch(e){}
+  buildUI(); render();
+}
+
+function buildUI(){
+  lastMsg = ''; lastWall = -1;
+  const ws = walls();
   app.innerHTML = `
     <header class="hud glass">
       <div class="time"><i class="rec"></i><span id="hudClock">01:00</span><small>AM</small></div>
+      <span class="chap">${CH_NAMES[S.ch]}</span>
       <div class="hud-r">
         <button class="ib" id="hintBtn">💡 힌트</button>
         <button class="ib sq" id="muteBtn" aria-label="소리">${muted?'🔇':'🔊'}</button>
@@ -912,38 +1386,54 @@ function startGame(){
     </header>
     <div class="stage-wrap">
       <div class="stage" id="stage"></div>
-      <button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
-      <button class="nav r" id="navR" aria-label="오른쪽으로 돌기">›</button>
+      ${S.ch===2 ? '' : `<button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
+      <button class="nav r" id="navR" aria-label="오른쪽으로 돌기">›</button>`}
     </div>
-    <nav class="tabs glass" id="tabs">${WALLS.map((w,i)=>`<button data-w="${i}">${w}</button>`).join('')}<i class="ind"></i></nav>
+    ${S.ch===3 ? `<div class="meter glass"><span>🤫 소음</span><div class="bar"><i id="noiseBar"></i></div><span id="alarmTxt"></span></div>` : ''}
+    ${S.ch===2
+      ? `<div class="c2map" id="c2map"></div>
+         <div class="pad"><button class="pbtn" id="mvL" aria-label="왼쪽">◀</button><button class="pbtn act" id="mvA">🫣 숨기</button><button class="pbtn" id="mvR" aria-label="오른쪽">▶</button></div>`
+      : `<nav class="tabs glass" id="tabs" style="grid-template-columns:repeat(${ws.length},1fr);--n:${ws.length}">${ws.map((w,i)=>`<button data-w="${i}">${w}</button>`).join('')}<i class="ind"></i></nav>`}
     <div class="msg glass" id="msg"></div>
     <section class="inv-wrap glass">
       <div class="inv-head"><b>INVENTORY</b><small>탭 선택 · 두 번 살펴보기 · 겹치면 조합</small></div>
       <div class="inv" id="inv"></div>
     </section>`;
-  $('#navL').onclick = () => turn(-1);
-  $('#navR').onclick = () => turn(1);
-  $('#tabs').onclick = e => { const b = e.target.closest('[data-w]'); if(b) goWall(+b.dataset.w); };
-  $('#hintBtn').onclick = hint;
+  if(S.ch===2){
+    $('#mvL').onclick = () => ch2Move(-1);
+    $('#mvR').onclick = () => ch2Move(1);
+    $('#mvA').onclick = ch2Action;
+  } else {
+    $('#navL').onclick = () => turn(-1);
+    $('#navR').onclick = () => turn(1);
+    $('#tabs').onclick = e => { const b = e.target.closest('[data-w]'); if(b) goWall(+b.dataset.w); };
+  }
+  $('#hintBtn').onclick = () => S.ch===1 ? hint() : hintCh();
   $('#muteBtn').onclick = e => { muted=!muted; e.currentTarget.textContent = muted?'🔇':'🔊'; };
   $('#stage').addEventListener('click', e => {
     const g = e.target.closest('[data-hs]'); if(!g) return;
     const r = $('#stage').getBoundingClientRect();
     lastTap = {x:e.clientX-r.left, y:e.clientY-r.top};
-    act(g.dataset.hs);
+    S.ch===3 ? act3(g.dataset.hs) : act(g.dataset.hs);
   });
   document.onkeydown = e => {
-    if(!S || S.over || $('#modal').classList.contains('show')) return;
+    if(!S || S.over || S.paused || $('#modal').classList.contains('show')) return;
+    if(S.ch===2){
+      if(e.key==='ArrowLeft') ch2Move(-1);
+      if(e.key==='ArrowRight') ch2Move(1);
+      if(e.key===' ' || e.key==='ArrowUp' || e.key==='ArrowDown'){ e.preventDefault(); ch2Action(); }
+      return;
+    }
     if(e.key==='ArrowLeft') turn(-1);
     if(e.key==='ArrowRight') turn(1);
   };
-  render();
 }
 let lastTap = null, lastWall = -1;
 
 function goWall(w){
-  if(S.over) return;
-  S.wall = (w + 4) % 4; sfx.tap();
+  if(S.over || S.ch===2) return;
+  const n = walls().length;
+  S.wall = (w + n) % n; sfx.tap();
   if(S.patrol && S.light) say(S.wall===0 ? '여기다! 스위치 눌러!!' : '여기 아니야!! 🚪 문 쪽으로!!');
   render();
 }
@@ -952,17 +1442,34 @@ const turn = d => goWall(S.wall + d);
 let lastMsg = '';
 function render(){
   if(!S || !$('#stage')) return;
-  const changed = lastWall !== S.wall; lastWall = S.wall;
-  $('#stage').innerHTML = `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="${changed?'enter':''}">${DRAW[S.wall]()}</svg>`;
-  const tabs = $('#tabs');
-  tabs.style.setProperty('--i', S.wall);
-  tabs.querySelectorAll('[data-w]').forEach(b => {
-    b.classList.toggle('on', +b.dataset.w === S.wall);
-    b.classList.toggle('go', b.dataset.w === '0' && !!S.patrol && S.light);
-  });
+  if(S.ch===2){
+    if(!$('#c2svg')) $('#stage').innerHTML = buildCh2();
+    updateCh2();
+  } else {
+    const changed = lastWall !== S.wall; lastWall = S.wall;
+    const draw = S.ch===3 ? DRAW3 : DRAW;
+    $('#stage').innerHTML = `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="${changed?'enter':''}">${draw[S.wall]()}</svg>`;
+    const tabs = $('#tabs');
+    if(tabs){
+      tabs.style.setProperty('--i', S.wall);
+      tabs.querySelectorAll('[data-w]').forEach(b => {
+        b.classList.toggle('on', +b.dataset.w === S.wall);
+        b.classList.toggle('go', S.ch===1 && b.dataset.w === '0' && !!S.patrol && S.light);
+      });
+    }
+  }
+  if(S.ch===3 && $('#noiseBar')){
+    const nb = $('#noiseBar'); nb.style.width = S.noise + '%';
+    nb.className = S.noise >= 65 ? 'hot' : S.noise >= 35 ? 'warm' : '';
+    $('#alarmTxt').textContent = S.f.alarmOff ? '⏰ OFF' : `⏰ ${fmtAlarm(S.alarm)}`;
+    $('#alarmTxt').classList.toggle('urgent', !S.f.alarmOff && S.alarm <= 30);
+  }
   $('#hudClock').textContent = fmtClock();
   const m = $('#msg');
-  if(S.msg !== lastMsg){ m.innerHTML = `<span class="av">${S.patrol && S.light ? '😱' : '🫠'}</span><p>${S.msg}</p>`; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); lastMsg = S.msg; }
+  if(S.msg !== lastMsg){
+    const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : '🫠';
+    m.innerHTML = `<span class="av">${av}</span><p>${S.msg}</p>`; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); lastMsg = S.msg;
+  }
   const slots = [...S.items, ...Array(Math.max(0,10-S.items.length)).fill(null)];
   $('#inv').innerHTML = slots.map(k => k
     ? `<button class="slot${S.sel===k?' sel':''}${S.newItem===k?' new':''}" data-k="${k}" aria-label="${ITEMS[k].n}">${ITEMS[k].e}<span>${ITEMS[k].n}</span></button>`
