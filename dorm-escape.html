@@ -435,6 +435,55 @@ body.hell .stage{box-shadow:0 0 0 2px #ff4d6d55,0 30px 60px -24px rgba(0,0,0,.8)
 .fpad .pbtn{height:auto;min-height:58px;font-size:.82rem;line-height:1.35;padding:8px 10px}
 .journal b{color:#c1121f!important}
 .journal{display:block;margin:8px 0;padding:12px;border-radius:12px;background:#fff8e1;color:#3a2a1a;font-size:.86rem;line-height:1.7;transform:rotate(-1deg);text-align:left}
+
+/* ===== 매점 ===== */
+.shopbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 16px;border-radius:22px;border:1px solid rgba(255,191,95,.45);background:linear-gradient(120deg,rgba(255,191,95,.18),rgba(255,111,181,.12));cursor:pointer;color:var(--txt);font-weight:800;font-size:1rem}
+.shopbtn .sb-l{display:flex;align-items:center;gap:10px}
+.shopbtn .sb-l span:first-child{font-size:1.6rem}
+.shopbtn small{display:block;font-size:.7rem;color:var(--mute);font-weight:600}
+.shopbtn b{font:800 1rem var(--mono);color:var(--amber);background:#14102b;padding:7px 12px;border-radius:999px}
+.shop-top{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.npc{font-size:2.3rem;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#ffd6e7,#ffbf5f);display:grid;place-items:center}
+.npc-say{background:#fff;color:#14102b;border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:.82rem;line-height:1.45;font-weight:600}
+.npc-say.pop{animation:msgIn .3s ease}
+.coinbox{font:800 1rem var(--mono);color:var(--amber);background:#0a0918;border:1px solid var(--line);padding:8px 10px;border-radius:14px;display:flex;gap:4px;align-items:center}
+.shoptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05)}
+.shoptabs button{border:0;background:none;padding:10px 0;border-radius:999px;font-weight:800;font-size:.85rem;color:var(--mute);cursor:pointer}
+.shoptabs button.on{background:var(--grad);color:#14102b}
+.shoplist{display:flex;flex-direction:column;gap:8px}
+.sitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.sitem.owned{border-color:rgba(198,255,94,.5)}
+.si-e{font-size:1.7rem;width:36px;text-align:center}
+.si-t{flex:1;min-width:0}
+.si-t b{font-size:.9rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.si-t em{font:700 .6rem var(--mono);font-style:normal;padding:2px 7px;border-radius:999px;background:var(--lime);color:#14102b}
+.si-t em.c{background:rgba(255,255,255,.12);color:var(--txt)}
+.si-t small{font-size:.72rem;color:var(--mute);line-height:1.4;display:block;margin-top:2px}
+.sbuy{flex:none;border:0;border-radius:12px;padding:9px 10px;font:800 .82rem var(--mono);background:var(--grad);color:#14102b;cursor:pointer;min-width:66px}
+.sbuy:disabled{background:rgba(255,255,255,.1);color:var(--mute);font-family:var(--font-body)}
+.energy-tg{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--mute);padding:6px 4px}
+.shop-h{font-weight:800;margin:4px 0 8px}
+.shop-note{font-size:.76rem;color:var(--mute);margin-top:10px;text-align:center}
+.avbtn small{display:block;font:700 .55rem var(--mono);color:var(--amber)}
+.gacha{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gmachine{width:170px;display:flex;flex-direction:column;align-items:center}
+.gglass{position:relative;width:150px;height:120px;border-radius:70px 70px 14px 14px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,.06));border:3px solid #f4f1ff;overflow:hidden}
+.gglass i{position:absolute;width:26px;height:26px;border-radius:50%;box-shadow:inset -4px -4px 0 rgba(0,0,0,.2)}
+.gbody{position:relative;width:170px;height:80px;border-radius:12px 12px 20px 20px;background:var(--grad);display:flex;align-items:center;justify-content:space-around}
+.gknob{width:40px;height:40px;border-radius:50%;background:#f4f1ff;border:6px solid #14102b;transition:transform 1s}
+.gknob.spin{transform:rotate(720deg)}
+.gslot{width:44px;height:30px;border-radius:8px;background:#14102b}
+.gmachine.shake{animation:shake .25s 4}
+.gresult{text-align:center;min-height:64px;font-size:.92rem;line-height:1.6}
+.gresult small{color:var(--mute)}
+.capsule{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:12px 18px;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.06);animation:newitem .6s cubic-bezier(.3,1.6,.5,1)}
+.capsule.rare{border-color:var(--cyan);box-shadow:0 0 24px -4px var(--cyan)}
+.capsule.leg{border-color:var(--amber);box-shadow:0 0 34px -2px var(--amber);background:linear-gradient(135deg,rgba(255,191,95,.25),rgba(255,111,181,.2))}
+.capsule .rar{font:800 .62rem var(--mono);letter-spacing:.14em;color:var(--mute)}
+.capsule.rare .rar{color:var(--cyan)}.capsule.leg .rar{color:var(--amber)}
+.gav{font-size:2.4rem}
+.coins{font:800 .95rem var(--mono);color:var(--amber)}
+.hn{font:800 .7rem var(--mono);background:var(--amber);color:#14102b;border-radius:999px;padding:1px 6px}
 </style>
 </head>
 <body>
@@ -544,6 +593,7 @@ function fresh(story='A'){
   Object.assign(s, {story, eye:0, sup:{st:'doze', t:12}, guard:0, nextGuard:22, hid:false});
   s.e = {timer:170, sus:0, balloons:0, pops:0, nextDlg:18, dlgIdx:0, dlgT:0};
   Object.assign(s.f, {calE:false, box:false, garland:false, bag:false, cakeTaken:false, cakeSet:false, scissors:false, drawerE:false});
+  s.perm = Object.fromEntries((P().perm||[]).map(k=>[k,true]));
   s.hell = P().hell && hellUnlocked(); s.evT = 35 + Math.floor(Math.random()*15); s.evN = 0; s.evOpen = false;
   Object.assign(s, {batt:100, heart:0, lx:200, ly:150, knockT:12, flick:0});
   Object.assign(s.f, {graffitiD:false, tissue:false, mirror:false, photoD:false, bear:false, safe:false});
@@ -1051,7 +1101,7 @@ function startPatrol(noisy){
   if(S.over || S.patrol) return;
   $('#modal').classList.remove('show');
   S.sel = null;
-  { const ps = S.hell ? 5 : PATROL_SEC; S.patrol = noisy ? ps-1 : ps; }
+  { const ps = (S.hell ? 5 : PATROL_SEC) + (S.perm.earphone ? 2 : 0); S.patrol = noisy ? ps-1 : ps; }
   $('#patrol').style.setProperty('--dur', S.patrol+'s'); $('#patrol').classList.add('show'); document.body.classList.add('danger');
   $('#patrol small').textContent = '불빛 새면 끝장 · 문 옆 스위치로 불 꺼!';
   $('#patrol .big').textContent = noisy ? '📢 드라이기 소리에 사감 출동!!' : '👣 저벅저벅… 사감 순찰!';
@@ -1097,12 +1147,14 @@ function endScreen({emo, head, color, body, good}){
   const canRetry = !good && S.cp;
   const isNewEnd = recordEnding(head), nSeen = ENDINGS.filter(e=>seenEndings().includes(e[2])).length;
   checkAch(head, !!good);
+  const earn = coinReward(head) + (isNewEnd ? 10 : 0), bal = addCoins(earn);
   openModal(`<div class="ending ${good?'good':'bad'}">
     <span class="end-badge">${good?'ESCAPED':'GAME OVER'}</span>
     <div class="emo">${emo}</div>
     <h2 class="head">${head}</h2>
     <p class="body">${body}</p>
     <div class="stats"><div><b>${fmtTime(S.elapsed)}</b><span>플레이 타임</span></div><div><b>${S.dodged}회</b><span>순찰 회피</span></div><div><b>${S.hints}회</b><span>힌트</span></div></div>
+    <p class="coins">🪙 +${earn} 코인 <small>(보유 ${bal})</small></p>
     ${isNewEnd ? `<p class="newend">✨ NEW ENDING · 도감 ${nSeen}/${ENDINGS.length}</p>` : ''}
     ${isBest ? '<p class="record">🏆 NEW BEST RECORD</p>' : ''}
     ${canRetry ? `<button class="btn" id="retryCh">↩ CH.${S.ch > 10 ? S.ch % 10 : S.ch} 체크포인트부터</button>` : ''}
@@ -1196,7 +1248,7 @@ function tickB1(){
   const s = S.sup; s.t--;
   if(s.st === 'doze'){
     S.eye = Math.max(0, S.eye - 2);
-    if(s.t <= 0){ s.st = 'warn'; s.t = S.hell ? 2 : 3; sfx.step();
+    if(s.t <= 0){ s.st = 'warn'; s.t = (S.hell ? 2 : 3) + (S.perm.earphone ? 1 : 0); sfx.step();
       say(S.wall===0 ? '흠흠… 감독쌤이 깨려고 한다! 공부하는 척!! ✍️' : '흠흠…!! 감독쌤이 깬다!! 빨리 <b>📖 내 자리</b>로!!'); }
   } else if(s.st === 'warn'){
     if(s.t <= 0){ s.st = 'watch'; s.t = 5 + Math.floor(Math.random()*3);
@@ -1213,7 +1265,7 @@ function tickB1(){
 /* ---------- 경비 순찰 (옥상 계단) ---------- */
 function startGuard(){
   if(S.over || S.guard) return;
-  $('#modal').classList.remove('show'); S.sel = null; S.guard = S.hell ? 4 : 6;
+  $('#modal').classList.remove('show'); S.sel = null; S.guard = (S.hell ? 4 : 6) + (S.perm.earphone ? 2 : 0);
   $('#patrol').style.setProperty('--dur', S.guard + 's');
   $('#patrol .big').textContent = '🔦 경비아저씨 순찰!';
   $('#patrol small').textContent = '계단참 청소도구함에 숨어!';
@@ -1646,7 +1698,8 @@ function ch2Move(d){
   if(nx < 0){ say('창문으로 다시 올라갈 순 없다. 앞으로 가자!'); return render(); }
   if(nx > C2.door) return;
   c.x = nx; beep(300,.03,'triangle',.02);
-  if(nx === C2.squeak){
+  if(nx === C2.squeak && S.perm.slipper) say('🩴 무소음 슬리퍼 덕분에 삐걱 바닥을 사뿐히 지나갔다!');
+  else if(nx === C2.squeak){
     beep(900,.15,'sawtooth',.05); beep(700,.2,'sawtooth',.05,.1);
     c.dir = Math.sign(c.x - c.px) || c.dir; c.wait = Math.max(c.wait,1);
     say('끼이이익—!! 바닥이 울었다! 부사감이 이쪽을 돌아본다!!');
@@ -1802,7 +1855,7 @@ function ch3Tick(){
   render();
 }
 function addNoise(n){
-  S.noise = Math.min(100, S.noise + n);
+  S.noise = Math.min(100, S.noise + Math.round(n * (S.perm.slipper ? .7 : 1)));
   beep(200+n*6,.1,'triangle',.05);
   if(S.noise >= 100){ render(); wokeEnding(); return true; }
   if(S.noise >= 65) S.msg += ' <small>…사감쌤이 뒤척인다 😰 "음냐…"</small>';
@@ -2033,7 +2086,7 @@ function c22Step(){
   }
   c.ct -= dt;
   if(c.ct <= 0){
-    if(c.cur === 'closed'){ c.cur = 'warn'; c.ct = 1300; sfx.step();
+    if(c.cur === 'closed'){ c.cur = 'warn'; c.ct = 1300 + (S.perm.earphone ? 600 : 0); sfx.step();
       say(inBand(c) ? '⚠ 커튼이 들썩인다!! <b>창문 앞에서 비켜!!</b>' : '⚠ 2층 커튼이 들썩인다… 창문 앞은 지나가지 마!'); render(); }
     else if(c.cur === 'warn'){ c.cur = 'open'; c.ct = 2500 + Math.random()*1000; render(); }
     else { c.cur = 'closed'; c.ct = 4500 + Math.random()*3500; S.dodged++; say('…커튼이 다시 닫혔다. 지금이야! 🏃'); render(); }
@@ -2385,7 +2438,7 @@ function addHeart(n){
 }
 
 /* ---------- CH.1 404호: 스포트라이트 ---------- */
-const spotR = () => S.batt > 0 ? 74 : 30;
+const spotR = () => S.batt > 0 ? (S.perm.led ? 96 : 74) : (S.perm.led ? 42 : 30);
 function applySpot(){
   const c = $('#spotC'); if(!c) return;
   const flick = S.batt <= 0 || S.flick > 0 ? (Math.random()*10 - 5) : 0;
@@ -2396,7 +2449,7 @@ function svgPoint(e){
   return { x:(e.clientX - r.left)/r.width*400, y:(e.clientY - r.top)/r.height*300 };
 }
 function tickD1(){
-  if(S.batt > 0){ S.batt = Math.max(0, S.batt - (S.hell ? 1.3 : 0.8)); if(S.batt === 0){ say('손전등이 깜빡깜빡… 배터리가 거의 없다!! 🪫 어딘가 건전지가…'); sfx.bad(); } }
+  if(S.batt > 0){ S.batt = Math.max(0, S.batt - (S.hell ? 1.3 : 0.8) * (S.perm.led ? .7 : 1)); if(S.batt === 0){ say('손전등이 깜빡깜빡… 배터리가 거의 없다!! 🪫 어딘가 건전지가…'); sfx.bad(); } }
   S.heart = Math.max(0, S.heart - 1.5);
   if(S.flick > 0) S.flick--;
   if(--S.knockT <= 0){
@@ -2546,7 +2599,7 @@ function c32Step(){
   const c = S.c4, dt = 50;
   c.t -= dt;
   if(c.t <= 0){
-    if(c.st === 'away'){ c.st = 'turn'; c.t = 650; beep(300,.35,'sawtooth',.03); beep(240,.35,'sawtooth',.03,.2); }
+    if(c.st === 'away'){ c.st = 'turn'; c.t = 650 + (S.perm.earphone ? 300 : 0); beep(300,.35,'sawtooth',.03); beep(240,.35,'sawtooth',.03,.2); }
     else if(c.st === 'turn'){ c.st = 'look'; c.t = 2000 + Math.random()*1500; c.struck = false; }
     else { c.st = 'away'; c.t = 2200 + Math.random()*2800; if(!c.struck) S.dodged++; }
     render();
@@ -2561,7 +2614,7 @@ function c32Step(){
         render();
       }
     } else {
-      c.d = Math.min(100, c.d + 0.6);
+      c.d = Math.min(100, c.d + (S.perm.slipper ? .72 : .6));
       if(Math.random() < .12) beep(120,.04,'triangle',.03);
     }
   }
@@ -3070,7 +3123,7 @@ function hintE(){
 const PROFILE_KEY = 'dormEscapeProfile';
 function P(){
   let p; try{ p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); }catch(e){ p = {}; }
-  return Object.assign({ach:[], runs:0, mosq:0, avatar:'🫠', theme:'default', hell:false, bgm:true}, p);
+  return Object.assign({ach:[], runs:0, mosq:0, avatar:'🫠', theme:'default', hell:false, bgm:true, coins:0, items:{}, perm:[], owned:[], useEnergy:true}, p);
 }
 function saveP(p){ localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
 
@@ -3081,6 +3134,8 @@ const THEMES = {
   chicken:{n:'치킨 레드', grad:'linear-gradient(120deg,#ff4d6d,#ff8a3d 55%,#ffd23f)', m:['#c1121f','#ff8a3d','#ffd23f'], need:'trueC'},
   ghost:  {n:'괴담 그린', grad:'linear-gradient(120deg,#3ddc97,#4fe3ff 60%,#c6ff5e)', m:['#0f5c3f','#1f7a6a','#3ddc97'], need:'trueD'},
   warden: {n:'사감 골드', grad:'linear-gradient(120deg,#ffe29a,#ffbf5f 50%,#c98952)', m:['#c98952','#ffbf5f','#7a5a3e'], need:'trueF'},
+  neon:   {n:'편의점 네온', grad:'linear-gradient(120deg,#4fe3ff,#c6ff5e 60%,#ff6fb5)', m:['#0ea5e9','#84cc16','#ec4899'], price:40, need:'shop'},
+  sakura: {n:'벚꽃 기숙사', grad:'linear-gradient(120deg,#ffd6e7,#ff8fb8 55%,#fff4d6)', m:['#f9a8d4','#be185d','#fde68a'], price:40, need:'shop'},
   party:  {n:'파티 핑크', grad:'linear-gradient(120deg,#ff8fb8,#c6ff5e 55%,#4fe3ff)', m:['#ff5fa2','#a3e635','#22d3ee'], need:'trueE'},
 };
 const ACH = [
@@ -3108,10 +3163,10 @@ const hellUnlocked = () => hasAch('trueHunter');
 let toastQ = [], toastBusy = false;
 function unlock(id){
   const p = P(); if(p.ach.includes(id)) return;
-  p.ach.push(id); saveP(p);
+  p.ach.push(id); p.coins = (p.coins||0) + 15; saveP(p);
   const a = ACH.find(x=>x[0]===id); if(!a) return;
   const rw = a[4]==='theme' ? `🎨 테마 「${THEMES[a[5]].n}」` : `${a[5]} 아바타`;
-  toastQ.push(`<b>🏅 업적 달성! ${a[1]} ${a[2]}</b><small>보상: ${rw}${id==='trueHunter' ? ' · 😈 지옥 모드' : ''}</small>`);
+  toastQ.push(`<b>🏅 업적 달성! ${a[1]} ${a[2]}</b><small>보상: ${rw}${id==='trueHunter' ? ' · 😈 지옥 모드' : ''} · 🪙+15</small>`);
   nextToast();
 }
 function nextToast(){
@@ -3138,7 +3193,8 @@ function applyTheme(){
   document.querySelectorAll('.mesh i').forEach((el,i)=>el.style.background = th.m[i]);
 }
 function avatarList(){
-  return [['🫠','기본',null], ...ACH.filter(a=>a[4]==='avatar').map(a=>[a[5], a[2], a[0]])];
+  return [['🫠','기본',null], ...ACH.filter(a=>a[4]==='avatar').map(a=>[a[5], a[2], a[0]]),
+    ...SHOP_AVATARS.map(([e])=>[e,'매점','shop']), ...GACHA_AVATARS.map(([e,r])=>[e,'뽑기 '+r,'gacha'])];
 }
 function openProfile(){
   const p = P();
@@ -3147,10 +3203,10 @@ function openProfile(){
     $('#profBody').innerHTML = `
       <div class="prof-top"><span class="prof-av">${q.avatar}</span><div><b>${q.ach.length} / ${ACH.length}</b><small>업적 달성 · ${q.runs}판 플레이</small></div></div>
       <p class="prof-h">🙂 아바타 <small>메시지 창에 표시</small></p>
-      <div class="avgrid">${avatarList().map(([e,n,need])=>{ const ok = !need || q.ach.includes(need);
+      <div class="avgrid">${avatarList().map(([e,n,need])=>{ const ok = !need || q.ach.includes(need) || (q.owned||[]).includes(e);
         return `<button class="avbtn ${q.avatar===e?'on':''} ${ok?'':'lock'}" data-av="${e}" ${ok?'':'disabled'} title="${n}">${ok?e:'🔒'}</button>`; }).join('')}</div>
       <p class="prof-h">🎨 테마 <small>TRUE END로 해금</small></p>
-      <div class="thgrid">${Object.entries(THEMES).map(([k,t])=>{ const ok = !t.need || q.ach.includes(t.need);
+      <div class="thgrid">${Object.entries(THEMES).map(([k,t])=>{ const ok = !t.need || q.ach.includes(t.need) || (q.owned||[]).includes(k);
         return `<button class="thbtn ${q.theme===k?'on':''}" data-th="${k}" ${ok?'':'disabled'}><i style="background:${ok?t.grad:'#2a2550'}"></i><span>${ok?t.n:'🔒 ???'}</span></button>`; }).join('')}</div>
       <p class="prof-h">🏅 업적</p>
       <div class="achlist">${ACH.map(([id,e,n,d,rt,rv])=>{ const ok = q.ach.includes(id);
@@ -3188,7 +3244,7 @@ function evCard(title, body, opts){
 }
 function evMosq(){
   S.evOpen = true;
-  let left = S.hell ? 3.2 : 4.5, done = false;
+  let left = (S.hell ? 3.2 : 4.5) + (S.perm.charm ? 1.5 : 0), done = false; const full = left;
   openModal(`<div class="evcard"><span class="evbadge">🎲 돌발 상황!</span><h3>🦟 위이이잉…</h3><p>모기가 귓가를 맴돈다! <b>잡아!!</b></p>
     <div class="mosq-area" id="mArea"><button id="mBug" aria-label="모기">🦟</button></div><div class="mtime"><i id="mBar"></i></div></div>`);
   $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
@@ -3197,13 +3253,13 @@ function evMosq(){
   move();
   const iv = setInterval(() => {
     if(done) return clearInterval(iv);
-    left -= .1; const bar = $('#mBar'); if(bar) bar.style.width = Math.max(0, left/(S.hell?3.2:4.5)*100) + '%';
+    left -= .1; const bar = $('#mBar'); if(bar) bar.style.width = Math.max(0, left/full*100) + '%';
     if(Math.round(left*10) % (S.hell?3:4) === 0) move();
     if(left <= 0){ done = true; clearInterval(iv); finish(false); }
   }, 100);
   const finish = ok => {
     $('#modal').classList.remove('show'); S.evOpen = false;
-    if(ok){ const p = P(); p.mosq++; saveP(p); if(p.mosq >= 3) unlock('mosq'); sfx.get(); say(`짝!! 🦟 모기 처치! (누적 ${p.mosq}마리) 다시 집중하자.`); }
+    if(ok){ const p = P(); p.mosq++; p.coins = (p.coins||0) + 2; saveP(p); if(p.mosq >= 3) unlock('mosq'); sfx.get(); say(`짝!! 🦟 모기 처치! (누적 ${p.mosq}마리 · 🪙+2) 다시 집중하자.`); }
     else { S.elapsed += 15; if(S.ch===41) S.e.timer = Math.max(5, S.e.timer - 10); sfx.bad(); say('놓쳤다… 물렸다. 가려워서 15분은 날린 기분이다. 🦟😩 (시간 -)'); }
     render();
   };
@@ -3451,6 +3507,137 @@ function finalF(){
 const hintF = () => '카드를 👈👉 밀거나 아래 버튼으로 결정! 게이지가 <b>0이나 100</b>이 되면 끝장. 카드를 밀고 있으면 바뀔 게이지에 ● 점이 뜬다 (큰 점 = 크게 변함, 방향은 비밀). 끝까지 균형을 지켜봐.';
 
 /* =========================================================
+   🏪 기숙사 매점 · 코인 · 아이템 · 뽑기
+   ========================================================= */
+const ITEMS_SHOP = [
+  {id:'hint',   e:'📝', n:'힌트 쪽지',          d:'힌트 1회. 힌트 횟수에 안 잡히고 😈 지옥 모드에서도 OK', price:10, kind:'use'},
+  {id:'energy', e:'🥤', n:'에너지 드링크',      d:'다음 판 시작 시 자동 사용: 제한 시간 +90초 (생일파티 타이머 +30초)', price:15, kind:'use'},
+  {id:'earphone',e:'🎧',n:'노캔 이어폰',        d:'위험 신호를 더 빨리 듣는다: 순찰·경비·감독쌤·커튼·돌아보기 경고 시간 UP', price:40, kind:'perm'},
+  {id:'led',    e:'🔦', n:'LED 손전등',         d:'404호 손전등 빛이 더 넓고, 배터리가 30% 덜 닳는다', price:35, kind:'perm'},
+  {id:'slipper',e:'🩴', n:'무소음 슬리퍼',      d:'삐걱 바닥 무시, 사감실 소음 -30%, 무궁화 복도 걷기 속도 UP', price:35, kind:'perm'},
+  {id:'charm',  e:'🍀', n:'행운의 부적',        d:'코인 +20%, 모기 잡을 시간 +1.5초', price:50, kind:'perm'},
+];
+const SHOP_AVATARS = [['🐶',20],['🦊',20],['🐼',20],['🐸',20],['🤖',30],['🧛',30]];
+const GACHA_AVATARS = [['🦄','레어'],['🐉','레어'],['👽','레어'],['🎅','레어'],['🧸','레어'],['🌈','전설']];
+const NPC_LINES = [
+  '어서 와~ 오늘은 사감쌤 몰래 온 거지? 😉', '컵라면은 품절이야. 사감실에 12개 압수돼 있다더라 ㅋㅋ',
+  '뽑기 기계 오늘 기운 좋아 보이는데~?', '이어폰은 진짜 꿀템이야. 발소리가 다 들려!',
+  '외상은 안 돼~ 코인 모아 와!', '어제 305호 애들이 치킨 냄새 풍기고 갔다니까?',
+];
+function initCoins(){
+  const p = P(); if(p.coinInit) return;
+  p.coinInit = true; p.coins = (p.coins || 0) + 30 + seenEndings().length * 5 + p.ach.length * 10; saveP(p);
+}
+const coins = () => P().coins || 0;
+function addCoins(n){ const p = P(); p.coins = (p.coins || 0) + n; saveP(p); return p.coins; }
+const itemCount = id => (P().items || {})[id] || 0;
+const hasPerm = id => (P().perm || []).includes(id);
+function coinReward(head){
+  const base = head.startsWith('TRUE') ? 30 : head.startsWith('HAPPY') ? 20 : head.startsWith('BAD') ? 5 : 3;
+  return Math.round(base * (S.hell ? 2 : 1) * (S.perm && S.perm.charm ? 1.2 : 1));
+}
+
+/* 힌트 버튼: 쪽지가 있으면 쪽지 먼저 */
+function doHint(){
+  const p = P(), useNote = (p.items || {}).hint > 0;
+  if(S.hell && !useNote){ say('😈 지옥 모드엔 힌트가 없다! <small>(🏪 매점 📝 힌트 쪽지는 사용 가능)</small>'); return render(); }
+  const h = S.hints, hell = S.hell;
+  if(useNote){ p.items.hint--; saveP(p); S.hell = false; }
+  (S.ch === 1 ? hint : hintCh)();
+  S.hell = hell;
+  if(useNote){ S.hints = h; S.msg = S.msg.replace('💡', `📝 힌트 쪽지 (남은 ${p.items.hint}장):`); }
+  updateHintBtn(); render();
+}
+function updateHintBtn(){
+  const b = $('#hintBtn'); if(!b) return;
+  const n = itemCount('hint');
+  b.innerHTML = n ? `📝 힌트 <small class="hn">${n}</small>` : '💡 힌트';
+}
+
+/* ---------- 매점 화면 ---------- */
+let shopTab = 'item';
+function openShop(tab){
+  initCoins(); if(tab) shopTab = tab;
+  openModal(`<h3>🏪 기숙사 매점</h3>
+    <div class="shop-top"><div class="npc">👩‍🍳</div><div class="npc-say" id="npcSay"></div><div class="coinbox">🪙<b id="coinN"></b></div></div>
+    <div class="shoptabs" id="shopTabs"><button data-t="item">🎒 아이템</button><button data-t="deco">🎨 꾸미기</button><button data-t="gacha">🎰 뽑기</button></div>
+    <div id="shopBody"></div>`, () => showTitle());
+  npcSay(NPC_LINES[Math.floor(Math.random()*NPC_LINES.length)]);
+  $('#shopTabs').onclick = e => { const b = e.target.closest('[data-t]'); if(!b) return; shopTab = b.dataset.t; sfx.tap(); drawShop(); };
+  drawShop();
+}
+function npcSay(t){ const el = $('#npcSay'); if(el){ el.textContent = t; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
+function buy(price, fn, line){
+  const p = P();
+  if((p.coins||0) < price){ sfx.bad(); npcSay('코인이 모자라~ 엔딩 좀 더 보고 와! 🪙'); return; }
+  p.coins -= price; fn(p); saveP(p);
+  [0,.08].forEach((w,i)=>beep([880,1320][i],.08,'triangle',.05,w));
+  npcSay(line || '아이고 잘 골랐네~ 🛍️'); drawShop();
+}
+function drawShop(){
+  const p = P();
+  $('#coinN').textContent = p.coins || 0;
+  $('#shopTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === shopTab));
+  const body = $('#shopBody');
+  if(shopTab === 'item'){
+    body.innerHTML = `<div class="shoplist">${ITEMS_SHOP.map(it => {
+      const owned = it.kind === 'perm' && hasPerm(it.id), cnt = it.kind === 'use' ? itemCount(it.id) : 0;
+      return `<div class="sitem ${owned?'owned':''}"><span class="si-e">${it.e}</span><div class="si-t"><b>${it.n} ${it.kind==='perm' ? '<em>영구</em>' : `<em class="c">보유 ${cnt}</em>`}</b><small>${it.d}</small></div>
+        <button class="sbuy" data-buy="${it.id}" ${owned?'disabled':''}>${owned ? '보유 중' : `🪙 ${it.price}`}</button></div>`; }).join('')}
+      <label class="energy-tg"><input type="checkbox" id="useEnergy" ${p.useEnergy !== false ? 'checked' : ''}> 🥤 다음 판에 에너지 드링크 자동 사용</label></div>`;
+    body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+      const it = ITEMS_SHOP.find(x=>x.id===b.dataset.buy);
+      buy(it.price, q => { if(it.kind==='perm'){ q.perm = [...(q.perm||[]), it.id]; } else { q.items = q.items || {}; q.items[it.id] = (q.items[it.id]||0) + 1; } },
+        it.kind==='perm' ? `${it.e} ${it.n}! 그거 평생 쓰는 거야~` : `${it.e} ${it.n} 하나 챙겨 가~`);
+    });
+    $('#useEnergy').onchange = e => { const q = P(); q.useEnergy = e.target.checked; saveP(q); };
+  } else if(shopTab === 'deco'){
+    const own = p.owned || [];
+    body.innerHTML = `<p class="shop-h">🙂 아바타</p><div class="avgrid">${SHOP_AVATARS.map(([e,pr]) => own.includes(e)
+        ? `<button class="avbtn on" disabled>${e}</button>` : `<button class="avbtn" data-av="${e}" data-pr="${pr}">${e}<small>🪙${pr}</small></button>`).join('')}</div>
+      <p class="shop-h">🎨 테마</p><div class="thgrid">${Object.entries(THEMES).filter(([,t])=>t.price).map(([k,t]) => own.includes(k)
+        ? `<button class="thbtn on" disabled><i style="background:${t.grad}"></i><span>${t.n} ✓</span></button>`
+        : `<button class="thbtn" data-th="${k}"><i style="background:${t.grad}"></i><span>${t.n} · 🪙${t.price}</span></button>`).join('')}</div>
+      <p class="shop-note">산 꾸미기는 🎒 프로필에서 장착!</p>`;
+    body.querySelectorAll('[data-av]').forEach(b => b.onclick = () => buy(+b.dataset.pr, q => { q.owned = [...(q.owned||[]), b.dataset.av]; }, `${b.dataset.av} 귀엽다~ 프로필에서 바꿔 봐!`));
+    body.querySelectorAll('[data-th]').forEach(b => b.onclick = () => buy(THEMES[b.dataset.th].price, q => { q.owned = [...(q.owned||[]), b.dataset.th]; }, '테마 바꾸면 기분 전환 최고지~ 🎨'));
+  } else {
+    body.innerHTML = `<div class="gacha">
+      <div class="gmachine" id="gm"><div class="gglass">${['#ff6fb5','#4fe3ff','#ffbf5f','#c6ff5e','#8b7bff','#ff4d6d','#3ddc97'].map((c,i)=>`<i style="background:${c};left:${8+i*12}%;top:${20+(i%3)*22}%"></i>`).join('')}</div>
+        <div class="gbody"><span class="gknob" id="gknob"></span><span class="gslot"></span></div></div>
+      <div class="gresult" id="gres">캡슐 안엔 뭐가 들었을까? 🎁<br><small>코인 · 아이템 · <b>한정 아바타</b> (레어 🦄🐉👽🎅🧸 / 전설 🌈)</small></div>
+      <button class="btn" id="gpull">🎰 뽑기 · 🪙 15</button></div>`;
+    $('#gpull').onclick = pullGacha;
+  }
+}
+let gachaBusy = false;
+function pullGacha(){
+  if(gachaBusy) return;
+  const p = P(); if((p.coins||0) < 15){ sfx.bad(); npcSay('뽑기는 15코인이야~ 🪙'); return; }
+  p.coins -= 15; saveP(p); $('#coinN').textContent = p.coins; gachaBusy = true;
+  const pool = [['c5',30],['c20',15],['c50',4],['hint',18],['energy',12],...GACHA_AVATARS.map(([e,r])=>['av:'+e, r==='전설'?1.2:3.2])];
+  let r = Math.random() * pool.reduce((a,x)=>a+x[1],0), pick = pool[0][0];
+  for(const [k,w] of pool){ if((r -= w) <= 0){ pick = k; break; } }
+  $('#gm').classList.add('shake'); $('#gknob').classList.add('spin');
+  [0,.15,.3,.45,.6].forEach(w=>beep(300+Math.random()*400,.08,'square',.03,w));
+  $('#gres').innerHTML = '드르르륵… 🎰';
+  setTimeout(() => {
+    $('#gm').classList.remove('shake'); $('#gknob').classList.remove('spin');
+    const q = P(); let html, rare = '일반';
+    if(pick.startsWith('c')){ const n = +pick.slice(1); q.coins += n; rare = n >= 50 ? '레어' : '일반'; html = `🪙 <b>${n} 코인</b>`; }
+    else if(pick === 'hint' || pick === 'energy'){ q.items = q.items || {}; q.items[pick] = (q.items[pick]||0) + 1; html = pick==='hint' ? '📝 <b>힌트 쪽지</b>' : '🥤 <b>에너지 드링크</b>'; }
+    else { const e = pick.slice(3); rare = GACHA_AVATARS.find(x=>x[0]===e)[1];
+      if((q.owned||[]).includes(e)){ q.coins += 10; html = `${e} <b>중복!</b> → 🪙 10 환급`; }
+      else { q.owned = [...(q.owned||[]), e]; html = `<span class="gav">${e}</span> <b>한정 아바타 획득!</b>`; } }
+    saveP(q); gachaBusy = false;
+    $('#gres').innerHTML = `<div class="capsule ${rare==='전설'?'leg':rare==='레어'?'rare':''}"><span class="rar">${rare}</span>${html}</div>`;
+    $('#coinN').textContent = q.coins;
+    if(rare !== '일반'){ sfx.get(); [0,.1,.2,.3].forEach((w,i)=>beep([784,988,1175,1568][i],.12,'triangle',.06,w)); npcSay(rare==='전설' ? '세상에!!! 전설이야!!! 🌈😱' : '오~ 레어 떴다! 운 좋네~ ✨'); }
+    else { sfx.ok(); npcSay(['한 번 더? 😏','다음엔 좋은 거 나올 거야~','캡슐 버리지 말고 분리수거~'][Math.floor(Math.random()*3)]); }
+  }, 1100);
+}
+
+/* =========================================================
    화면
    ========================================================= */
 function showTitle(){
@@ -3458,7 +3645,7 @@ function showTitle(){
   const bA = bestTime('A'), bB = bestTime('B'), bC = bestTime('C'), bD = bestTime('D'), bE = bestTime('E');
   const nSeen = ENDINGS.filter(e=>seenEndings().includes(e[2])).length;
   const pf = P(), hu = hellUnlocked(), fo = storyFOpen(), nT = ['A','B','C','D','E'].filter(x=>hasAch('true'+x)).length, bF = bestTime('F');
-  stopBGM(); document.body.classList.remove('hell'); applyTheme();
+  initCoins(); stopBGM(); document.body.classList.remove('hell'); applyTheme();
   const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 야자 탈출 ✦ 최애 컴백 라이브 🎤 ✦ 옥상 와이파이 📶 ✦ 치킨 배달 007 🍗 ✦ 404호 괴담 👻 ✦ 깜짝 생일파티 🎂 ✦ ';
   app.innerHTML = `<div class="title">
     <div class="chips"><span class="chip live"><i></i>LIVE · TONIGHT</span><span class="chip">ESCAPE ROOM</span><span class="chip">5 STORIES</span><span class="chip me">${pf.avatar} ${pf.ach.length ? ACH.find(a=>a[0]===pf.ach[pf.ach.length-1])[2] : '신입생'}</span></div>
@@ -3504,6 +3691,7 @@ function showTitle(){
           ${bB ? `<small>🏆 ${fmtTime(bB)}</small>` : ''}</div><i>→</i>
       </button>
     </div>
+    <button class="shopbtn" id="shopBtn"><span class="sb-l"><span>🏪</span><span>기숙사 매점<small>아이템 · 꾸미기 · 🎰 뽑기</small></span></span><b>🪙 ${coins()}</b></button>
     <div class="metarow"><button class="dexbtn glass" id="dexBtn"><span>🏅 엔딩 도감</span><b>${nSeen}/${ENDINGS.length}</b></button><button class="dexbtn glass" id="profBtn"><span>${pf.avatar} 프로필·업적</span><b>${pf.ach.length}/${ACH.length}</b></button></div>
     <div class="bento">
       <div class="glass cell"><b class="num">5<small>+1</small></b><span>스토리</span></div>
@@ -3523,6 +3711,7 @@ function showTitle(){
   };
   $('#dexBtn').onclick = openDex;
   $('#profBtn').onclick = openProfile;
+  $('#shopBtn').onclick = () => openShop();
   $('#diff').querySelectorAll('button').forEach(b => b.onclick = () => { const x = P(); x.hell = b.dataset.h === '1' && hellUnlocked(); saveP(x); sfx.click(); showTitle(); });
   const stl = $('.stories'); [...stl.children].sort((a,b)=>a.dataset.s.localeCompare(b.dataset.s)).forEach(x=>stl.appendChild(x));
 }
@@ -3534,6 +3723,8 @@ function startGame(story){
   loop = setInterval(tick, 1000);
   try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); actx.resume(); }catch(e){}
   { const p = P(); p.runs++; saveP(p); if(p.runs >= 10) unlock('runs10'); }
+  { const p = P(); if(p.useEnergy !== false && (p.items||{}).energy > 0){ p.items.energy--; saveP(p); S.limit += 90; S.e.timer += 30; if(S.g) S.g.e = Math.min(100, S.g.e + 15);
+      toastQ.push(`<b>🥤 에너지 드링크 사용!</b><small>제한 시간 +90초 · 남은 ${p.items.energy}개</small>`); nextToast(); } }
   document.body.classList.toggle('hell', !!S.hell);
   startBGM(story);
   buildUI(); render();
@@ -3607,7 +3798,7 @@ function buildUI(){
     $('#navR').onclick = () => turn(1);
     $('#tabs').onclick = e => { const b = e.target.closest('[data-w]'); if(b) goWall(+b.dataset.w); };
   }
-  $('#hintBtn').onclick = () => S.ch===1 ? hint() : hintCh();
+  $('#hintBtn').onclick = doHint; updateHintBtn();
   const ACTS = {1:act, 3:act3, 11:actB1, 12:actB2, 21:actC1, 31:actD1, 41:actE1};
   $('#muteBtn').onclick = e => { setMute(!muted); e.currentTarget.textContent = muted?'🔇':'🔊'; };
   $('#stage').addEventListener('click', e => {
