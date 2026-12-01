@@ -400,6 +400,41 @@ body.hell .stage{box-shadow:0 0 0 2px #ff4d6d55,0 30px 60px -24px rgba(0,0,0,.8)
 .mtime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ffbf5f);transition:width .1s linear}
 .stage.blackout svg{animation:blk 2.2s steps(1) forwards}
 @keyframes blk{0%{filter:brightness(.05)}15%{filter:brightness(.8)}25%{filter:brightness(.03)}60%{filter:brightness(.03)}70%{filter:brightness(1)}78%{filter:brightness(.1)}100%{filter:none}}
+
+/* ===== 히든 스토리: 카드 스와이프 ===== */
+.story.locked{opacity:.75;cursor:default;border-style:dashed}
+.story .st-art.f{background:linear-gradient(135deg,#ffe29a,#c98952 60%,#14102b)}
+.story.locked .st-art.f{filter:grayscale(1) brightness(.5)}
+.fwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 30%,#2a2455,#0a0918);padding:10px;touch-action:none}
+.fnight{display:flex;align-items:center;gap:6px;width:70%;font-size:.8rem}
+.ftrack{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.ftrack i{display:block;height:100%;background:var(--grad);border-radius:999px}
+.fcard{position:relative;width:min(68%,240px);height:78%;border-radius:22px;background:linear-gradient(170deg,var(--cbg),#14102b 78%);border:2px solid rgba(255,255,255,.25);box-shadow:0 18px 40px -10px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;padding:10px 12px;gap:4px;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .25s cubic-bezier(.3,1.4,.5,1);animation:cardIn .35s cubic-bezier(.2,1,.3,1)}
+@keyframes cardIn{from{transform:translateY(30px) scale(.9);opacity:0}}
+.fcard:active{cursor:grabbing}
+.fc-head{display:flex;justify-content:space-between;width:100%;font-size:.66rem;font-weight:800}
+.fc-time{font-family:var(--mono);background:#14102b;padding:3px 7px;border-radius:999px}
+.fc-who{background:rgba(255,255,255,.18);padding:3px 8px;border-radius:999px}
+.fc-emo{font-size:2.6rem;line-height:1.1;margin-top:2px}
+.fc-q{font-size:.74rem;line-height:1.5;text-align:center;color:#f4f1ff}
+.fc-lab{position:absolute;top:34%;font-weight:900;font-size:.78rem;padding:7px 10px;border-radius:12px;background:#0a0918ee;border:2px solid var(--lime);color:var(--lime);opacity:0;transition:opacity .12s;max-width:80%;text-align:center}
+.fc-lab.l{right:8px;transform:rotate(8deg)}
+.fc-lab.r{left:8px;transform:rotate(-8deg);border-color:var(--pink);color:var(--pink)}
+.fcard.showl .fc-lab.l,.fcard.showr .fc-lab.r{opacity:1}
+.fswipe{font-size:.68rem;color:var(--mute);font-weight:700}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px;border-radius:20px}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gtop{position:relative;font-size:1.3rem}
+.gtop .dot{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--txt)}
+.gtop .dot.big{width:12px;height:12px;top:-9px}
+.gbar{width:22px;height:44px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;display:flex;align-items:flex-end}
+.gbar i{display:block;width:100%;background:var(--grad);transition:height .4s cubic-bezier(.3,1.4,.5,1)}
+.gauge.warn .gbar i{background:linear-gradient(0deg,#ff4d6d,#ffbf5f);animation:blinkd .7s infinite}
+.gauge small{font-size:.7rem;color:var(--mute);font-weight:700}
+.fpad{grid-template-columns:1fr 1fr}
+.fpad .pbtn{height:auto;min-height:58px;font-size:.82rem;line-height:1.35;padding:8px 10px}
+.journal b{color:#c1121f!important}
+.journal{display:block;margin:8px 0;padding:12px;border-radius:12px;background:#fff8e1;color:#3a2a1a;font-size:.86rem;line-height:1.7;transform:rotate(-1deg);text-align:left}
 </style>
 </head>
 <body>
@@ -516,6 +551,8 @@ function fresh(story='A'){
   Object.assign(s.f, {board:false, book:false, bday:false, phonebox:false, friend:false, lockerH:false, keyB:false, router:false, seniornote:false, stick:false});
   if(story === 'B'){ s.ch = 11; s.t0 = 20*3600; s.span = 3600; s.limit = 12*60;
     s.msg = '오후 8시, 자습실. 사각사각… 9시 라이브까지 딱 1시간! 감독쌤이 조는 틈을 노리자. 😴'; }
+  else if(story === 'F'){ s.ch = 51; s.t0 = 20*3600; s.span = 9*3600; s.limit = 99*60; s.g = {d:50, h:50, e:70, mercy:0}; s.ci = 0;
+    s.msg = '오후 8시, 사감실. 오늘도 긴 밤이 시작된다… 👈👉 카드를 밀어서 결정하자.'; }
   else if(story === 'E'){ s.ch = 41; s.t0 = 23*3600; s.span = 3600; s.limit = 12*60;
     s.msg = '밤 11시, 207호. 서윤이는 샤워하러 갔다. 🧴 돌아오기 전에 깜짝 파티 준비 끝내자!!'; }
   else if(story === 'D'){ s.ch = 31; s.t0 = 3*3600; s.span = 3600 + 44*60; s.limit = 10*60; s.light = false; s.items = ['phone4'];
@@ -1068,7 +1105,7 @@ function endScreen({emo, head, color, body, good}){
     <div class="stats"><div><b>${fmtTime(S.elapsed)}</b><span>플레이 타임</span></div><div><b>${S.dodged}회</b><span>순찰 회피</span></div><div><b>${S.hints}회</b><span>힌트</span></div></div>
     ${isNewEnd ? `<p class="newend">✨ NEW ENDING · 도감 ${nSeen}/${ENDINGS.length}</p>` : ''}
     ${isBest ? '<p class="record">🏆 NEW BEST RECORD</p>' : ''}
-    ${canRetry ? `<button class="btn" id="retryCh">↩ CH.${S.ch} 체크포인트부터</button>` : ''}
+    ${canRetry ? `<button class="btn" id="retryCh">↩ CH.${S.ch > 10 ? S.ch % 10 : S.ch} 체크포인트부터</button>` : ''}
     <button class="btn ${canRetry?'ghost':''}" id="again">${good?'한 번 더 탈출 🌙':canRetry?'처음부터 다시':'다시 도전 🔁'}</button>
     <button class="btn ghost" id="toTitle">처음 화면</button></div>`);
   $('#modalCard .xbtn').remove();
@@ -1502,7 +1539,7 @@ function hintB(){
 /* =========================================================
    챕터 전환 · 체크포인트
    ========================================================= */
-const CH_NAMES = {1:'CH.1 1207호', 2:'CH.2 1층 복도', 3:'CH.3 사감실', 11:'S2 · 자습실', 12:'S2 · 옥상 계단', 21:'S3 · 305호', 22:'S3 · 치킨 작전', 31:'S4 · 404호', 32:'S4 · 4층 복도', 41:'S5 · 207호', 42:'S5 · 서프라이즈'};
+const CH_NAMES = {1:'CH.1 1207호', 2:'CH.2 1층 복도', 3:'CH.3 사감실', 11:'S2 · 자습실', 12:'S2 · 옥상 계단', 21:'S3 · 305호', 22:'S3 · 치킨 작전', 31:'S4 · 404호', 32:'S4 · 4층 복도', 41:'S5 · 207호', 42:'S5 · 서프라이즈', 51:'🕶️ 밤 순찰', 52:'🕶️ 새벽'};
 const WALLS3 = ['🖥️ 책상', '🗄️ 보관함'];
 const walls = () => ({1:WALLS, 3:WALLS3, 11:WALLS_B1, 12:WALLS_B2, 21:WALLS_C1, 31:WALLS_D1, 41:WALLS_E1})[S.ch] || WALLS;
 const KEYBOX_CODE = '0512';   // 고양이 나비 생일 5/12
@@ -1540,6 +1577,10 @@ function chapterCard(n){
         tips:['⏳ 서윤 귀환 타이머','💬 카톡 8초 안에 답장 (말실수 = 의심 UP)','🎈 풍선은 초록 구간에서 묶기','💥 터트리면 소음 + 의심']},
     42:{emo:'🤫', title:'서프라이즈!', badge:'STORY 05 · CH.2', body:`불 끄고, 다들 침대 뒤에 숨었다.<br>이제 문 밖 <b>발소리</b>와 문 유리 <b>실루엣</b>에 집중!<br>서윤이일 때만 초를 켜고, 문이 <b>열리는 순간</b> 외치자. "서프라이즈!!"`,
         tips:['🩴 찍찍 슬리퍼 + 수건 머리 = 서윤','📋 뚜벅뚜벅 + 뽀글머리 = 사감쌤 (촛불 금지!)','🐱 타다닥 + 고양이 후드 = 옆방','🕯️ 초는 약 10초면 녹는다 (라이터 2번)']},
+    51:{emo:'🕶️', title:'사감의 밤', badge:'HIDDEN STORY · CH.1', body:`지금까지 너희가 탈출하던 그 밤들…<br>그 반대편엔 늘 <b>한 사람</b>이 있었다.<br>이번엔 <b>사감쌤</b>이 되어 밤을 지켜보자. 오후 8시, 순찰 시작.`,
+        tips:['👈👉 카드를 밀어서 결정 (버튼도 OK)','📋 규율 · 💖 행복 · ☕ 기력','0이나 100이 되면 끝! 너무 엄해도, 너무 착해도 안 됨','● 점 = 바뀔 게이지 (방향은 비밀)']},
+    52:{emo:'🌙', title:'새벽', badge:'HIDDEN STORY · CH.2', body:`자정이 지났다. 진짜 긴 밤은 지금부터.<br>1207호, 1층 복도, 압수품 박스…<br>그리고 <b>4층의 그 소문</b>까지.`,
+        tips:['피곤하면 ☕ 기력 관리 필수','지금까지의 선택이 게이지에 남아 있다','4층에서의 선택이 중요할지도…','균형을 지키면 진실이 보인다']},
   }[n];
   openModal(`<div class="ending chcard">
     <span class="end-badge">${C.badge || 'CHAPTER '+n}</span>
@@ -1549,7 +1590,7 @@ function chapterCard(n){
     <ul class="tips">${C.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
     <button class="btn" id="chGo">계속하기 →</button></div>`);
   $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
-  $('#chGo').onclick = () => { $('#modal').classList.remove('show'); S.paused = false; ({2:enterCh2, 3:enterCh3, 11:enterB1, 12:enterB2, 21:enterC1, 22:enterC22, 31:enterD1, 32:enterD2, 41:enterE1, 42:enterE2})[n](); };
+  $('#chGo').onclick = () => { $('#modal').classList.remove('show'); S.paused = false; ({2:enterCh2, 3:enterCh3, 11:enterB1, 12:enterB2, 21:enterC1, 22:enterC22, 31:enterD1, 32:enterD2, 41:enterE1, 42:enterE2, 51:enterF1, 52:enterF2})[n](); };
 }
 
 /* =========================================================
@@ -1925,7 +1966,8 @@ function hintCh(){
   if(S.hell){ say('😈 지옥 모드엔 힌트가 없다! 스스로 탈출하자.'); return render(); }
   const f = S.f, c = S.c2;
   let t;
-  if(S.ch>=41){ t = hintE(); }
+  if(S.ch>=51){ t = hintF(); }
+  else if(S.ch>=41){ t = hintE(); }
   else if(S.ch>=31){ t = hintD(); }
   else if(S.ch>=21){ t = hintC(); }
   else if(S.ch===11 || S.ch===12){ t = hintB(); }
@@ -2295,9 +2337,11 @@ const ENDINGS = [
   ['C','🪟','BAD END · 창밖의 바구니'],['C','👃','BAD END · 냄새 적발'],['C','⏰','TIME OVER · 22:40 점호'],
   ['E','🥹','TRUE END · 인생 최고의 생일'],['E','🎂','HAPPY END · 서프라이즈 성공!'],['E','🕵️','BAD END · 눈치 100단'],['E','🎈','BAD END · 준비 덜 됨'],['E','😱','BAD END · 사감쌤한테 서프라이즈'],
   ['E','🕯️','BAD END · 새어 나간 촛불'],['E','🙃','BAD END · 엉뚱한 사람'],['E','🤐','BAD END · 스포일러'],['E','💡','BAD END · 타이밍 실패'],['E','🕛','TIME OVER · 자정 넘김'],
+  ['F','🫶','TRUE END · 사실은 다 알고 있었다'],['F','🌅','HAPPY END · 무사한 밤'],['F','🪖','BAD END · 독재 사감'],['F','📉','BAD END · 교감실 호출'],
+  ['F','✊','BAD END · 학생회 탄핵'],['F','🎪','BAD END · 무법 기숙사'],['F','😵','BAD END · 과로 기절'],
   ['D','👻','TRUE END · 괴담의 정체'],['D','📸','HAPPY END · 인증 완료'],['D','😵','BAD END · 기절'],['D','👁️','BAD END · 눈이 마주쳤다'],['D','🌅','TIME OVER · 새벽 4시 44분'],
 ];
-const STORY_NAMES = {A:'🍜 새벽 1시 야식런', B:'🎤 야자 탈출: 최애 컴백', C:'🍗 치킨 배달 007', D:'👻 기숙사 괴담: 404호', E:'🎂 룸메 깜짝 생일파티'};
+const STORY_NAMES = {A:'🍜 새벽 1시 야식런', B:'🎤 야자 탈출: 최애 컴백', C:'🍗 치킨 배달 007', D:'👻 기숙사 괴담: 404호', E:'🎂 룸메 깜짝 생일파티', F:'🕶️ 히든: 사감의 밤'};
 const seenEndings = () => { try{ return JSON.parse(localStorage.getItem('dormEscapeEndings') || '[]'); }catch(e){ return []; } };
 function recordEnding(head){
   const s = seenEndings(); const isNew = !s.includes(head);
@@ -3036,6 +3080,7 @@ const THEMES = {
   nova:   {n:'NOVA 블루', grad:'linear-gradient(120deg,#4fe3ff,#8b7bff 60%,#d6b4ff)', m:['#3a86ff','#8b7bff','#4fe3ff'], need:'trueB'},
   chicken:{n:'치킨 레드', grad:'linear-gradient(120deg,#ff4d6d,#ff8a3d 55%,#ffd23f)', m:['#c1121f','#ff8a3d','#ffd23f'], need:'trueC'},
   ghost:  {n:'괴담 그린', grad:'linear-gradient(120deg,#3ddc97,#4fe3ff 60%,#c6ff5e)', m:['#0f5c3f','#1f7a6a','#3ddc97'], need:'trueD'},
+  warden: {n:'사감 골드', grad:'linear-gradient(120deg,#ffe29a,#ffbf5f 50%,#c98952)', m:['#c98952','#ffbf5f','#7a5a3e'], need:'trueF'},
   party:  {n:'파티 핑크', grad:'linear-gradient(120deg,#ff8fb8,#c6ff5e 55%,#4fe3ff)', m:['#ff5fa2','#a3e635','#22d3ee'], need:'trueE'},
 };
 const ACH = [
@@ -3056,6 +3101,7 @@ const ACH = [
   ['mom','📞','효도왕','엄마 전화 받기','avatar','🥰'],
   ['cat','🐈','냥집사','길냥이에게 츄르 주기','avatar','🐱'],
   ['runs10','🫡','개근상','10판 플레이','avatar','🫡'],
+  ['trueF','🫶','사감의 마음','히든 스토리 TRUE END','theme','warden'],
 ];
 const hasAch = id => P().ach.includes(id);
 const hellUnlocked = () => hasAch('trueHunter');
@@ -3205,6 +3251,8 @@ const BGM = {
      bass:[40,40,43,40,45,43,40,null], mel:[64,null,null,67,null,69,70,null,71,null,null,null,64,null,62,null]},
   D:{bpm:60, steps:16, wave:'sine', chords:[[45,51],[45,51],[44,50],[46,52]],
      bass:[33,null,null,null,null,null,null,null], mel:[null,null,null,81,null,null,null,null,null,null,87,null,null,null,null,null]},
+  F:{bpm:72, steps:16, wave:'sine', chords:[[50,53,57,60],[55,59,62,65],[48,52,55,59],[57,61,64,67]],
+     bass:[38,null,null,null,43,null,null,null], mel:[null,74,null,72,null,69,null,null,72,null,null,71,null,null,67,null]},
   E:{bpm:124, steps:16, wave:'triangle', chords:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],
      bass:[null,48,null,48,null,48,null,48], mel:[72,74,76,null,79,null,76,74,72,null,74,76,77,null,76,null]},
 };
@@ -3245,13 +3293,171 @@ function setMute(m){
 }
 
 /* =========================================================
+   HIDDEN STORY · 사감의 밤 (사감쌤 시점)
+   카드를 좌우로 밀어 결정. 📋 규율 · 💖 행복 · ☕ 기력이 0이나 100이 되면 끝.
+   ch 51 = 20:00~24:00, ch 52 = 01:00~05:00
+   ========================================================= */
+const F_SPLIT = 9;
+let wardenPreview = false, wTap = 0;   // 타이틀 스티커 이스터에그로 미리 열람
+const storyFOpen = () => wardenPreview || ['A','B','C','D','E'].every(s => hasAch('true'+s));
+const CARDS_F = [
+  {t:'20:05', e:'📋', who:'교감쌤', bg:'#3a86ff', q:'"사감님, 요즘 기숙사 기강이 해이해요. 오늘 밤 점검 철저히 부탁드려요."',
+   L:['"네, 알겠습니다…"', [10,-5,0], '교감쌤: "역시 믿음직하네요." …오늘 밤도 길겠다.'],
+   R:['"애들도 숨은 쉬어야죠~"', [-10,5,0], '교감쌤: "…사감님?" 살짝 눈총을 받았다.']},
+  {t:'20:30', e:'😪', who:'자습실 감독 중', bg:'#4fe3ff', q:'자습실 감독 30분째. 사각사각 연필 소리가 자장가처럼 들린다…',
+   L:['아메리카노 샷 4개 ☕', [5,0,-10], '쓴 커피 4샷. 눈은 떴는데 손이 떨린다.'],
+   R:['꾸벅… 5분만…', [-10,8,12], '꾸벅… 😴 그 사이 교실 앞쪽에서 철컥 소리가 났다는 건 모른다.']},
+  {t:'20:50', e:'📵', who:'폰 수거함', bg:'#8b7bff', q:'폰 수거함 쪽에서 "철컥" 소리가 났다. 7번 자리가 비어 있다…?',
+   L:['"7번! 거기 서!"', [15,-15,-5], '자습실에 정적이 흐른다. 7번이 울상이 됐다.'],
+   R:['…못 들은 걸로', [-5,10,0], '모른 척 출석부만 넘겼다. 오늘 9시에 무슨 라이브가 있다나.']},
+  {t:'21:00', e:'📻', who:'경비아저씨 무전', bg:'#3ddc97', q:'"사감님, 옥상 계단에 학생 하나 있는 것 같은데요? 응원봉 같은 걸 들고…"',
+   L:['"바로 데려오세요"', [15,-15,0], '경비아저씨가 학생을 데려왔다. 눈물이 그렁그렁… 💔'],
+   R:['"5분만 천천히 올라가 주세요~"', [-10,15,0], '옥상에서 작은 떼창이 들려왔다. 🎤 별이 예쁜 밤이다.']},
+  {t:'21:40', e:'🚿', who:'민원 폭주', bg:'#ff8fb8', q:'"샤워실 온수가 안 나와요!!" 민원 카톡이 12개째…',
+   L:['직접 보일러실로 🔧', [0,12,-15], '렌치 들고 고군분투… 결국 고쳤다! 근데 녹초.'],
+   R:['"내일 업체 부를게요"', [5,-10,0], '학생들 단톡방에 "사감 일 안 함" 짤이 돈다…']},
+  {t:'22:10', e:'🧺', who:'창밖', bg:'#ff4d6d', q:'커튼 너머로 바구니가 스르륵 내려간다. 그리고… 바삭한 치킨 냄새. 🍗',
+   L:['커튼 활짝! 적발!', [20,-20,0], '바구니와 눈이 마주쳤다. "…바구니가 왜 날아다니니?"'],
+   R:['커튼을… 아주 천천히', [-10,15,-5], '아주… 천천히… 바구니가 무사히 올라가는 소리. 🧺 (냄새 좋네)']},
+  {t:'22:30', e:'🐈', who:'고양이 나비', bg:'#ffbf5f', q:'"냐아아앙~" 나비가 츄르 달라고 발목에 머리를 비빈다.',
+   L:['츄르 준다 🍬', [0,0,10], '나비가 골골송을 부른다. 마음이 녹는다. 기력 회복!'],
+   R:['"너 다이어트 중이야"', [0,0,-6], '나비가 삐졌다. 오늘 밤 내내 째려본다.']},
+  {t:'23:10', e:'🎈', who:'207호', bg:'#c6ff5e', q:'207호에서 "펑!" 풍선 터지는 소리. 그리고 다급한 쉿 소리…',
+   L:['"똑똑, 207호 자니?"', [10,-8,-5], '"…자요!!!" 뭔가 숨기는 게 뻔하다 ㅋㅋ'],
+   R:['…생일인가 보네', [-5,15,0], '문에 "촛불 조심 🎂" 포스트잇만 붙이고 지나갔다.']},
+  {t:'23:40', e:'📱', who:'교감쌤 카톡', bg:'#3a86ff', q:'"사감님 지금 순찰 중이시죠? 인증 사진 좀 보내주세요 ^^"',
+   L:['순찰 사진 10장 전송', [10,0,-10], '복도 셀카까지 보냈다. 교감쌤: 👍'],
+   R:['읽씹. 폰 엎어둠', [-10,0,6], '오늘은 내 방식대로. 대신 교감쌤 눈치가 보인다.']},
+  {t:'01:00', e:'💨', who:'1207호', bg:'#ff8a3d', q:'1207호 문틈으로 불빛이… 그리고 위이이잉 드라이기 소리?!',
+   L:['순찰 출동! 🔦', [15,-10,-10], '1207호 앞 도착! …불이 딸깍 꺼졌다. 귀신같이 빠르네.'],
+   R:['머리 말리나 보지~', [-10,10,0], '새벽 1시에 머리를…? 뭐, 그럴 수도.']},
+  {t:'01:40', e:'🔦', who:'부사감', bg:'#3a86ff', q:'"사감님, 1층 복도에 누가 있는 것 같아요. 바닥이 삐걱했어요."',
+   L:['"샅샅이 뒤져요!"', [15,-15,-5], '빨래 카트 뒤에서 핑크 후드가 튀어나왔다… 미안하다 얘야.'],
+   R:['"고양이겠죠~ 쉬세요"', [-10,10,0], '빨래 카트가 살짝 움직인 건… 못 본 걸로.']},
+  {t:'02:20', e:'⏰', who:'사감실', bg:'#ff4d6d', q:'눈꺼풀이 천근만근. 03:00 순찰까지 잠깐만 눈 붙일까…',
+   L:['03:00 알람 맞추고 잔다', [5,0,15], '알람을 맞추고 엎드렸다. 드르렁… (누가 꺼버린 건 모른다)'],
+   R:['커피로 버틴다', [5,0,-18], '버틴다… 버틴다… 눈이 저절로 감긴다…']},
+  {t:'02:50', e:'📦', who:'압수품 박스', bg:'#c98952', q:'압수품 박스 정리 중. "1207호 컵라면 12개"… 한 달째 그대로다.',
+   L:['"폐기" 딱지 붙이기', [10,-15,0], '어디선가 비명이 들리는 것 같다.'],
+   R:['"다음 주엔 돌려줘야지"', [-5,10,0], '박스를 살짝 열어둔 채로… 열쇠는 서랍에.']},
+  {t:'03:10', e:'🧖', who:'사감실 거울', bg:'#3ddc97', q:'피부가 푸석푸석. 서랍엔 초록 마스크팩 한 장.',
+   L:['마스크팩 붙이고 잔다', [0,0,12], '초록 마스크팩 착! 촉촉… 그대로 스르륵 잠이 든다.', 'mask'],
+   R:['오늘은 패스', [0,0,-5], '피곤한 얼굴 그대로. 그래도 눈은 말똥하다.']},
+  {t:'03:30', e:'🌫️', who:'4층 복도', bg:'#e9e2cf',
+   q:() => S.g.mask ? '…정신 차려보니 4층 복도. 얼굴엔 마스크팩, 발엔 슬리퍼. 앞에 학생이 얼어붙어 있다.' : '4층 복도 순찰 중. 404호 쪽에서 학생 하나가 살금살금 걸어온다.',
+   L:['"학생! 왜 안 자니?"', [15,-20,0], '학생이 기절할 듯 놀랐다. …4층 괴담이 하나 더 늘었다.'],
+   R:['스르륵 뒤돌아선다', [-5,15,0], '못 본 척 등을 돌렸다. 등 뒤로 401호 문이 조용히 닫힌다. 👻', 'spare']},
+  {t:'04:30', e:'☎️', who:'교감쌤 새벽 전화', bg:'#3a86ff', q:'"사감님, 밤새 별일 없었죠? 솔직하게 말씀해주세요."',
+   L:['"모든 게 완벽했습니다"', [8,0,-5], '"좋아요. 수고하셨어요." …정말 완벽했을까?'],
+   R:['"애들도 사람이에요."', [-8,10,0], '교감쌤이 잠시 말이 없다. "…그래요, 사감님 판단 믿을게요."']},
+];
+
+function enterF1(){ S.ch = 51; checkpoint(); buildUI(); render(); }
+function enterF2(){ S.ch = 52; checkpoint(); buildUI(); render(); }
+const curCard = () => CARDS_F[S.ci];
+const cardQ = c => typeof c.q === 'function' ? c.q() : c.q;
+
+function renderF(){
+  const c = curCard(); if(!c) return;
+  const st = $('#stage');
+  if(!st.querySelector('.fcard') || st.dataset.ci != S.ci){
+    st.dataset.ci = S.ci;
+    st.innerHTML = `<div class="fwrap">
+      <div class="fnight"><span>🌙</span><div class="ftrack"><i style="width:${(S.ci/CARDS_F.length*100).toFixed(1)}%"></i></div><span>🌅</span></div>
+      <div class="fcard" id="fcard" style="--cbg:${c.bg}">
+        <div class="fc-head"><span class="fc-time">${c.t}</span><span class="fc-who">${c.who}</span></div>
+        <div class="fc-emo">${c.e}</div>
+        <p class="fc-q">${cardQ(c)}</p>
+        <div class="fc-lab l">${c.L[0]}</div><div class="fc-lab r">${c.R[0]}</div>
+      </div>
+      <p class="fswipe">👈 밀어서 결정 👉</p></div>`;
+    bindSwipe();
+  }
+  $('#hudClock').textContent = c.t;
+  const fl = $('#fL'), fr = $('#fR');
+  if(fl){ fl.innerHTML = `◀ ${c.L[0]}`; fr.innerHTML = `${c.R[0]} ▶`; }
+  drawGauges();
+}
+function drawGauges(side){
+  const g = S.g, c = curCard(), eff = side ? (side < 0 ? c.L[1] : c.R[1]) : [0,0,0];
+  $('#gauges').innerHTML = [['📋','규율',g.d],['💖','행복',g.h],['☕','기력',g.e]].map(([ic,n,v],i)=>{
+    const m = Math.abs(eff[i]), dot = m ? `<b class="dot ${m>=15?'big':''}"></b>` : '';
+    return `<div class="gauge ${v<=20||v>=80?'warn':''}"><div class="gtop">${dot}<span>${ic}</span></div><div class="gbar"><i style="height:${v}%"></i></div><small>${n}</small></div>`;
+  }).join('');
+}
+function bindSwipe(){
+  const card = $('#fcard'); if(!card) return;
+  let x0 = null, dx = 0;
+  card.addEventListener('pointerdown', e => { if(S.over || S.paused || S.fBusy) return; x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
+  card.addEventListener('pointermove', e => {
+    if(x0 === null) return;
+    dx = e.clientX - x0;
+    card.style.transform = `translateX(${dx}px) rotate(${dx/14}deg)`;
+    card.classList.toggle('showl', dx < -25); card.classList.toggle('showr', dx > 25);
+    drawGauges(dx < -25 ? -1 : dx > 25 ? 1 : 0);
+  });
+  const end = () => {
+    if(x0 === null) return; x0 = null;
+    card.style.transition = '';
+    if(Math.abs(dx) > 70) return chooseF(dx < 0 ? -1 : 1);
+    card.style.transform = ''; card.classList.remove('showl','showr'); drawGauges();
+  };
+  card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+}
+function chooseF(side){
+  if(S.over || S.paused || S.fBusy) return;
+  const c = curCard(), opt = side < 0 ? c.L : c.R, k = S.hell ? 1.3 : 1;
+  S.fBusy = true;
+  const card = $('#fcard');
+  if(card){ card.style.transition = 'transform .35s ease-in, opacity .35s'; card.style.transform = `translateX(${side*420}px) rotate(${side*25}deg)`; card.style.opacity = 0; }
+  beep(side < 0 ? 330 : 440, .08, 'triangle', .05);
+  S.g.d = Math.max(0, Math.min(100, S.g.d + Math.round(opt[1][0]*k)));
+  S.g.h = Math.max(0, Math.min(100, S.g.h + Math.round(opt[1][1]*k)));
+  S.g.e = Math.max(0, Math.min(100, S.g.e + Math.round(opt[1][2]*k)));
+  if(opt[3]) S.g[opt[3]] = true;
+  if(side > 0) S.g.mercy++;
+  say(opt[2]);
+  setTimeout(() => {
+    S.fBusy = false;
+    const g = S.g;
+    if(g.d >= 100) return endF('🪖','BAD END · 독재 사감','모든 학생을 적발했다. 기숙사는 쥐 죽은 듯 조용해졌다.<br>…그런데 아무도 웃지 않는다. 복도엔 발소리조차 없다.<br><b>"이게 내가 원한 기숙사였나…"</b>');
+    if(g.d <= 0)   return endF('📉','BAD END · 교감실 호출','교감쌤: <b>"사감님, 잠깐 교감실로 오시죠."</b><br>밤새 너무 많은 걸 눈감아줬다.<br>내일부터 신임 사감이 온다고 한다… 🥲');
+    if(g.h <= 0)   return endF('✊','BAD END · 학생회 탄핵','"사감 교체를 요구한다!!!" 학생회 대자보가 붙었다.<br>복도마다 서명 운동… 너무 엄했나 보다.');
+    if(g.h >= 100) return endF('🎪','BAD END · 무법 기숙사','기숙사가 매일 밤 파티장이 되었다. 🎉🍗🎤<br>새벽 4시, 교감쌤 기습 점검. 문 열자마자 풍선과 치킨 박스가…<br><b>"사감님…?"</b>');
+    if(g.e <= 0)   return endF('😵','BAD END · 과로 기절','밤새 뛰어다니다 사감실 소파에 쓰러졌다.<br>눈을 떠보니 학생들이 이불을 덮어주고 있었다…<br>"사감쌤, 좀 쉬세요." (다정하지만 패배다)');
+    S.ci++;
+    if(S.ci === F_SPLIT){ S.paused = true; render(); return setTimeout(() => chapterCard(52), 500); }
+    if(S.ci >= CARDS_F.length) return finalF();
+    render();
+  }, 380);
+}
+function endF(emo, head, body){ stopGame(); sfx.bad(); endScreen({emo, head, body}); }
+function finalF(){
+  stopGame();
+  const g = S.g, prev = bestTime('F'); if(!prev || S.elapsed < prev) localStorage.setItem(bestKey('F'), S.elapsed);
+  [0,.18,.36,.54,.72].forEach((w,i)=>beep([523,659,784,988,1046][i],.3,'sine',.06,w));
+  const t = g.d >= 35 && g.d <= 75 && g.h >= 35 && g.h <= 75 && g.spare;
+  for(let i=0;i<40;i++){
+    const c = document.createElement('div'); c.className='confetti';
+    c.textContent = ['🍜','🎤','🍗','👻','🎂','🫶','🌅'][i%7];
+    c.style.left = Math.random()*100+'vw'; c.style.animationDuration = (2+Math.random()*2)+'s'; c.style.animationDelay = Math.random()*.8+'s';
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
+  }
+  setTimeout(()=>endScreen({emo: t ? '🫶' : '🌅', good:true,
+    head: t ? 'TRUE END · 사실은 다 알고 있었다' : 'HAPPY END · 무사한 밤',
+    body: t ? '새벽 5시. 사감 일지를 펼쳤다.<br><span class="journal">「자습실 7번 폰, 옥상 떼창, 305호 바구니,<br>207호 생일, 1207호 드라이기, 404호의 그 아이.<br>…<b>다 알고 있었다.</b><br>규칙은 지키되, 추억은 남겨주자.<br>졸업할 때까지 몰래 지켜줄게.」</span><br>아침 7시, 1207호 문 앞엔 <b>압수됐던 컵라면 한 상자</b>가 놓여 있었다. 🍜<br><small>— 기숙사 탈출, 완 —</small>'
+            : '새벽 5시. 해가 뜬다. 🌅<br>규율도, 학생들도, 나도… 그럭저럭 무사한 밤이었다.<br>오늘도 기숙사는 굴러간다.<br><small>(너무 엄하지도, 너무 무르지도 않게… 그리고 4층의 그 아이를 못 본 척해줬다면?)</small>'}), 900);
+}
+const hintF = () => '카드를 👈👉 밀거나 아래 버튼으로 결정! 게이지가 <b>0이나 100</b>이 되면 끝장. 카드를 밀고 있으면 바뀔 게이지에 ● 점이 뜬다 (큰 점 = 크게 변함, 방향은 비밀). 끝까지 균형을 지켜봐.';
+
+/* =========================================================
    화면
    ========================================================= */
 function showTitle(){
   clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv);
   const bA = bestTime('A'), bB = bestTime('B'), bC = bestTime('C'), bD = bestTime('D'), bE = bestTime('E');
   const nSeen = ENDINGS.filter(e=>seenEndings().includes(e[2])).length;
-  const pf = P(), hu = hellUnlocked();
+  const pf = P(), hu = hellUnlocked(), fo = storyFOpen(), nT = ['A','B','C','D','E'].filter(x=>hasAch('true'+x)).length, bF = bestTime('F');
   stopBGM(); document.body.classList.remove('hell'); applyTheme();
   const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 야자 탈출 ✦ 최애 컴백 라이브 🎤 ✦ 옥상 와이파이 📶 ✦ 치킨 배달 007 🍗 ✦ 404호 괴담 👻 ✦ 깜짝 생일파티 🎂 ✦ ';
   app.innerHTML = `<div class="title">
@@ -3269,6 +3475,12 @@ function showTitle(){
         <div class="st-art a">🍜</div>
         <div class="st-txt"><em>STORY 01 · 3 CH</em><b>새벽 1시 야식런</b><span>1207호 → 1층 복도 → 사감실</span>
           ${bA ? `<small>🏆 ${fmtTime(bA)}</small>` : ''}</div><i>→</i>
+      </button>
+      <button class="story glass ${fo ? '' : 'locked'}" data-s="F">
+        <span class="newtag">${fo ? 'HIDDEN' : '???'}</span>
+        <div class="st-art f">${fo ? '🕶️' : '🔒'}</div>
+        <div class="st-txt"><em>HIDDEN STORY · 2 CH</em><b>${fo ? '사감의 밤' : '??? ???'}</b><span>${fo ? '사감쌤 시점 · 카드 스와이프' : `TRUE END ${nT}/5 모으면 열림`}</span>
+          ${fo && bF ? `<small>🏆 ${fmtTime(bF)}</small>` : ''}</div><i>${fo ? '→' : '🔒'}</i>
       </button>
       <button class="story glass" data-s="E">
         <span class="newtag">NEW</span>
@@ -3294,12 +3506,21 @@ function showTitle(){
     </div>
     <div class="metarow"><button class="dexbtn glass" id="dexBtn"><span>🏅 엔딩 도감</span><b>${nSeen}/${ENDINGS.length}</b></button><button class="dexbtn glass" id="profBtn"><span>${pf.avatar} 프로필·업적</span><b>${pf.ach.length}/${ACH.length}</b></button></div>
     <div class="bento">
-      <div class="glass cell"><b class="num">5</b><span>스토리</span></div>
-      <div class="glass cell"><b class="num">11<small>ch</small></b><span>챕터 ·<br>체크포인트</span></div>
-      <div class="glass cell"><b class="num">35</b><span>멀티<br>엔딩</span></div>
+      <div class="glass cell"><b class="num">5<small>+1</small></b><span>스토리</span></div>
+      <div class="glass cell"><b class="num">13<small>ch</small></b><span>챕터 ·<br>체크포인트</span></div>
+      <div class="glass cell"><b class="num">42</b><span>멀티<br>엔딩</span></div>
     </div>
   </div>`;
-  app.querySelectorAll('.story').forEach(b => b.onclick = () => startGame(b.dataset.s));
+  app.querySelectorAll('.story').forEach(b => b.onclick = () => {
+    if(b.dataset.s === 'F' && !storyFOpen()){ sfx.bad(); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'), 450); return; }
+    startGame(b.dataset.s);
+  });
+  $('.sticker.s2').onclick = () => {
+    if(wardenPreview || ++wTap < 5) return beep(500 + wTap*120, .06, 'triangle', .05);
+    wardenPreview = true; sfx.ok();
+    toastQ.push('<b>🕶️ 사감쌤: "…너 지금 뭐 하니?"</b><small>히든 스토리 미리 열람 (이번 세션만)</small>'); nextToast();
+    showTitle();
+  };
   $('#dexBtn').onclick = openDex;
   $('#profBtn').onclick = openProfile;
   $('#diff').querySelectorAll('button').forEach(b => b.onclick = () => { const x = P(); x.hell = b.dataset.h === '1' && hellUnlocked(); saveP(x); sfx.click(); showTitle(); });
@@ -3320,6 +3541,7 @@ function startGame(story){
   if(story === 'C') chapterCard(21);
   if(story === 'D') chapterCard(31);
   if(story === 'E') chapterCard(41);
+  if(story === 'F') chapterCard(51);
 }
 
 function buildUI(){
@@ -3327,16 +3549,17 @@ function buildUI(){
   const ws = walls();
   app.innerHTML = `
     <header class="hud glass">
-      <div class="time"><i class="rec"></i><span id="hudClock">01:00</span><small>${S.story==='A'||S.story==='D'?'AM':'PM'}</small></div>
+      <div class="time"><i class="rec"></i><span id="hudClock">01:00</span><small id="ampm">${S.story==='A'||S.story==='D'?'AM':'PM'}</small></div>
       <span class="chap">${S.hell?'😈 ':''}${CH_NAMES[S.ch]}</span>
       <div class="hud-r">
         <button class="ib" id="hintBtn">💡 힌트</button>
         <button class="ib sq" id="muteBtn" aria-label="소리">${muted?'🔇':'🔊'}</button>
       </div>
     </header>
+    ${S.ch>=51 ? '<div class="gauges glass" id="gauges"></div>' : ''}
     <div class="stage-wrap">
       <div class="stage" id="stage"></div>
-      ${S.ch===2 || S.ch===22 || S.ch===32 || S.ch===42 ? '' : `<button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
+      ${S.ch===2 || S.ch===22 || S.ch===32 || S.ch===42 || S.ch>=51 ? '' : `<button class="nav l" id="navL" aria-label="왼쪽으로 돌기">‹</button>
       <button class="nav r" id="navR" aria-label="오른쪽으로 돌기">›</button>`}
     </div>
     ${S.ch===3 ? `<div class="meter glass"><span>🤫 소음</span><div class="bar"><i id="noiseBar"></i></div><span id="alarmTxt"></span></div>` : ''}
@@ -3346,7 +3569,9 @@ function buildUI(){
     ${S.ch===32 ? `<div class="meter glass"><span>💓 심박</span><div class="bar"><i id="heartBar"></i></div><span id="figTxt"></span></div>` : ''}
     ${S.ch===22 ? `<div class="meter glass"><span>👃 냄새</span><div class="bar"><i id="smellBar"></i></div><span id="curTxt"></span></div>` : ''}
     ${S.ch===11 ? `<div class="meter glass"><span>👀 눈치</span><div class="bar"><i id="eyeBar"></i></div><span id="supTxt"></span></div>` : ''}
-    ${S.ch===42
+    ${S.ch>=51
+      ? `<div class="pad fpad"><button class="pbtn" id="fL"></button><button class="pbtn" id="fR"></button></div>`
+      : S.ch===42
       ? `<div class="pad c42pad"><button class="pbtn" id="candleB">🕯️ 초 켜기</button><button class="pbtn act" id="surpB">🎉 서프라이즈!</button></div>`
       : S.ch===32
       ? `<div class="pad c32pad"><div class="pstat" id="c32stat"></div><button class="pbtn" id="walkB">🚶 꾹 눌러서 걷기</button></div>`
@@ -3357,12 +3582,15 @@ function buildUI(){
          <div class="pad"><button class="pbtn" id="mvL" aria-label="왼쪽">◀</button><button class="pbtn act" id="mvA">🫣 숨기</button><button class="pbtn" id="mvR" aria-label="오른쪽">▶</button></div>`
       : `<nav class="tabs glass" id="tabs" style="grid-template-columns:repeat(${ws.length},1fr);--n:${ws.length}">${ws.map((w,i)=>`<button data-w="${i}">${w}</button>`).join('')}<i class="ind"></i></nav>`}
     <div class="msg glass" id="msg"></div>
-    <section class="inv-wrap glass">
+    <section class="inv-wrap glass" style="${S.ch>=51 ? 'display:none' : ''}">
       <div class="inv-head"><b>INVENTORY</b><small>탭 선택 · 두 번 살펴보기 · 겹치면 조합</small></div>
       <div class="inv" id="inv"></div>
     </section>`;
   document.onkeyup = null;
-  if(S.ch===42){
+  if(S.ch>=51){
+    $('#fL').onclick = () => chooseF(-1);
+    $('#fR').onclick = () => chooseF(1);
+  } else if(S.ch===42){
     bindC42Pad();
   } else if(S.ch===32){
     bindC32Pad();
@@ -3401,6 +3629,11 @@ function buildUI(){
   });
   document.onkeydown = e => {
     if(!S || S.over || S.paused || $('#modal').classList.contains('show')) return;
+    if(S.ch>=51){
+      if(e.key==='ArrowLeft') chooseF(-1);
+      if(e.key==='ArrowRight') chooseF(1);
+      return;
+    }
     if(S.ch===42){
       if(e.key==='c' || e.key==='ArrowDown'){ e.preventDefault(); lightCandle(); }
       if(e.key===' ' || e.key==='Enter' || e.key==='ArrowUp'){ e.preventDefault(); doSurprise(); }
@@ -3428,7 +3661,7 @@ function buildUI(){
 let lastTap = null, lastWall = -1, lastSvg = '';
 
 function goWall(w){
-  if(S.over || S.ch===2 || S.ch===22 || S.ch===32 || S.ch===42) return;
+  if(S.over || S.ch===2 || S.ch===22 || S.ch===32 || S.ch===42 || S.ch>=51) return;
   const n = walls().length;
   S.wall = (w + n) % n; sfx.tap();
   if(S.ch===1 && S.patrol && S.light) say(S.wall===0 ? '여기다! 스위치 눌러!!' : '여기 아니야!! 🚪 문 쪽으로!!');
@@ -3441,7 +3674,9 @@ const turn = d => goWall(S.wall + d);
 let lastMsg = '';
 function render(){
   if(!S || !$('#stage')) return;
-  if(S.ch===42){
+  if(S.ch>=51){
+    renderF();
+  } else if(S.ch===42){
     if(!$('#c42svg')) $('#stage').innerHTML = buildC42();
     updateC42();
   } else if(S.ch===32){
@@ -3494,7 +3729,8 @@ function render(){
     const bb = $('#battBar'); bb.style.width = S.batt + '%'; bb.className = S.batt <= 20 ? 'hot' : S.batt <= 45 ? 'warm' : '';
     const hb = $('#heartBar'); hb.style.width = S.heart + '%'; hb.className = S.heart >= 70 ? 'hot' : S.heart >= 40 ? 'warm' : '';
   }
-  $('#hudClock').textContent = fmtClock();
+  $('#hudClock').textContent = S.ch>=51 && curCard() ? curCard().t : fmtClock();
+  if(S.ch>=51 && curCard() && $('#ampm')) $('#ampm').textContent = +curCard().t.slice(0,2) < 12 ? 'AM' : 'PM';
   const m = $('#msg');
   if(S.msg !== lastMsg){
     const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 || (S.ch===11 && S.sup.st!=='doze' && S.wall!==0) || (S.ch===12 && S.guard && !S.hid) || (S.ch===22 && S.c3 && S.c3.cur!=='closed' && inBand(S.c3)) || (S.ch===31 && S.heart>=60) || (S.ch===32 && S.c4 && S.c4.st!=='away') || (S.ch===41 && (S.e.timer<=30 || S.e.sus>=60)) || (S.ch===42 && S.c5 && ['stand','handle','open'].includes(S.c5.phase)) ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : P().avatar;
