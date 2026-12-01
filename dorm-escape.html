@@ -349,12 +349,64 @@ body.danger .stage{box-shadow:0 0 0 2px var(--red),0 0 50px rgba(255,77,109,.55)
 #doorTxt.approach,#doorTxt.leave{color:var(--amber)}
 #doorTxt.stand,#doorTxt.handle{color:var(--red);animation:blinkd .4s infinite}
 #doorTxt.open{color:var(--lime);animation:blinkd .2s infinite}
+
+/* ===== 메타: 프로필 · 업적 · 이벤트 · 지옥 ===== */
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:80;background:#0a0918;border:1px solid var(--lime);border-radius:18px;padding:12px 18px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 40px -8px rgba(198,255,94,.5);transition:transform .45s cubic-bezier(.3,1.5,.5,1);width:max-content;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#toast b{font-size:.92rem;color:var(--lime)}
+#toast small{font-size:.76rem;color:var(--txt)}
+.metarow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metarow .dexbtn{padding:13px 14px;font-size:.92rem}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:999px}
+.diff button{border:0;background:none;padding:11px 0;border-radius:999px;font-weight:800;font-size:.9rem;color:var(--mute);cursor:pointer}
+.diff button.on{background:var(--grad);color:#14102b}
+.diff button.on.hellon{background:linear-gradient(120deg,#ff4d6d,#7a0c2e);color:#fff;box-shadow:0 0 18px -4px #ff4d6d}
+.diff button:disabled{opacity:.45;cursor:default}
+.chip.me{color:var(--txt)}
+.hellchip{font:700 .66rem var(--mono);color:#fff;background:linear-gradient(120deg,#ff4d6d,#7a0c2e);border-radius:999px;padding:5px 9px}
+body.hell .stage{box-shadow:0 0 0 2px #ff4d6d55,0 30px 60px -24px rgba(0,0,0,.8)}
+.prof-top{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.prof-av{font-size:2.6rem;width:64px;height:64px;border-radius:20px;background:var(--grad);display:grid;place-items:center}
+.prof-top b{font:800 1.2rem var(--mono);display:block}
+.prof-top small{color:var(--mute);font-size:.8rem}
+.prof-h{font-weight:800;margin:16px 0 8px}
+.prof-h small{font-weight:500;color:var(--mute);font-size:.74rem;margin-left:4px}
+.avgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.avbtn{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:1.5rem;cursor:pointer}
+.avbtn.on{border:2px solid var(--lime);background:rgba(198,255,94,.1)}
+.avbtn.lock{opacity:.4;font-size:1rem}
+.thgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thbtn{display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;color:var(--txt)}
+.thbtn i{width:100%;height:22px;border-radius:999px}
+.thbtn span{font-size:.72rem;font-weight:700}
+.thbtn.on{border:2px solid var(--lime)}
+.thbtn:disabled{opacity:.45;cursor:default}
+.achlist{display:flex;flex-direction:column;gap:6px}
+.ach{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed var(--line);opacity:.55}
+.ach.ok{opacity:1;border-style:solid;border-color:rgba(198,255,94,.5)}
+.ach > span{font-size:1.4rem;width:30px;text-align:center}
+.ach div{flex:1}
+.ach b{font-size:.88rem;display:block}
+.ach small{font-size:.72rem;color:var(--mute)}
+.ach em{font-style:normal;font-size:1.2rem}
+.evcard{display:flex;flex-direction:column;gap:10px;text-align:center}
+.evbadge{align-self:center;font:800 .7rem var(--mono);letter-spacing:.16em;color:#14102b;background:var(--amber);padding:6px 12px;border-radius:999px;animation:wob 1s ease-in-out infinite}
+.evcard h3{padding:0;margin:0;font-size:1.35rem}
+.evopts{display:flex;flex-direction:column;gap:8px}
+.mosq-area{position:relative;height:220px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#2a2455,#0a0918);border:1px solid var(--line);overflow:hidden;cursor:crosshair}
+#mBug{position:absolute;font-size:2.1rem;background:none;border:0;cursor:pointer;transition:left .35s ease,top .35s ease;transform:translate(-50%,-50%);padding:10px;animation:buzz .12s infinite alternate}
+@keyframes buzz{to{margin-top:3px}}
+.mtime{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.mtime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ffbf5f);transition:width .1s linear}
+.stage.blackout svg{animation:blk 2.2s steps(1) forwards}
+@keyframes blk{0%{filter:brightness(.05)}15%{filter:brightness(.8)}25%{filter:brightness(.03)}60%{filter:brightness(.03)}70%{filter:brightness(1)}78%{filter:brightness(.1)}100%{filter:none}}
 </style>
 </head>
 <body>
 <div class="mesh"><i></i><i></i><i></i></div>
 <div id="app"></div>
 <div id="vig"></div>
+<div id="toast" role="status"></div>
 <div class="patrol" id="patrol" role="alert">
   <div class="ring"><svg viewBox="0 0 44 44"><circle class="bgc" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19"/></svg><b id="patrolSec">7</b></div>
   <div class="ptxt"><strong class="big">👣 저벅저벅… 사감 순찰!</strong><small>불빛 새면 끝장 · 문 옆 스위치로 불 꺼!</small></div>
@@ -457,6 +509,7 @@ function fresh(story='A'){
   Object.assign(s, {story, eye:0, sup:{st:'doze', t:12}, guard:0, nextGuard:22, hid:false});
   s.e = {timer:170, sus:0, balloons:0, pops:0, nextDlg:18, dlgIdx:0, dlgT:0};
   Object.assign(s.f, {calE:false, box:false, garland:false, bag:false, cakeTaken:false, cakeSet:false, scissors:false, drawerE:false});
+  s.hell = P().hell && hellUnlocked(); s.evT = 35 + Math.floor(Math.random()*15); s.evN = 0; s.evOpen = false;
   Object.assign(s, {batt:100, heart:0, lx:200, ly:150, knockT:12, flick:0});
   Object.assign(s.f, {graffitiD:false, tissue:false, mirror:false, photoD:false, bear:false, safe:false});
   Object.assign(s.f, {board3:false, view:false, keytag:false, pillow3:false, basket:false, luggage:false, request:false, cheese:false});
@@ -470,6 +523,7 @@ function fresh(story='A'){
   else if(story === 'C'){ s.ch = 21; s.t0 = 22*3600; s.span = 40*60; s.limit = 10*60;
     s.msg = '밤 10시, 305호. 치킨 주문은 이미 끝났다. 🍗 이제 받는 게 문제다… 작전 보드부터 보자.'; }
   else { s.t0 = 3600; s.span = 4*3600; s.limit = GAME_SEC; }
+  if(s.hell){ s.limit = Math.round(s.limit * .75); s.e.timer = 120; }
   return s;
 }
 function fmtClock(){
@@ -960,7 +1014,7 @@ function startPatrol(noisy){
   if(S.over || S.patrol) return;
   $('#modal').classList.remove('show');
   S.sel = null;
-  S.patrol = noisy ? PATROL_SEC-1 : PATROL_SEC;
+  { const ps = S.hell ? 5 : PATROL_SEC; S.patrol = noisy ? ps-1 : ps; }
   $('#patrol').style.setProperty('--dur', S.patrol+'s'); $('#patrol').classList.add('show'); document.body.classList.add('danger');
   $('#patrol small').textContent = '불빛 새면 끝장 · 문 옆 스위치로 불 꺼!';
   $('#patrol .big').textContent = noisy ? '📢 드라이기 소리에 사감 출동!!' : '👣 저벅저벅… 사감 순찰!';
@@ -981,7 +1035,7 @@ function patrolTick(){
 }
 
 function tick(){
-  if(!S || S.over || S.paused) return;
+  if(!S || S.over || S.paused || S.evOpen) return;
   S.elapsed++;
   if(S.ch===1){ if(S.patrol) patrolTick(); else if(--S.nextPatrol <= 0) startPatrol(false); }
   if(S.over) return;
@@ -991,6 +1045,7 @@ function tick(){
   if(S.ch===41) tickE1();
   if(S.ch===12) tickB2();
   if(S.over) return;
+  eventTick();
   if(S.elapsed >= S.limit) return timeEnding();
   const c = $('#hudClock'); if(c) c.textContent = fmtClock();
 }
@@ -998,12 +1053,13 @@ function tick(){
 /* =========================================================
    엔딩
    ========================================================= */
-function stopGame(){ S.over = true; clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
+function stopGame(){ stopBGM(); S.over = true; clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv); $('#patrol').classList.remove('show'); document.body.classList.remove('danger'); }
 
 function endScreen({emo, head, color, body, good}){
   const isBest = good && bestTime(S.story)===S.elapsed;
   const canRetry = !good && S.cp;
   const isNewEnd = recordEnding(head), nSeen = ENDINGS.filter(e=>seenEndings().includes(e[2])).length;
+  checkAch(head, !!good);
   openModal(`<div class="ending ${good?'good':'bad'}">
     <span class="end-badge">${good?'ESCAPED':'GAME OVER'}</span>
     <div class="emo">${emo}</div>
@@ -1051,6 +1107,7 @@ function escapeEnding(){
    힌트
    ========================================================= */
 function hint(){
+  if(S.hell){ say('😈 지옥 모드엔 힌트가 없다! 스스로 탈출하자.'); return render(); }
   const f = S.f;
   const list = [
     [!f.key, '침대 쪽 벽! 베개 밑을 들춰보자. 🛏️'],
@@ -1102,7 +1159,7 @@ function tickB1(){
   const s = S.sup; s.t--;
   if(s.st === 'doze'){
     S.eye = Math.max(0, S.eye - 2);
-    if(s.t <= 0){ s.st = 'warn'; s.t = 3; sfx.step();
+    if(s.t <= 0){ s.st = 'warn'; s.t = S.hell ? 2 : 3; sfx.step();
       say(S.wall===0 ? '흠흠… 감독쌤이 깨려고 한다! 공부하는 척!! ✍️' : '흠흠…!! 감독쌤이 깬다!! 빨리 <b>📖 내 자리</b>로!!'); }
   } else if(s.st === 'warn'){
     if(s.t <= 0){ s.st = 'watch'; s.t = 5 + Math.floor(Math.random()*3);
@@ -1119,11 +1176,11 @@ function tickB1(){
 /* ---------- 경비 순찰 (옥상 계단) ---------- */
 function startGuard(){
   if(S.over || S.guard) return;
-  $('#modal').classList.remove('show'); S.sel = null; S.guard = 6;
-  $('#patrol').style.setProperty('--dur', '6s');
+  $('#modal').classList.remove('show'); S.sel = null; S.guard = S.hell ? 4 : 6;
+  $('#patrol').style.setProperty('--dur', S.guard + 's');
   $('#patrol .big').textContent = '🔦 경비아저씨 순찰!';
   $('#patrol small').textContent = '계단참 청소도구함에 숨어!';
-  $('#patrolSec').textContent = 6;
+  $('#patrolSec').textContent = S.guard;
   $('#patrol').classList.add('show'); document.body.classList.add('danger');
   sfx.step(); if(navigator.vibrate) navigator.vibrate([120,80,120]);
   say(S.wall===0 ? '아래층에서 손전등 불빛이 올라온다!! <b>청소도구함</b>에 숨어!!' : '경비아저씨가 올라온다!! <b>🪜 계단참</b> 청소도구함으로!!');
@@ -1455,6 +1512,7 @@ function retryChapter(){
   const cp = S.cp; S = JSON.parse(cp); S.cp = cp; S.over = false; S.paused = false;
   $('#modal').classList.remove('show');
   clearInterval(loop); loop = setInterval(tick, 1000);
+  startBGM(S.story);
   buildUI(); if(S.ch===2) startCh2Loop(); if(S.ch===22) startC22Loop(); if(S.ch===32) startC32Loop(); if(S.ch===42) startC42Loop(); render();
 }
 
@@ -1509,7 +1567,7 @@ function enterCh2(){
   say('1층 복도 착지! 🦶 저 끝에 <b>사감실</b>이 보인다. 손전등 불빛을 피해서 가자.');
   checkpoint(); buildUI(); startCh2Loop(); render();
 }
-function startCh2Loop(){ clearInterval(c2loop); c2loop = setInterval(ch2Step, 600); }
+function startCh2Loop(){ clearInterval(c2loop); c2loop = setInterval(ch2Step, S.hell ? 430 : 600); }
 
 function ch2Step(){
   if(!S || S.over || S.ch!==2 || S.paused) return;
@@ -1688,12 +1746,12 @@ function updateCh2(){
    ========================================================= */
 function enterCh3(){
   clearInterval(c2loop);
-  S.ch = 3; S.wall = 0; S.sel = null; S.noise = 0; S.alarm = 100;
+  S.ch = 3; S.wall = 0; S.sel = null; S.noise = 0; S.alarm = S.hell ? 70 : 100;
   say('끼이익… 문을 살짝 열었다. 드르렁~ 사감쌤 숙면 중. 💤 <b>⏰ 알람시계</b>가 째깍거린다…');
   checkpoint(); buildUI(); render();
 }
 function ch3Tick(){
-  S.noise = Math.max(0, S.noise - 3);
+  S.noise = Math.max(0, S.noise - (S.hell ? 2 : 3));
   if(!S.f.alarmOff){
     S.alarm--;
     if(S.alarm <= 0) return alarmEnding();
@@ -1864,6 +1922,7 @@ function finalEnding(){
 }
 
 function hintCh(){
+  if(S.hell){ say('😈 지옥 모드엔 힌트가 없다! 스스로 탈출하자.'); return render(); }
   const f = S.f, c = S.c2;
   let t;
   if(S.ch>=41){ t = hintE(); }
@@ -1902,7 +1961,7 @@ function enterC22(){
   say('작전 개시! 🕶️ <b>⬇ 꾹 눌러서</b> 바구니를 내려. 2층 사감실 커튼이 열릴 땐 창문 앞에 있으면 안 돼!');
   checkpoint(); buildUI(); startC22Loop(); render();
 }
-function startC22Loop(){ clearInterval(c22loop); c22loop = setInterval(c22Step, 50); }
+function startC22Loop(){ clearInterval(c22loop); c22loop = setInterval(c22Step, S.hell ? 38 : 50); }
 
 /* ---------- 실시간: 바구니 ---------- */
 const inBand = c => c.y > 5 && c.y < 51;      // 2층 사감실 창문 앞 구간
@@ -2271,7 +2330,7 @@ function enterD2(){
   say('404호를 빠져나왔다. 복도 끝 우리 방 <b>401호</b>… 그 앞에 <b>하얀 무언가</b>가 서 있다. 😱 등 돌렸을 때만 걷자.');
   checkpoint(); buildUI(); startC32Loop(); render();
 }
-function startC32Loop(){ clearInterval(c32loop); c32loop = setInterval(c32Step, 50); }
+function startC32Loop(){ clearInterval(c32loop); c32loop = setInterval(c32Step, S.hell ? 38 : 50); }
 
 /* ---------- 공통: 심박 ---------- */
 function addHeart(n){
@@ -2293,7 +2352,7 @@ function svgPoint(e){
   return { x:(e.clientX - r.left)/r.width*400, y:(e.clientY - r.top)/r.height*300 };
 }
 function tickD1(){
-  if(S.batt > 0){ S.batt = Math.max(0, S.batt - 0.8); if(S.batt === 0){ say('손전등이 깜빡깜빡… 배터리가 거의 없다!! 🪫 어딘가 건전지가…'); sfx.bad(); } }
+  if(S.batt > 0){ S.batt = Math.max(0, S.batt - (S.hell ? 1.3 : 0.8)); if(S.batt === 0){ say('손전등이 깜빡깜빡… 배터리가 거의 없다!! 🪫 어딘가 건전지가…'); sfx.bad(); } }
   S.heart = Math.max(0, S.heart - 1.5);
   if(S.flick > 0) S.flick--;
   if(--S.knockT <= 0){
@@ -2610,7 +2669,7 @@ function enterE2(){
   say('불 끄고, 다들 침대 뒤에 숨었다. 🤫 <b>발소리를 잘 들어.</b> 서윤이가 오면 초 켜고, 문이 열리는 순간 서프라이즈!');
   checkpoint(); buildUI(); startC42Loop(); render();
 }
-function startC42Loop(){ clearInterval(c42loop); c42loop = setInterval(c42Step, 50); }
+function startC42Loop(){ clearInterval(c42loop); c42loop = setInterval(c42Step, S.hell ? 38 : 50); }
 
 /* ---------- CH.1 ---------- */
 function addSus(n){
@@ -2962,15 +3021,241 @@ function hintE(){
 }
 
 /* =========================================================
+   META · 프로필 / 업적 / 테마 / 돌발 이벤트 / BGM / 지옥 모드
+   ========================================================= */
+const PROFILE_KEY = 'dormEscapeProfile';
+function P(){
+  let p; try{ p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); }catch(e){ p = {}; }
+  return Object.assign({ach:[], runs:0, mosq:0, avatar:'🫠', theme:'default', hell:false, bgm:true}, p);
+}
+function saveP(p){ localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
+
+const THEMES = {
+  default:{n:'새벽 보라', grad:'linear-gradient(120deg,#8b7bff 0%,#ff6fb5 55%,#ffbf5f 100%)', m:['#6d5dfc','#ff5fa2','#22d3ee']},
+  ramen:  {n:'야식 앰버', grad:'linear-gradient(120deg,#ffd23f,#ff8a3d 55%,#ff4d6d)', m:['#ff8a3d','#ff4d6d','#ffd23f'], need:'trueA'},
+  nova:   {n:'NOVA 블루', grad:'linear-gradient(120deg,#4fe3ff,#8b7bff 60%,#d6b4ff)', m:['#3a86ff','#8b7bff','#4fe3ff'], need:'trueB'},
+  chicken:{n:'치킨 레드', grad:'linear-gradient(120deg,#ff4d6d,#ff8a3d 55%,#ffd23f)', m:['#c1121f','#ff8a3d','#ffd23f'], need:'trueC'},
+  ghost:  {n:'괴담 그린', grad:'linear-gradient(120deg,#3ddc97,#4fe3ff 60%,#c6ff5e)', m:['#0f5c3f','#1f7a6a','#3ddc97'], need:'trueD'},
+  party:  {n:'파티 핑크', grad:'linear-gradient(120deg,#ff8fb8,#c6ff5e 55%,#4fe3ff)', m:['#ff5fa2','#a3e635','#22d3ee'], need:'trueE'},
+};
+const ACH = [
+  ['first','🚪','첫 탈출','아무 스토리나 HAPPY/TRUE 엔딩','avatar','😎'],
+  ['trueHunter','💎','진엔딩 헌터','TRUE END 1개 보기 (😈 지옥 모드 해금)','avatar','🤩'],
+  ['trueA','🍜','컵라면 수호자','STORY 01 TRUE END','theme','ramen'],
+  ['trueB','🎤','성덕','STORY 02 TRUE END','theme','nova'],
+  ['trueC','🍗','황금 날개','STORY 03 TRUE END','theme','chicken'],
+  ['trueD','👻','괴담 해결사','STORY 04 TRUE END','theme','ghost'],
+  ['trueE','🎂','베프 인증','STORY 05 TRUE END','theme','party'],
+  ['allTrue','👑','완벽주의자','TRUE END 5개 전부','avatar','👑'],
+  ['noHint','🧠','노힌트','힌트 없이 클리어','avatar','🧠'],
+  ['speed','⚡','스피드러너','3분 안에 클리어','avatar','🏎️'],
+  ['hell','😈','지옥 생존자','😈 지옥 모드로 클리어','avatar','😈'],
+  ['bad10','💀','배드엔딩 수집가','BAD END 10개 보기','avatar','💀'],
+  ['dex','🏆','도감 마스터','엔딩 35개 전부','avatar','🏆'],
+  ['mosq','🦟','모기 사냥꾼','돌발 이벤트 모기 3마리 잡기','avatar','🦟'],
+  ['mom','📞','효도왕','엄마 전화 받기','avatar','🥰'],
+  ['cat','🐈','냥집사','길냥이에게 츄르 주기','avatar','🐱'],
+  ['runs10','🫡','개근상','10판 플레이','avatar','🫡'],
+];
+const hasAch = id => P().ach.includes(id);
+const hellUnlocked = () => hasAch('trueHunter');
+let toastQ = [], toastBusy = false;
+function unlock(id){
+  const p = P(); if(p.ach.includes(id)) return;
+  p.ach.push(id); saveP(p);
+  const a = ACH.find(x=>x[0]===id); if(!a) return;
+  const rw = a[4]==='theme' ? `🎨 테마 「${THEMES[a[5]].n}」` : `${a[5]} 아바타`;
+  toastQ.push(`<b>🏅 업적 달성! ${a[1]} ${a[2]}</b><small>보상: ${rw}${id==='trueHunter' ? ' · 😈 지옥 모드' : ''}</small>`);
+  nextToast();
+}
+function nextToast(){
+  if(toastBusy || !toastQ.length) return;
+  toastBusy = true;
+  const t = $('#toast'); t.innerHTML = toastQ.shift(); t.classList.add('show');
+  [0,.1,.2].forEach((w,i)=>beep([988,1318,1568][i],.12,'triangle',.05,w));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => { toastBusy = false; nextToast(); }, 350); }, 2600);
+}
+function checkAch(head, good){
+  if(good) unlock('first');
+  if(head.startsWith('TRUE')){ unlock('trueHunter'); unlock('true' + S.story); }
+  if(good && S.hints === 0) unlock('noHint');
+  if(good && S.elapsed < 180) unlock('speed');
+  if(good && S.hell) unlock('hell');
+  const seen = seenEndings();
+  if(seen.filter(h=>h.startsWith('BAD')).length >= 10) unlock('bad10');
+  if(['A','B','C','D','E'].every(s=>hasAch('true'+s))) unlock('allTrue');
+  if(ENDINGS.every(e=>seen.includes(e[2]))) unlock('dex');
+}
+function applyTheme(){
+  const th = THEMES[P().theme] || THEMES.default;
+  document.documentElement.style.setProperty('--grad', th.grad);
+  document.querySelectorAll('.mesh i').forEach((el,i)=>el.style.background = th.m[i]);
+}
+function avatarList(){
+  return [['🫠','기본',null], ...ACH.filter(a=>a[4]==='avatar').map(a=>[a[5], a[2], a[0]])];
+}
+function openProfile(){
+  const p = P();
+  const draw = () => {
+    const q = P();
+    $('#profBody').innerHTML = `
+      <div class="prof-top"><span class="prof-av">${q.avatar}</span><div><b>${q.ach.length} / ${ACH.length}</b><small>업적 달성 · ${q.runs}판 플레이</small></div></div>
+      <p class="prof-h">🙂 아바타 <small>메시지 창에 표시</small></p>
+      <div class="avgrid">${avatarList().map(([e,n,need])=>{ const ok = !need || q.ach.includes(need);
+        return `<button class="avbtn ${q.avatar===e?'on':''} ${ok?'':'lock'}" data-av="${e}" ${ok?'':'disabled'} title="${n}">${ok?e:'🔒'}</button>`; }).join('')}</div>
+      <p class="prof-h">🎨 테마 <small>TRUE END로 해금</small></p>
+      <div class="thgrid">${Object.entries(THEMES).map(([k,t])=>{ const ok = !t.need || q.ach.includes(t.need);
+        return `<button class="thbtn ${q.theme===k?'on':''}" data-th="${k}" ${ok?'':'disabled'}><i style="background:${ok?t.grad:'#2a2550'}"></i><span>${ok?t.n:'🔒 ???'}</span></button>`; }).join('')}</div>
+      <p class="prof-h">🏅 업적</p>
+      <div class="achlist">${ACH.map(([id,e,n,d,rt,rv])=>{ const ok = q.ach.includes(id);
+        return `<div class="ach ${ok?'ok':''}"><span>${ok?e:'🔒'}</span><div><b>${n}</b><small>${d}</small></div><em>${rt==='theme'?'🎨':rv}</em></div>`; }).join('')}</div>`;
+    $('#profBody').querySelectorAll('[data-av]').forEach(b => b.onclick = () => { const x = P(); x.avatar = b.dataset.av; saveP(x); sfx.click(); draw(); });
+    $('#profBody').querySelectorAll('[data-th]').forEach(b => b.onclick = () => { const x = P(); x.theme = b.dataset.th; saveP(x); applyTheme(); sfx.click(); draw(); });
+  };
+  openModal(`<h3>🎒 내 프로필</h3><div id="profBody"></div>`, () => showTitle());
+  draw();
+}
+
+/* ---------- 🎲 돌발 이벤트 ---------- */
+const EVENT_CH = [1, 3, 11, 21, 31, 41];
+function eventBlocked(){
+  return S.over || S.paused || S.evOpen || $('#modal').classList.contains('show') || S.patrol || S.guard ||
+    (S.ch===11 && S.sup.st !== 'doze') || (S.ch===41 && S.e.dlgT > 0) || (S.ch===3 && !S.f.alarmOff && S.alarm < 35);
+}
+function eventTick(){
+  if(!EVENT_CH.includes(S.ch) || S.evN >= 3) return;
+  if(--S.evT > 0 || eventBlocked()) return;
+  S.evT = 55 + Math.floor(Math.random()*30); S.evN++;
+  const pool = S.ch === 31 ? ['mosq','radio','radio'] : ['mosq','mosq','mom','cat','radio','blackout'];
+  const ev = pool[Math.floor(Math.random()*pool.length)];
+  ({mosq:evMosq, mom:evMom, cat:evCat, radio:evRadio, blackout:evBlackout})[ev]();
+}
+function evCard(title, body, opts){
+  S.evOpen = true;
+  beep(660,.08,'square',.05); beep(880,.08,'square',.05,.1);
+  openModal(`<div class="evcard"><span class="evbadge">🎲 돌발 상황!</span><h3>${title}</h3><p>${body}</p>
+    <div class="evopts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div></div>`);
+  $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
+  $('#modalCard').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    $('#modal').classList.remove('show'); S.evOpen = false; sfx.tap(); opts[+b.dataset.i][1](); render();
+  });
+}
+function evMosq(){
+  S.evOpen = true;
+  let left = S.hell ? 3.2 : 4.5, done = false;
+  openModal(`<div class="evcard"><span class="evbadge">🎲 돌발 상황!</span><h3>🦟 위이이잉…</h3><p>모기가 귓가를 맴돈다! <b>잡아!!</b></p>
+    <div class="mosq-area" id="mArea"><button id="mBug" aria-label="모기">🦟</button></div><div class="mtime"><i id="mBar"></i></div></div>`);
+  $('#modalCard .xbtn').remove(); $('#modal').onclick = null;
+  const bug = $('#mBug'), area = $('#mArea');
+  const move = () => { bug.style.left = (8 + Math.random()*76) + '%'; bug.style.top = (10 + Math.random()*68) + '%'; beep(600+Math.random()*200,.1,'sawtooth',.012); };
+  move();
+  const iv = setInterval(() => {
+    if(done) return clearInterval(iv);
+    left -= .1; const bar = $('#mBar'); if(bar) bar.style.width = Math.max(0, left/(S.hell?3.2:4.5)*100) + '%';
+    if(Math.round(left*10) % (S.hell?3:4) === 0) move();
+    if(left <= 0){ done = true; clearInterval(iv); finish(false); }
+  }, 100);
+  const finish = ok => {
+    $('#modal').classList.remove('show'); S.evOpen = false;
+    if(ok){ const p = P(); p.mosq++; saveP(p); if(p.mosq >= 3) unlock('mosq'); sfx.get(); say(`짝!! 🦟 모기 처치! (누적 ${p.mosq}마리) 다시 집중하자.`); }
+    else { S.elapsed += 15; if(S.ch===41) S.e.timer = Math.max(5, S.e.timer - 10); sfx.bad(); say('놓쳤다… 물렸다. 가려워서 15분은 날린 기분이다. 🦟😩 (시간 -)'); }
+    render();
+  };
+  bug.onclick = e => { e.stopPropagation(); if(done) return; done = true; clearInterval(iv); finish(true); };
+  area.onclick = () => beep(200,.05,'square',.03);
+}
+function evMom(){
+  evCard('📞 엄마한테 전화가 왔다…', '하필 지금…?! 진동이 계속 울린다. 📳', [
+    ['받는다 (작게)', () => { S.elapsed += 20; if(S.ch===41) S.e.timer = Math.max(5, S.e.timer - 8); unlock('mom'); say('엄마: "밥은 먹었니~? 일찍 자라~" 💕 …"응 엄마 사랑해" (시간 조금 씀)'); }],
+    ['거절하고 문자 보내기', () => say('"엄마 지금 공부 중! 내일 전화할게 💕" …살짝 찔린다.')],
+  ]);
+}
+function evCat(){
+  evCard('🐈 창틀에 길냥이가 나타났다!', '"냐옹~" 반짝이는 눈으로 이쪽을 본다. 주머니엔 비상용 츄르가 하나…', [
+    ['츄르 준다 🍬', () => { unlock('cat'); if(S.ch===3) addNoise(8); say('냠냠냠… 냥이가 골골송을 부르며 사라졌다. 🐱💕 행운이 올 것 같다!'); }],
+    ['쉿! 조용히 보낸다', () => say('"쉿— 다음에 줄게" 냥이가 서운한 듯 사라졌다. 🐈')],
+  ]);
+}
+function evRadio(){
+  const hell = S.hell, h = S.hints;
+  evCard('📢 지지직… 기숙사 방송', '"아아, 기숙사생 여러분~ 분실물 안내 드립니다…" 방송을 듣다 보니 뭔가 떠오른다?', [
+    ['귀 기울여 듣는다', () => {
+      if(hell){ say('📢 지지직… 지옥 모드에선 잡음뿐이다. 😈'); return; }
+      (S.ch===1 ? hint : hintCh)(); S.hints = h;
+      S.msg = S.msg.replace('💡', '📢 방송 덕분에 떠올랐다:');
+    }],
+  ]);
+}
+function evBlackout(){
+  const st = $('#stage'); if(!st) return;
+  st.classList.add('blackout'); beep(80,.4,'sawtooth',.06);
+  say('…?! 순간 정전! 💡 …다행히 금방 들어왔다. 심장 떨어질 뻔.');
+  setTimeout(() => st.classList.remove('blackout'), 2200);
+  render();
+}
+
+/* ---------- 🎵 BGM (WebAudio 시퀀서) ---------- */
+const mf = n => 440 * Math.pow(2, (n-69)/12);
+const BGM = {
+  A:{bpm:80, steps:16, wave:'triangle', chords:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],
+     bass:[41,null,null,41,null,null,41,null], mel:[72,null,74,null,76,null,null,79,null,76,null,74,72,null,null,null]},
+  B:{bpm:112, steps:16, wave:'square', chords:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
+     bass:[45,45,null,45,45,null,45,null], mel:[76,79,81,79,76,null,74,76,null,74,72,null,69,null,72,null]},
+  C:{bpm:120, steps:16, wave:'square', chords:[[52,55,59],[52,55,59],[48,52,55],[50,54,57]],
+     bass:[40,40,43,40,45,43,40,null], mel:[64,null,null,67,null,69,70,null,71,null,null,null,64,null,62,null]},
+  D:{bpm:60, steps:16, wave:'sine', chords:[[45,51],[45,51],[44,50],[46,52]],
+     bass:[33,null,null,null,null,null,null,null], mel:[null,null,null,81,null,null,null,null,null,null,87,null,null,null,null,null]},
+  E:{bpm:124, steps:16, wave:'triangle', chords:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],
+     bass:[null,48,null,48,null,48,null,48], mel:[72,74,76,null,79,null,76,74,72,null,74,76,77,null,76,null]},
+};
+let bgmIv = null, bgmStep = 0, bgmNext = 0, bgmSong = null, bgmGain = null;
+function bgmNote(t, n, dur, type, vol){
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = mf(n);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + dur + .05);
+}
+function startBGM(story){
+  stopBGM();
+  if(!actx || !P().bgm) return;
+  bgmSong = BGM[story]; if(!bgmSong) return;
+  bgmGain = actx.createGain(); bgmGain.gain.value = muted ? 0 : (story==='D' ? .9 : .55); bgmGain.connect(actx.destination);
+  bgmStep = 0; bgmNext = actx.currentTime + .1;
+  bgmIv = setInterval(() => {
+    if(!bgmSong) return;
+    const spb = 60 / bgmSong.bpm / 2;   // 8분음표
+    while(bgmNext < actx.currentTime + .35){
+      const st = bgmStep % bgmSong.steps, bar = Math.floor(bgmStep / bgmSong.steps) % 4, sp = (S && S.hell) ? .85 : 1;
+      if(st === 0) bgmSong.chords[bar].forEach(n => bgmNote(bgmNext, n, spb*16*sp*.95, 'sine', .018));
+      const b = bgmSong.bass[st % 8]; if(b) bgmNote(bgmNext, b, spb*1.6, 'triangle', .05);
+      const m = bgmSong.mel[st]; if(m && (story!=='D' || Math.random()<.6)) bgmNote(bgmNext, m, spb*1.4, bgmSong.wave, story==='D' ? .012 : .016);
+      if(story==='C' && st % 2 === 1) bgmNote(bgmNext, 96, .03, 'square', .006);
+      if((story==='E' || story==='B') && st % 4 === 0) bgmNote(bgmNext, 36, .12, 'sine', .07);
+      bgmNext += spb * sp; bgmStep++;
+    }
+  }, 100);
+}
+function stopBGM(){
+  clearInterval(bgmIv); bgmSong = null;
+  if(bgmGain){ try{ bgmGain.gain.setTargetAtTime(0, actx.currentTime, .15); }catch(e){} bgmGain = null; }
+}
+function setMute(m){
+  muted = m;
+  if(bgmGain) bgmGain.gain.setTargetAtTime(m ? 0 : ((S && S.story==='D') ? .9 : .55), actx.currentTime, .1);
+}
+
+/* =========================================================
    화면
    ========================================================= */
 function showTitle(){
   clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv);
   const bA = bestTime('A'), bB = bestTime('B'), bC = bestTime('C'), bD = bestTime('D'), bE = bestTime('E');
   const nSeen = ENDINGS.filter(e=>seenEndings().includes(e[2])).length;
+  const pf = P(), hu = hellUnlocked();
+  stopBGM(); document.body.classList.remove('hell'); applyTheme();
   const tick = '🍜 NO CURFEW ✦ 새벽 1시 야식런 ✦ 사감 주의 🔦 ✦ 야자 탈출 ✦ 최애 컴백 라이브 🎤 ✦ 옥상 와이파이 📶 ✦ 치킨 배달 007 🍗 ✦ 404호 괴담 👻 ✦ 깜짝 생일파티 🎂 ✦ ';
   app.innerHTML = `<div class="title">
-    <div class="chips"><span class="chip live"><i></i>LIVE · TONIGHT</span><span class="chip">ESCAPE ROOM</span><span class="chip">5 STORIES</span></div>
+    <div class="chips"><span class="chip live"><i></i>LIVE · TONIGHT</span><span class="chip">ESCAPE ROOM</span><span class="chip">5 STORIES</span><span class="chip me">${pf.avatar} ${pf.ach.length ? ACH.find(a=>a[0]===pf.ach[pf.ach.length-1])[2] : '신입생'}</span></div>
     <div class="logo-wrap">
       <h1 class="logo"><span>기숙사</span><span class="grad">탈출</span></h1>
       <span class="sticker s1">생일<br>파티🎂</span>
@@ -2978,6 +3263,7 @@ function showTitle(){
     </div>
     <p class="tagline">통금, 야자, 폰 수거, 외부음식 금지…<br>오늘 밤, <b>기숙사에서 탈출</b>합니다.</p>
     <div class="marquee"><div><span>${tick.repeat(3)}</span><span>${tick.repeat(3)}</span></div></div>
+    <div class="diff glass" id="diff"><button data-h="0" class="${!(pf.hell && hu) ? 'on' : ''}">😊 보통</button><button data-h="1" class="${pf.hell && hu ? 'on hellon' : ''}" ${hu ? '' : 'disabled'}>${hu ? '😈 지옥 모드' : '🔒 지옥 (TRUE END 필요)'}</button></div>
     <div class="stories">
       <button class="story glass" data-s="A">
         <div class="st-art a">🍜</div>
@@ -3006,7 +3292,7 @@ function showTitle(){
           ${bB ? `<small>🏆 ${fmtTime(bB)}</small>` : ''}</div><i>→</i>
       </button>
     </div>
-    <button class="dexbtn glass" id="dexBtn"><span>🏅 엔딩 도감</span><b>${nSeen} / ${ENDINGS.length}</b></button>
+    <div class="metarow"><button class="dexbtn glass" id="dexBtn"><span>🏅 엔딩 도감</span><b>${nSeen}/${ENDINGS.length}</b></button><button class="dexbtn glass" id="profBtn"><span>${pf.avatar} 프로필·업적</span><b>${pf.ach.length}/${ACH.length}</b></button></div>
     <div class="bento">
       <div class="glass cell"><b class="num">5</b><span>스토리</span></div>
       <div class="glass cell"><b class="num">11<small>ch</small></b><span>챕터 ·<br>체크포인트</span></div>
@@ -3015,6 +3301,8 @@ function showTitle(){
   </div>`;
   app.querySelectorAll('.story').forEach(b => b.onclick = () => startGame(b.dataset.s));
   $('#dexBtn').onclick = openDex;
+  $('#profBtn').onclick = openProfile;
+  $('#diff').querySelectorAll('button').forEach(b => b.onclick = () => { const x = P(); x.hell = b.dataset.h === '1' && hellUnlocked(); saveP(x); sfx.click(); showTitle(); });
   const stl = $('.stories'); [...stl.children].sort((a,b)=>a.dataset.s.localeCompare(b.dataset.s)).forEach(x=>stl.appendChild(x));
 }
 
@@ -3024,6 +3312,9 @@ function startGame(story){
   clearInterval(loop); clearInterval(c2loop); clearInterval(c22loop); clearInterval(c32loop); clearInterval(c42loop); clearInterval(balloonIv);
   loop = setInterval(tick, 1000);
   try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); actx.resume(); }catch(e){}
+  { const p = P(); p.runs++; saveP(p); if(p.runs >= 10) unlock('runs10'); }
+  document.body.classList.toggle('hell', !!S.hell);
+  startBGM(story);
   buildUI(); render();
   if(story === 'B') chapterCard(11);
   if(story === 'C') chapterCard(21);
@@ -3037,7 +3328,7 @@ function buildUI(){
   app.innerHTML = `
     <header class="hud glass">
       <div class="time"><i class="rec"></i><span id="hudClock">01:00</span><small>${S.story==='A'||S.story==='D'?'AM':'PM'}</small></div>
-      <span class="chap">${CH_NAMES[S.ch]}</span>
+      <span class="chap">${S.hell?'😈 ':''}${CH_NAMES[S.ch]}</span>
       <div class="hud-r">
         <button class="ib" id="hintBtn">💡 힌트</button>
         <button class="ib sq" id="muteBtn" aria-label="소리">${muted?'🔇':'🔊'}</button>
@@ -3090,7 +3381,7 @@ function buildUI(){
   }
   $('#hintBtn').onclick = () => S.ch===1 ? hint() : hintCh();
   const ACTS = {1:act, 3:act3, 11:actB1, 12:actB2, 21:actC1, 31:actD1, 41:actE1};
-  $('#muteBtn').onclick = e => { muted=!muted; e.currentTarget.textContent = muted?'🔇':'🔊'; };
+  $('#muteBtn').onclick = e => { setMute(!muted); e.currentTarget.textContent = muted?'🔇':'🔊'; };
   $('#stage').addEventListener('click', e => {
     const g = e.target.closest('[data-hs]');
     const r = $('#stage').getBoundingClientRect();
@@ -3206,7 +3497,7 @@ function render(){
   $('#hudClock').textContent = fmtClock();
   const m = $('#msg');
   if(S.msg !== lastMsg){
-    const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 || (S.ch===11 && S.sup.st!=='doze' && S.wall!==0) || (S.ch===12 && S.guard && !S.hid) || (S.ch===22 && S.c3 && S.c3.cur!=='closed' && inBand(S.c3)) || (S.ch===31 && S.heart>=60) || (S.ch===32 && S.c4 && S.c4.st!=='away') || (S.ch===41 && (S.e.timer<=30 || S.e.sus>=60)) || (S.ch===42 && S.c5 && ['stand','handle','open'].includes(S.c5.phase)) ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : '🫠';
+    const av = (S.patrol && S.light) || (S.c2 && S.c2.sus) || S.noise >= 65 || (S.ch===11 && S.sup.st!=='doze' && S.wall!==0) || (S.ch===12 && S.guard && !S.hid) || (S.ch===22 && S.c3 && S.c3.cur!=='closed' && inBand(S.c3)) || (S.ch===31 && S.heart>=60) || (S.ch===32 && S.c4 && S.c4.st!=='away') || (S.ch===41 && (S.e.timer<=30 || S.e.sus>=60)) || (S.ch===42 && S.c5 && ['stand','handle','open'].includes(S.c5.phase)) ? '😱' : S.ch===2 && S.c2 && S.c2.hidden ? '🫣' : P().avatar;
     m.innerHTML = `<span class="av">${av}</span><p>${S.msg}</p>`; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); lastMsg = S.msg;
   }
   const slots = [...S.items, ...Array(Math.max(0,10-S.items.length)).fill(null)];
@@ -3223,6 +3514,7 @@ function render(){
   S.newItem = null;
 }
 
+applyTheme();
 showTitle();
 </script>
 </body>
