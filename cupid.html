@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>사랑의 큐피드 : 블랙 &amp; 화이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 흑백 화면 + 빨간 하트만 색. 백 모드는 밝은 광장, 흑 모드는 화면이 반전된다 */
+:root{
+  --bg:#f4f1ea; --ink:#151515; --paper:#ffffff; --mute:#8a8780;
+  --love:#e8325a; --gold:#d9a520; --lead:#7d7d7d;
+  --font-display:"Do Hyeon","Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+body.dark{--bg:#121212; --ink:#f2f2f2; --paper:#262626; --mute:#8d8d8d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);min-height:100vh;min-height:100dvh;word-break:keep-all;transition:background .4s,color .4s;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.5px,transparent 2px);background-size:22px 22px}
+#app{max-width:480px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.screen{display:none;flex-direction:column;gap:14px;flex:1;animation:enter .4s ease both}
+.screen.on{display:flex}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--love);outline-offset:2px}
+
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px}
+.btn{display:block;width:100%;padding:14px;font-family:var(--font-display);font-size:1.3rem;letter-spacing:.5px;background:var(--ink);color:var(--bg);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--mute);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mute)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+
+/* 타이틀 */
+.logo{text-align:center;font-family:var(--font-display);line-height:1.05;margin-top:8px}
+.logo .l1{font-size:clamp(1.4rem,6vw,1.8rem);letter-spacing:2px}
+.logo .l1 b{color:var(--love)}
+.logo .l2{font-size:clamp(2.6rem,13vw,3.8rem);display:flex;justify-content:center;align-items:center;gap:.18em;margin-top:4px}
+.logo .w{background:#fff;color:#151515;border:3px solid #151515;padding:0 .2em;border-radius:10px;box-shadow:3px 3px 0 #151515}
+.logo .k{background:#151515;color:#fff;border:3px solid #151515;padding:0 .2em;border-radius:10px;box-shadow:3px 3px 0 var(--love)}
+.logo .amp{font-size:.6em;color:var(--love)}
+.myth{font-size:.93rem;line-height:1.6}
+.myth b{font-family:var(--font-display);font-weight:400;font-size:1.05rem}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side{border:3px solid #151515;border-radius:18px;padding:14px 10px 12px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .12s}
+.side:active{transform:scale(.97)}
+.side.white{background:#fff;color:#151515;box-shadow:5px 5px 0 #151515}
+.side.black{background:#151515;color:#fff;box-shadow:5px 5px 0 var(--love)}
+.side .nm{font-family:var(--font-display);font-size:1.45rem}
+.side .ds{font-size:.82rem;line-height:1.45}
+.side canvas{width:72px;height:72px}
+.best{font-size:.78rem;opacity:.7}
+.how{font-size:.88rem;line-height:1.65;padding-left:1.1em}
+.how li{margin:2px 0}
+
+/* 게임 */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink);font-family:var(--font-display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.hud .role{font-size:.95rem;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.timebar{height:8px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--paper);margin-top:-6px}
+.timebar i{display:block;height:100%;background:var(--love);width:100%;transition:width .2s linear}
+#stageWrap{position:relative;flex:1;min-height:0}
+#stage{display:block;width:100%;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);touch-action:none;cursor:crosshair;background:var(--bg)}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--font-display);font-size:1.05rem;padding:6px 14px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+.toast.on{opacity:1}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:5rem;pointer-events:none;color:var(--love);text-shadow:4px 4px 0 var(--ink)}
+.tip{font-size:.85rem;text-align:center;opacity:.75;line-height:1.5}
+
+/* 결과 */
+.result{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.result .grade{font-family:var(--font-display);font-size:1.9rem;line-height:1.2}
+.result .big{font-family:var(--font-display);font-size:3.6rem;color:var(--love);line-height:1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.stats div{border:2px solid var(--ink);border-radius:12px;padding:8px;font-size:.85rem}
+.stats b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.4rem}
+.newbest{background:var(--love);color:#fff;font-family:var(--font-display);padding:3px 12px;border-radius:999px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 타이틀 -->
+  <section class="screen on" id="sTitle">
+    <div class="logo">
+      <div class="l1">사랑의 <b>♥</b> 큐피드</div>
+      <div class="l2"><span class="k">블랙</span><span class="amp">&amp;</span><span class="w">화이트</span></div>
+    </div>
+    <div class="card myth">
+      <b>에로스(큐피드)의 화살은 두 가지!</b><br>
+      황금 화살에 맞으면 사랑에 빠지고, 납 화살에 맞으면 사랑이 식어 버려요.
+      아폴론은 황금 화살을, 다프네는 납 화살을 맞는 바람에 엇갈린 사랑이 시작됐죠.<br>
+      오늘 광장에는 <b>두 큐피드</b>가 떴어요. 당신은 어느 편?
+    </div>
+    <div class="pick">
+      <button class="side white" data-side="white">
+        <canvas width="144" height="144" data-cupid="white"></canvas>
+        <span class="nm">백 큐피드</span>
+        <span class="ds">황금 화살로<br>솔로 둘을 <b>이어 주기</b></span>
+        <span class="best" id="bestW"></span>
+      </button>
+      <button class="side black" data-side="black">
+        <canvas width="144" height="144" data-cupid="black"></canvas>
+        <span class="nm">흑 큐피드</span>
+        <span class="ds">납 화살로<br>커플을 <b>깨뜨리기</b></span>
+        <span class="best" id="bestB"></span>
+      </button>
+    </div>
+    <div class="card">
+      <ul class="how" id="howList"></ul>
+    </div>
+  </section>
+
+  <!-- 게임 -->
+  <section class="screen" id="sGame">
+    <div class="hud">
+      <span class="role" id="hudRole">백 큐피드</span>
+      <span>♥ <span id="hudScore">0</span></span>
+      <span>⏱ <span id="hudTime">60</span></span>
+    </div>
+    <div class="timebar"><i id="timeFill"></i></div>
+    <div id="stageWrap">
+      <canvas id="stage"></canvas>
+      <div class="toast" id="toast"></div>
+      <div class="count" id="count"></div>
+    </div>
+    <p class="tip" id="tip"></p>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="sResult">
+    <div class="card result">
+      <div id="resRole" class="hud" style="box-shadow:none;border-width:2px"></div>
+      <div class="grade" id="resGrade"></div>
+      <div class="big" id="resScore">0</div>
+      <span class="newbest" id="resBest" hidden>최고 기록!</span>
+      <div class="stats" id="resStats"></div>
+      <p class="myth" id="resLine" style="margin-top:4px"></p>
+    </div>
+    <button class="btn" id="againBtn">한 판 더</button>
+    <button class="btn ghost" id="switchBtn">편 바꿔서 하기</button>
+    <button class="btn ghost" id="homeBtn">처음으로</button>
+  </section>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const ROUND = 60;              // 한 판 시간(초)
+const POP = 12;                // 광장 인원
+const LIKES = ["♪", "★", "☕", "♣"];   // 취향 기호: 같으면 천생연분
+const RED = "#e8325a", GOLD = "#d9a520", LEAD = "#7d7d7d";
+
+/* ---------- 저장 ---------- */
+const best = { white: +localStorage.getItem("cupid_best_white") || 0, black: +localStorage.getItem("cupid_best_black") || 0 };
+function showBest() {
+  $("bestW").textContent = best.white ? `최고 ${best.white}점` : "";
+  $("bestB").textContent = best.black ? `최고 ${best.black}점` : "";
+}
+
+/* ---------- 효과음 (WebAudio, 작게) ---------- */
+let actx = null;
+function beep(f1, f2, dur = .12, type = "sine", vol = .08) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .02);
+  } catch (e) {}
+}
+const sfx = {
+  shoot: () => beep(900, 1400, .07, "triangle", .05),
+  mark:  () => beep(660, 990, .12),
+  love:  () => { beep(523, 784, .15); setTimeout(() => beep(784, 1046, .18), 110); },
+  crack: () => beep(300, 120, .15, "square", .04),
+  breakup: () => { beep(400, 90, .3, "sawtooth", .05); },
+  block: () => beep(1200, 600, .08, "square", .04),
+  nope:  () => beep(200, 180, .1, "square", .03),
+};
+
+/* ---------- 화면 전환 ---------- */
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); }
+
+/* ---------- 캔버스 그리기 공통 ---------- */
+function palette() {
+  return game.side === "black"
+    ? { bg: "#121212", tile: "rgba(255,255,255,.045)", ink: "#f2f2f2", paper: "#262626" }
+    : { bg: "#f4f1ea", tile: "rgba(0,0,0,.045)", ink: "#151515", paper: "#ffffff" };
+}
+
+function drawHeart(c, x, y, s, fill, stroke) {
+  c.save(); c.translate(x, y); c.scale(s / 10, s / 10);
+  c.beginPath(); c.moveTo(0, 3);
+  c.bezierCurveTo(-1, 1.5, -6, -1, -6, -4); c.bezierCurveTo(-6, -7, -2, -8, 0, -5);
+  c.bezierCurveTo(2, -8, 6, -7, 6, -4); c.bezierCurveTo(6, -1, 1, 1.5, 0, 3); c.closePath();
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.lineWidth = 1.4; c.strokeStyle = stroke; c.stroke(); }
+  c.restore();
+}
+
+// 큐피드: color "white" | "black", 날개짓 t
+function drawCupid(c, x, y, color, t, s = 1, aimX = null, aimY = null) {
+  const body = color === "black" ? "#151515" : "#ffffff";
+  const line = color === "black" ? "#f2f2f2" : "#151515";
+  const outline = color === "black" ? "#000" : "#151515";
+  c.save(); c.translate(x, y); c.scale(s, s);
+  const flap = Math.sin(t * 14) * .35;
+  // 날개
+  for (const dir of [-1, 1]) {
+    c.save(); c.translate(dir * 9, -4); c.rotate(dir * (-.5 + flap)); c.scale(dir, 1);
+    c.beginPath(); c.ellipse(9, 0, 11, 6, -.2, 0, Math.PI * 2);
+    c.fillStyle = body; c.fill(); c.lineWidth = 2; c.strokeStyle = color === "black" ? "#f2f2f2" : outline; c.stroke();
+    c.beginPath(); c.moveTo(3, 1); c.lineTo(14, 2); c.moveTo(5, -2); c.lineTo(15, -2);
+    c.lineWidth = 1.2; c.stroke();
+    c.restore();
+  }
+  // 몸 + 머리
+  c.lineWidth = 2.2; c.strokeStyle = color === "black" ? "#f2f2f2" : outline;
+  c.beginPath(); c.ellipse(0, 8, 9, 10, 0, 0, Math.PI * 2); c.fillStyle = body; c.fill(); c.stroke();
+  c.beginPath(); c.arc(0, -8, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+  // 곱슬머리
+  c.beginPath();
+  for (let i = -2; i <= 2; i++) c.arc(i * 4.2, -17, 3, Math.PI, 0);
+  c.fillStyle = line; c.fill();
+  // 눈
+  c.fillStyle = line;
+  if (color === "black") { // 흑: 삐딱한 눈썹
+    c.fillRect(-6, -10, 3, 3); c.fillRect(3, -10, 3, 3);
+    c.lineWidth = 1.6; c.beginPath(); c.moveTo(-7, -14); c.lineTo(-2, -12); c.moveTo(7, -14); c.lineTo(2, -12); c.stroke();
+    c.beginPath(); c.moveTo(-3, -3); c.lineTo(3, -4); c.stroke();
+  } else {
+    c.beginPath(); c.arc(-4, -9, 1.8, 0, Math.PI * 2); c.arc(4, -9, 1.8, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(0, -5, 3, .2, Math.PI - .2); c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = "rgba(232,50,90,.45)"; c.beginPath(); c.arc(-7, -5, 2, 0, 7); c.arc(7, -5, 2, 0, 7); c.fill();
+  }
+  // 활 (조준 방향)
+  let ang = Math.PI / 2;
+  if (aimX !== null) ang = Math.atan2(aimY - y, aimX - x);
+  c.save(); c.translate(0, 6); c.rotate(ang);
+  c.beginPath(); c.arc(8, 0, 11, -1.1, 1.1); c.lineWidth = 2.4; c.strokeStyle = color === "black" ? LEAD : GOLD; c.stroke();
+  c.beginPath(); c.moveTo(8 + 11 * Math.cos(-1.1), 11 * Math.sin(-1.1)); c.lineTo(8 + 11 * Math.cos(1.1), 11 * Math.sin(1.1));
+  c.lineWidth = 1; c.strokeStyle = line; c.stroke();
+  c.restore();
+  c.restore();
+}
+
+/* ---------- 게임 상태 ---------- */
+const cv = $("stage"), ctx = cv.getContext("2d");
+let W = 360, H = 520, DPR = 1;
+const game = { side: "white", running: false };
+let people = [], arrows = [], fx = [], nextId = 1;
+let me, ai;      // 큐피드 위치
+let toastT = 0;
+
+function resize() {
+  const wrap = $("stageWrap");
+  W = Math.max(280, wrap.clientWidth - 6);
+  const avail = window.innerHeight - wrap.getBoundingClientRect().top - 60;
+  H = Math.round(Math.max(380, Math.min(620, avail)));
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.style.height = H + "px";
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const TOP = 70, BOT = () => H - 70;   // 사람들이 걷는 범위 (위: 상대 큐피드, 아래: 내 큐피드)
+
+function makePerson(fromEdge) {
+  const p = {
+    id: nextId++, x: rnd(30, W - 30), y: rnd(TOP + 20, BOT() - 10), tx: 0, ty: 0,
+    speed: rnd(26, 42), like: pick(LIKES), shirt: Math.random() < .5 ? "ink" : "paper",
+    hair: Math.floor(Math.random() * 3), state: "single", partner: null,
+    mark: null, markT: 0, sulk: 0, hp: 0, coupleT: 0, phase: Math.random() * 7,
+    leaving: false, alpha: 1, shake: 0, lead: false,
+  };
+  if (fromEdge) { p.x = Math.random() < .5 ? -20 : W + 20; p.alpha = 1; }
+  newTarget(p);
+  return p;
+}
+function newTarget(p) { p.tx = rnd(30, W - 30); p.ty = rnd(TOP + 20, BOT() - 10); }
+const byId = id => people.find(p => p.id === id);
+
+function pairUp(a, b, who) {
+  a.state = b.state = "approach";
+  a.partner = b.id; b.partner = a.id;
+  a.mark = b.mark = null;
+  a.lead = true; b.lead = false;
+  const soul = a.like === b.like;
+  a.hp = b.hp = soul ? 2 : 1;
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  if (who === "me") {
+    const pts = soul ? 30 : 10;
+    addScore(pts); game.stats.made++; if (soul) game.stats.soul++;
+    floatText(mx, my - 30, soul ? `천생연분! +${pts}` : `커플 탄생 +${pts}`, RED, soul ? 20 : 17);
+  } else {
+    floatText(mx, my - 30, soul ? "천생연분 커플…" : "커플 생겼다…", LEAD, 15);
+  }
+  sfx.love();
+  for (let i = 0; i < (soul ? 14 : 8); i++) fx.push({ k: "heart", x: mx, y: my - 10, vx: rnd(-60, 60), vy: rnd(-110, -40), t: 0, life: rnd(.7, 1.2), s: rnd(6, 11) });
+}
+
+function breakUp(p, who) {
+  const q = byId(p.partner);
+  if (!q) return;
+  for (const r of [p, q]) {
+    r.state = "single"; r.partner = null; r.lead = false; r.hp = 0; r.coupleT = 0;
+    r.sulk = 3; r.mark = null;
+  }
+  const dx = q.x - p.x || 1, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
+  p.tx = p.x - dx / d * 90; p.ty = p.y - dy / d * 90; q.tx = q.x + dx / d * 90; q.ty = q.y + dy / d * 90;
+  for (const r of [p, q]) { r.tx = Math.max(20, Math.min(W - 20, r.tx)); r.ty = Math.max(TOP, Math.min(BOT(), r.ty)); }
+  const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+  sfx.breakup(); shake(6);
+  for (let i = 0; i < 10; i++) fx.push({ k: "shard", x: mx, y: my - 30, vx: rnd(-90, 90), vy: rnd(-120, -20), t: 0, life: rnd(.6, 1), s: rnd(3, 6), r: rnd(0, 6) });
+  fx.push({ k: "broken", x: mx, y: my - 34, t: 0, life: 1 });
+  return { mx, my };
+}
+
+/* ---------- 점수/연출 ---------- */
+let shakeAmt = 0;
+function shake(n) { shakeAmt = Math.max(shakeAmt, n); }
+function addScore(n) { game.score = Math.max(0, game.score + n); $("hudScore").textContent = game.score; }
+function floatText(x, y, text, color, size = 16) { fx.push({ k: "text", x, y, text, color, size, t: 0, life: 1.1 }); }
+function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("on"); toastT = 1.3; }
+
+/* ---------- 화살 ---------- */
+function shoot(owner, kind, target) {
+  const from = owner === "me" ? me : ai;
+  arrows.push({
+    owner, kind, target: target.id, x: from.x, y: from.y + 6,
+    speed: owner === "me" ? 720 : 150 + game.elapsed * 1.6, ang: 0, dead: false, trail: [],
+  });
+  from.aimX = target.x; from.aimY = target.y; from.recoil = .15;
+  if (owner === "me") sfx.shoot();
+}
+
+function arrowHit(a, p) {
+  if (a.kind === "gold") {
+    if (p.state !== "single" || p.sulk > 0) return;
+    const other = people.find(o => o !== p && o.mark === a.owner && o.state === "single");
+    if (other) { pairUp(other, p, a.owner); return; }
+    p.mark = a.owner; p.markT = a.owner === "me" ? 9 : 5;
+    if (a.owner === "me") { floatText(p.x, p.y - 34, "두근!", RED, 15); sfx.mark(); }
+  } else {
+    if (p.state !== "couple") return;
+    const q = byId(p.partner);
+    p.hp--; if (q) q.hp = p.hp;
+    if (p.hp > 0) {
+      p.shake = q.shake = .4; sfx.crack();
+      fx.push({ k: "crack", x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 - 34, t: 0, life: .6 });
+      floatText(p.x, p.y - 40, a.owner === "me" ? "흔들린다! 한 번 더!" : "흔들린다!", a.owner === "me" ? RED : LEAD, 14);
+      return;
+    }
+    const soul = p.like === (q && q.like);
+    const pos = breakUp(p, a.owner);
+    if (a.owner === "me") {
+      const pts = soul ? 30 : 10;
+      addScore(pts); game.stats.broke++; if (soul) game.stats.soul++;
+      floatText(pos.mx, pos.my - 50, soul ? `천생연분 격파! +${pts}` : `이별 +${pts}`, RED, soul ? 19 : 17);
+    } else {
+      floatText(pos.mx, pos.my - 50, "헤어졌다…", LEAD, 15);
+    }
+  }
+}
+
+/* ---------- 상대 AI 큐피드 ---------- */
+function aiAct() {
+  if (game.side === "white") {
+    // 흑 AI: 커플 하나 골라 납 화살
+    const busy = new Set(arrows.filter(a => a.owner === "ai").map(a => a.target));
+    const couples = people.filter(p => p.state === "couple" && p.lead && !p.leaving && !busy.has(p.id));
+    if (couples.length) shoot("ai", "lead", pick(couples));
+  } else {
+    // 백 AI: 솔로 둘에게 황금 화살
+    const busy = new Set(arrows.filter(a => a.owner === "ai").map(a => a.target));
+    const singles = people.filter(p => p.state === "single" && !p.sulk && !p.leaving && p.mark !== "ai" && !busy.has(p.id) && p.x > 10 && p.x < W - 10);
+    const marked = people.find(p => p.mark === "ai");
+    if (marked && singles.length) {
+      shoot("ai", "gold", pick(singles));
+    } else if (singles.length >= 2) {
+      const a = pick(singles); let b = pick(singles.filter(s => s !== a));
+      // 같은 취향을 노리는 경우도 가끔
+      const same = singles.filter(s => s !== a && s.like === a.like);
+      if (same.length && Math.random() < .5) b = pick(same);
+      shoot("ai", "gold", a); setTimeout(() => game.running && b.state === "single" && shoot("ai", "gold", b), 350);
+    }
+  }
+}
+
+/* ---------- 입력 ---------- */
+function onTap(ev) {
+  if (!game.running || game.countdown > 0) return;
+  ev.preventDefault();
+  const r = cv.getBoundingClientRect();
+  const x = (ev.clientX - r.left) * (W / r.width), y = (ev.clientY - r.top) * (H / r.height);
+
+  // 1) 상대 화살 막기
+  const enemy = arrows.filter(a => a.owner === "ai" && !a.dead)
+    .map(a => ({ a, d: Math.hypot(a.x - x, a.y - y) })).filter(o => o.d < 34).sort((m, n) => m.d - n.d)[0];
+  if (enemy) {
+    enemy.a.dead = true; addScore(5); game.stats.blocked++;
+    floatText(enemy.a.x, enemy.a.y - 14, "막았다! +5", game.side === "black" ? "#f2f2f2" : "#151515", 15);
+    sfx.block();
+    for (let i = 0; i < 6; i++) fx.push({ k: "spark", x: enemy.a.x, y: enemy.a.y, vx: rnd(-120, 120), vy: rnd(-120, 120), t: 0, life: .35 });
+    return;
+  }
+
+  // 2) 사람 고르기 (몸통 중심 기준)
+  const hit = people.filter(p => !p.leaving && p.x > 0 && p.x < W)
+    .map(p => ({ p, d: Math.hypot(p.x - x, p.y - 10 - y) })).filter(o => o.d < 30).sort((m, n) => m.d - n.d)[0];
+  if (!hit) return;
+  const p = hit.p;
+  if (game.side === "white") {
+    if (p.state !== "single") { toast(p.state === "couple" ? "이미 커플이에요 💕" : "벌써 이어지는 중!"); sfx.nope(); return; }
+    if (p.sulk > 0) { toast("지금은 마음의 문이 닫혔어요 💢"); sfx.nope(); return; }
+    if (p.mark === "me") { toast("다른 솔로를 골라 이어 주세요!"); sfx.nope(); return; }
+    shoot("me", "gold", p);
+  } else {
+    if (p.state === "approach") { toast("아직 커플 되는 중… 조금만 기다려요"); sfx.nope(); return; }
+    if (p.state !== "couple") { toast("솔로는 건드리지 말아요 😶"); sfx.nope(); return; }
+    shoot("me", "lead", p.lead ? p : byId(p.partner) || p);
+  }
+}
+cv.addEventListener("pointerdown", onTap);
+
+/* ---------- 루프 ---------- */
+let last = 0, raf = 0;
+function start(side) {
+  game.side = side;
+  document.body.classList.toggle("dark", side === "black");
+  show("sGame");
+  resize();
+  people = []; arrows = []; fx = []; nextId = 1;
+  for (let i = 0; i < POP; i++) people.push(makePerson(false));
+  // 처음부터 커플 몇 쌍 (흑 모드는 더 많이)
+  const startCouples = side === "black" ? 4 : 1;
+  for (let i = 0; i < startCouples; i++) {
+    const s = people.filter(p => p.state === "single");
+    const a = s[0], b = s[1];
+    a.state = b.state = "couple"; a.partner = b.id; b.partner = a.id; a.lead = true; b.lead = false;
+    a.hp = b.hp = a.like === b.like ? 2 : 1; a.coupleT = b.coupleT = rnd(0, 4);
+  }
+  me = { x: W / 2, y: H - 34, aimX: null, aimY: null, recoil: 0 };
+  ai = { x: W / 2, y: 36, aimX: null, aimY: null, recoil: 0, tx: W / 2 };
+  game.score = 0; game.elapsed = 0; game.left = ROUND; game.aiT = 2.5; game.countdown = 3;
+  game.stats = { made: 0, broke: 0, soul: 0, blocked: 0 };
+  $("hudScore").textContent = 0; $("hudTime").textContent = ROUND; $("timeFill").style.width = "100%";
+  $("hudRole").textContent = side === "white" ? "백 큐피드" : "흑 큐피드";
+  $("tip").innerHTML = side === "white"
+    ? "솔로 두 명을 차례로 톡! 톡! → 커플 완성 · 같은 기호끼리면 <b>천생연분</b><br>위에서 날아오는 납 화살을 톡 치면 막을 수 있어요"
+    : "커플을 톡! → 납 화살로 이별 · 하트가 두 개인 <b>천생연분</b>은 두 번 맞혀야 해요<br>위에서 날아오는 황금 화살을 톡 치면 막을 수 있어요";
+  game.running = true;
+  last = performance.now();
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+}
+
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); draw(now / 1000);
+  if (game.running) raf = requestAnimationFrame(loop);
+}
+
+function update(dt) {
+  // 카운트다운
+  if (game.countdown > 0) {
+    game.countdown -= dt;
+    $("count").textContent = game.countdown > 0 ? Math.ceil(game.countdown) : "";
+    if (game.countdown <= 0) toast(game.side === "white" ? "사랑을 이어 주세요! 💘" : "커플을 깨뜨려라! 🖤");
+  } else {
+    game.elapsed += dt; game.left -= dt;
+    $("hudTime").textContent = Math.max(0, Math.ceil(game.left));
+    $("timeFill").style.width = Math.max(0, game.left / ROUND * 100) + "%";
+    if (game.left <= 0) { end(); return; }
+    // 상대 AI: 점점 빨라짐
+    game.aiT -= dt;
+    if (game.aiT <= 0) { aiAct(); game.aiT = Math.max(1.6, 4.2 - game.elapsed * .045) * rnd(.8, 1.2); }
+  }
+  if (toastT > 0 && (toastT -= dt) <= 0) $("toast").classList.remove("on");
+  shakeAmt *= Math.pow(.02, dt);
+
+  // 큐피드
+  ai.tx += (Math.sin(game.elapsed * .7) * (W / 2 - 50) + W / 2 - ai.tx) * Math.min(1, dt * 2);
+  ai.x = ai.tx; ai.y = 36 + Math.sin(game.elapsed * 3) * 4;
+  me.y = H - 34 + Math.sin(game.elapsed * 3 + 1) * 3;
+  for (const c of [me, ai]) c.recoil = Math.max(0, c.recoil - dt);
+
+  // 사람
+  for (const p of people) {
+    p.phase += dt * 8;
+    if (p.sulk > 0) p.sulk = Math.max(0, p.sulk - dt);
+    if (p.shake > 0) p.shake -= dt;
+    if (p.mark && (p.markT -= dt) <= 0) p.mark = null;
+    if (p.state === "approach") {
+      const q = byId(p.partner);
+      if (!q) { p.state = "single"; continue; }
+      const d = dist(p, q);
+      if (d < 24) { p.state = q.state = "couple"; p.coupleT = q.coupleT = 0; continue; }
+      const sp = 90;
+      p.x += (q.x - p.x) / d * sp * dt; p.y += (q.y - p.y) / d * sp * dt;
+      continue;
+    }
+    if (p.state === "couple" && !p.lead) {
+      const q = byId(p.partner);
+      if (q) { p.x += (q.x + 20 - p.x) * Math.min(1, dt * 8); p.y += (q.y - p.y) * Math.min(1, dt * 8); }
+      continue;
+    }
+    if (p.state === "couple") {
+      p.coupleT += dt;
+      const q = byId(p.partner); if (q) q.coupleT = p.coupleT;
+      // 오래된 커플은 데이트하러 광장을 떠남
+      if (p.coupleT > 11 && !p.leaving) {
+        p.leaving = true; if (q) q.leaving = true;
+        p.tx = p.x < W / 2 ? -60 : W + 60; p.ty = p.y;
+        if (game.countdown <= 0) {
+          if (game.side === "white") { addScore(5); floatText(p.x + 10, p.y - 40, "데이트 출발 +5", RED, 14); }
+          else floatText(p.x + 10, p.y - 40, "놓쳤다! 데이트 출발", LEAD, 14);
+          game.stats.left = (game.stats.left || 0) + 1;
+        }
+      }
+    }
+    const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy);
+    const sp = p.sulk > 0 ? 70 : p.state === "couple" ? p.speed * .8 : p.speed;
+    if (d < 4) { if (!p.leaving) newTarget(p); }
+    else { p.x += dx / d * sp * dt; p.y += dy / d * sp * dt; }
+  }
+  // 떠난 커플 제거 + 새 솔로 입장
+  const gone = people.filter(p => p.leaving && (p.x < -40 || p.x > W + 40));
+  if (gone.length) {
+    people = people.filter(p => !gone.includes(p));
+    for (let i = 0; i < gone.length; i++) people.push(makePerson(true));
+  }
+  // 겹친 사람 살짝 밀어내기 (커플끼리는 제외)
+  for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) {
+    const a = people[i], b = people[j];
+    if (a.partner === b.id) continue;
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+    if (d > 0 && d < 22) {
+      const push = (22 - d) / 2 * Math.min(1, dt * 6);
+      if (!(a.state === "couple" && !a.lead)) { a.x -= dx / d * push; a.y -= dy / d * push; }
+      if (!(b.state === "couple" && !b.lead)) { b.x += dx / d * push; b.y += dy / d * push; }
+    }
+  }
+
+  // 화살 (표적을 따라가는 유도 화살)
+  for (const a of arrows) {
+    if (a.dead) continue;
+    const p = byId(a.target);
+    if (!p || p.leaving) { a.dead = true; continue; }
+    const tx = p.x, ty = p.y - 10;
+    const dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy);
+    a.ang = Math.atan2(dy, dx);
+    a.trail.push({ x: a.x, y: a.y }); if (a.trail.length > 8) a.trail.shift();
+    if (d < a.speed * dt + 6) { a.dead = true; arrowHit(a, p); continue; }
+    a.x += dx / d * a.speed * dt; a.y += dy / d * a.speed * dt;
+  }
+  arrows = arrows.filter(a => !a.dead);
+
+  // 효과
+  for (const f of fx) {
+    f.t += dt;
+    if (f.vx !== undefined) { f.x += f.vx * dt; f.y += f.vy * dt; if (f.k !== "spark") f.vy += 160 * dt; }
+    if (f.k === "text") f.y -= 30 * dt;
+  }
+  fx = fx.filter(f => f.t < f.life);
+}
+
+/* ---------- 그리기 ---------- */
+function drawPerson(p, t, pal) {
+  const c = ctx;
+  const bob = Math.abs(Math.sin(p.phase)) * 2;
+  let sx = 0;
+  if (p.shake > 0) sx = Math.sin(t * 60) * 3;
+  const x = p.x + sx, y = p.y - bob;
+  // 그림자
+  c.fillStyle = "rgba(0,0,0,.12)"; c.beginPath(); c.ellipse(p.x, p.y + 12, 9, 3, 0, 0, 7); c.fill();
+  // 다리
+  c.strokeStyle = pal.ink; c.lineWidth = 2.4; c.lineCap = "round";
+  const leg = Math.sin(p.phase) * 3;
+  c.beginPath(); c.moveTo(x - 3, y + 4); c.lineTo(x - 3 + leg, y + 11); c.moveTo(x + 3, y + 4); c.lineTo(x + 3 - leg, y + 11); c.stroke();
+  // 몸
+  c.beginPath(); c.roundRect(x - 7, y - 8, 14, 14, 5);
+  c.fillStyle = p.shirt === "ink" ? pal.ink : pal.paper; c.fill(); c.lineWidth = 2; c.stroke();
+  // 머리
+  c.beginPath(); c.arc(x, y - 17, 8, 0, Math.PI * 2); c.fillStyle = pal.paper; c.fill(); c.stroke();
+  // 머리카락
+  c.fillStyle = pal.ink; c.beginPath();
+  if (p.hair === 0) { c.arc(x, y - 18, 8, Math.PI * 1.05, Math.PI * 1.95); c.fill(); }
+  else if (p.hair === 1) { c.arc(x, y - 18, 8, Math.PI, 0); c.fill(); c.beginPath(); c.arc(x + 9, y - 19, 3.5, 0, 7); c.fill(); }
+  else { c.arc(x, y - 18, 8.5, Math.PI * .9, Math.PI * 2.1); c.fill(); c.fillRect(x - 8.5, y - 18, 3, 9); c.fillRect(x + 5.5, y - 18, 3, 9); }
+  // 얼굴
+  const inLove = p.state !== "single" || p.mark === "me" || p.mark === "ai";
+  if (p.sulk > 0) {
+    c.strokeStyle = pal.ink; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(x - 5, y - 17); c.lineTo(x - 2, y - 16); c.moveTo(x + 5, y - 17); c.lineTo(x + 2, y - 16); c.stroke();
+    c.beginPath(); c.arc(x, y - 11, 2.5, Math.PI + .3, -.3); c.stroke();
+  } else if (inLove) {
+    drawHeart(c, x - 3, y - 15, 3.2, RED); drawHeart(c, x + 3, y - 15, 3.2, RED);
+  } else {
+    c.fillStyle = pal.ink; c.beginPath(); c.arc(x - 3, y - 16, 1.3, 0, 7); c.arc(x + 3, y - 16, 1.3, 0, 7); c.fill();
+  }
+}
+
+function drawBubble(x, y, text, pal, strong) {
+  const c = ctx;
+  c.save();
+  c.globalAlpha = strong ? 1 : .85;
+  c.beginPath(); c.roundRect(x - 10, y - 10, 20, 18, 7);
+  c.fillStyle = pal.paper; c.fill(); c.lineWidth = 1.5; c.strokeStyle = pal.ink; c.stroke();
+  c.beginPath(); c.moveTo(x - 3, y + 8); c.lineTo(x, y + 12); c.lineTo(x + 3, y + 8); c.fill();
+  c.fillStyle = pal.ink; c.font = "bold 12px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillText(text, x, y);
+  c.restore();
+}
+
+function drawArrow(a) {
+  const c = ctx, col = a.kind === "gold" ? GOLD : LEAD;
+  // 꼬리
+  c.strokeStyle = col; c.lineCap = "round";
+  for (let i = 1; i < a.trail.length; i++) {
+    c.globalAlpha = i / a.trail.length * .5; c.lineWidth = i / a.trail.length * 3;
+    c.beginPath(); c.moveTo(a.trail[i - 1].x, a.trail[i - 1].y); c.lineTo(a.trail[i].x, a.trail[i].y); c.stroke();
+  }
+  c.globalAlpha = 1;
+  c.save(); c.translate(a.x, a.y); c.rotate(a.ang);
+  const big = a.owner === "ai" ? 1.3 : 1;
+  c.scale(big, big);
+  c.strokeStyle = col; c.lineWidth = 2.4;
+  c.beginPath(); c.moveTo(-16, 0); c.lineTo(4, 0); c.stroke();
+  // 촉: 황금은 하트, 납은 깨진 하트 모양 대신 뾰족 촉
+  if (a.kind === "gold") drawHeart(c, 7, 2, 5, RED, "#151515");
+  else { c.fillStyle = "#3a3a3a"; c.beginPath(); c.moveTo(10, 0); c.lineTo(2, -5); c.lineTo(2, 5); c.closePath(); c.fill(); }
+  // 깃
+  c.fillStyle = col; c.beginPath(); c.moveTo(-16, 0); c.lineTo(-21, -4); c.lineTo(-13, 0); c.lineTo(-21, 4); c.closePath(); c.fill();
+  c.restore();
+  // 상대 화살은 막을 수 있다는 표시(점선 원)
+  if (a.owner === "ai") {
+    c.save(); c.setLineDash([3, 4]); c.strokeStyle = col; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(a.x, a.y, 18, 0, 7); c.stroke(); c.restore();
+  }
+}
+
+function draw(t) {
+  const pal = palette(), c = ctx;
+  c.save();
+  if (shakeAmt > .3) c.translate(rnd(-shakeAmt, shakeAmt), rnd(-shakeAmt, shakeAmt));
+  // 바닥: 흑백 체크 광장
+  c.fillStyle = pal.bg; c.fillRect(-10, -10, W + 20, H + 20);
+  const tile = 34;
+  c.fillStyle = pal.tile;
+  for (let y = 0; y < H; y += tile) for (let x = 0; x < W; x += tile) if (((x + y) / tile) % 2 === 0) c.fillRect(x, y, tile, tile);
+  // 분수대
+  c.strokeStyle = pal.ink; c.globalAlpha = .18; c.lineWidth = 3;
+  c.beginPath(); c.ellipse(W / 2, H / 2, 46, 22, 0, 0, 7); c.stroke();
+  c.beginPath(); c.ellipse(W / 2, H / 2, 30, 13, 0, 0, 7); c.stroke();
+  c.globalAlpha = 1;
+  // 구름 띠 (위·아래 큐피드 자리)
+  c.fillStyle = pal.paper; c.globalAlpha = .7;
+  for (const yy of [0, H]) for (let x = -10; x < W + 30; x += 36) { c.beginPath(); c.arc(x + (yy ? 18 : 0), yy, 26, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+
+  // 커플 연결선(손잡기)
+  for (const p of people) {
+    if (p.state !== "couple" || !p.lead) continue;
+    const q = byId(p.partner); if (!q) continue;
+    c.strokeStyle = pal.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(p.x + 7, p.y - 2); c.lineTo(q.x - 7, q.y - 2); c.stroke();
+  }
+  // 사람 (y 순서)
+  const sorted = [...people].sort((a, b) => a.y - b.y);
+  for (const p of sorted) drawPerson(p, t, pal);
+  // 머리 위 표시
+  for (const p of sorted) {
+    const by = p.y - 40;
+    if (p.state === "couple" && p.lead) {
+      const q = byId(p.partner); if (!q) continue;
+      const mx = (p.x + q.x) / 2, my = Math.min(p.y, q.y) - 38;
+      const beat = 1 + Math.sin(t * 6) * .08;
+      if (p.hp >= 2) { drawHeart(c, mx - 6, my, 9 * beat, RED, pal.ink); drawHeart(c, mx + 6, my, 9 * beat, RED, pal.ink); }
+      else drawHeart(c, mx, my, 10 * beat, RED, pal.ink);
+      if (p.like === q.like && p.hp < 2) { // 한 번 금 간 천생연분
+        c.strokeStyle = pal.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(mx, my - 6); c.lineTo(mx - 2, my - 2); c.lineTo(mx + 2, my + 1); c.lineTo(mx, my + 4); c.stroke();
+      }
+    } else if (p.state === "single") {
+      if (p.sulk > 0) {
+        c.fillStyle = RED; c.font = "bold 14px sans-serif"; c.textAlign = "center"; c.fillText("💢", p.x + 9, p.y - 28);
+      } else {
+        drawBubble(p.x, by + 4, p.like, pal, game.side === "white");
+      }
+      if (p.mark) {
+        const pulse = 1 + Math.sin(t * 10) * .15;
+        c.save(); c.strokeStyle = p.mark === "me" ? RED : LEAD; c.lineWidth = 2.5; c.setLineDash([4, 3]);
+        c.beginPath(); c.arc(p.x, p.y - 8, 20 * pulse, 0, 7); c.stroke(); c.restore();
+      }
+    }
+  }
+  // 큐피드
+  const meCol = game.side, aiCol = game.side === "white" ? "black" : "white";
+  drawCupid(c, ai.x, ai.y, aiCol, t, .95, ai.aimX, ai.aimY);
+  drawCupid(c, me.x, me.y + me.recoil * 20, meCol, t, 1.05, me.aimX, me.aimY);
+  c.font = "15px 'Do Hyeon', sans-serif"; c.textAlign = "center"; c.fillStyle = pal.ink;
+  c.fillText("나", me.x + 34, me.y + 4);
+  c.fillText(aiCol === "black" ? "흑 큐피드" : "백 큐피드", ai.x + (ai.x > W - 90 ? -54 : 54), ai.y + 4);
+
+  for (const a of arrows) drawArrow(a);
+
+  // 효과
+  for (const f of fx) {
+    const k = 1 - f.t / f.life;
+    c.globalAlpha = Math.max(0, k);
+    if (f.k === "heart") drawHeart(c, f.x, f.y, f.s, RED);
+    else if (f.k === "shard") { c.save(); c.translate(f.x, f.y); c.rotate(f.r + f.t * 8); c.fillStyle = RED; c.beginPath(); c.moveTo(0, -f.s); c.lineTo(f.s, f.s); c.lineTo(-f.s, f.s * .4); c.fill(); c.restore(); }
+    else if (f.k === "spark") { c.fillStyle = pal.ink; c.fillRect(f.x - 2, f.y - 2, 4, 4); }
+    else if (f.k === "broken") {
+      const off = f.t * 14;
+      c.save(); c.translate(f.x, f.y);
+      c.beginPath(); c.rect(-20, -20, 20, 40); c.clip(); drawHeart(c, -off, 0, 16, RED, pal.ink); c.restore();
+      c.save(); c.translate(f.x, f.y); c.beginPath(); c.rect(0, -20, 20, 40); c.clip(); drawHeart(c, off, 0, 16, RED, pal.ink); c.restore();
+    } else if (f.k === "crack") {
+      c.strokeStyle = pal.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(f.x, f.y - 10); c.lineTo(f.x - 4, f.y - 2); c.lineTo(f.x + 3, f.y + 3); c.lineTo(f.x - 1, f.y + 10); c.stroke();
+    } else if (f.k === "text") {
+      c.font = `${f.size}px 'Do Hyeon', sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+      c.lineWidth = 4; c.strokeStyle = pal.bg; c.strokeText(f.text, f.x, f.y);
+      c.fillStyle = f.color; c.fillText(f.text, f.x, f.y);
+    }
+    c.globalAlpha = 1;
+  }
+  c.restore();
+}
+
+/* ---------- 끝 ---------- */
+function end() {
+  game.running = false;
+  cancelAnimationFrame(raf);
+  $("count").textContent = "";
+  const s = game.score, side = game.side, st = game.stats;
+  const isBest = s > best[side];
+  if (isBest) { best[side] = s; localStorage.setItem("cupid_best_" + side, s); }
+  const grades = side === "white"
+    ? [[300, "올림포스 공인 사랑의 신 💘"], [200, "에로스의 수제자"], [100, "견습 큐피드"], [0, "화살이 자꾸 빗나가요"]]
+    : [[300, "냉혹한 납 화살의 지배자 🖤"], [200, "프로 커플 브레이커"], [100, "질투의 견습생"], [0, "마음이 너무 여려요"]];
+  $("resRole").textContent = side === "white" ? "백 큐피드 결과" : "흑 큐피드 결과";
+  $("resGrade").textContent = grades.find(g => s >= g[0])[1];
+  $("resScore").textContent = s;
+  $("resBest").hidden = !isBest;
+  const couplesNow = people.filter(p => p.state === "couple" && p.lead).length;
+  $("resStats").innerHTML = side === "white"
+    ? `<div>이어 준 커플<b>${st.made}쌍</b></div><div>그중 천생연분<b>${st.soul}쌍</b></div><div>막아 낸 납 화살<b>${st.blocked}개</b></div><div>지금 광장 커플<b>${couplesNow}쌍</b></div>`
+    : `<div>깨뜨린 커플<b>${st.broke}쌍</b></div><div>그중 천생연분<b>${st.soul}쌍</b></div><div>막아 낸 황금 화살<b>${st.blocked}개</b></div><div>지금 광장 커플<b>${couplesNow}쌍</b></div>`;
+  $("resLine").textContent = side === "white"
+    ? "사랑은 화살 한 발로 시작되지만, 지키는 건 두 사람의 몫! 🏹"
+    : "다프네처럼 납 화살을 맞으면 사랑에서 도망쳐요… 흑 큐피드의 하루 끝. 🖤";
+  show("sResult");
+}
+
+/* ---------- 타이틀 ---------- */
+function drawTitleCupids() {
+  document.querySelectorAll("canvas[data-cupid]").forEach(cn => {
+    const c = cn.getContext("2d"); c.setTransform(2, 0, 0, 2, 0, 0);
+    let t0 = performance.now();
+    (function tick() {
+      if (!$("sTitle").classList.contains("on")) { requestAnimationFrame(tick); return; }
+      const t = (performance.now() - t0) / 1000;
+      c.clearRect(0, 0, 72, 72);
+      drawCupid(c, 36, 40 + Math.sin(t * 3) * 3, cn.dataset.cupid, t, 1.15);
+      requestAnimationFrame(tick);
+    })();
+  });
+}
+$("howList").innerHTML = [
+  "<b>백 큐피드</b>: 솔로를 한 명, 또 한 명 톡! 두 사람이 이어져요. 말풍선 기호가 같으면 <b>천생연분</b> +30",
+  "<b>흑 큐피드</b>: 커플을 톡! 납 화살로 이별시켜요. 천생연분(하트 두 개)은 두 번 맞혀야 깨져요",
+  "상대편 큐피드도 위에서 화살을 쏴요. 날아오는 화살을 톡 치면 막기 +5",
+  "60초 동안 최고 점수에 도전!",
+].map(s => `<li>${s}</li>`).join("");
+
+document.querySelectorAll(".side").forEach(b => b.addEventListener("click", () => start(b.dataset.side)));
+$("againBtn").addEventListener("click", () => start(game.side));
+$("switchBtn").addEventListener("click", () => start(game.side === "white" ? "black" : "white"));
+$("homeBtn").addEventListener("click", () => { document.body.classList.remove("dark"); showBest(); show("sTitle"); });
+window.addEventListener("resize", () => { if (game.running) { const ow = W, oh = H; resize(); const sx = W / ow, sy = H / oh; for (const p of people) { p.x *= sx; p.y *= sy; newTarget(p); } me.x = W / 2; } });
+
+showBest();
+drawTitleCupids();
+})();
+</script>
+</body>
+</html>
