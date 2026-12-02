@@ -87,6 +87,9 @@ body.hc .skip,body.hc .qa{background:#000;border:2px solid #FFE600;color:#FFE600
 .tbtn[aria-pressed="true"]{background:#FFC83D;color:#2B1D14;border-color:#FFC83D}
 .tbtn:focus-visible{box-shadow:0 0 0 6px var(--focus-halo);outline-color:#fff}
 .tsize{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center;font-weight:700}
+.vsel{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto}
+.vsel select{max-width:220px;min-height:36px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:.82rem;padding:.2rem .6rem}
+.vsel select option{color:#000}
 .nospeech{background:#FFE9A8;color:#3D2A00;padding:.5rem 1.25rem;font-size:.9rem;font-weight:600;text-align:center}
 
 /* =========================================================
@@ -488,7 +491,12 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
         <button class="tbtn" id="readBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Read this page</button>
         <button class="tbtn" id="stopBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg> Stop</button>
       </div>
+      <label class="vsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span class="sr-only">Voice</span><select id="voiceSel" aria-label="Choose voice"><option>Default voice</option></select></label>
     </div>
+  </div>
+  <div class="nospeech" id="soundHelp" role="status" hidden>
+    No sound?<span class="why"></span> Check that your volume is on (on iPhone or iPad, turn off silent mode), then pick another voice in the toolbar menu. Captions keep working either way.
+    <button type="button" class="tbtn" style="color:#3D2A00;border-color:#3D2A00;margin-left:.5rem" onclick="this.parentNode.hidden=true">Close</button>
   </div>
   <div class="nospeech" id="noSpeech" role="status" hidden>
     Voice features are not supported in this browser. You can still read the captions on screen. (Try Chrome, Edge or Safari.)
@@ -759,40 +767,75 @@ function nm(d){
    ========================================================= */
 const Speech = (() => {
   const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  let voice = null, runId = 0;
+  let voice = null, userPicked = false, runId = 0, heardAny = false;
   const wait = ms => new Promise(r=>setTimeout(r,ms));
 
   // Choose an American English voice (en-US). Voices load asynchronously.
-  function pickVoice(){
-    if(!supported) return;
+  // Voices built into the device (localService) are preferred: online voices such as
+  // "Google US English" need a server and can fail silently offline or in a sandboxed page.
+  function enVoices(){
     const vs = speechSynthesis.getVoices();
     const us = vs.filter(v=>/^en[-_]US$/i.test(v.lang));
-    const prefer = ['Google US English','Samantha','Aria','Jenny','Ava','Allison','Zira','Alex'];
-    voice = prefer.map(p=>us.find(v=>v.name.includes(p))).find(Boolean) || us[0] || vs.find(v=>/^en/i.test(v.lang)) || null;
+    const en = vs.filter(v=>/^en/i.test(v.lang) && !us.includes(v));
+    return [...us.filter(v=>v.localService), ...us.filter(v=>!v.localService), ...en];
   }
-  if(supported){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function pickVoice(){
+    if(!supported) return;
+    const list = enVoices();
+    if(!userPicked){
+      const local = list.filter(v=>v.localService && /^en[-_]US$/i.test(v.lang));
+      const prefer = ['Samantha','Aria','Jenny','Ava','Allison','Zira','David','Alex'];
+      voice = prefer.map(p=>local.find(v=>v.name.includes(p))).find(Boolean) || local[0] || list[0] || null;
+    }
+    fillVoiceMenu(list);
+  }
+  if(supported){
+    pickVoice();
+    if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', pickVoice);
+    else speechSynthesis.onvoiceschanged = pickVoice;
+    setTimeout(pickVoice, 600);
+  }
+
+  // Voice menu in the toolbar: lets the presenter switch to a voice that works on this computer
+  function fillVoiceMenu(list){
+    const sel = document.getElementById('voiceSel'); if(!sel) return;
+    sel.innerHTML = '<option value="">Default voice</option>' + list.map((v,i)=>`<option value="${i}" ${v===voice?'selected':''}>${esc(v.name)} (${esc(v.lang)}${v.localService?'':', online'})</option>`).join('');
+    sel.onchange = ()=>{ userPicked = true; voice = sel.value===''?null:enVoices()[+sel.value]; play([{text:'Hello! This is MokiMed.'}]); };
+  }
 
   // Speak ONE piece and wait until it is finished
-  function sayOne(text, o, id){
+  function sayOne(text, o, id, retry){
     return new Promise(res=>{
       const rate = o.rate||1;
       const est = 600 + text.length*85/rate;            // estimated duration (ms)
       if(!supported){ setTimeout(res, est); return; }  // no voice: just time the captions
       let done=false; const fin=()=>{ if(!done){done=true; clearTimeout(t); res();} };
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; if(voice) u.voice = voice;
+      u.lang = 'en-US'; if(voice && !retry) u.voice = voice;
       u.rate = rate; u.pitch = o.pitch||1; u.volume = 1;
-      u.onend = fin; u.onerror = fin;
+      u.onstart = ()=>{ heardAny = true; };
+      u.onend = fin;
+      u.onerror = e=>{
+        if(e.error==='interrupted'||e.error==='canceled'){ fin(); return; }
+        // The chosen voice failed: try once more with the system default voice
+        if(!retry && voice){ clearTimeout(t); done=true; voice=null; sayOne(text,o,id,true).then(res); return; }
+        noSound(e.error); fin();
+      };
       const t = setTimeout(fin, est*2 + 2500);         // safety net if onend never fires
-      if(id===runId) speechSynthesis.speak(u); else fin();
+      if(id!==runId){ fin(); return; }
+      speechSynthesis.resume();                         // Chrome sometimes gets stuck "paused"
+      speechSynthesis.speak(u);
     });
   }
 
+  // IMPORTANT: the first piece is spoken right away inside the click (no waiting),
+  // because browsers only allow sound that the user started.
   async function play(items, {onDone}={}){
     stop(false);
     const id = ++runId;
-    if(supported) await wait(80);                      // Chrome needs a moment after cancel()
+    heardAny = false;
     showBar(true);
+    setTimeout(()=>{ if(id===runId && supported && !heardAny) noSound('no-start'); }, 4000);
     for(const it of items){
       if(id!==runId) return;
       it.onStart && it.onStart();
@@ -807,10 +850,16 @@ const Speech = (() => {
   }
   function stop(hide=true){
     runId++;
-    if(supported) speechSynthesis.cancel();
+    if(supported && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
     $$('.on').forEach(e=>{ if(e.classList.contains('syl')||e.classList.contains('letter')) e.classList.remove('on'); });
     $$('.reading').forEach(e=>e.classList.remove('reading'));
     if(hide) showBar(false);
+  }
+  // Tell the user (on screen) when no sound could be played
+  function noSound(why){
+    const n = document.getElementById('soundHelp'); if(!n) return;
+    n.hidden = false;
+    n.querySelector('.why').textContent = why ? ` (reason: ${why})` : '';
   }
   return {supported, play, stop, isSupported:()=>supported};
 })();
