@@ -90,6 +90,7 @@ body.hc .skip,body.hc .qa{background:#000;border:2px solid #FFE600;color:#FFE600
 .vsel{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto}
 .vsel select{max-width:220px;min-height:36px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:.82rem;padding:.2rem .6rem}
 .vsel select option{color:#000}
+.soundhelp{position:fixed;left:50%;transform:translateX(-50%);bottom:6rem;width:min(720px,calc(100% - 1.5rem));border-radius:16px;z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .nospeech{background:#FFE9A8;color:#3D2A00;padding:.5rem 1.25rem;font-size:.9rem;font-weight:600;text-align:center}
 
 /* =========================================================
@@ -464,6 +465,7 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
         <button class="btn btn-outline btn-lg" id="hearBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Can you hear the difference?</button>
       </div>
       <p class="hear" id="hearOut" aria-live="polite"></p>
+      <button class="btn btn-outline" type="button" id="testBtn2" style="margin-top:.5rem">Test sound</button>
     </div>
     <div class="intro-art">
       <div class="ring" aria-hidden="true"></div>
@@ -491,12 +493,9 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
         <button class="tbtn" id="readBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Read this page</button>
         <button class="tbtn" id="stopBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg> Stop</button>
       </div>
+      <button class="tbtn" id="testBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> Test sound</button>
       <label class="vsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span class="sr-only">Voice</span><select id="voiceSel" aria-label="Choose voice"><option>Default voice</option></select></label>
     </div>
-  </div>
-  <div class="nospeech" id="soundHelp" role="status" hidden>
-    No sound?<span class="why"></span> Check that your volume is on (on iPhone or iPad, turn off silent mode), then pick another voice in the toolbar menu. Captions keep working either way.
-    <button type="button" class="tbtn" style="color:#3D2A00;border-color:#3D2A00;margin-left:.5rem" onclick="this.parentNode.hidden=true">Close</button>
   </div>
   <div class="nospeech" id="noSpeech" role="status" hidden>
     Voice features are not supported in this browser. You can still read the captions on screen. (Try Chrome, Edge or Safari.)
@@ -559,6 +558,11 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
 
 <!-- "Did you mean ...?" dialog (native <dialog>: traps focus, Esc closes) -->
 <dialog id="dym" aria-labelledby="dym-title" aria-describedby="dym-desc"></dialog>
+
+  <div class="nospeech soundhelp" id="soundHelp" role="status" hidden>
+    <b>No sound?</b><span class="reason"></span> Check that your volume is on (on iPhone or iPad, turn off silent mode), then pick another voice in the toolbar menu. Captions keep working either way.
+    <button type="button" class="tbtn" style="color:#3D2A00;border-color:#3D2A00;margin-left:.5rem" onclick="this.parentNode.hidden=true">Close</button>
+  </div>
 
 <!-- Caption bar: shows on screen whatever the voice is saying -->
 <div class="captionbar" id="captionBar" hidden>
@@ -859,7 +863,7 @@ const Speech = (() => {
   function noSound(why){
     const n = document.getElementById('soundHelp'); if(!n) return;
     n.hidden = false;
-    n.querySelector('.why').textContent = why ? ` (reason: ${why})` : '';
+    n.querySelector(".reason").textContent = why ? ` (reason: ${why})` : '';
   }
   return {supported, play, stop, isSupported:()=>supported};
 })();
@@ -1390,6 +1394,46 @@ function readPage(){
 /* =========================================================
    12. TOOLBAR WIRING (contrast, text size, captions, read, stop)
    ========================================================= */
+
+/* =========================================================
+   SOUND TEST (diagnostics)
+   Speaks one sentence directly inside the tap and reports
+   what the browser did: is the Speech API there, how many
+   voices, did speech start, did an error happen.
+   ========================================================= */
+function soundTest(){
+  const out = [];
+  const has = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  out.push('Speech API: ' + (has ? 'yes' : 'NO'));
+  if(!has){ showDiag(out, 'This browser view does not support speech. Open the link in Safari or Chrome.'); return; }
+  const vs = speechSynthesis.getVoices();
+  out.push('Voices: ' + vs.length + ' (English: ' + vs.filter(v=>/^en/i.test(v.lang)).length + ')');
+  Speech.stop();
+  const u = new SpeechSynthesisUtterance('Testing. One, two, three. Hello from MokiMed.');
+  u.lang = 'en-US'; u.rate = 1; u.volume = 1;            // no voice object: let the device choose
+  let started = false, err = '';
+  u.onstart = ()=>{ started = true; };
+  u.onerror = e=>{ err = e.error || 'unknown'; };
+  speechSynthesis.speak(u);                              // spoken directly inside the tap
+  setCaption('Testing. One, two, three. Hello from MokiMed.');
+  setTimeout(()=>{
+    out.push('Started: ' + (started ? 'yes' : 'no') + (err ? ' · Error: ' + err : ''));
+    let tip;
+    if(started && !err) tip = 'The page IS speaking. If you hear nothing, the sound is muted on the device: turn up the volume and turn off Silent Mode (iPad: Control Center → bell icon).';
+    else if(err === 'not-allowed') tip = 'The browser blocked sound. Open the link in Safari (not inside another app), then tap a button again.';
+    else tip = 'Speech did not start here. Open the link directly in Safari or Chrome (not inside another app).';
+    showDiag(out, tip);
+    $('#captionBar').hidden = true;
+  }, 2500);
+}
+function showDiag(lines, tip){
+  const n = $('#soundHelp'); n.hidden = false;
+  n.querySelector(".reason").textContent = '';
+  let d = $('#diagOut', n);
+  if(!d){ d = document.createElement('p'); d.id = 'diagOut'; d.style.margin = '.4rem 0 0'; n.insertBefore(d, n.querySelector('button')); }
+  d.textContent = lines.join(' · ') + ' — ' + tip;
+}
+
 function setFont(step){
   state.fontStep=Math.max(0,Math.min(FONT_STEPS.length-1,step));
   document.documentElement.style.fontSize=(16*FONT_STEPS[state.fontStep])+'px';
@@ -1405,6 +1449,8 @@ function init(){
   $('#ccBtn').onclick=e=>{ state.captions=!state.captions; e.currentTarget.setAttribute('aria-pressed',state.captions); if(!state.captions) $('#captionBar').hidden=true; announce('Captions '+(state.captions?'on':'off')); };
   $('#readBtn').onclick=readPage;
   $('#stopBtn').onclick=()=>Speech.stop();
+  $('#testBtn').onclick=soundTest;
+  $('#testBtn2').onclick=soundTest;
   $('#capStop').onclick=()=>Speech.stop();
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#dym').open) Speech.stop(); });
 
