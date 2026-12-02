@@ -321,6 +321,20 @@ body.hc .lasa-icon{background:#FFE600;color:#000}
 .empty img{width:200px}
 
 /* =========================================================
+   KOREAN TRANSLATION LINES (small gray text under English)
+   ========================================================= */
+.ko{display:block;font-size:.88em;font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.55;margin-top:.15em;word-break:keep-all;text-transform:none}
+.ki{display:inline;margin:0 0 0 .4em;font-size:.82em;font-weight:600;color:inherit;opacity:.8}
+.ko-h{font-size:1rem;margin:-.15rem 0 .75rem;font-weight:600}
+.ko-big{font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:700;color:var(--brand)}
+.btn .ki,.tab .ki,.badge .ki,.radio .ki,.switch .ki{opacity:.85}
+.btn-primary .ko,.btn-primary .ki{color:inherit}
+.dym .alts .btn-outline small .ko{color:var(--muted)}
+.captxt{flex:1}
+.captionbar .ko{color:#FFE08A;font-size:.95rem;margin-top:.1rem}
+body.no-ko .ko{display:none!important}
+
+/* =========================================================
    9. CAPTION BAR (everything spoken is ALSO shown as text
       = "captions" for Deaf / hard-of-hearing users)
    ========================================================= */
@@ -365,7 +379,7 @@ body.hc .screen{background:#000}
 .intro h1 span{color:var(--brand)}
 .intro .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:34rem}
 .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.75rem}
-.pills span{display:inline-flex;gap:.4rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.88rem;font-weight:700}
+.pills>span{display:inline-flex;gap:.4rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.88rem;font-weight:700}
 .pills svg{width:16px;height:16px;color:var(--brand)}
 .intro .cta{display:flex;gap:.75rem;flex-wrap:wrap}
 .hear{margin-top:1.25rem;min-height:1.5em;font-weight:600;color:var(--muted)}
@@ -453,16 +467,17 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
     <div>
       <span class="brandmark"><img src="data:image/png;base64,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" alt="MokiMed logo: Moki the monkey pharmacist"> MokiMed</span>
       <h1 id="intro-title">Medicine you can <span>see</span> —<br>and <span>hear</span>.</h1>
-      <p class="lead">Some drug names look and sound almost the same. For people who get information by <b>listening</b>, that can be dangerous. MokiMed tests sound-based solutions for sound-alike drug names.</p>
+      <p class="ko ko-h ko-big" lang="ko">눈으로 보고, 귀로도 듣는 약 정보</p>
+      <p class="lead">Some drug names look and sound almost the same. For people who get information by <b>listening</b>, that can be dangerous. MokiMed tests sound-based solutions for sound-alike drug names.<span class="ko" lang="ko">어떤 약 이름은 생김새와 소리가 거의 같아요. 소리로 정보를 얻는 사람에게는 위험할 수 있죠. MokiMed는 발음이 비슷한 약 이름을 소리로 구별하는 방법을 실험해요.</span></p>
       <div class="pills" aria-label="Key features">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Name + purpose</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Emphasis on the difference</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 17 5 7l3 10M3 14h4"/><path d="M11 7v10h3a2.5 2.5 0 0 0 0-5h-3 2.5a2.5 2.5 0 0 0 0-5z"/><path d="M22 9a3 3 0 0 0-5 2v2a3 3 0 0 0 5 2"/></svg> Spell it out</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> “Did you mean…?”</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Name + purpose<span class="ko ki" lang="ko">이름+용도</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Emphasis on the difference<span class="ko ki" lang="ko">다른 부분 강조</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 17 5 7l3 10M3 14h4"/><path d="M11 7v10h3a2.5 2.5 0 0 0 0-5h-3 2.5a2.5 2.5 0 0 0 0-5z"/><path d="M22 9a3 3 0 0 0-5 2v2a3 3 0 0 0 5 2"/></svg> Spell it out<span class="ko ki" lang="ko">철자 읽기</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> “Did you mean…?”<span class="ko ki" lang="ko">되묻기</span></span>
       </div>
       <div class="cta">
-        <a class="btn btn-primary btn-lg" href="#home" id="enterBtn">Enter MokiMed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="btn btn-outline btn-lg" id="hearBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Can you hear the difference?</button>
+        <a class="btn btn-primary btn-lg" href="#home" id="enterBtn">Enter MokiMed<span class="ko ki" lang="ko">시작하기</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn btn-outline btn-lg" id="hearBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Can you hear the difference?<span class="ko ki" lang="ko">차이가 들리나요?</span></button>
       </div>
       <p class="hear" id="hearOut" aria-live="polite"></p>
       <button class="btn btn-outline" type="button" id="testBtn2" style="margin-top:.5rem">Test sound</button>
@@ -493,7 +508,8 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
         <button class="tbtn" id="readBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Read this page</button>
         <button class="tbtn" id="stopBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg> Stop</button>
       </div>
-      <button class="tbtn" id="testBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> Test sound</button>
+      <button class="tbtn" id="koBtn" type="button" aria-pressed="true" lang="ko">가 한국어 해석</button>
+        <button class="tbtn" id="testBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> Test sound</button>
       <label class="vsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span class="sr-only">Voice</span><select id="voiceSel" aria-label="Choose voice"><option>Default voice</option></select></label>
     </div>
   </div>
@@ -521,7 +537,7 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
 
   <footer class="site-foot">
     <div class="wrap">
-      <p class="disclaimer" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> <span>This is a student research prototype. Always consult a doctor or pharmacist before taking any medication.</span></p>
+      <p class="disclaimer" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> <span>This is a student research prototype. Always consult a doctor or pharmacist before taking any medication.<span class="ko" lang="ko">이 사이트는 학생 연구용 시제품입니다. 약을 먹기 전에는 반드시 의사나 약사와 상담하세요.</span></span></p>
       <div class="foot-row">
         <p>© 2026 MokiMed — a fictional website made for a high school English research presentation. Not affiliated with any real organization. Drug information is general and simplified.</p>
         <p><a href="#about">About this project</a> · <a href="#pairs">Sound-alike pairs</a> · <a href="#intro">Intro</a></p>
@@ -541,17 +557,18 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
       <img src="data:image/webp;base64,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" alt="Moki winking and holding a prescription bag">
     </div>
     <h1 id="end-title">Thank you for listening!</h1>
-    <p class="quote">Tall Man lettering helps people who <em>see</em> the name.<br>Sound-based design helps people who <em>hear</em> it.</p>
+    <p class="ko ko-h ko-big" lang="ko">들어 주셔서 감사합니다!</p>
+    <p class="quote">Tall Man lettering helps people who <em>see</em> the name.<br>Sound-based design helps people who <em>hear</em> it.<span class="ko" lang="ko">톨맨 표기법은 이름을 ‘보는’ 사람을 돕고, 소리 기반 디자인은 이름을 ‘듣는’ 사람을 돕습니다.</span></p>
     <div class="recap">
-      <div class="card"><div class="num" aria-hidden="true">1</div><h2>Name + purpose</h2><p>“Celebrex, a pain reliever” — meaning confirms the sound.</p></div>
-      <div class="card"><div class="num" aria-hidden="true">2</div><h2>Emphasis</h2><p>The different syllables are read slowly, with pauses.</p></div>
-      <div class="card"><div class="num" aria-hidden="true">3</div><h2>Spell it out</h2><p>Letter by letter, so the schwa can’t hide the spelling.</p></div>
-      <div class="card"><div class="num" aria-hidden="true">4</div><h2>Did you mean…?</h2><p>The site asks back before showing a sound-alike drug.</p></div>
+      <div class="card"><div class="num" aria-hidden="true">1</div><h2>Name + purpose</h2><p>“Celebrex, a pain reliever” — meaning confirms the sound.<span class="ko" lang="ko">이름+용도: 뜻이 소리를 확인해 줘요.</span></p></div>
+      <div class="card"><div class="num" aria-hidden="true">2</div><h2>Emphasis</h2><p>The different syllables are read slowly, with pauses.<span class="ko" lang="ko">강조: 다른 음절을 천천히, 쉬면서 읽어요.</span></p></div>
+      <div class="card"><div class="num" aria-hidden="true">3</div><h2>Spell it out</h2><p>Letter by letter, so the schwa can’t hide the spelling.<span class="ko" lang="ko">철자 읽기: 한 글자씩 읽어서 슈와가 철자를 숨기지 못해요.</span></p></div>
+      <div class="card"><div class="num" aria-hidden="true">4</div><h2>Did you mean…?</h2><p>The site asks back before showing a sound-alike drug.<span class="ko" lang="ko">되묻기: 비슷한 약을 보여 주기 전에 한 번 더 물어봐요.</span></p></div>
     </div>
-    <span class="qa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> Questions?</span>
+    <span class="qa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> Questions?<span class="ko ki" lang="ko">질문 있나요?</span></span>
     <div class="cta" style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-primary btn-lg" href="#home">Back to MokiMed</a>
-      <a class="btn btn-outline btn-lg" href="#intro">Watch the intro again</a>
+      <a class="btn btn-primary btn-lg" href="#home">Back to MokiMed<span class="ko ki" lang="ko">사이트로</span></a>
+      <a class="btn btn-outline btn-lg" href="#intro">Watch the intro again<span class="ko ki" lang="ko">처음으로</span></a>
     </div>
   </div>
 </section>
@@ -568,7 +585,7 @@ body.hc .warnlist li,body.hc .serious{border:1.5px solid #fff}
 <div class="captionbar" id="captionBar" hidden>
   <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <span class="cc" aria-hidden="true">CC</span>
-  <p id="captionText"></p>
+  <div class="captxt"><p id="captionText"></p><p id="captionKo" class="ko" lang="ko" hidden></p></div>
   <button class="btn" type="button" id="capStop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg> Stop</button>
 </div>
 
@@ -759,6 +776,109 @@ function nm(d){
 }
 
 /* =========================================================
+   KOREAN TRANSLATION (한국어 해석)
+   - The site stays in English. Korean appears in small gray text
+     under the English, so classmates can follow the demo.
+   - lang="ko" tells screen readers to switch to a Korean voice.
+   - "Read this page" skips Korean (the voice is English).
+   ========================================================= */
+const K  = t => t ? `<span class="ko" lang="ko">${esc(t)}</span>` : '';        // Korean line (block)
+const Ki = t => t ? `<span class="ko ki" lang="ko">${esc(t)}</span>` : '';     // Korean word (inline)
+const Kh = t => t ? `<p class="ko ko-h" lang="ko">${esc(t)}</p>` : '';         // Korean line under a heading
+const li2 = (en,ko) => `<li>${esc(en)}${K(ko)}</li>`;
+
+const KO_CLASS = {
+  pain:{name:'진통제', desc:'통증과 붓기를 줄여 주는 약'},
+  bp:{name:'혈압약', desc:'높은 혈압을 조절하는 약'},
+  allergy:{name:'항히스타민제', desc:'가려움 같은 알레르기 증상을 줄이는 약'},
+  mood:{name:'항우울제', desc:'우울증을 치료하는 약'},
+  neuro:{name:'발작·불안 치료제', desc:'발작과 공황장애를 치료하는 약'}
+};
+const KO_PAIR = [
+  '둘 다 “세-” 소리로 시작해요. 가운데 모음은 약한 슈와(/ə/)라서 끝부분 “-brex”와 “-lexa”로만 구별해야 해요.',
+  '“Ce-”로 똑같이 시작해요. 둘째 음절의 l과 r은 빨리 말하면 흐려지고, 두 이름 모두 /ks/ 소리로 끝나요.',
+  '“Ce-”로 똑같이 시작하고, 둘 다 약한 슈와 모음(/ə/)이 들어 있어요.',
+  '앞부분 “hy-dr-”와 끝부분 “-zine”이 같아요. 가운데 모음에 강세가 없어서 “-oxy-”와 “-ala-”가 비슷하게 들려요.',
+  '“tra-”로 똑같이 시작하고 가운데는 슈와(/ə/)예요. m과 z, “-dol”과 “-done”만 단서예요.',
+  '“clo-”와 “Klo-”는 철자는 다르지만 소리는 완전히 같아요. 눈으로는 보이지만 귀로는 들리지 않는 차이예요.'
+];
+const KO_DRUG = {
+  celebrex:{name:'셀레브렉스', drugClass:'비스테로이드성 소염진통제 (COX-2 억제제)', use:'관절염 진통제', form:'캡슐, 입으로 복용',
+    uses:['골관절염과 류마티스 관절염의 통증, 붓기, 뻣뻣함을 줄여 줍니다.','강직성 척추염(척추 관절염)을 치료합니다.','성인의 갑작스러운 통증과 생리통을 짧은 기간 치료합니다.'],
+    howTo:['의사가 알려 준 대로 정확히 복용하세요. 음식과 함께 먹어도, 따로 먹어도 됩니다.','속이 불편하면 음식과 함께 먹으면 도움이 될 수 있습니다.','효과가 있는 가장 적은 양을, 필요한 가장 짧은 기간만 사용하세요.'],
+    sideCommon:['복통, 소화불량, 가스, 설사','두통 또는 어지러움','손이나 발의 붓기'],
+    sideSerious:['검고 끈적한 변, 또는 커피 찌꺼기 같은 구토 (위 출혈)','가슴 통증, 숨 가쁨, 한쪽 몸의 힘 빠짐, 어눌한 말','피부 발진, 물집, 얼굴 붓기'],
+    warnings:['다른 소염진통제처럼 심장마비와 뇌졸중 위험을 높일 수 있습니다.','위나 장에 출혈, 궤양, 구멍이 생길 수 있습니다.','설파제, 아스피린, 다른 소염진통제에 알레르기가 있으면 의사에게 알리세요.','의사가 허락하지 않으면 이부프로펜 같은 다른 소염진통제와 함께 먹지 마세요.'],
+    storage:['열과 습기를 피해 실온에 보관하세요.','어린이와 반려동물의 손이 닿지 않는 곳에 두세요.'],
+    pill:{color:'흰색, 파란색 또는 금색 띠 (함량에 따라 다름)', shape:'캡슐', mark:'“7767”과 함량 표시'}},
+  celexa:{name:'셀렉사', drugClass:'SSRI 항우울제', use:'우울증 치료제 (항우울제)', form:'정제 또는 물약, 입으로 복용',
+    uses:['우울증(주요우울장애)을 치료합니다.','의사가 다른 질환에 처방하기도 합니다.'],
+    howTo:['하루 한 번, 아침이나 저녁에 복용합니다. 음식과는 상관없습니다.','효과가 나타나기까지 몇 주가 걸릴 수 있으니 계속 복용하세요.','갑자기 끊지 마세요. 의사가 양을 천천히 줄여 줍니다.'],
+    sideCommon:['메스꺼움 또는 입 마름','땀이 많이 남','졸림 또는 잠들기 어려움','피곤함'],
+    sideSerious:['자살 생각이 새로 생기거나 심해짐, 기분·행동의 이상한 변화','빠르거나 불규칙한 심장 박동, 또는 실신','초조함, 열, 땀, 떨림 (세로토닌 증후군의 신호)'],
+    warnings:['항우울제는 어린이, 청소년, 젊은 성인의 자살 생각을 늘릴 수 있습니다.','MAO 억제제와 함께 쓰지 마세요. 트라마돌, 트라조돈 같은 세로토닌 관련 약과 함께 먹으면 세로토닌 증후군이 생길 수 있습니다.','심장 박동 리듬에 영향을 줄 수 있습니다 (QT 연장).','셀레브렉스 같은 소염진통제와 함께 먹으면 출혈 위험이 커질 수 있습니다.'],
+    storage:['실온에 보관하세요.','어린이의 손이 닿지 않는 곳에 두세요.'],
+    pill:{color:'베이지색, 분홍색 또는 흰색 (함량에 따라 다름)', shape:'타원형 필름 코팅 정제', mark:'“FP”와 함량 표시'}},
+  cerebyx:{name:'세레빅스', drugClass:'항경련제 (히단토인계)', use:'병원에서 주사로 맞는 발작 치료제', form:'주사, 병원에서 투여',
+    uses:['오래 계속되는 위험한 발작(뇌전증 지속 상태)을 치료합니다.','뇌수술 중이나 수술 후의 발작을 막거나 치료합니다.','페니토인을 입으로 먹을 수 없을 때 잠시 대신 사용합니다.'],
+    howTo:['간호사나 의사가 정맥 또는 근육에 주사합니다.','치료하는 동안 심장 박동과 혈압을 확인합니다.','집에서 사용하는 약이 아닙니다.'],
+    sideCommon:['가려움, 화끈거림, 따끔거림','어지러움 또는 졸림','비틀거리며 걷기','눈이 이상하게 움직임'],
+    sideSerious:['느리거나 불규칙한 심장 박동, 또는 기절할 것 같은 느낌','물집이나 벗겨짐이 있는 피부 발진','주사 부위의 통증이나 색 변화'],
+    warnings:['너무 빨리 주사하면 혈압이 크게 떨어지고 심장 리듬이 불규칙해질 수 있습니다.','용량을 “PE”라는 특별한 단위로 적기 때문에 용량 실수가 일어난 적이 있습니다.','심각한 피부 반응이 생길 수 있습니다.'],
+    storage:['병원 약국에서 냉장 보관합니다.'],
+    pill:{color:'투명하거나 옅은 노란색 액체', shape:'유리 약병 — 알약이 아님', mark:'없음 — 반드시 약병 라벨을 확인'}},
+  hydroxyzine:{name:'하이드록시진', drugClass:'1세대 항히스타민제', use:'가려움과 불안을 줄이는 항히스타민제', form:'정제, 캡슐, 시럽 (입으로 복용)',
+    uses:['두드러기나 피부 발진 같은 알레르기로 생긴 가려움을 줄여 줍니다.','불안과 긴장을 짧은 기간 덜어 줍니다.','수술 전후에 마음을 편하게 해 줍니다.'],
+    howTo:['의사가 알려 준 대로 복용합니다. 음식과는 상관없습니다.','졸릴 수 있으니 운전이나 자전거를 탈 때 조심하세요.','복용 중에는 술을 피하세요.'],
+    sideCommon:['졸림','입 마름','두통','어지러움'],
+    sideSerious:['빠르거나 두근거리거나 불규칙한 심장 박동, 또는 실신','떨림 또는 발작','고름이 든 작은 돌기가 많이 생기는 발진과 열'],
+    warnings:['비슷한 작용을 하는 다른 약과 함께 먹으면 특히 심장 리듬에 영향을 줄 수 있습니다 (QT 연장).','노인은 더 예민하게 반응할 수 있습니다 (혼란, 졸림).','임신 초기에는 권장되지 않습니다.'],
+    storage:['뚜껑을 꼭 닫아 실온에 보관하세요.','어린이의 손이 닿지 않는 곳에 두세요.'],
+    pill:{color:'주로 흰색, 초록색 또는 노란색 (제조사마다 다름)', shape:'작고 둥근 필름 코팅 정제 (캡슐도 있음)', mark:'제조사 코드 — 다양함'}},
+  hydralazine:{name:'하이드랄라진', drugClass:'혈관 확장제', use:'혈압약', form:'정제, 입으로 복용 (병원에서는 주사도 사용)',
+    uses:['혈관을 넓혀서 높은 혈압을 낮춥니다.','일부 심부전 환자에게 다른 약과 함께 사용합니다.'],
+    howTo:['의사가 알려 준 대로 일정한 간격을 두고 복용합니다.','매일 같은 방식으로 복용하세요 (항상 식사와 함께, 또는 항상 따로).','몸이 괜찮게 느껴져도 계속 복용하세요.'],
+    sideCommon:['두통','빠르거나 두근거리는 심장 박동','얼굴이 붉어지고 화끈거림','메스꺼움, 식욕 저하, 설사'],
+    sideSerious:['가슴 통증','관절 통증, 열, 발진 (루푸스와 비슷한 반응)','손발 저림이나 따끔거림'],
+    warnings:['루푸스와 비슷한 증상이 생길 수 있습니다. 관절 통증, 열, 발진이 있으면 의사에게 알리세요.','어지럽지 않게 천천히 일어나세요.','의사와 상의하지 않고 갑자기 끊지 마세요.'],
+    storage:['빛과 습기를 피해 실온에 보관하세요.'],
+    pill:{color:'주로 주황색, 살구색 또는 노란색 (제조사마다 다름)', shape:'작고 둥근 정제', mark:'제조사 코드 — 다양함'}},
+  tramadol:{name:'트라마돌', drugClass:'오피오이드 진통제', use:'오피오이드 (마약성) 진통제', form:'정제, 입으로 복용',
+    uses:['다른 진통제로는 충분하지 않을 만큼 심한 통증을 치료합니다.'],
+    howTo:['처방받은 대로 정확히 복용하세요. 더 많이, 더 자주 먹으면 안 됩니다.','서방형 정제는 통째로 삼키세요. 부수거나 씹지 마세요.','다른 사람과 절대 나눠 먹지 마세요.'],
+    sideCommon:['메스꺼움 또는 구토','변비','어지러움 또는 졸림','두통'],
+    sideSerious:['느리거나 얕은 호흡, 또는 심한 졸림','발작','초조함, 열, 빠른 심장 박동 (세로토닌 증후군의 신호)'],
+    warnings:['중독, 남용, 오용의 위험이 있습니다.','생명을 위협하는 호흡 문제가 생길 수 있습니다.','술이나 벤조디아제핀(클로노핀 등)과 함께 먹지 마세요.','항우울제(셀렉사, 트라조돈 등)와 함께 먹으면 세로토닌 증후군이 생길 수 있습니다.'],
+    storage:['실온에, 잠금장치가 있는 안전한 곳에 보관하세요.','남은 약은 약국의 폐의약품 수거함에 버리세요.'],
+    pill:{color:'주로 흰색', shape:'캡슐 모양(길쭉한) 필름 코팅 정제', mark:'제조사마다 다름'}},
+  trazodone:{name:'트라조돈', drugClass:'항우울제 (세로토닌 조절제)', use:'우울증 치료제 (항우울제)', form:'정제, 입으로 복용',
+    uses:['우울증(주요우울장애)을 치료합니다.','의사가 잠들기 어려운 문제 같은 다른 경우에 처방하기도 합니다.'],
+    howTo:['식사나 간식을 먹은 직후에 복용합니다.','효과가 충분히 나타나기까지 몇 주가 걸릴 수 있습니다.','의사와 상의하지 않고 갑자기 끊지 마세요.'],
+    sideCommon:['졸림 또는 어지러움','입 마름','두통','흐린 시야 또는 메스꺼움'],
+    sideSerious:['자살 생각이 새로 생기거나 심해짐','빠르거나 불규칙한 심장 박동, 또는 실신','사라지지 않는 고통스러운 발기 (바로 응급 진료)'],
+    warnings:['항우울제는 어린이, 청소년, 젊은 성인의 자살 생각을 늘릴 수 있습니다.','다른 세로토닌 관련 약(트라마돌, 셀렉사 등)과 함께 먹으면 세로토닌 증후군이 생길 수 있습니다.','심장 리듬에 영향을 줄 수 있습니다. 어지럽지 않게 천천히 일어나세요.'],
+    storage:['빛을 피해 실온에 보관하세요.'],
+    pill:{color:'주로 흰색', shape:'둥글거나 직사각형인 정제, 쪼갤 수 있게 홈이 있는 경우가 많음', mark:'제조사마다 다름'}},
+  clonidine:{name:'클로니딘', drugClass:'중추성 알파-2 작용제', use:'혈압약', form:'정제 또는 피부 패치',
+    uses:['높은 혈압을 낮춥니다.','오래 작용하는 형태는 ADHD 치료에 쓰입니다.'],
+    howTo:['의사가 알려 준 대로 매일 같은 시간에 복용합니다.','갑자기 끊지 마세요 — 혈압이 빠르게 오를 수 있습니다.','패치는 의사가 알려 준 일정에 맞춰 바꿔 붙입니다.'],
+    sideCommon:['입 마름','졸림 또는 피곤함','어지러움','변비'],
+    sideSerious:['매우 느린 심장 박동 또는 실신','갑자기 끊은 뒤 매우 높아진 혈압 (두통, 떨림)'],
+    warnings:['갑자기 끊으면 혈압이 위험하게 오를 수 있습니다.','술이나 졸음을 일으키는 다른 약은 졸림을 더 심하게 합니다.','어지럽지 않게 천천히 일어나세요.'],
+    storage:['실온에 보관하세요.','어린이의 손이 닿지 않게 하세요 — 아주 적은 양도 어린이에게는 위험할 수 있습니다.'],
+    pill:{color:'주로 흰색', shape:'작고 둥근 정제 (피부 패치도 있음)', mark:'제조사마다 다름'}},
+  klonopin:{name:'클로노핀', drugClass:'벤조디아제핀계', use:'발작과 공황장애 치료제', form:'정제 또는 입에서 녹는 정제',
+    uses:['특정한 종류의 발작을 예방합니다.','공황장애를 치료합니다.'],
+    howTo:['처방받은 대로 정확히 복용하세요. 더 많이 먹지 마세요.','갑자기 끊지 마세요 — 금단 증상이나 발작이 생길 수 있습니다.','다른 사람과 절대 나눠 먹지 마세요.'],
+    sideCommon:['졸림','어지러움 또는 비틀거림','기억력이나 집중력 문제','기분이 가라앉음'],
+    sideSerious:['느리거나 얕은 호흡','자살 생각이 새로 생기거나 심해짐','심한 혼란이나 이상한 행동'],
+    warnings:['오피오이드(트라마돌 등)와 함께 먹으면 극심한 졸림, 호흡 문제, 사망까지 일어날 수 있습니다.','남용, 의존, 금단 반응의 위험이 있습니다.','술을 피하세요.'],
+    storage:['실온에, 잠금장치가 있는 안전한 곳에 보관하세요.'],
+    pill:{color:'주황색, 파란색 또는 흰색 (함량에 따라 다름)', shape:'“K” 모양 구멍이 뚫린 둥근 정제', mark:'“K” 모양 구멍과 상품명'}}
+};
+const kd = d => KO_DRUG[d.id];
+
+/* =========================================================
    4. SPEECH ENGINE (Web Speech API: speechSynthesis)
    - play([...items]) speaks a list of small pieces one by one.
      Each piece can have its own rate (speed), pitch and a pause
@@ -844,7 +964,7 @@ const Speech = (() => {
       if(id!==runId) return;
       it.onStart && it.onStart();
       (it.els||[]).forEach(e=>e.classList.add(it.cls||'on'));
-      setCaption(it.caption ?? it.text);
+      setCaption(it.caption ?? it.text, it.ko);
       if(it.text) await sayOne(it.text, it, id);
       (it.els||[]).forEach(e=>e.classList.remove(it.cls||'on'));
       if(id!==runId) return;
@@ -870,7 +990,7 @@ const Speech = (() => {
 
 // Caption bar helpers
 function showBar(v){ $('#captionBar').hidden = !(v && state.captions); if(!v) $('#readBtn') && $('#readBtn').setAttribute('aria-pressed','false'); }
-function setCaption(t){ $('#captionText').textContent = t; if(state.captions) $('#captionBar').hidden=false; }
+function setCaption(t, ko){ $('#captionText').textContent = t; $('#captionKo').textContent = ko || ''; $('#captionKo').hidden = !ko; if(state.captions) $('#captionBar').hidden=false; }
 
 /* =========================================================
    5. THE FOUR SOUND-BASED SOLUTIONS
@@ -878,10 +998,10 @@ function setCaption(t){ $('#captionText').textContent = t; if(state.captions) $(
 
 // (1) LISTEN: name + purpose together ("Celebrex, a pain reliever for arthritis")
 function listenItems(d){
-  const items = [{text:`${d.name}, ${d.use}.`, pause:400}];
+  const items = [{text:`${d.name}, ${d.use}.`, ko:`${kd(d).name}, ${kd(d).use}.`, pause:400}];
   if(d.lasa.length){
     const others = d.lasa.map(id=>`${DRUGS[id].name}, ${DRUGS[id].use}`).join('; or ');
-    items.push({text:`Not to be confused with ${others}.`});
+    items.push({text:`Not to be confused with ${others}.`, ko:`${d.lasa.map(id=>kd(DRUGS[id]).name).join(', ')}와(과) 헷갈리지 마세요.`});
   }
   return items;
 }
@@ -908,7 +1028,7 @@ function emphasisItems(d, diff, chipEls){
   return items;
 }
 function contrastItems(a, b, info, elsA, elsB){
-  return [...emphasisItems(a, info.mine, elsA), {text:'— not —', caption:'— not —', pause:450}, ...emphasisItems(b, info.theirs, elsB)];
+  return [...emphasisItems(a, info.mine, elsA), {text:'— not —', caption:'— not —', ko:'↑ 위 약과 ↓ 아래 약은 다른 약이에요', pause:450}, ...emphasisItems(b, info.theirs, elsB)];
 }
 
 // (3) SPELL IT OUT: letter names are written out ("see", "ee") so every
@@ -916,7 +1036,7 @@ function contrastItems(a, b, info, elsA, elsB){
 const LETTER = {A:'ay',B:'bee',C:'see',D:'dee',E:'ee',F:'eff',G:'jee',H:'aitch',I:'eye',J:'jay',K:'kay',L:'el',M:'em',N:'en',O:'oh',P:'pee',Q:'cue',R:'ar',S:'ess',T:'tee',U:'you',V:'vee',W:'double you',X:'ex',Y:'why',Z:'zee'};
 const NATO = {A:'Alpha',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliet',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu'};
 function spellItems(d, letterEls){
-  const items = [{text:`${d.name} is spelled:`, pause:300}];
+  const items = [{text:`${d.name} is spelled:`, ko:`${kd(d).name}의 철자를 읽어요`, pause:300}];
   [...d.name.toUpperCase()].forEach((ch,i)=>{
     const t = state.nato ? `${LETTER[ch]}, as in ${NATO[ch]}` : LETTER[ch];
     items.push({text:t, caption:`${d.name}: ${d.name.toUpperCase().split('').map((c,k)=>k===i?'【'+c+'】':c).join(' ')}`, rate:0.8, els:[letterEls[i]], pause:state.nato?280:180});
@@ -1005,21 +1125,25 @@ function bindSearch(form){
 // "Did you mean ___ (purpose)?" — shown on screen AND read aloud.
 function askBack(d){
   if(!d.lasa.length){ location.hash='#drug/'+d.id; return; }
-  const dlg=$('#dym');
+  const dlg=$('#dym'), k=kd(d);
   dlg.innerHTML = `<div class="dym">
     <img src="${IMG.glasses}" alt="Moki the pharmacist checking a clipboard">
     <h2 id="dym-title">Did you mean <span class="nm">${nm(d)}</span>?</h2>
-    <p class="use">(${esc(d.useShort)})</p>
-    <p id="dym-desc">This name sounds like other medicines. Please check before you continue.</p>
+    ${Kh(k.name + '을(를) 찾으셨나요?')}
+    <p class="use">(${esc(d.useShort)})${K(k.use)}</p>
+    <p id="dym-desc">This name sounds like other medicines. Please check before you continue.${K('이 이름은 다른 약과 소리가 비슷해요. 계속하기 전에 확인해 주세요.')}</p>
     <div class="alts">
-      <button class="btn btn-primary btn-lg" type="button" data-go="${d.id}">${ico('check')} Yes, ${nm(d)} <small style="color:inherit;opacity:.85">${esc(d.useShort)}</small></button>
+      <button class="btn btn-primary btn-lg" type="button" data-go="${d.id}">${ico('check')} Yes, ${nm(d)} <small style="color:inherit;opacity:.85">${esc(d.useShort)}${Ki('네, 맞아요')}</small></button>
     </div>
-    <p class="or">Or did you mean</p>
-    <div class="alts">${d.lasa.map(id=>`<button class="btn btn-outline" type="button" data-go="${id}"><span>${nm(DRUGS[id])}</span><small>${esc(DRUGS[id].useShort)}</small></button>`).join('')}</div>
-    <div class="row"><button class="btn btn-soft" type="button" id="dymAgain">${ico('volume')} Read again</button><button class="btn btn-outline" type="button" id="dymClose">Cancel</button></div>
+    <p class="or">Or did you mean${Ki('혹시 이 약인가요?')}</p>
+    <div class="alts">${d.lasa.map(id=>`<button class="btn btn-outline" type="button" data-go="${id}"><span>${nm(DRUGS[id])}${Ki(kd(DRUGS[id]).name)}</span><small>${esc(DRUGS[id].useShort)}${K(kd(DRUGS[id]).use)}</small></button>`).join('')}</div>
+    <div class="row"><button class="btn btn-soft" type="button" id="dymAgain">${ico('volume')} Read again${Ki('다시 듣기')}</button><button class="btn btn-outline" type="button" id="dymClose">Cancel${Ki('취소')}</button></div>
   </div>`;
   const others = d.lasa.map(id=>`${DRUGS[id].name}, ${DRUGS[id].use}`).join('; or ');
-  const speak = ()=>Speech.play([{text:`Did you mean ${d.name}, ${d.use}?`, pause:500},{text:`Or did you mean: ${others}?`}]);
+  const othersKo = d.lasa.map(id=>`${kd(DRUGS[id]).name}(${kd(DRUGS[id]).use})`).join(', ');
+  const speak = ()=>Speech.play([
+    {text:`Did you mean ${d.name}, ${d.use}?`, ko:`${k.name}(${k.use})을(를) 찾으셨나요?`, pause:500},
+    {text:`Or did you mean: ${others}?`, ko:`아니면 ${othersKo}인가요?`}]);
   dlg.onclick = e=>{
     const b=e.target.closest('[data-go]'); if(b){ dlg.close(); location.hash='#drug/'+b.dataset.go; }
   };
@@ -1076,24 +1200,25 @@ function roving(container, sel, onMove){
 function drugCard(d){
   return `<a class="card dcard" href="#drug/${d.id}">
     <span class="pillbox">${pillSVG(d)}</span>
-    <span><strong>${nm(d)}</strong><span class="meta">${esc(d.generic)} · ${esc(d.useShort)}</span>
-    ${d.lasa.length?`<span class="badge badge-warn">${ico('alert')} Sound-alike name</span>`:''}</span></a>`;
+    <span><strong>${nm(d)}${Ki(kd(d).name)}</strong><span class="meta">${esc(d.generic)} · ${esc(d.useShort)}${K(kd(d).use)}</span>
+    ${d.lasa.length?`<span class="badge badge-warn">${ico('alert')} Sound-alike name${Ki('발음 주의')}</span>`:''}</span></a>`;
 }
 function classBlock(c){
   const list=Object.values(DRUGS).filter(d=>d.cls===c.id);
-  return `<div class="class-block"><h3>${ico(c.icon)} ${esc(c.name)}</h3><p>${esc(c.desc)}</p><div class="grid">${list.map(drugCard).join('')}</div></div>`;
+  return `<div class="class-block"><h3>${ico(c.icon)} ${esc(c.name)}${Ki(KO_CLASS[c.id].name)}</h3><p>${esc(c.desc)}${K(KO_CLASS[c.id].desc)}</p><div class="grid">${list.map(drugCard).join('')}</div></div>`;
 }
 
 function pageHome(){
-  const tabs=[{id:'all',name:'All classes'},...CLASSES];
+  const tabs=[{id:'all',name:'All classes',ko:'전체'},...CLASSES.map(c=>({...c,ko:KO_CLASS[c.id].name}))];
   return `
   <section class="hero" aria-labelledby="h-title">
     <div>
       <span class="eyebrow">Trusted, simple, sound-safe</span>
       <h1 id="h-title" tabindex="-1">Medicine information you can see — <em>and hear</em>.</h1>
-      <p class="lead">Look up a medicine to learn what it is for, how to take it, and what to watch for. Names that sound alike come with a <b>Sound-alike warning</b> you can listen to.</p>
+      ${Kh('눈으로 보고, 귀로도 들을 수 있는 약 정보.')}
+      <p class="lead">Look up a medicine to learn what it is for, how to take it, and what to watch for. Names that sound alike come with a <b>Sound-alike warning</b> you can listen to.${K('약을 검색하면 무엇에 쓰는지, 어떻게 먹는지, 무엇을 조심해야 하는지 알 수 있어요. 소리가 비슷한 이름에는 들어 볼 수 있는 ‘발음 주의 경고’가 붙어 있어요.')}</p>
       ${searchHTML(true)}
-      <div class="tries"><span>Try:</span>${['Celebrex','hydroxyzine','tramadol','clonidine'].map(n=>`<button class="chip" type="button" data-try="${n}">${n}</button>`).join('')}</div>
+      <div class="tries"><span>Try:${Ki('예시')}</span>${['Celebrex','hydroxyzine','tramadol','clonidine'].map(n=>`<button class="chip" type="button" data-try="${n}">${n}</button>`).join('')}</div>
     </div>
     <div class="hero-art">
       <img src="${IMG.hero}" alt="Moki the monkey pharmacist holding a pill bottle and a blister pack">
@@ -1102,14 +1227,15 @@ function pageHome(){
       <span class="bubble b3" aria-hidden="true">${ico('abc')} Spell it out</span>
     </div>
   </section>
-  <p class="notice">${ico('alert')}<span><b>Heads up:</b> every medicine on MokiMed has a name that sounds like another medicine. Look for the <span class="badge badge-warn">${ico('alert')} Sound-alike</span> label.</span></p>
+  <p class="notice">${ico('alert')}<span><b>Heads up:</b> every medicine on MokiMed has a name that sounds like another medicine. Look for the <span class="badge badge-warn">${ico('alert')} Sound-alike</span> label.${K('알림: MokiMed의 모든 약은 다른 약과 이름 소리가 비슷해요. ‘Sound-alike(발음 주의)’ 표시를 확인하세요.')}</span></p>
 
   <section class="section" aria-labelledby="c-title" id="classes">
     <span class="eyebrow">Browse</span>
     <h2 id="c-title">Browse by drug class</h2>
+    ${Kh('약 계열별로 찾아보기')}
     <div class="tabs" role="tablist" aria-label="Drug classes" id="classTabs">
       ${tabs.map(t=>{ const n=t.id==='all'?Object.keys(DRUGS).length:Object.values(DRUGS).filter(d=>d.cls===t.id).length;
-        return `<button class="tab" role="tab" type="button" id="tab-${t.id}" aria-controls="classPanel" aria-selected="${state.classTab===t.id}" data-tab="${t.id}">${esc(t.name)} <span class="count">(${n})</span></button>`;}).join('')}
+        return `<button class="tab" role="tab" type="button" id="tab-${t.id}" aria-controls="classPanel" aria-selected="${state.classTab===t.id}" data-tab="${t.id}">${esc(t.name)}${Ki(t.ko)} <span class="count">(${n})</span></button>`;}).join('')}
     </div>
     <div id="classPanel" role="tabpanel" aria-labelledby="tab-${state.classTab}" tabindex="0">${classPanel()}</div>
   </section>
@@ -1117,11 +1243,12 @@ function pageHome(){
   <section class="section" aria-labelledby="f-title">
     <span class="eyebrow">Built for listening</span>
     <h2 id="f-title">Four ways MokiMed makes names easier to hear</h2>
+    ${Kh('MokiMed가 약 이름을 더 잘 들리게 하는 4가지 방법')}
     <div class="features">
-      <div class="card feat"><img src="${IMG.kit}" alt="Moki holding a medicine kit"><h3>Name + purpose</h3><p>We never read a name alone: “Celebrex, a pain reliever for arthritis.”</p></div>
-      <div class="card feat"><img src="${IMG.mask}" alt="Moki wearing a mask and showing a blister pack"><h3>Emphasis on the difference</h3><p>Syllables that differ are read slowly, clearly, with pauses.</p></div>
-      <div class="card feat"><img src="${IMG.book}" alt="Moki reading a pharmacy textbook"><h3>Spell it out</h3><p>Hear the name letter by letter — C, E, L, E, B, R, E, X.</p></div>
-      <div class="card feat"><img src="${IMG.glasses}" alt="Moki with glasses checking a clipboard"><h3>“Did you mean…?”</h3><p>Search asks back before opening a sound-alike medicine.</p></div>
+      <div class="card feat"><img src="${IMG.kit}" alt="Moki holding a medicine kit"><h3>Name + purpose</h3>${Kh('이름 + 용도')}<p>We never read a name alone: “Celebrex, a pain reliever for arthritis.”${K('이름만 읽지 않고 용도를 함께 읽어요: “셀레브렉스, 관절염 진통제.”')}</p></div>
+      <div class="card feat"><img src="${IMG.mask}" alt="Moki wearing a mask and showing a blister pack"><h3>Emphasis on the difference</h3>${Kh('다른 부분 강조')}<p>Syllables that differ are read slowly, clearly, with pauses.${K('다른 음절만 천천히, 또박또박, 앞뒤로 쉬면서 읽어요.')}</p></div>
+      <div class="card feat"><img src="${IMG.book}" alt="Moki reading a pharmacy textbook"><h3>Spell it out</h3>${Kh('철자 읽기')}<p>Hear the name letter by letter — C, E, L, E, B, R, E, X.${K('이름을 한 글자씩 읽어 줘요.')}</p></div>
+      <div class="card feat"><img src="${IMG.glasses}" alt="Moki with glasses checking a clipboard"><h3>“Did you mean…?”</h3>${Kh('“혹시 이 약을 찾으셨나요?”')}<p>Search asks back before opening a sound-alike medicine.${K('소리가 비슷한 약을 검색하면 열기 전에 한 번 더 되물어요.')}</p></div>
     </div>
   </section>`;
 }
@@ -1150,35 +1277,41 @@ function syllableRow(d, info, isMine, rowId){
 }
 function boardHTML(a,b,info,idp){
   return `<div class="board">
-    <div class="board-row"><span class="who">${nm(a)}<small>${esc(a.useShort)}</small></span>${syllableRow(a,info,true,idp+'A')}<span class="sayit">Say: <b>${esc(a.pron)}</b></span></div>
-    <div class="board-row"><span class="who">${nm(b)}<small>${esc(b.useShort)}</small></span>${syllableRow(b,info,false,idp+'B')}<span class="sayit">Say: <b>${esc(b.pron)}</b></span></div>
-    <div class="legend" aria-hidden="true"><span><i class="l-diff">▲ abc</i> sounds different (read slowly)</span><span><i class="l-same">abc</i> sounds the same</span>${(info.sMine.length?'<span><i class="l-spell">≈ abc</i> spelled differently, sounds the same</span>':'')}<span><b>uh</b> = weak schwa vowel /ə/</span></div>
+    <div class="board-row"><span class="who">${nm(a)}<small>${esc(a.useShort)}${K(kd(a).use)}</small></span>${syllableRow(a,info,true,idp+'A')}<span class="sayit">Say: <b>${esc(a.pron)}</b></span></div>
+    <div class="board-row"><span class="who">${nm(b)}<small>${esc(b.useShort)}${K(kd(b).use)}</small></span>${syllableRow(b,info,false,idp+'B')}<span class="sayit">Say: <b>${esc(b.pron)}</b></span></div>
+    <div class="legend" aria-hidden="true"><span><i class="l-diff">▲ abc</i> sounds different (read slowly)${Ki('소리가 다름 (천천히 읽음)')}</span><span><i class="l-same">abc</i> sounds the same${Ki('소리가 같음')}</span>${(info.sMine.length?`<span><i class="l-spell">≈ abc</i> spelled differently, sounds the same${Ki('철자만 다르고 소리는 같음')}</span>`:'')}<span><b>uh</b> = weak schwa vowel /ə/${Ki('약한 슈와 모음')}</span></div>
   </div>`;
+}
+function pairKo(x,y){ const i=PAIRS.findIndex(p=>(p.a===x&&p.b===y)||(p.a===y&&p.b===x)); return KO_PAIR[i]||''; }
+function tmSwitchHTML(){
+  return `<button class="switch" type="button" role="switch" aria-checked="${state.tallMan}" id="tmSwitch"><span class="track" aria-hidden="true"></span>Tall Man lettering${Ki('톨맨 표기법')} <span class="state" aria-hidden="true">${state.tallMan?'ON':'OFF'}</span></button>`;
 }
 
 function pageDrug(id){
   const d=DRUGS[id]; if(!d) return pageNotFound(id);
-  const c=CLASSES.find(c=>c.id===d.cls);
+  const k=kd(d), c=CLASSES.find(c=>c.id===d.cls);
   const tgt = DRUGS[state.target[id]] || DRUGS[d.lasa[0]];
   state.target[id]=tgt.id;
   const info=pairInfo(d.id,tgt.id);
   const othersTxt = d.lasa.map(o=>`<strong>${nm(DRUGS[o])}</strong> (${esc(DRUGS[o].use)})`).join(' and ');
-  const sec=(sid,icon,title,body)=>`<section class="card dsec" id="${sid}" aria-labelledby="${sid}-h"><h2 id="${sid}-h"><span class="ic">${ico(icon)}</span>${title}</h2>${body}</section>`;
+  const othersKo = '이 약은 ' + d.lasa.map(o=>`${kd(DRUGS[o]).name}(${kd(DRUGS[o]).use})`).join(', ') + '와(과) 소리가 비슷해요.';
+  const sec=(sid,icon,title,ko,body)=>`<section class="card dsec" id="${sid}" aria-labelledby="${sid}-h"><h2 id="${sid}-h"><span class="ic">${ico(icon)}</span>${title}${Ki(ko)}</h2>${body}</section>`;
   return `
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#home" data-class="${c.id}">${esc(c.name)}</a></li><li aria-current="page">${nm(d)}</li></ol></nav>
   <article aria-labelledby="d-title">
     <div class="card drug-head">
       <div class="pillbig">${pillSVG(d)}</div>
       <div>
-        <span class="badge badge-class">${ico(c.icon)} ${esc(c.name)}</span>
-        ${d.lasa.length?`<span class="badge badge-warn">${ico('alert')} Sound-alike name</span>`:''}
+        <span class="badge badge-class">${ico(c.icon)} ${esc(c.name)}${Ki(KO_CLASS[c.id].name)}</span>
+        ${d.lasa.length?`<span class="badge badge-warn">${ico('alert')} Sound-alike name${Ki('발음 주의')}</span>`:''}
         <h1 id="d-title" tabindex="-1">${nm(d)}</h1>
+        ${Kh(k.name + ' — ' + k.use)}
         <dl class="facts">
-          <div><dt>Brand name:</dt><dd>${esc(d.brand)}</dd></div>
-          <div><dt>Generic name:</dt><dd>${esc(d.generic)}</dd></div>
-          <div><dt>Drug class:</dt><dd>${esc(d.drugClass)}</dd></div>
+          <div><dt>Brand name${Ki('상품명')}:</dt><dd>${esc(d.brand)}</dd></div>
+          <div><dt>Generic name${Ki('성분명')}:</dt><dd>${esc(d.generic)}</dd></div>
+          <div><dt>Drug class${Ki('계열')}:</dt><dd>${esc(d.drugClass)}${K(k.drugClass)}</dd></div>
         </dl>
-        <p class="sayit">${ico('volume')} Pronounced: <b>${esc(d.pron)}</b></p>
+        <p class="sayit">${ico('volume')} Pronounced${Ki('발음')}: <b>${esc(d.pron)}</b></p>
       </div>
     </div>
 
@@ -1189,25 +1322,25 @@ function pageDrug(id){
         <div class="lasa-icon" aria-hidden="true">${ico('ear')}</div>
         <div>
           <span class="kicker">⚠ Caution · Look-alike / Sound-alike</span>
-          <h2 id="lasa-h">Sound-alike warning</h2>
-          <p class="lasa-msg">This drug sounds similar to ${othersTxt}.</p>
+          <h2 id="lasa-h">Sound-alike warning${Ki('발음이 비슷한 약 주의')}</h2>
+          <p class="lasa-msg">This drug sounds similar to ${othersTxt}.${K(othersKo)}</p>
         </div>
       </div>
       <div class="lasa-body">
-        ${d.lasa.length>1?`<div class="picker"><span class="lbl" id="pick-lbl">Compare sounds with:</span>
+        ${d.lasa.length>1?`<div class="picker"><span class="lbl" id="pick-lbl">Compare sounds with:${Ki('비교할 약')}</span>
           <div role="radiogroup" aria-labelledby="pick-lbl" id="picker" style="display:flex;gap:.4rem;flex-wrap:wrap">
           ${d.lasa.map(o=>`<button type="button" class="radio" role="radio" aria-checked="${o===tgt.id}" data-t="${o}">${nm(DRUGS[o])}</button>`).join('')}</div></div>`:''}
         ${boardHTML(d,tgt,info,'b')}
-        <p class="why">${ico('info')}<span><b>Why they sound alike:</b> ${esc(info.note)}</span></p>
+        <p class="why">${ico('info')}<span><b>Why they sound alike:</b> ${esc(info.note)}${K('왜 비슷하게 들릴까? ' + pairKo(d.id,tgt.id))}</span></p>
         <div class="actions" role="group" aria-label="Sound tools">
-          <button class="btn btn-warn" type="button" id="aListen">${ico('volume')} Listen</button>
-          <button class="btn btn-warn" type="button" id="aEmph">${ico('target')} Listen with emphasis</button>
-          <button class="btn btn-warn" type="button" id="aSpell">${ico('abc')} Spell it out</button>
-          <a class="btn btn-primary" href="#compare/${d.id}/${tgt.id}" id="aCmp">${ico('compare')} Compare with ${nm(tgt)}</a>
+          <button class="btn btn-warn" type="button" id="aListen">${ico('volume')} Listen${Ki('이름+용도 듣기')}</button>
+          <button class="btn btn-warn" type="button" id="aEmph">${ico('target')} Listen with emphasis${Ki('강조해서 듣기')}</button>
+          <button class="btn btn-warn" type="button" id="aSpell">${ico('abc')} Spell it out${Ki('철자 듣기')}</button>
+          <a class="btn btn-primary" href="#compare/${d.id}/${tgt.id}" id="aCmp">${ico('compare')} Compare with ${nm(tgt)}${Ki('비교하기')}</a>
         </div>
         <div class="actions">
-          <button class="switch" type="button" role="switch" aria-checked="${state.tallMan}" id="tmSwitch"><span class="track" aria-hidden="true"></span>Tall Man lettering <span class="state" aria-hidden="true">${state.tallMan?'ON':'OFF'}</span></button>
-          <label class="opt"><input type="checkbox" id="natoBox" ${state.nato?'checked':''}> Spell with phonetic alphabet (“C as in Charlie”)</label>
+          ${tmSwitchHTML()}
+          <label class="opt"><input type="checkbox" id="natoBox" ${state.nato?'checked':''}> Spell with phonetic alphabet (“C as in Charlie”)${Ki('음성 기호 알파벳으로 읽기')}</label>
         </div>
         <div class="spellout" id="spellOut" hidden aria-hidden="true">${[...d.name.toUpperCase()].map(ch=>`<span class="letter">${ch}</span>`).join('')}</div>
       </div>
@@ -1215,19 +1348,19 @@ function pageDrug(id){
 
     <div class="detail">
       <nav class="card toc" aria-label="On this page"><h2>On this page</h2><ul>
-        <li><a href="#sec-uses">Uses</a></li><li><a href="#sec-how">How to take</a></li><li><a href="#sec-side">Side effects</a></li>
-        <li><a href="#sec-warn">Warnings</a></li><li><a href="#sec-store">Storage</a></li><li><a href="#sec-look">What it looks like</a></li></ul></nav>
+        <li><a href="#sec-uses">Uses${Ki('용도')}</a></li><li><a href="#sec-how">How to take${Ki('복용법')}</a></li><li><a href="#sec-side">Side effects${Ki('부작용')}</a></li>
+        <li><a href="#sec-warn">Warnings${Ki('주의사항')}</a></li><li><a href="#sec-store">Storage${Ki('보관')}</a></li><li><a href="#sec-look">What it looks like${Ki('생김새')}</a></li></ul></nav>
       <div>
-        ${sec('sec-uses','target','Uses',`<p>${nm(d)} is ${esc(d.use)}.</p><ul>${d.uses.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`)}
-        ${sec('sec-how','clock','How to take',`<p><b>Form:</b> ${esc(d.form)}</p><ul>${d.howTo.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`)}
-        ${sec('sec-side','pulse','Side effects',`<h3>Common side effects</h3><ul>${d.sideCommon.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>
-          <div class="serious"><h3>${ico('alert')} Get medical help right away if you have:</h3><ul>${d.sideSerious.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></div>`)}
-        ${sec('sec-warn','shield','Warnings',`<ul class="warnlist">${d.warnings.map(w=>`<li class="${w.b?'boxed':''}">${ico('alert')}<span>${w.b?'<span class="badge badge-box">Boxed warning</span> ':''}${esc(w.t.replace(/^Boxed warning: /,''))}</span></li>`).join('')}</ul>
-          <p class="note">${ico('info')} A “boxed warning” is the strongest safety warning on a medicine label.</p>`)}
-        ${sec('sec-store','box','Storage',`<ul>${d.storage.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`)}
-        ${sec('sec-look','eye','What it looks like',`<div class="appearance"><div class="pillbig">${pillSVG(d)}</div>
-          <dl><dt>Color</dt><dd>${esc(d.pill.color)}</dd><dt>Shape</dt><dd>${esc(d.pill.shape)}</dd><dt>Imprint</dt><dd>${esc(d.pill.mark)}</dd></dl></div>
-          <p class="note">${ico('info')} Appearance can vary by maker and strength. Always check the label, and ask your pharmacist if your medicine looks different.</p>`)}
+        ${sec('sec-uses','target','Uses','용도',`<p>${nm(d)} is ${esc(d.use)}.${K(k.name+'은(는) '+k.use+'입니다.')}</p><ul>${d.uses.map((u,i)=>li2(u,k.uses[i])).join('')}</ul>`)}
+        ${sec('sec-how','clock','How to take','복용법',`<p><b>Form:</b> ${esc(d.form)}${K('형태: '+k.form)}</p><ul>${d.howTo.map((u,i)=>li2(u,k.howTo[i])).join('')}</ul>`)}
+        ${sec('sec-side','pulse','Side effects','부작용',`<h3>Common side effects${Ki('흔한 부작용')}</h3><ul>${d.sideCommon.map((u,i)=>li2(u,k.sideCommon[i])).join('')}</ul>
+          <div class="serious"><h3>${ico('alert')} Get medical help right away if you have:${Ki('이런 증상이 있으면 바로 병원에 가세요')}</h3><ul>${d.sideSerious.map((u,i)=>li2(u,k.sideSerious[i])).join('')}</ul></div>`)}
+        ${sec('sec-warn','shield','Warnings','주의사항',`<ul class="warnlist">${d.warnings.map((w,i)=>`<li class="${w.b?'boxed':''}">${ico('alert')}<span>${w.b?`<span class="badge badge-box">Boxed warning${Ki('경고문')}</span> `:''}${esc(w.t.replace(/^Boxed warning: /,''))}${K(k.warnings[i])}</span></li>`).join('')}</ul>
+          <p class="note">${ico('info')}<span>A “boxed warning” is the strongest safety warning on a medicine label.${K('‘박스 경고(boxed warning)’는 약 설명서에서 가장 강한 안전 경고예요.')}</span></p>`)}
+        ${sec('sec-store','box','Storage','보관',`<ul>${d.storage.map((u,i)=>li2(u,k.storage[i])).join('')}</ul>`)}
+        ${sec('sec-look','eye','What it looks like','생김새',`<div class="appearance"><div class="pillbig">${pillSVG(d)}</div>
+          <dl><dt>Color${Ki('색')}</dt><dd>${esc(d.pill.color)}${K(k.pill.color)}</dd><dt>Shape${Ki('모양')}</dt><dd>${esc(d.pill.shape)}${K(k.pill.shape)}</dd><dt>Imprint${Ki('각인')}</dt><dd>${esc(d.pill.mark)}${K(k.pill.mark)}</dd></dl></div>
+          <p class="note">${ico('info')}<span>Appearance can vary by maker and strength. Always check the label, and ask your pharmacist if your medicine looks different.${K('생김새는 제조사와 함량에 따라 다를 수 있어요. 항상 라벨을 확인하고, 평소와 다르게 생겼으면 약사에게 물어보세요.')}</span></p>`)}
       </div>
     </div>
   </article>`;
@@ -1255,57 +1388,59 @@ function bindDrug(id){
 function pageCompare(a,b){
   const A=DRUGS[a], B=DRUGS[b]; if(!A||!B) return pageNotFound();
   const info=pairInfo(a,b);
-  const row=(label,fa,fb)=>`<tr><th scope="row">${label}</th><td>${fa(A)}</td><td>${fb?fb(B):fa(B)}</td></tr>`;
-  const key=d=>{ const w=d.warnings.find(w=>w.b)||d.warnings[0]; return esc(w.t); };
+  const row=(label,ko,f)=>`<tr><th scope="row">${label}${K(ko)}</th><td>${f(A)}</td><td>${f(B)}</td></tr>`;
+  const key=d=>{ const i=Math.max(0,d.warnings.findIndex(w=>w.b)); return esc(d.warnings[i].t)+K(kd(d).warnings[i]); };
   return `
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#drug/${a}">${nm(A)}</a></li><li aria-current="page">Compare</li></ol></nav>
   <h1 id="cmp-title" tabindex="-1">Compare: ${nm(A)} <span style="color:var(--muted);font-weight:600">vs</span> ${nm(B)}</h1>
-  <p class="lead">Two names that sound alike — two very different medicines.</p>
+  ${Kh(`비교하기: ${kd(A).name} vs ${kd(B).name}`)}
+  <p class="lead">Two names that sound alike — two very different medicines.${K('소리는 비슷하지만, 완전히 다른 두 가지 약이에요.')}</p>
   <section class="lasa cmp-board" aria-labelledby="cb-h">
-    <div class="lasa-top"><div class="lasa-icon" aria-hidden="true">${ico('ear')}</div><div><span class="kicker">⚠ Sound-alike pair</span><h2 id="cb-h">Hear the difference</h2></div></div>
+    <div class="lasa-top"><div class="lasa-icon" aria-hidden="true">${ico('ear')}</div><div><span class="kicker">⚠ Sound-alike pair</span><h2 id="cb-h">Hear the difference${Ki('차이를 들어 보세요')}</h2></div></div>
     <div class="lasa-body">
       ${boardHTML(A,B,info,'c')}
-      <p class="why">${ico('info')}<span>${esc(info.note)}</span></p>
+      <p class="why">${ico('info')}<span>${esc(info.note)}${K(pairKo(a,b))}</span></p>
       <div class="actions">
-        <button class="btn btn-warn" type="button" id="cPlay">${ico('target')} Play the contrast</button>
-        <button class="btn btn-warn" type="button" id="cListen">${ico('volume')} Name + purpose (both)</button>
-        <button class="switch" type="button" role="switch" aria-checked="${state.tallMan}" id="tmSwitch"><span class="track" aria-hidden="true"></span>Tall Man lettering <span class="state" aria-hidden="true">${state.tallMan?'ON':'OFF'}</span></button>
+        <button class="btn btn-warn" type="button" id="cPlay">${ico('target')} Play the contrast${Ki('강조해서 비교 듣기')}</button>
+        <button class="btn btn-warn" type="button" id="cListen">${ico('volume')} Name + purpose (both)${Ki('이름+용도 듣기')}</button>
+        ${tmSwitchHTML()}
       </div>
     </div>
   </section>
   <table class="cmp-table">
     <caption class="sr-only">Side-by-side comparison of ${esc(A.name)} and ${esc(B.name)}</caption>
     <thead><tr><td></td>
-      ${[A,B].map(d=>`<th scope="col"><div class="colhead"><a href="#drug/${d.id}">${nm(d)}</a>
+      ${[A,B].map(d=>`<th scope="col"><div class="colhead"><a href="#drug/${d.id}">${nm(d)}</a>${K(kd(d).name)}
         <div class="btns"><button class="btn btn-soft" type="button" data-listen="${d.id}">${ico('volume')} Listen</button><button class="btn btn-outline" type="button" data-spell="${d.id}">${ico('abc')} Spell</button></div></div></th>`).join('')}</tr></thead>
     <tbody>
-      ${row('Used for',d=>`<b>${esc(d.useShort[0].toUpperCase()+d.useShort.slice(1))}</b>`)}
-      ${row('Drug class',d=>esc(d.drugClass))}
-      ${row('Generic name',d=>esc(d.generic))}
-      ${row('Brand name',d=>esc(d.brand))}
-      ${row('How it is given',d=>esc(d.form))}
-      ${row('Pronunciation',d=>`<span class="ipa">${esc(d.pron)}</span>`)}
-      ${row('What it looks like',d=>`<div class="pillsm">${pillSVG(d)}</div>${esc(d.pill.color)}. ${esc(d.pill.shape)}.`)}
-      ${row('Key warning',d=>`<span style="display:flex;gap:.4rem">${ico('alert')}<span>${key(d)}</span></span>`)}
+      ${row('Used for','용도',d=>`<b>${esc(d.useShort[0].toUpperCase()+d.useShort.slice(1))}</b>${K(kd(d).use)}`)}
+      ${row('Drug class','계열',d=>esc(d.drugClass)+K(kd(d).drugClass))}
+      ${row('Generic name','성분명',d=>esc(d.generic))}
+      ${row('Brand name','상품명',d=>esc(d.brand))}
+      ${row('How it is given','투여 방법',d=>esc(d.form)+K(kd(d).form))}
+      ${row('Pronunciation','발음',d=>`<span class="ipa">${esc(d.pron)}</span>`)}
+      ${row('What it looks like','생김새',d=>`<div class="pillsm">${pillSVG(d)}</div>${esc(d.pill.color)}. ${esc(d.pill.shape)}.${K(kd(d).pill.color+' · '+kd(d).pill.shape)}`)}
+      ${row('Key warning','중요 경고',d=>`<span style="display:flex;gap:.4rem">${ico('alert')}<span>${key(d)}</span></span>`)}
     </tbody>
   </table>`;
 }
 function bindCompare(a,b){
   const A=DRUGS[a],B=DRUGS[b],info=pairInfo(a,b);
   $('#cPlay').onclick=()=>Speech.play(contrastItems(A,B,info,$$('#cA .syl'),$$('#cB .syl')));
-  $('#cListen').onclick=()=>Speech.play([{text:`${A.name}, ${A.use}.`,pause:600},{text:`${B.name}, ${B.use}.`}]);
-  $$('[data-listen]').forEach(x=>x.onclick=()=>{ const d=DRUGS[x.dataset.listen]; Speech.play([{text:`${d.name}, ${d.use}.`}]); });
+  $('#cListen').onclick=()=>Speech.play([{text:`${A.name}, ${A.use}.`,ko:`${kd(A).name}, ${kd(A).use}.`,pause:600},{text:`${B.name}, ${B.use}.`,ko:`${kd(B).name}, ${kd(B).use}.`}]);
+  $$('[data-listen]').forEach(x=>x.onclick=()=>{ const d=DRUGS[x.dataset.listen]; Speech.play([{text:`${d.name}, ${d.use}.`,ko:`${kd(d).name}, ${kd(d).use}.`}]); });
   $$('[data-spell]').forEach(x=>x.onclick=()=>Speech.play(spellItems(DRUGS[x.dataset.spell],[])));
   $('#tmSwitch').onclick=()=>{ state.tallMan=!state.tallMan; announce('Tall Man lettering '+(state.tallMan?'on':'off')); render(true); $('#tmSwitch').focus(); };
 }
 
 function pagePairs(){
   return `<h1 tabindex="-1" style="margin-top:2rem">Sound-alike pairs</h1>
-  <p class="lead">Each pair below has been reported as a source of medication errors. Listen to the contrast, or compare them side by side.</p>
-  <p><button class="switch" type="button" role="switch" aria-checked="${state.tallMan}" id="tmSwitch"><span class="track" aria-hidden="true"></span>Tall Man lettering <span class="state" aria-hidden="true">${state.tallMan?'ON':'OFF'}</span></button></p>
+  ${Kh('발음이 비슷한 약 이름 쌍')}
+  <p class="lead">Each pair below has been reported as a source of medication errors. Listen to the contrast, or compare them side by side.${K('아래의 약 이름 쌍은 실제로 투약 실수의 원인이 된 적이 있어요. 차이를 들어 보거나 나란히 비교해 보세요.')}</p>
+  <p>${tmSwitchHTML()}</p>
   <div class="pairs">${PAIRS.map((p,i)=>{ const A=DRUGS[p.a],B=DRUGS[p.b]; return `<div class="card pair">
-    <div><div class="names">${nm(A)} <span class="vs">vs</span> ${nm(B)}</div><p>${esc(A.useShort)} &nbsp;↔&nbsp; ${esc(B.useShort)}</p><p>${esc(p.note)}</p></div>
-    <div class="actions"><button class="btn btn-warn" type="button" data-pp="${i}">${ico('target')} Play contrast</button><a class="btn btn-primary" href="#compare/${p.a}/${p.b}">${ico('compare')} Compare</a></div></div>`;}).join('')}</div>`;
+    <div><div class="names">${nm(A)} <span class="vs">vs</span> ${nm(B)}</div>${K(kd(A).name+' vs '+kd(B).name)}<p>${esc(A.useShort)} &nbsp;↔&nbsp; ${esc(B.useShort)}${K(kd(A).use+' ↔ '+kd(B).use)}</p><p>${esc(p.note)}${K(KO_PAIR[i])}</p></div>
+    <div class="actions"><button class="btn btn-warn" type="button" data-pp="${i}">${ico('target')} Play contrast${Ki('비교 듣기')}</button><a class="btn btn-primary" href="#compare/${p.a}/${p.b}">${ico('compare')} Compare${Ki('비교')}</a></div></div>`;}).join('')}</div>`;
 }
 function bindPairs(){
   $$('[data-pp]').forEach(b=>b.onclick=()=>{ const p=PAIRS[b.dataset.pp]; Speech.play(contrastItems(DRUGS[p.a],DRUGS[p.b],pairInfo(p.a,p.b),[],[])); });
@@ -1314,29 +1449,31 @@ function bindPairs(){
 
 function pageAbout(){
   return `<h1 tabindex="-1" style="margin-top:2rem">About this project</h1>
+  ${Kh('이 프로젝트에 대해')}
   <div class="about"><div class="card">
-    <h2>The problem</h2>
-    <p>Some medicine names look and sound alike (<b>LASA: Look-Alike, Sound-Alike</b>). People who get information through sound — for example, blind users of screen readers — cannot see the spelling, so they must tell names apart by ear.</p>
-    <h2>Why English makes it harder</h2>
-    <p>In English, unstressed vowels often weaken into a <b>schwa</b> <span class="ipa">/ə/</span>. So “hydr<b>oxy</b>zine” and “hydr<b>ala</b>zine” differ in spelling, but the difference almost disappears in speech.</p>
-    <h2>Why Tall Man lettering is not enough</h2>
-    <p>Tall Man lettering (hydrOXYzine / hydrALAzine) uses capital letters to show the difference. It is a <b>visual</b> solution, so it does not help people who listen.</p>
-    <h2>Our sound-based solutions</h2>
-    <table><thead><tr><th scope="col">Feature</th><th scope="col">How it works</th></tr></thead><tbody>
-      <tr><td>Listen</td><td>Reads the name together with its purpose.</td></tr>
-      <tr><td>Listen with emphasis</td><td>Reads different syllables slowly, with pauses.</td></tr>
-      <tr><td>Spell it out</td><td>Reads the name letter by letter.</td></tr>
-      <tr><td>Did you mean…?</td><td>Search asks back, on screen and out loud.</td></tr></tbody></table>
+    <h2>The problem</h2>${Kh('문제')}
+    <p>Some medicine names look and sound alike (<b>LASA: Look-Alike, Sound-Alike</b>). People who get information through sound — for example, blind users of screen readers — cannot see the spelling, so they must tell names apart by ear.${K('어떤 약 이름은 생김새와 소리가 비슷해요(LASA). 소리로 정보를 얻는 사람, 예를 들어 화면 낭독기를 쓰는 시각장애인은 철자를 볼 수 없어서 귀로만 약 이름을 구별해야 해요.')}</p>
+    <h2>Why English makes it harder</h2>${Kh('영어가 더 어려운 이유')}
+    <p>In English, unstressed vowels often weaken into a <b>schwa</b> <span class="ipa">/ə/</span>. So “hydr<b>oxy</b>zine” and “hydr<b>ala</b>zine” differ in spelling, but the difference almost disappears in speech.${K('영어에서는 강세가 없는 모음이 약한 ‘슈와(/ə/)’ 소리로 바뀌는 일이 많아요. 그래서 hydroxyzine과 hydralazine은 철자는 다르지만, 말로 하면 그 차이가 거의 사라져요.')}</p>
+    <h2>Why Tall Man lettering is not enough</h2>${Kh('톨맨 표기법만으로는 부족한 이유')}
+    <p>Tall Man lettering (hydrOXYzine / hydrALAzine) uses capital letters to show the difference. It is a <b>visual</b> solution, so it does not help people who listen.${K('톨맨 표기법은 다른 부분을 대문자로 써서 차이를 보여 줘요. 하지만 눈으로 보는 해결책이라, 소리로 듣는 사람에게는 도움이 되지 않아요.')}</p>
+    <h2>Our sound-based solutions</h2>${Kh('우리의 소리 기반 해결책')}
+    <table><thead><tr><th scope="col">Feature${Ki('기능')}</th><th scope="col">How it works${Ki('작동 방식')}</th></tr></thead><tbody>
+      <tr><td>Listen${K('이름+용도 듣기')}</td><td>Reads the name together with its purpose.${K('약 이름과 용도를 함께 읽어요.')}</td></tr>
+      <tr><td>Listen with emphasis${K('강조해서 듣기')}</td><td>Reads different syllables slowly, with pauses.${K('다른 음절만 천천히, 쉬면서 읽어요.')}</td></tr>
+      <tr><td>Spell it out${K('철자 듣기')}</td><td>Reads the name letter by letter.${K('이름을 한 글자씩 읽어요.')}</td></tr>
+      <tr><td>Did you mean…?${K('되묻기')}</td><td>Search asks back, on screen and out loud.${K('검색할 때 화면과 소리로 한 번 더 되물어요.')}</td></tr></tbody></table>
   </div><img src="${IMG.book}" alt="Moki studying a pharmacy book surrounded by medicine bottles"></div>`;
 }
 function pageSearch(q){
   return `<div class="empty"><img src="${IMG.sleep}" alt="Moki sleeping on the floor next to a pill bottle">
     <h1 tabindex="-1">No medicine found for “${esc(q)}”</h1>
-    <p class="lead">Check the spelling, or try saying the name a different way.</p>
+    ${Kh(`“${q}”에 해당하는 약을 찾지 못했어요`)}
+    <p class="lead">Check the spelling, or try saying the name a different way.${K('철자를 확인하거나 다른 방식으로 입력해 보세요.')}</p>
     <div style="max-width:520px;margin:1.5rem auto">${searchHTML(true)}</div>
-    <a class="btn btn-outline" href="#home">Browse by drug class</a></div>`;
+    <a class="btn btn-outline" href="#home">Browse by drug class${Ki('계열별로 보기')}</a></div>`;
 }
-function pageNotFound(){ return `<div class="empty"><img src="${IMG.sleep}" alt="Moki sleeping"><h1 tabindex="-1">Page not found</h1><a class="btn btn-primary" href="#home">Go home</a></div>`; }
+function pageNotFound(){ return `<div class="empty"><img src="${IMG.sleep}" alt="Moki sleeping"><h1 tabindex="-1">Page not found</h1>${Kh('페이지를 찾을 수 없어요')}<a class="btn btn-primary" href="#home">Go home</a></div>`; }
 
 /* =========================================================
    10. ROUTER: shows intro / site / ending based on the hash.
@@ -1345,6 +1482,7 @@ function pageNotFound(){ return `<div class="empty"><img src="${IMG.sleep}" alt=
    in a single-page app.
    ========================================================= */
 function render(keepFocus){
+  if(!keepFocus) $('#soundHelp').hidden=true;      // close the 'No sound?' notice on page change
   const h=decodeURIComponent(location.hash.slice(1)); const [r,a,b]=h.split('/');
   const intro=!r||r==='intro', end=r==='end';
   $('#intro').hidden=!intro; $('#ending').hidden=!end; $('#app').hidden=intro||end;
@@ -1379,10 +1517,10 @@ function render(keepFocus){
    ========================================================= */
 function readPage(){
   const sel='h1,h2,h3,p,li,dt,dd,th,td';
-  let els=$$(sel,$('#view')).filter(el=>el.offsetParent!==null && !el.closest('[aria-hidden="true"],nav.toc,.legend,.suggest,dialog'));
+  let els=$$(sel,$('#view')).filter(el=>el.offsetParent!==null && !el.closest('[aria-hidden="true"],nav.toc,.legend,.suggest,dialog,.ko'));
   els=els.filter(el=>!els.some(o=>o!==el && o.contains(el)));      // avoid reading the same text twice
   const items=els.map(el=>{
-    const c=el.cloneNode(true); $$('[aria-hidden="true"],button,svg',c).forEach(x=>x.remove());
+    const c=el.cloneNode(true); $$('[aria-hidden="true"],button,svg,.ko',c).forEach(x=>x.remove());
     const t=c.textContent.replace(/\s+/g,' ').trim();
     return t?{text:t,els:[el],cls:'reading',pause:200}:null;
   }).filter(Boolean);
@@ -1450,6 +1588,7 @@ function init(){
   $('#readBtn').onclick=readPage;
   $('#stopBtn').onclick=()=>Speech.stop();
   $('#testBtn').onclick=soundTest;
+  $('#koBtn').onclick=e=>{ const off=document.body.classList.toggle('no-ko'); e.currentTarget.setAttribute('aria-pressed',!off); announce(off?'Korean translation off':'Korean translation on'); };
   $('#testBtn2').onclick=soundTest;
   $('#capStop').onclick=()=>Speech.stop();
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#dym').open) Speech.stop(); });
@@ -1457,8 +1596,8 @@ function init(){
   // Intro demo: the problem in 5 seconds
   $('#hearBtn').onclick=()=>{
     $('#hearOut').innerHTML='Listen… <b>hydroxyzine</b> or <b>hydralazine</b>?';
-    Speech.play([{text:'hydroxyzine.',rate:1.1,pause:500},{text:'hydralazine.',rate:1.1,pause:300}],{onDone:()=>{
-      $('#hearOut').innerHTML='Hard to tell? <b>hydr<u>oxy</u>zine</b> (antihistamine) vs <b>hydr<u>ala</u>zine</b> (blood pressure). The middle vowels become a weak schwa /ə/.';
+    Speech.play([{text:'hydroxyzine.',ko:'하이드록시진 (가려움 약)',rate:1.1,pause:500},{text:'hydralazine.',ko:'하이드랄라진 (혈압약)',rate:1.1,pause:300}],{onDone:()=>{
+      $('#hearOut').innerHTML='Hard to tell? <b>hydr<u>oxy</u>zine</b> (antihistamine) vs <b>hydr<u>ala</u>zine</b> (blood pressure). The middle vowels become a weak schwa /ə/.<span class="ko" lang="ko">구별하기 어렵죠? 하이드록시진(가려움 약)과 하이드랄라진(혈압약)이에요. 가운데 모음이 약한 슈와(/ə/)로 바뀌어서 비슷하게 들려요.</span>';
     }});
   };
   setFont(2);
