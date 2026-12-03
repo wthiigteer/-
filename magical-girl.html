@@ -613,8 +613,11 @@ const IMG=f=>'magical-girl/'+f;
 const LOOKS={
   twin:{label:'트윈테일',desc:'프릴 미니 드레스',port:'twin7.jpg',files:[1,2,3,4,5,6,7].map(n=>`twin${n}.jpg`)},
   bob:{label:'리본 단발',desc:'벌룬 드레스',port:'bob7.jpg',files:[1,2,3,4,5,6,7].map(n=>`bob${n}.jpg`)},
-  wave:{label:'롱 웨이브',desc:'프린세스 드레스 · 요정 날개',port:'wave7.jpg',files:[1,2,3,4,5,6,7].map(n=>`wave${n}.jpg`)}
-  // 시크릿 전용 코디가 생기면 여기에 secret:true 로 추가
+  wave:{label:'롱 웨이브',desc:'프린세스 드레스 · 요정 날개',port:'wave7.jpg',files:[1,2,3,4,5,6,7].map(n=>`wave${n}.jpg`)},
+  pony:{label:'포니테일',desc:'튤 발레 드레스',port:'pony7.jpg',files:[1,2,3,4,5,6,7].map(n=>`pony${n}.jpg`)},
+  braid:{label:'양갈래 땋은 머리',desc:'별무늬 망토 · 베레모',port:'braid7.jpg',files:[1,2,3,4,5,6,7].map(n=>`braid${n}.jpg`)},
+  heart:{label:'하트 사이드테일',desc:'하트 코르셋 드레스',port:'heart7.jpg',files:[1,2,3,4,5,6,7].map(n=>`heart${n}.jpg`)},
+  star:{label:'스타 프린세스',desc:'크리스탈 왕관 · 나비 날개',port:'star7.jpg',secret:true,files:[1,2,3,4,5,6,7].map(n=>`star${n}.jpg`)}
 };
 const portImg=k=>{const L=LOOKS[k];return L?`<img src="${IMG(L.port)}" alt="" class="top">`:'<span class="ph">✦</span>'};
 const preload=k=>LOOKS[k].files.forEach(f=>{const i=new Image();i.src=IMG(f)});
