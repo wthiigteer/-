@@ -6,22 +6,23 @@
 <title>팝업 공주</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Rubik+Bubbles&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=DotGothic16&family=Gugi&family=Jua&family=Rubik+Bubbles&family=Single+Day&family=VT323&display=swap">
 <style>
 /* VOICE: 2000년대 다꾸 감성, 장난스럽고 반짝이는 말투
    IDEA: 스티커 덕지덕지 붙은 라벤더 모니터 속 윈도우 바탕화면, 악플·행운의 편지 팝업이 쏟아진다
    PICTURE: 크롬 하트·나비·CD·폴더폰·다마고치 스티커로 꾸민 모니터, 그 화면이 곧 게임판
-   COLOUR and TYPE: 버블검 핑크 + 라벤더 + 클래식 윈도우 블루 / Rubik Bubbles 타이틀, VT323 + Jua 팝업
+   COLOUR and TYPE: 버블검 핑크 + 라벤더 + 클래식 윈도우 블루 / 크롬 Rubik Bubbles + 오려붙인 랜섬 글자, DotGothic16 + Single Day 팝업
    LAYOUT: 화면 가운데 모니터 하나, 테두리에 스티커, 아래 작업표시줄 HUD */
 :root{color-scheme:light;--pink:#ff5fb5;--pink2:#ffd3ee;--hot:#e0399f;--lil:#b49cff;--lil2:#efe8ff;--vio:#5b34c9;--ink:#2b1650;--blue:#2a52d6;--bg:#f3e6ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 "Jua",system-ui,sans-serif;overflow-x:clip;
- background:radial-gradient(circle at 15% 10%,#ffd6f2 0,transparent 40%),radial-gradient(circle at 90% 85%,#cfe0ff 0,transparent 45%),linear-gradient(160deg,#f7dcff,#e6ddff 55%,#d9e6ff);display:grid;place-items:center;padding:28px 12px}
+ background:radial-gradient(circle at 15% 10%,#ffd6f2 0,transparent 40%),radial-gradient(circle at 90% 85%,#cfe0ff 0,transparent 45%),linear-gradient(160deg,#f7dcff,#e6ddff 55%,#d9e6ff);display:grid;place-items:center;padding:22px 10px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/28px 28px,radial-gradient(circle,rgba(255,95,181,.35) 0 1.5px,transparent 2px) 14px 14px/28px 28px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.stage{position:relative;width:min(960px,100%)}
+.stage{position:relative;width:min(1060px,100%)}
 .monitor{position:relative;padding:16px;border-radius:30px;background:linear-gradient(145deg,#fff 0,#e4dcf7 30%,#b9aee0 70%,#efeaff);box-shadow:0 2px 0 #fff inset,0 -4px 0 #9d90c9 inset,0 24px 60px rgba(91,52,201,.3)}
-.screen{position:relative;height:clamp(500px,74vh,660px);border-radius:16px;overflow:hidden;border:3px solid #3a2470;
+.screen{position:relative;height:clamp(520px,82vh,740px);border-radius:16px;overflow:hidden;border:3px solid #3a2470;
  background:repeating-conic-gradient(rgba(255,255,255,.08) 0 25%,transparent 0 50%) 0 0/16px 16px,radial-gradient(circle at 70% 20%,#ffc4ea 0,transparent 45%),linear-gradient(170deg,#c9b4ff,#f7b6e2 60%,#ffd9f0)}
 .screen.hit{animation:hit .35s}
 @keyframes hit{25%{transform:translate(-8px,2px)}50%{transform:translate(7px,-3px)}75%{transform:translate(-4px,1px)}}
@@ -34,15 +35,42 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .view{position:absolute;inset:0;display:none}.view.on{display:block}
 /* title */
 #title .mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}
-.logo{font:400 clamp(46px,9vw,92px)/.9 "Rubik Bubbles",system-ui;color:#ffe9f7;-webkit-text-stroke:2px var(--hot);text-shadow:0 5px 0 #b02a85,0 10px 22px rgba(176,42,133,.45);margin:0;text-wrap:balance;transform:rotate(-4deg)}
-.logo span{color:#e8deff;-webkit-text-stroke-color:var(--vio);text-shadow:0 5px 0 #4123a0,0 10px 22px rgba(65,35,160,.4)}
-.sub{margin:6px 0 0;max-width:30em;font-size:18px;color:#3a1d6e}
+.logo{margin:0;font:400 clamp(50px,10vw,104px)/.88 "Rubik Bubbles",system-ui;transform:rotate(-4deg);filter:drop-shadow(0 5px 0 #8c1f68) drop-shadow(0 12px 18px rgba(140,31,104,.35))}
+.logo i{display:block;font-style:normal;color:transparent;background:linear-gradient(180deg,#fff 0,#ffd0ee 38%,#ff4fae 52%,#ff9fd6 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px #b02a85}
+.logo i+i{background:linear-gradient(180deg,#fff 0,#e4d8ff 38%,#7d55f0 52%,#c2acff 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:#4123a0}
+.ransom{display:flex;gap:4px;justify-content:center;margin-top:-6px}
+.ransom b{display:inline-block;padding:2px 9px 0;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;box-shadow:3px 3px 0 rgba(43,22,80,.35)}
+.ransom b:nth-child(1){background:#fff;color:#e0399f;font-family:"Black Han Sans";transform:rotate(-7deg)}
+.ransom b:nth-child(2){background:#2b1650;color:#ffb3e0;font-family:"Gugi";transform:rotate(5deg) translateY(4px)}
+.ransom b:nth-child(3){color:#fff;font-family:"Bagel Fat One";transform:rotate(-3deg);-webkit-text-stroke:1px #7a1f5c}
+.ransom b:nth-child(4){background:#ffe56b;color:#5b34c9;font-family:"Bagel Fat One";transform:rotate(8deg) translateY(-3px)}
+.leo{background-color:#ff9fd6;background-image:radial-gradient(circle at 30% 40%,#6e1a55 0 2.5px,transparent 3px),radial-gradient(circle at 72% 72%,#6e1a55 0 3px,transparent 3.5px),radial-gradient(circle at 30% 40%,#e0399f 0 6px,transparent 6.5px),radial-gradient(circle at 72% 72%,#e0399f 0 7px,transparent 7.5px);background-size:26px 22px,30px 26px,26px 22px,30px 26px}
+.sub{margin:4px 0 0;max-width:24em;font:22px/1.45 "Single Day","Jua",sans-serif;color:#2b1650}
+.sub mark{background:linear-gradient(transparent 45%,#fff36b 45% 88%,transparent 88%);color:inherit;padding:0 2px}
 .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.px{min-width:150px;min-height:56px;padding:8px 22px;font:28px/1 "VT323","Jua",monospace;letter-spacing:1px;color:#fff;border:3px solid #2b1650;border-radius:6px;background:var(--pink);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.22),0 5px 0 #2b1650;transition:transform .08s}
+.px{min-width:150px;min-height:56px;padding:8px 22px;font:26px/1 "DotGothic16","Bagel Fat One",monospace;color:#fff;border:3px solid #2b1650;border-radius:6px;background:var(--pink);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.22),0 5px 0 #2b1650;transition:transform .08s}
 .px.b{background:#4a63e8}.px:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.22),0 1px 0 #2b1650}
-.best{font:22px "VT323","Jua",monospace;color:#4123a0}
+.hits{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font:15px "DotGothic16",monospace;color:#2b1650}
+.hits b{font-weight:400;padding:1px 6px;background:#1a0f30;color:#7dff9a;letter-spacing:2px;border:2px solid #fff;box-shadow:0 0 0 1px #2b1650}
+.hits b.p{color:#ff8fd0}
+.marq{position:absolute;left:0;right:0;top:0;height:30px;overflow:hidden;background:#2b1650;color:#ffd3ee;font:19px/30px "Single Day","DotGothic16";white-space:nowrap;z-index:8000;border-bottom:2px solid #ff5fb5}
+.marq span{display:inline-block;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.icons{position:absolute;left:8px;top:42px;display:grid;gap:6px;width:84px;pointer-events:none}
+.icon{display:grid;justify-items:center;gap:2px;text-align:center}
+.icon .st{position:relative;width:42px;height:42px}
+.icon span{font:13px/1.2 "DotGothic16","Single Day";color:#fff;background:rgba(43,22,80,.55);padding:1px 4px}
+.bgz>*{position:absolute;pointer-events:none}
+.patch{border:4px solid #fff;border-radius:16px;box-shadow:0 6px 14px rgba(60,20,120,.25)}
+.tape{width:70px;height:22px;background:rgba(255,183,224,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.yr{font:clamp(80px,14vw,150px)/1 "Bagel Fat One";color:transparent;background:linear-gradient(180deg,#fff,#d9c8ff 50%,#9d7cff);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px rgba(255,255,255,.9);opacity:.55}
+.scr{font:34px "Single Day";color:#fff;text-shadow:0 2px 0 #e0399f}
+.plate{padding:4px 16px;font:22px/1.2 "Bagel Fat One";color:#fff;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 2px var(--pc,#b02a85),0 5px 10px rgba(60,20,120,.3);background:linear-gradient(180deg,#ffd6f0,var(--pf,#ff6fbf) 55%,var(--pc,#c0308c));-webkit-text-stroke:.6px var(--pc,#b02a85)}
+.note98{width:180px;background:#f4efff;border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;box-shadow:0 0 0 1.5px #2b1650,5px 6px 0 rgba(43,22,80,.2);text-align:center;font:20px/1.3 "Single Day"}
+.note98 .bar{font:14px "DotGothic16"}
+.note98 p{margin:10px 8px 12px}
 /* windows */
-.win{position:absolute;width:min(262px,76%);background:var(--lil2);border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;box-shadow:0 0 0 1.5px #2b1650,6px 8px 0 rgba(43,22,80,.25);font:20px/1.25 "VT323","Jua",monospace;animation:pop .28s cubic-bezier(.3,1.6,.6,1)}
+.win{position:absolute;width:min(262px,76%);background:var(--lil2);border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;box-shadow:0 0 0 1.5px #2b1650,6px 8px 0 rgba(43,22,80,.25);font:18px/1.25 "DotGothic16","Single Day",monospace;animation:pop .28s cubic-bezier(.3,1.6,.6,1)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .win.out{animation:out .2s forwards}@keyframes out{to{transform:scale(.6);opacity:0}}
 .bar{display:flex;align-items:center;gap:6px;padding:3px 3px 3px 8px;color:#fff;background:linear-gradient(90deg,var(--c,#8b6cf0),var(--c2,#d3b8ff))}
@@ -50,37 +78,42 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .x{width:30px;height:28px;padding:0;border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;background:#efe8ff;color:var(--ink);font:22px/1 "VT323",monospace}
 .bd{display:flex;gap:10px;align-items:center;padding:12px 12px 6px}
 .bd .ic{flex:none;width:38px;height:38px;position:relative}
-.bd p{margin:0;font-size:21px}
+.bd p{margin:0;font:23px/1.25 "Single Day","DotGothic16",sans-serif;font-weight:700}
+.pin{position:absolute;left:-14px;top:-16px;width:34px;height:34px;z-index:2}
+.t-love .bd{background:radial-gradient(circle,rgba(255,95,181,.18) 0 3px,transparent 3.5px) 0 0/14px 14px}
+.t-chain .bd{background:linear-gradient(rgba(244,239,255,.88),rgba(244,239,255,.88)),radial-gradient(circle at 30% 40%,#6e1a55 0 2px,transparent 2.5px) 0 0/18px 16px}
 .bt{display:flex;gap:6px;justify-content:center;padding:6px 10px 10px;flex-wrap:wrap}
-.bt button{min-width:64px;min-height:40px;padding:2px 10px;border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;background:#f8f4ff;font-size:21px;box-shadow:0 0 0 1px #2b1650}
+.bt button{min-width:64px;min-height:40px;padding:2px 10px;border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;background:#f8f4ff;font:20px "DotGothic16","Single Day";box-shadow:0 0 0 1px #2b1650}
 .bt button:active,.x:active{border-color:#4d3a85 #fff #fff #4d3a85}
 .fuse{height:5px;background:#d9cff5}.fuse i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--hot),#ff9ad5)}
 .t-hater{--c:#7a4fe0;--c2:#c7a8ff}.t-love{--c:#f0449e;--c2:#ffaad8}.t-virus{--c:#1f3fbf;--c2:#5f8cff}.t-remind{--c:#e277b8;--c2:#ffd0ea}.t-chain{--c:#47267f;--c2:#9a6fd6}
 /* taskbar */
-.task{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#ddd2f7;border-top:2px solid #fff;box-shadow:0 -1.5px 0 #6b5a9a;font:20px "VT323","Jua",monospace;z-index:9000}
+.task{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#ddd2f7;border-top:2px solid #fff;box-shadow:0 -1.5px 0 #6b5a9a;font:18px "DotGothic16","Single Day",monospace;z-index:9000}
 .chip{display:flex;align-items:center;gap:4px;padding:3px 10px;border:2px solid;border-color:#fff #6b5a9a #6b5a9a #fff;background:#f3eeff;white-space:nowrap}
-.chip.st0{font-size:22px;color:var(--hot)}
+.chip.st0{font:20px "Bagel Fat One";color:#fff;-webkit-text-stroke:.6px #7a1f5c;border-color:#fff #7a1f5c #7a1f5c #fff}
 .vibe{flex:1;display:flex;align-items:center;gap:8px}
 .meter{flex:1;height:18px;border:2px solid;border-color:#6b5a9a #fff #fff #6b5a9a;background:#fff;max-width:240px}
 .meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--pink) 0 10px,#ff8cc9 10px 12px);transition:width .2s}
 .clock{border-color:#6b5a9a #fff #fff #6b5a9a;background:transparent}
 .mute{min-width:44px;min-height:40px;border:2px solid;border-color:#fff #6b5a9a #6b5a9a #fff;background:#f3eeff;font:20px "VT323",monospace}
-.layer{position:absolute;inset:0 0 52px 0}
-.float{position:absolute;pointer-events:none;font:30px "Rubik Bubbles","Jua";color:#ffe1f3;text-shadow:0 3px 0 #b02a85;-webkit-text-stroke:1.5px var(--hot);animation:up .8s forwards;z-index:9999}
+.layer{position:absolute;inset:30px 0 52px 0}
+.float{position:absolute;pointer-events:none;font:30px "Rubik Bubbles","Bagel Fat One";color:#ffe1f3;text-shadow:0 3px 0 #b02a85;-webkit-text-stroke:1.5px var(--hot);animation:up .8s forwards;z-index:9999}
 .float.bad{color:#e6dcff;-webkit-text-stroke-color:var(--vio);text-shadow:0 3px 0 #4123a0}
 @keyframes up{to{transform:translateY(-60px);opacity:0}}
-.combo{position:absolute;top:14px;right:16px;font:34px "Rubik Bubbles";color:#fff4fb;-webkit-text-stroke:1.5px var(--hot);transform:rotate(6deg);z-index:9001;pointer-events:none}
+.combo{position:absolute;top:40px;right:16px;font:34px "Rubik Bubbles";color:#fff4fb;-webkit-text-stroke:1.5px var(--hot);transform:rotate(6deg);z-index:9001;pointer-events:none}
 /* rules / result windows */
 .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92%);max-height:92%;overflow:auto;animation:none;z-index:9500}
 .big .bd{display:block;padding:14px 16px}
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rules li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px;background:#fff;border:1px dashed #b49cff}
 .rules em{font-style:normal;color:var(--hot);white-space:nowrap}
-.note{margin:10px 0 0;font-size:18px;color:#5a4590}
-.rank{display:inline-block;margin:4px 0 10px;padding:6px 22px;border-radius:999px;font:30px/1.1 "Rubik Bubbles","Jua";color:#fff;-webkit-text-stroke:1px #b02a85;background:linear-gradient(180deg,#ffd6f0,#ff6fbf 55%,#e0399f);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 0 0 3px #fff,0 0 0 5px #b02a85;transform:rotate(-3deg)}
+.note{margin:10px 0 0;font:20px/1.4 "Single Day";font-weight:700;color:#5a4590}
+.rules li span{font:20px "Single Day";font-weight:700}
+.rank{display:inline-block;margin:4px 0 10px;padding:6px 22px;border-radius:999px;font:30px/1.1 "Rubik Bubbles","Bagel Fat One";color:#fff;-webkit-text-stroke:1px #b02a85;background:linear-gradient(180deg,#ffd6f0,#ff6fbf 55%,#e0399f);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 0 0 3px #fff,0 0 0 5px #b02a85;transform:rotate(-3deg)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:6px 0 12px}
 .stats div{background:#fff;padding:6px;border:2px solid;border-color:#6b5a9a #fff #fff #6b5a9a}
-.stats b{display:block;font:34px/1 "VT323",monospace;color:var(--vio);font-weight:400}
+.stats div{font:18px "Single Day";font-weight:700}
+.stats b{display:block;font:34px/1 "DotGothic16",monospace;color:var(--vio);font-weight:400}
 .book{position:relative;height:170px;border-radius:10px;background:repeating-linear-gradient(0deg,#fff 0 26px,#f2e9ff 26px 27px);border:2px dashed #e7a8d4;overflow:hidden}
 .book .empty{position:absolute;inset:0;display:grid;place-items:center;color:#9a86c9}
 .book .st{width:54px;height:54px}
@@ -90,7 +123,9 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .ball{border-radius:50%;background:radial-gradient(circle at 34% 28%,#8a8a96 0,#1a1a22 40%,#000 75%);display:grid;place-items:center}
 .ball::after{content:"8";width:42%;height:42%;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 clamp(10px,1.6vw,20px)/1 system-ui;color:#000}
 .badge{display:grid;place-items:center;border-radius:50%;font:22px/1 "Rubik Bubbles","Jua";color:#fff;-webkit-text-stroke:1px var(--c,#b02a85);background:linear-gradient(180deg,#fff,var(--f,#ff8fd0) 50%,var(--c,#e0399f));box-shadow:inset 0 3px 0 rgba(255,255,255,.8),0 0 0 3px #fff,0 0 0 4px var(--c,#b02a85)}
-@media(max-width:600px){.monitor{padding:10px;border-radius:22px}.screen{height:min(78dvh,620px)}.task{gap:6px;font-size:18px}.chip{padding:2px 6px}.vibe span{display:none}.deco-o{display:none}.stats b{font-size:28px}.px{min-width:0;flex:1;font-size:24px}.book{height:120px}.big .bd{padding:10px 12px}.rank{font-size:24px}}
+@media(min-width:601px){.deco-m{display:none}}
+@media(max-width:600px){.icons{grid-auto-flow:column;width:auto;right:6px;left:6px;top:36px;opacity:.9}.icons .icon span{display:none}.meter{min-width:56px}.monitor{padding:10px;border-radius:22px}.screen{height:min(78dvh,620px)}.task{gap:6px;font-size:18px}.chip{padding:2px 6px}.vibe span{display:none}.hide-m{display:none!important}.ransom b{font-size:28px}.sub{font-size:20px}.deco-o{display:none}.stats b{font-size:28px}.px{min-width:0;flex:1;font-size:24px}.book{height:120px}.big .bd{padding:10px 12px}.rank{font-size:24px}}
+@media(max-width:900px){.hide-t{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -106,22 +141,27 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 <main class="stage">
  <div class="monitor">
   <div class="screen" id="screen">
+   <div class="bgz" id="bgz"></div>
    <div id="sparks"></div>
+   <div class="marq" aria-hidden="true"><span id="mq"></span></div>
    <section class="view on" id="title">
+    <div class="icons hide-t" data-icons></div>
     <div id="tdeco"></div>
     <div class="mid">
-     <h1 class="logo">pop-up<br><span>princess</span></h1>
-     <p class="sub">팝업이 쏟아진다. 악플은 쿨하게, 고백은 다정하게, 바이러스는 칼같이. 45초 동안 멘탈을 지켜라.</p>
+     <h1 class="logo"><i>pop-up</i><i>princess</i></h1>
+     <div class="ransom" aria-label="팝업 공주"><b>팝</b><b>업</b><b class="leo">공</b><b>주</b></div>
+     <p class="sub">팝업이 쏟아진다! <mark>악플은 쿨하게</mark>, <mark>고백은 다정하게</mark>, 바이러스는 칼같이. 45초 동안 멘탈을 지켜라 ♡</p>
      <div class="row"><button class="px" id="go">START</button><button class="px b" id="how">RULES</button></div>
-     <div class="best" id="bestT"></div>
+     <div class="hits">TODAY <b>0217</b> TOTAL <b>200000</b> BEST <b class="p" id="bestT">0000</b></div>
     </div>
    </section>
    <section class="view" id="game">
+    <div class="icons" data-icons></div>
     <div class="layer" id="layer"></div>
     <div class="combo" id="combo"></div>
    </section>
    <div class="task" id="task">
-    <span class="chip st0">♡ start</span>
+    <span class="chip st0 leo">♡ start</span>
     <div class="vibe"><span>멘탈</span><div class="meter"><i id="vbar" style="width:100%"></i></div></div>
     <span class="chip" id="sc">0</span>
     <span class="chip" id="stk">★ 0</span>
@@ -167,13 +207,30 @@ $('#deco').innerHTML=[
  st('ang','width:78px;height:78px;right:24%;top:-36px;transform:rotate(6deg)','deco-o')
 ].join('');
 $('#tdeco').innerHTML=[
- st('ph','width:52px;height:100px;left:7%;top:12%;transform:rotate(-16deg)'),
- st('eg','width:74px;height:82px;right:8%;top:10%;transform:rotate(12deg)'),
- st('b8','width:52px;height:52px;left:10%;bottom:20%'),
- st('fp','width:80px;height:80px;right:9%;bottom:18%;transform:rotate(-10deg)'),
- st('hl','width:46px;height:44px;left:30%;top:6%;transform:rotate(-20deg)','deco-o'),
- st('sb','width:40px;height:40px;right:30%;bottom:9%','deco-o')
+ st('eg','width:80px;height:88px;right:7%;top:9%;transform:rotate(12deg)'),
+ st('b8','width:54px;height:54px;left:17%;bottom:14%','hide-m'),
+ st('fp','width:96px;height:96px;right:6%;bottom:13%;transform:rotate(-10deg)'),
+ st('hl','width:52px;height:50px;left:26%;top:13%;transform:rotate(-20deg)','hide-m'),
+ st('sb','width:44px;height:44px;right:28%;bottom:8%','hide-m'),
+ st('ps','width:44px;height:86px;left:5%;top:8%;transform:rotate(-14deg)','deco-m'),
+ st('sy','width:40px;height:40px;left:6%;bottom:12%','deco-m'),
+ `<div class="note98 st hide-t" style="right:4%;top:37%;transform:rotate(4deg)"><div class="bar"><b>note to self</b><span class="x" style="display:grid;place-items:center">×</span></div><p>be kind to<br>yourself ♡</p></div>`
 ].join('');
+$('#bgz').innerHTML=[
+ '<div class="patch leo" style="left:-36px;bottom:70px;width:190px;height:130px;transform:rotate(-12deg)"></div>',
+ '<div class="tape" style="left:40px;bottom:180px;transform:rotate(-30deg)"></div>',
+ '<div class="patch leo" style="right:-44px;top:70px;width:170px;height:120px;transform:rotate(9deg)"></div>',
+ '<div class="tape" style="right:70px;top:66px;transform:rotate(20deg)"></div>',
+ '<div class="yr" style="right:3%;bottom:56px;transform:rotate(-6deg)">2000</div>',
+ '<div class="scr hide-m" style="left:36%;top:46px;transform:rotate(-5deg)">it\'s a vibe ~</div>',
+ '<div class="plate hide-m" style="right:16%;top:52px;transform:rotate(5deg)">PRINCESS ♛</div>',
+ '<div class="plate hide-m" style="left:20%;bottom:70px;transform:rotate(-4deg);--pf:#7fa6ff;--pc:#2a52d6">GOOD VIBES</div>',
+ st('cd','width:130px;height:130px;left:44%;bottom:-50px;opacity:.85','hide-m')
+].join('');
+const ICONS=[['cd','my_mix.mp3'],['ph','문자함 (3)'],['eg','다마고치.exe'],['hp','일촌 목록'],['b8','운세.exe'],['fb','배경화면.bmp']];
+document.querySelectorAll('[data-icons]').forEach(e=>e.innerHTML=ICONS.map(([k,l])=>`<div class="icon">${st(k,'')}<span>${l}</span></div>`).join(''));
+const MQ='♡ welcome to pop-up princess ♡ 오늘의 기분: 핑크 ★ 일촌 신청 환영 ★ 악플은 idc ★ 고백엔 ♡ 답장 ★ 이벤트 당첨은 무조건 × ★ 행운의 편지는 무시 ★ BGM: 두근두근 8bit ★ ';
+$('#mq').textContent=MQ+MQ;
 $('#sparks').innerHTML=Array.from({length:14},(_,i)=>`<div class="spark" style="left:${R(2,96)}%;top:${R(2,86)}%;animation-delay:${(i*.37)%2.4}s;width:${R(10,22)}px;height:${R(10,22)}px">${svg.spark(i%3?'#fff':'#ffe56b')}</div>`).join('');
 
 // popup kinds
@@ -191,7 +248,7 @@ const ROUND=45;
 const scr=$('#screen'),layer=$('#layer'),vbar=$('#vbar');
 let S=null,raf=0,ac=null,muted=false,z=10,best=0;
 try{best=+localStorage.getItem('ppBest')||0}catch(e){}
-const showBest=()=>$('#bestT').textContent=best?`BEST ${best}`:'';
+const showBest=()=>$('#bestT').textContent=String(best).padStart(4,'0');
 showBest();
 
 function beep(f,d,type='square'){if(muted)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -227,7 +284,7 @@ function spawn(lv){
  const k=pick(BAG),d=T[k],w=document.createElement('div');
  w.className='win t-'+k;w.style.zIndex=++z;
  const btns=d.b.map(([l,v])=>[l,v]).sort(()=>Math.random()-.5);
- w.innerHTML=`<div class="bar"><b>${d.t}</b><button class="x" data-v="${d.x}" aria-label="닫기">×</button></div><div class="bd"><div class="ic">${st(d.ic,'inset:0')}</div><p>${pick(d.m)}</p></div><div class="bt">${btns.map(([l,v])=>`<button data-v="${v}">${l}</button>`).join('')}</div><div class="fuse"><i></i></div>`;
+ w.innerHTML=`${Math.random()<.6?`<div class="pin" style="transform:rotate(${R(-25,25)}deg)">${STK[pick(['hp','hl','sy','sb','sl','fp'])]()}</div>`:''}<div class="bar"><b>${d.t}</b><button class="x" data-v="${d.x}" aria-label="닫기">×</button></div><div class="bd"><div class="ic">${st(d.ic,'inset:0')}</div><p>${pick(d.m)}</p></div><div class="bt">${btns.map(([l,v])=>`<button data-v="${v}">${l}</button>`).join('')}</div><div class="fuse"><i></i></div>`;
  layer.appendChild(w);
  const W=layer.clientWidth,H=layer.clientHeight;
  w.style.left=R(4,Math.max(5,W-w.offsetWidth-4))+'px';w.style.top=R(4,Math.max(5,H-w.offsetHeight-4))+'px';
