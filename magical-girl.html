@@ -146,9 +146,20 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 @keyframes fadeOut{to{opacity:0}}
 @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.4)}}
 @keyframes ribbon{0%{opacity:0;transform:rotate(var(--r)) scaleY(.05)}25%{opacity:1}100%{opacity:.9;transform:rotate(calc(var(--r) + 240deg)) scaleY(1)}}
-.item-pop{position:absolute;left:50%;top:44%;width:min(56vw,240px);transform:translate(-50%,-50%);opacity:0}
+.girl{position:absolute;left:50%;top:52%;height:min(80vh,660px);aspect-ratio:240/400;transform:translate(-50%,-50%);opacity:0}
+.girl svg{width:100%;height:100%;overflow:visible;transition:opacity .6s;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px rgba(var(--ray),1)) drop-shadow(0 0 50px rgba(var(--ray),.8))}
+.girl.dim svg{opacity:.45}
+.playing .girl{animation:girlIn 1.4s .2s cubic-bezier(.2,1,.3,1) forwards,girlFloat 2.6s 1.6s ease-in-out infinite}
+@keyframes girlIn{from{opacity:0;transform:translate(-50%,-30%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes girlFloat{0%,100%{opacity:1;transform:translate(-50%,-50%)}50%{opacity:1;transform:translate(-50%,-52%)}}
+.girl .layer{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .4s,transform .7s cubic-bezier(.2,1.6,.4,1)}
+.girl .layer.on{opacity:1;transform:none}
+.girl .wings{transform-origin:center 40%}
+.girl .wings.on{animation:flap 1.2s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(1.06) translateY(-4px)}}
+.item-pop{position:absolute;left:50%;top:14%;width:min(34vw,140px);transform:translate(-50%,-50%);opacity:0}
 .item-pop svg{width:100%;filter:drop-shadow(0 0 20px #fff) drop-shadow(0 0 10px rgba(var(--ray),1))}
-.item-pop p{font-family:var(--font-display);font-size:24px;color:#fff;text-shadow:2px 2px 0 var(--deep),0 0 12px #fff;margin-top:6px}
+.item-pop p{white-space:nowrap;font-family:var(--font-display);font-size:20px;color:#fff;text-shadow:2px 2px 0 var(--deep),0 0 12px #fff;margin-top:6px}
 .item-pop.go{animation:itemPop .8s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes itemPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-160deg)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}
   80%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
@@ -334,6 +345,46 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   <div class="glow"></div>
   <div class="beams" id="beams"><i style="--a:32deg"></i><i style="--a:-32deg"></i><i style="--a:90deg;--h:40px"></i><i style="--a:0deg;--h:26px"></i></div>
   <div class="bubbles" id="bubbles"></div>
+  <div class="girl" id="girl"><svg viewBox="0 0 240 400" aria-hidden="true">
+    <g fill="#fff">
+      <!-- 날개(브로치 때) -->
+      <g class="layer wings" data-l="wings" opacity=".8">
+        <path d="M106 140 C72 96 22 96 4 118 C30 124 34 140 18 156 C46 154 54 166 42 188 C70 178 92 162 106 152Z"/>
+        <path d="M134 140 C168 96 218 96 236 118 C210 124 206 140 222 156 C194 154 186 166 198 188 C170 178 148 162 134 152Z"/>
+      </g>
+      <!-- 바람에 날리는 트윈테일 + 큰 등 리본 (2번째) -->
+      <g class="layer" data-l="hair">
+        <path d="M102 76 C72 84 58 126 42 158 C30 182 20 206 24 240 C34 218 44 204 54 186 C50 210 48 230 56 252 C62 222 70 200 82 174 C92 146 100 120 106 98Z"/>
+        <path d="M138 76 C168 84 182 126 198 158 C210 182 220 206 216 240 C206 218 196 204 186 186 C190 210 192 230 184 252 C178 222 170 200 158 174 C148 146 140 120 134 98Z"/>
+        <circle cx="102" cy="74" r="7"/><circle cx="138" cy="74" r="7"/>
+        <path d="M120 180 C98 162 72 166 76 184 C80 200 104 194 120 180Z M120 180 C142 162 168 166 164 184 C160 200 136 194 120 180Z"/>
+        <path d="M114 184 C104 222 90 252 74 276 L86 272 L86 288 C104 258 116 226 122 190Z M126 184 C136 222 150 252 166 276 L154 272 L154 288 C136 258 124 226 118 190Z"/>
+      </g>
+      <!-- 기본 몸 -->
+      <ellipse cx="120" cy="92" rx="22" ry="25"/>
+      <path d="M96 96 C90 62 108 56 120 56 C134 56 152 62 144 96 C150 110 148 122 140 126 L136 104 L104 104 L100 126 C92 122 90 110 96 96Z"/>
+      <rect x="114" y="112" width="12" height="16"/>
+      <path d="M96 126 C104 121 136 121 144 126 L140 150 C136 162 134 172 132 182 L108 182 C106 172 104 162 100 150Z"/>
+      <path d="M100 130 L72 92 L54 44" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M140 130 L168 92 L186 44" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="52" cy="38" r="8"/><circle cx="188" cy="38" r="8"/>
+      <path d="M108 178 L132 178 L146 214 L94 214Z"/>
+      <path d="M106 208 C102 244 106 282 110 318 L118 318 C118 284 117 248 119 214Z M134 208 C138 244 134 282 130 318 L122 318 C122 284 123 248 121 214Z"/>
+      <path d="M110 316 L118 316 L115 340Z M122 316 L130 316 L125 340Z"/>
+      <!-- 프릴 치마 + 퍼프 소매 (1번째) -->
+      <g class="layer" data-l="skirt">
+        <path d="M104 176 L136 176 C150 196 166 214 176 230 C168 236 160 232 154 238 C148 232 140 240 132 236 C126 242 114 242 108 236 C100 240 92 232 86 238 C80 232 72 236 64 230 C74 214 90 196 104 176Z"/>
+        <circle cx="96" cy="130" r="13"/><circle cx="144" cy="130" r="13"/>
+        <path d="M68 238 C80 246 100 250 120 250 C140 250 160 246 172 238 L168 230 L72 230Z" opacity=".75"/>
+      </g>
+      <!-- 티아라 + 장갑 + 부츠 프릴 (3번째) -->
+      <g class="layer" data-l="acc">
+        <path class="tiara-star"/>
+        <path d="M44 52 L60 52 L58 62 L46 62Z M180 52 L196 52 L194 62 L182 62Z"/>
+        <path d="M102 276 L121 276 L119 288 L105 288Z M119 276 L138 276 L135 288 L121 288Z"/>
+      </g>
+    </g>
+  </svg></div>
   <div class="item-pop" id="itemPop"></div>
   <div class="brooch" id="brooch"></div>
   <p class="chant" id="chant"></p>
@@ -527,11 +578,14 @@ function transform(){
   whoosh(0,1.8);arpeggio(.2,14,.07);buzz([60,40,60]);
   const iv=setInterval(()=>burst(W/2+(Math.random()-.5)*W*.7,H/2+(Math.random()-.5)*H*.6,16,6),180);
   const order=Object.keys(ITEMS).sort(()=>Math.random()-.5).slice(0,3);lastItems=order;
+  const girl=$('girl');girl.classList.remove('dim');girl.querySelectorAll('.layer').forEach(l=>l.classList.remove('on'));
+  girl.querySelector('.tiara-star').setAttribute('d',burstPts(120,52,16,9,4));
+  const dress=(l,y)=>{girl.querySelector(`[data-l=${l}]`).classList.add('on');const r=girl.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*y,50,7)};
   const bm=$('brooch'),be=$('beams'),bu=$('bubbles');bm.innerHTML=BROOCH();bm.classList.remove('go');be.classList.remove('go');bu.innerHTML='';
   order.forEach((name,i)=>setTimeout(()=>{const p=$('itemPop');p.innerHTML=ITEMS[name]+`<p>✧ ${name} ✧</p>`;
-    p.classList.remove('go');void p.offsetWidth;p.classList.add('go');burst(W/2,H*.44,40,8);bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)},1800+i*800));
+    p.classList.remove('go');void p.offsetWidth;p.classList.add('go');burst(W/2,H*.44,40,8);bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40);dress(['skirt','hair','acc'][i],[.55,.4,.2][i])},1800+i*800));
   // 클라이맥스: X자 빛기둥 + 하트 브로치 + 비눗방울
-  setTimeout(()=>{void bm.offsetWidth;bm.classList.add('go');be.classList.add('go');chord(0);whoosh(0,1,.12);buzz([80,40,80]);
+  setTimeout(()=>{dress('wings',.35);$('girl').classList.add('dim');void bm.offsetWidth;bm.classList.add('go');be.classList.add('go');chord(0);whoosh(0,1,.12);buzz([80,40,80]);
     for(let i=0;i<14;i++){const b=document.createElement('i'),z=30+Math.random()*90;
       b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${40+Math.random()*60}%;--d:${2+Math.random()*1.5}s;animation-delay:${Math.random()*.8}s`;bu.appendChild(b)}
     burst(W/2,H*.46,80,11);arpeggio(.5,10,.06)},4300);
