@@ -315,7 +315,21 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   background:radial-gradient(circle at 40% 35%,#fff 0 8%,var(--main) 40%,var(--deep));padding-top:8px;text-shadow:0 0 8px rgba(0,0,0,.2)}
 .portrait{width:150px;height:150px;margin:10px auto 2px;border-radius:50%;overflow:hidden;
   box-shadow:0 0 0 4px #fff,0 0 0 7px var(--main),0 0 26px rgba(var(--ray),.9)}
-.portrait img,.mini .pt img{width:100%;height:100%;object-fit:cover}
+.portrait img,.mini .pt img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+/* 트윈테일 고화질 그림 (자르지 않고 통째로, 가장자리만 부드럽게) */
+.seq{position:absolute;left:50%;top:46%;width:min(100vw,56vh,500px);aspect-ratio:3/4;transform:translate(-50%,-50%);pointer-events:none}
+.seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.seq img.on{opacity:1;animation:kb 1.8s ease-out forwards}
+.seq img.on.spin{animation:flipIn 1s cubic-bezier(.2,1.2,.4,1) forwards}
+.seq img.on.reveal{animation:zoomOut 1.4s ease-out forwards,floaty 2.4s 1.4s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes flipIn{0%{transform:scale(.4) rotateY(360deg)}60%{transform:scale(1.05) rotateY(0)}100%{transform:scale(1)}}
+@keyframes zoomOut{from{transform:scale(1.2)}to{transform:scale(1.02)}}
+@keyframes floaty{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.02) translateY(-10px)}}
+#transform.has-art .mcircle{opacity:.5!important}
+#transform.has-art .reveal{top:auto;bottom:7%}
 .emblem{display:none}
 .mini .pt{width:84px;height:84px;margin:0 auto 4px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--main)}
 .card h2{font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.15;color:var(--deep);margin:4px 0 2px;text-shadow:2px 2px 0 #fff}
@@ -471,6 +485,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   <div class="speed" id="speed"></div>
   <svg class="mcircle" id="mcircle" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   <div class="pillar" id="pillar"></div>
+  <div class="seq" id="seq"></div>
   <div class="orb" id="orb"></div>
   <div class="brooch-big" id="broochBig"></div>
   <div class="power" id="power"><p>✧ 화면을 톡톡! 마력을 모아요 ✧</p><div class="bar"><i id="powerFill"></i></div><b id="powerNum">0</b></div>
@@ -706,7 +721,10 @@ function broochSVG(k,tk,attrs=''){const B=BROOCH[k]||BROOCH.heart,T=THEMES[tk]||
     `<linearGradient id="${u}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c8"/><stop offset=".45" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a10"/></linearGradient>`+
     `<linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1">${['#ff7ac8','#ffd84d','#7affc4','#7ad9ff','#b48cff'].map((x,i)=>`<stop offset="${i/4}" stop-color="${x}"/>`).join('')}</linearGradient>`+
     `</defs>${B.d(c)}</svg>`}
-const portImg=(k,tk)=>broochSVG(k,tk);
+const ART={twin:{label:'트윈테일',files:['twin1.jpg','twin2.jpg','twin4.jpg','twin6.jpg','twin7.jpg'],port:'twin7.jpg'}};
+const ARTSRC=f=>'magical-girl/'+f;
+Object.values(ART).forEach(a=>a.files.forEach(f=>{const i=new Image();i.src=ARTSRC(f)}));
+const portImg=(k,tk,ch)=>ART[ch]?`<img src="${ARTSRC(ART[ch].port)}" alt="">`:broochSVG(k,tk);
 let look='heart';
 // 마법진
 (function(){const R=(r,cl='d c',w=1.4)=>`<circle r="${r}" class="${cl}" pathLength="1" stroke-width="${w}"/>`;
@@ -740,8 +758,10 @@ function transform(){
   power=0;$('powerFill').style.width='0';$('powerNum').textContent='0';const pw=$('power');pw.className='power';pw.querySelector('p').textContent='✧ 화면을 톡톡! 마력을 모아요 ✧';
   const mc=$('mcircle'),orb=$('orb'),pil=$('pillar'),bb=$('broochBig'),rv=$('reveal'),sp=$('speed');
   mc.classList.remove('fast','boom');orb.className='orb';pil.className='pillar';bb.className='brooch-big';bb.innerHTML=broochSVG(look,theme);rv.className='reveal';
+  const seq=$('seq');seq.innerHTML=ART.twin.files.map(f=>`<img src="${ARTSRC(f)}" alt="">`).join('');const imgs=[...seq.children];
+  const shot=(n,mode='')=>imgs.forEach((im,k)=>{im.className='';if(k===n){void im.offsetWidth;im.className='on '+mode}});
   $('revealName').textContent=`마법소녀 ${pendingEl[2]} ${nm}`;
-  show('transform');const t=$('transform');t.classList.remove('playing','ph2','ph3','ph4');void t.offsetWidth;t.classList.add('playing','tapping');
+  show('transform');const t=$('transform');t.classList.remove('playing','ph2','ph3','ph4');void t.offsetWidth;t.classList.add('playing','tapping','has-art');
   t.classList.toggle('secret',secret);fxPal=secret?['#fff','#ffd84d','#ff7ac8','#7ad9ff','#b48cff','#7affc4']:null;
   whoosh(0,1.8);buzz([60,40,60]);
   const iv=setInterval(()=>burst(W/2+(Math.random()-.5)*W*.7,H/2+(Math.random()-.5)*H*.6,secret?22:12,6),220);
@@ -752,22 +772,24 @@ function transform(){
   const cut=()=>{sp.classList.remove('go');void sp.offsetWidth;sp.classList.add('go')};
   const label=(html,name,i)=>{const p=$('itemPop');p.innerHTML=html+`<p>✧ ${name} ✧</p>`;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)};
-  let end=7800;
-  // 마법진 → 빛 구슬 → (컬러 전환·집중선) → 빛기둥 → 브로치 → 장신구 → 이름 공개
+  let end=9000;
+  // 마법진 → 빛 구슬 → 옆모습 실루엣 → 가슴의 빛 → 회전 + 빛기둥 → 브로치 → 빛나는 몸 → 완성
   T(300,()=>pw.classList.add('on'));
-  if(secret){T(500,()=>{$('banner').classList.add('go');arpeggio(0,16,.04);buzz([50,30,50,30,120])});end=8800}
+  if(secret){T(500,()=>{$('banner').classList.add('go');arpeggio(0,16,.04);buzz([50,30,50,30,120])});end=10000}
   T(900,()=>{orb.classList.add('go');ring(.45,50,6);bell(note(9),0,1.2,.18)});
   T(1700,()=>{mc.classList.add('fast');arpeggio(0,8,.05);buzz(30)});
-  T(2500,()=>{t.classList.add('ph2');cut();ring(.45,60,9);whoosh(0,1,.16);bell(note(11),0,1.4,.2);bell(note(13),.1,1.2,.12)});
-  T(3200,()=>{pil.classList.add('go');ring(.5,50,9);arpeggio(0,10,.04);whoosh(0,.9,.14);
+  T(2300,()=>{orb.classList.add('gone');shot(0);t.classList.add('ph2');cut();ring(.45,60,9);whoosh(0,1,.16);bell(note(11),0,1.4,.2)});
+  T(3300,()=>{shot(1);ring(.42,50,7);bell(note(12),0,1.2,.18);bell(note(14),.08,1,.12);buzz(30)});
+  T(4300,()=>{shot(2,'spin');pil.classList.add('go');cut();ring(.5,50,9);arpeggio(0,10,.04);whoosh(0,.9,.14);
     for(let i=0;i<14;i++){const b=document.createElement('i'),z=30+Math.random()*90;
       b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${40+Math.random()*60}%;--d:${2+Math.random()*1.5}s;animation-delay:${Math.random()*.8}s`;bu.appendChild(b)}});
-  T(4000,()=>{orb.classList.add('gone');mc.classList.add('boom');bb.classList.add('go');be.classList.add('go');t.classList.remove('ph2');t.classList.add('ph3');cut();
+  T(5300,()=>{shot(-1);mc.classList.add('boom');bb.classList.add('go');be.classList.add('go');t.classList.remove('ph2');t.classList.add('ph3');cut();
     if(secret){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');burst(W*.15,H*.3,60,10);burst(W*.85,H*.3,60,10)}
     chord(0);whoosh(0,1,.12);buzz([80,40,80]);ring(.45,80,11);arpeggio(.5,10,.06)});
-  T(5300,()=>{be.classList.remove('go');$('banner').classList.remove('go');t.classList.remove('tapping');pw.classList.remove('on');t.classList.remove('ph3');t.classList.add('ph4');ring(.45,40,7);label(ITEMS[acc],acc,2)});
-  T(6300,()=>{bb.classList.add('up');rv.classList.add('go');cut();ring(.4,80,11);arpeggio(.1,10,.05)});
-  if(secret){T(6900,()=>ring(.25,90,12));T(7400,()=>{burst(W*.2,H*.6,70,11);burst(W*.8,H*.6,70,11)});T(8000,()=>ring(.45,120,13))}
+  T(6500,()=>{be.classList.remove('go');bb.className='brooch-big';$('banner').classList.remove('go');t.classList.remove('ph3','tapping');t.classList.add('ph4');pw.classList.remove('on');
+    shot(3);ring(.45,50,8);label(ITEMS[acc],acc,2)});
+  T(7400,()=>{shot(4,'reveal');rv.classList.add('go');cut();ring(.35,80,11);arpeggio(.1,10,.05)});
+  if(secret){T(8000,()=>ring(.25,90,12));T(8500,()=>{burst(W*.2,H*.6,70,11);burst(W*.8,H*.6,70,11)});T(9100,()=>ring(.45,120,13))}
   let done=false;
   const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);clearInterval(iv);stopSong();t.classList.remove('tapping');
     if(!rolled){const p=power/30,roll=.02+Math.random()*.98*(1-.45*p);rolled=RANKS.find(r=>roll<r[2])}
@@ -792,12 +814,12 @@ function makeCard(){
       ['마력',`${'✦'.repeat(Math.max(1,Math.ceil(power/6)))} ${power}`],
       ['파트너',pick(['말하는 흰 고양이','날개 달린 토끼','별 모양 햄스터','구름 강아지','왕관 쓴 펭귄'])],
       ['약점',pick(['아침잠','당근','무서운 영화','숙제','매운 떡볶이','줄 서기'])]],
-    look,power,date:Date.now()};
+    look,power,char:'twin',date:Date.now()};
   renderCard();saveToBook(current);
 }
 function renderCard(){const c=current,card=$('card');applyTheme(c.theme,card);
   $('rarity').innerHTML=(c.rank===6?'✦✦✦✦✦✦':'★'.repeat(c.rank)+'<span style="opacity:.3">'+'★'.repeat(Math.max(0,5-c.rank))+'</span>')+'<em>'+c.rankName+'</em>';
-  $('emblem').textContent=c.sym;$('portrait').innerHTML=portImg(c.look,c.theme);$('title').textContent=c.title;$('motto').textContent=c.motto;
+  $('emblem').textContent=c.sym;$('portrait').innerHTML=portImg(c.look,c.theme,c.char);$('title').textContent=c.title;$('motto').textContent=c.motto;
   $('stats').innerHTML=c.stats.map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('');
   card.classList.toggle('legend',c.rank===5);card.classList.toggle('secret',c.rank===6);
   const w=$('cardWrap');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');$('result').scrollTop=0;
@@ -839,9 +861,9 @@ async function cardImage(c){
   g.font='36px Jua';g.fillStyle='#ffc21a';g.fillText((c.rank===6?'✦✦✦✦✦✦':'★'.repeat(c.rank)+'☆'.repeat(Math.max(0,5-c.rank)))+'  '+c.rankName,360,y+118);
   // 엠블럼
   const ex=360,ey=y+200;
-  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(broochSVG(c.look,c.theme,'width="400" height="400"'))});
+  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=ART[c.char]?ARTSRC(ART[c.char].port):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(broochSVG(c.look,c.theme,'width="400" height="400"'))});
   if(pimg){g.save();g.beginPath();g.arc(ex,ey+4,84,0,6.28);const pg=g.createRadialGradient(ex,ey-20,10,ex,ey+4,90);pg.addColorStop(0,'#fff');pg.addColorStop(1,T.pale);g.fillStyle=pg;g.fill();g.clip();
-    g.shadowColor=`rgba(${T.ray},1)`;g.shadowBlur=14;g.drawImage(pimg,ex-74,ey-70,148,148);g.restore();
+    g.shadowColor=`rgba(${T.ray},1)`;g.shadowBlur=14;if(ART[c.char]){g.shadowBlur=0;const sw=pimg.width;g.drawImage(pimg,0,Math.round(pimg.height*.04),sw,sw,ex-84,ey-80,168,168)}else g.drawImage(pimg,ex-74,ey-70,148,148);g.restore();
     g.lineWidth=6;g.strokeStyle='#fff';g.beginPath();g.arc(ex,ey+4,84,0,6.28);g.stroke();g.lineWidth=4;g.strokeStyle=T.main;g.beginPath();g.arc(ex,ey+4,89,0,6.28);g.stroke()}
   else{g.fillStyle=T.main;g.beginPath();for(let i=0;i<10;i++){const r=i%2?32:72,t=i*Math.PI/5-Math.PI/2;g.lineTo(ex+Math.cos(t)*r,ey+Math.sin(t)*r)}g.closePath();g.fill();
   g.fillStyle='#fff';g.font='48px Jua';g.fillText(c.sym,ex,ey+18)}
@@ -886,7 +908,7 @@ function updateCount(){$('count').textContent=loadBook().length}
 function openBook(){const b=loadBook(),on=badgeOn(b);
   $('badges').innerHTML=BADGES.map((x,i)=>`<div class="badge${on[i]?' on':''}"><i>${on[i]?x[0]:'🔒'}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');$('badgeTitle').textContent=`🏅 칭호 ${on.filter(Boolean).length} / ${BADGES.length}`;
   $('grid').innerHTML=b.length?b.map((c,i)=>{const T=THEMES[c.theme]||THEMES.pink;
-    return `<button class="mini" data-i="${i}" style="--main:${T.main};--deep:${T.deep};--pale:${T.pale}"><div class="pt">${portImg(c.look,c.theme)}</div><h4>${esc(c.title)}</h4><div class="r">${'★'.repeat(c.rank)}</div><p>${esc(c.stats[1][1])}</p></button>`}).join('')
+    return `<button class="mini" data-i="${i}" style="--main:${T.main};--deep:${T.deep};--pale:${T.pale}"><div class="pt">${portImg(c.look,c.theme,c.char)}</div><h4>${esc(c.title)}</h4><div class="r">${'★'.repeat(c.rank)}</div><p>${esc(c.stats[1][1])}</p></button>`}).join('')
     :'<p class="empty">아직 변신한 마법소녀가 없어요.<br>요술봉을 톡톡 눌러 첫 변신을 해 보세요!</p>';
   $('clearBook').style.display=b.length?'block':'none';$('book').classList.remove('hidden')}
 $('bookBtn').onclick=openBook;$('bookClose').onclick=()=>$('book').classList.add('hidden');
