@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스티커 팡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=DotGothic16&family=Gugi&family=Jua&family=Rubik+Bubbles&family=Single+Day&family=VT323&display=swap">
+<style>
+/* VOICE: 2000년대 다꾸 감성, 장난스럽고 반짝이는 말투
+   IDEA: 스티커 덕지덕지 붙은 라벤더 모니터 속 윈도우 바탕화면, sticker_pang.exe 창에서 다꾸 스티커를 3개씩 맞춰 터뜨린다
+   PICTURE: 7×7 스티커 판(크롬 하트·별·나비·CD·다마고치)이 화면 한가운데, 가끔 악플 팝업이 판을 가린다
+   COLOUR and TYPE: 버블검 핑크 + 라벤더 + 클래식 윈도우 블루 / 크롬 Rubik Bubbles + 오려붙인 랜섬 글자, DotGothic16 + Single Day 팝업
+   LAYOUT: 화면 가운데 모니터 하나, 테두리에 스티커, 아래 작업표시줄 HUD */
+:root{color-scheme:light;--pink:#ff5fb5;--pink2:#ffd3ee;--hot:#e0399f;--lil:#b49cff;--lil2:#efe8ff;--vio:#5b34c9;--ink:#2b1650;--blue:#2a52d6;--bg:#f3e6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 "Jua",system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(circle at 15% 10%,#ffd6f2 0,transparent 40%),radial-gradient(circle at 90% 85%,#cfe0ff 0,transparent 45%),linear-gradient(160deg,#f7dcff,#e6ddff 55%,#d9e6ff);display:grid;place-items:center;padding:22px 10px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/28px 28px,radial-gradient(circle,rgba(255,95,181,.35) 0 1.5px,transparent 2px) 14px 14px/28px 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.stage{position:relative;width:min(1060px,100%)}
+.monitor{position:relative;padding:16px;border-radius:30px;background:linear-gradient(145deg,#fff 0,#e4dcf7 30%,#b9aee0 70%,#efeaff);box-shadow:0 2px 0 #fff inset,0 -4px 0 #9d90c9 inset,0 24px 60px rgba(91,52,201,.3)}
+.screen{position:relative;height:clamp(520px,82vh,740px);border-radius:16px;overflow:hidden;border:3px solid #3a2470;
+ background:repeating-conic-gradient(rgba(255,255,255,.08) 0 25%,transparent 0 50%) 0 0/16px 16px,radial-gradient(circle at 70% 20%,#ffc4ea 0,transparent 45%),linear-gradient(170deg,#c9b4ff,#f7b6e2 60%,#ffd9f0)}
+.screen.hit{animation:hit .35s}
+@keyframes hit{25%{transform:translate(-8px,2px)}50%{transform:translate(7px,-3px)}75%{transform:translate(-4px,1px)}}
+.screen.warn{box-shadow:0 0 0 4px #ff2d8f inset;animation:warn .6s infinite alternate}
+@keyframes warn{to{box-shadow:0 0 0 10px rgba(255,45,143,.5) inset}}
+.spark{position:absolute;width:16px;height:16px;pointer-events:none;animation:tw 2.4s infinite ease-in-out}
+@keyframes tw{50%{transform:scale(.3) rotate(45deg);opacity:.3}}
+.st{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(60,20,120,.3))}
+.st svg{display:block;width:100%;height:100%}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+/* title */
+#title .mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}
+.logo{margin:0;font:400 clamp(50px,10vw,104px)/.88 "Rubik Bubbles",system-ui;transform:rotate(-4deg);filter:drop-shadow(0 5px 0 #8c1f68) drop-shadow(0 12px 18px rgba(140,31,104,.35))}
+.logo i{display:block;font-style:normal;color:transparent;background:linear-gradient(180deg,#fff 0,#ffd0ee 38%,#ff4fae 52%,#ff9fd6 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px #b02a85}
+.logo i+i{background:linear-gradient(180deg,#fff 0,#e4d8ff 38%,#7d55f0 52%,#c2acff 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:#4123a0}
+.ransom{display:flex;gap:4px;justify-content:center;margin-top:-6px}
+.ransom b{display:inline-block;padding:2px 9px 0;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;box-shadow:3px 3px 0 rgba(43,22,80,.35)}
+.ransom b:nth-child(1){background:#fff;color:#e0399f;font-family:"Black Han Sans";transform:rotate(-7deg)}
+.ransom b:nth-child(2){background:#2b1650;color:#ffb3e0;font-family:"Gugi";transform:rotate(5deg) translateY(4px)}
+.ransom b:nth-child(3){color:#fff;font-family:"Bagel Fat One";transform:rotate(-3deg);-webkit-text-stroke:1px #7a1f5c}
+.ransom b:nth-child(4){background:#ffe56b;color:#5b34c9;font-family:"Bagel Fat One";transform:rotate(8deg) translateY(-3px)}
+.leo{background-color:#ff9fd6;background-image:radial-gradient(circle at 30% 40%,#6e1a55 0 2.5px,transparent 3px),radial-gradient(circle at 72% 72%,#6e1a55 0 3px,transparent 3.5px),radial-gradient(circle at 30% 40%,#e0399f 0 6px,transparent 6.5px),radial-gradient(circle at 72% 72%,#e0399f 0 7px,transparent 7.5px);background-size:26px 22px,30px 26px,26px 22px,30px 26px}
+.sub{margin:4px 0 0;max-width:24em;font:22px/1.45 "Single Day","Jua",sans-serif;color:#2b1650}
+.sub mark{background:linear-gradient(transparent 45%,#fff36b 45% 88%,transparent 88%);color:inherit;padding:0 2px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.px{min-width:150px;min-height:56px;padding:8px 22px;font:26px/1 "DotGothic16","Bagel Fat One",monospace;color:#fff;border:3px solid #2b1650;border-radius:6px;background:var(--pink);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.22),0 5px 0 #2b1650;transition:transform .08s}
+.px.b{background:#4a63e8}.px:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.22),0 1px 0 #2b1650}
+.hits{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font:15px "DotGothic16",monospace;color:#2b1650}
+.hits b{font-weight:400;padding:1px 6px;background:#1a0f30;color:#7dff9a;letter-spacing:2px;border:2px solid #fff;box-shadow:0 0 0 1px #2b1650}
+.hits b.p{color:#ff8fd0}
+.marq{position:absolute;left:0;right:0;top:0;height:30px;overflow:hidden;background:#2b1650;color:#ffd3ee;font:19px/30px "Single Day","DotGothic16";white-space:nowrap;z-index:8000;border-bottom:2px solid #ff5fb5}
+.marq span{display:inline-block;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.icons{position:absolute;left:8px;top:42px;display:grid;gap:6px;width:84px;pointer-events:none}
+.icon{display:grid;justify-items:center;gap:2px;text-align:center}
+.icon .st{position:relative;width:42px;height:42px}
+.icon span{font:13px/1.2 "DotGothic16","Single Day";color:#fff;background:rgba(43,22,80,.55);padding:1px 4px}
+.bgz>*{position:absolute;pointer-events:none}
+.patch{border:4px solid #fff;border-radius:16px;box-shadow:0 6px 14px rgba(60,20,120,.25)}
+.tape{width:70px;height:22px;background:rgba(255,183,224,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.yr{font:clamp(80px,14vw,150px)/1 "Bagel Fat One";color:transparent;background:linear-gradient(180deg,#fff,#d9c8ff 50%,#9d7cff);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px rgba(255,255,255,.9);opacity:.55}
+.scr{font:34px "Single Day";color:#fff;text-shadow:0 2px 0 #e0399f}
+.plate{padding:4px 16px;font:22px/1.2 "Bagel Fat One";color:#fff;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 2px var(--pc,#b02a85),0 5px 10px rgba(60,20,120,.3);background:linear-gradient(180deg,#ffd6f0,var(--pf,#ff6fbf) 55%,var(--pc,#c0308c));-webkit-text-stroke:.6px var(--pc,#b02a85)}
+.note98{width:180px;background:#f4efff;border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;box-shadow:0 0 0 1.5px #2b1650,5px 6px 0 rgba(43,22,80,.2);text-align:center;font:20px/1.3 "Single Day"}
+.note98 .bar{font:14px "DotGothic16"}
+.note98 p{margin:10px 8px 12px}
+/* windows */
+.win{position:absolute;width:min(262px,76%);background:var(--lil2);border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;box-shadow:0 0 0 1.5px #2b1650,6px 8px 0 rgba(43,22,80,.25);font:18px/1.25 "DotGothic16","Single Day",monospace;animation:pop .28s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.win.out{animation:out .2s forwards}@keyframes out{to{transform:scale(.6);opacity:0}}
+.bar{display:flex;align-items:center;gap:6px;padding:3px 3px 3px 8px;color:#fff;background:linear-gradient(90deg,var(--c,#8b6cf0),var(--c2,#d3b8ff))}
+.bar b{flex:1;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{width:30px;height:28px;padding:0;border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;background:#efe8ff;color:var(--ink);font:22px/1 "VT323",monospace}
+.bd{display:flex;gap:10px;align-items:center;padding:12px 12px 6px}
+.bd .ic{flex:none;width:38px;height:38px;position:relative}
+.bd p{margin:0;font:23px/1.25 "Single Day","DotGothic16",sans-serif;font-weight:700}
+.pin{position:absolute;left:-14px;top:-16px;width:34px;height:34px;z-index:2}
+.t-love .bd{background:radial-gradient(circle,rgba(255,95,181,.18) 0 3px,transparent 3.5px) 0 0/14px 14px}
+.t-chain .bd{background:linear-gradient(rgba(244,239,255,.88),rgba(244,239,255,.88)),radial-gradient(circle at 30% 40%,#6e1a55 0 2px,transparent 2.5px) 0 0/18px 16px}
+.bt{display:flex;gap:6px;justify-content:center;padding:6px 10px 10px;flex-wrap:wrap}
+.bt button{min-width:64px;min-height:40px;padding:2px 10px;border:2px solid;border-color:#fff #4d3a85 #4d3a85 #fff;background:#f8f4ff;font:20px "DotGothic16","Single Day";box-shadow:0 0 0 1px #2b1650}
+.bt button:active,.x:active{border-color:#4d3a85 #fff #fff #4d3a85}
+.fuse{height:5px;background:#d9cff5}.fuse i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--hot),#ff9ad5)}
+.t-hater{--c:#7a4fe0;--c2:#c7a8ff}.t-love{--c:#f0449e;--c2:#ffaad8}.t-virus{--c:#1f3fbf;--c2:#5f8cff}.t-remind{--c:#e277b8;--c2:#ffd0ea}.t-chain{--c:#47267f;--c2:#9a6fd6}
+/* taskbar */
+.task{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#ddd2f7;border-top:2px solid #fff;box-shadow:0 -1.5px 0 #6b5a9a;font:18px "DotGothic16","Single Day",monospace;z-index:9000}
+.chip{display:flex;align-items:center;gap:4px;padding:3px 10px;border:2px solid;border-color:#fff #6b5a9a #6b5a9a #fff;background:#f3eeff;white-space:nowrap}
+.chip.st0{font:20px "Bagel Fat One";color:#fff;-webkit-text-stroke:.6px #7a1f5c;border-color:#fff #7a1f5c #7a1f5c #fff}
+.vibe{flex:1;display:flex;align-items:center;gap:8px}
+.meter{flex:1;height:18px;border:2px solid;border-color:#6b5a9a #fff #fff #6b5a9a;background:#fff;max-width:240px}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--pink) 0 10px,#ff8cc9 10px 12px);transition:width .2s}
+.clock{border-color:#6b5a9a #fff #fff #6b5a9a;background:transparent}
+.mute{min-width:44px;min-height:40px;border:2px solid;border-color:#fff #6b5a9a #6b5a9a #fff;background:#f3eeff;font:20px "VT323",monospace}
+.layer{position:absolute;inset:30px 0 52px 0;pointer-events:none}.layer>*{pointer-events:auto}
+.bwin{left:50%;top:calc(30px + (100% - 82px)/2);transform:translate(-50%,-50%);width:auto;animation:none}
+.board{position:relative;margin:8px;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid;border-color:#4d3a85 #fff #fff #4d3a85;
+ background:repeating-conic-gradient(#fff6fc 0 25%,#f6ecff 0 50%) 0 0/calc(var(--S,60px)*2) calc(var(--S,60px)*2)}
+.tile{position:absolute;left:0;top:0;width:var(--S);height:var(--S);padding:calc(var(--S) * .08);cursor:pointer;transition:transform .22s cubic-bezier(.3,1.2,.5,1)}
+.tile.nt{transition:none}
+.tile>*{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(60,20,120,.3))}
+.tile .cd,.tile .ball{border-radius:50%}
+.tile.sel>*{transform:scale(1.18);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px #ff5fb5)}
+.tile.hint>*{animation:wig .5s infinite alternate}
+@keyframes wig{from{transform:rotate(-12deg) scale(1.05)}to{transform:rotate(12deg) scale(1.05)}}
+.tile.gl::after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(255,95,181,.0),rgba(255,255,255,.9),rgba(125,180,255,.0),rgba(255,229,107,.9),rgba(255,95,181,0));-webkit-mask:radial-gradient(circle,transparent 46%,#000 48% 56%,transparent 58%);mask:radial-gradient(circle,transparent 46%,#000 48% 56%,transparent 58%);animation:spin 1.6s linear infinite}
+.tile.gl>*{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ffe56b)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.tile.pop>*{animation:popx .22s forwards}
+@keyframes popx{50%{transform:scale(1.4)}to{transform:scale(0);opacity:0}}
+.board.shuf{animation:hit .35s}
+.side{right:2%;top:calc(30px + (100% - 82px)/2);transform:translateY(-50%) rotate(2deg);width:190px;animation:none;text-align:center}
+.side p{margin:4px 8px 10px;font:17px "Single Day";font-weight:700}
+.sbook{position:relative;margin:8px;height:220px;background:repeating-linear-gradient(0deg,#fff 0 22px,#f2e9ff 22px 23px);border:2px dashed #e7a8d4;display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px;padding:6px}
+.sbook .st{position:relative;width:38px;height:38px}
+@media(max-width:1080px){.side{display:none}}
+.float{position:absolute;pointer-events:none;font:30px "Rubik Bubbles","Bagel Fat One";color:#ffe1f3;text-shadow:0 3px 0 #b02a85;-webkit-text-stroke:1.5px var(--hot);animation:up .8s forwards;z-index:9999}
+.float.bad{color:#e6dcff;-webkit-text-stroke-color:var(--vio);text-shadow:0 3px 0 #4123a0}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.combo{position:absolute;top:40px;right:16px;font:34px "Rubik Bubbles";color:#fff4fb;-webkit-text-stroke:1.5px var(--hot);transform:rotate(6deg);z-index:9001;pointer-events:none}
+/* rules / result windows */
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92%);max-height:92%;overflow:auto;animation:none;z-index:9500}
+.big .bd{display:block;padding:14px 16px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px;background:#fff;border:1px dashed #b49cff}
+.rules em{font-style:normal;color:var(--hot);white-space:nowrap}
+.note{margin:10px 0 0;font:20px/1.4 "Single Day";font-weight:700;color:#5a4590}
+.rules li span{font:20px "Single Day";font-weight:700}
+.rank{display:inline-block;margin:4px 0 10px;padding:6px 22px;border-radius:999px;font:30px/1.1 "Rubik Bubbles","Bagel Fat One";color:#fff;-webkit-text-stroke:1px #b02a85;background:linear-gradient(180deg,#ffd6f0,#ff6fbf 55%,#e0399f);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 0 0 3px #fff,0 0 0 5px #b02a85;transform:rotate(-3deg)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:6px 0 12px}
+.stats div{background:#fff;padding:6px;border:2px solid;border-color:#6b5a9a #fff #fff #6b5a9a}
+.stats div{font:18px "Single Day";font-weight:700}
+.stats b{display:block;font:34px/1 "DotGothic16",monospace;color:var(--vio);font-weight:400}
+.book{position:relative;height:170px;border-radius:10px;background:repeating-linear-gradient(0deg,#fff 0 26px,#f2e9ff 26px 27px);border:2px dashed #e7a8d4;overflow:hidden}
+.book .empty{position:absolute;inset:0;display:grid;place-items:center;color:#9a86c9}
+.book .st{width:54px;height:54px}
+.end-c{text-align:center}
+/* stickers */
+.cd{border-radius:50%;background:radial-gradient(circle,transparent 0 8%,#d8d2ee 8.5% 15%,transparent 15.5%),conic-gradient(from 20deg,#ecebf6,#ffcdea,#c3efff,#fff4c4,#dccfff,#ecebf6,#ffcdea,#c3efff,#ecebf6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.ball{border-radius:50%;background:radial-gradient(circle at 34% 28%,#8a8a96 0,#1a1a22 40%,#000 75%);display:grid;place-items:center}
+.ball::after{content:"8";width:42%;height:42%;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 clamp(10px,1.6vw,20px)/1 system-ui;color:#000}
+.badge{display:grid;place-items:center;border-radius:50%;font:22px/1 "Rubik Bubbles","Jua";color:#fff;-webkit-text-stroke:1px var(--c,#b02a85);background:linear-gradient(180deg,#fff,var(--f,#ff8fd0) 50%,var(--c,#e0399f));box-shadow:inset 0 3px 0 rgba(255,255,255,.8),0 0 0 3px #fff,0 0 0 4px var(--c,#b02a85)}
+@media(min-width:601px){.deco-m{display:none}}
+@media(max-width:600px){.icons{grid-auto-flow:column;width:auto;right:6px;left:6px;top:36px;opacity:.9}.icons .icon span{display:none}.vibe{flex:0 0 64px}.vibe .meter{min-width:0}.monitor{padding:10px;border-radius:22px}.screen{height:min(78dvh,620px)}.task{gap:6px;font-size:18px}.chip{padding:2px 6px}.vibe span{display:none}.hide-m{display:none!important}.ransom b{font-size:28px}.sub{font-size:20px}.deco-o{display:none}.stats b{font-size:28px}.px{min-width:0;flex:1;font-size:24px}.book{height:120px}.big .bd{padding:10px 12px}.rank{font-size:24px}}
+@media(max-width:900px){.hide-t{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gp" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff0fa"/><stop offset=".35" stop-color="#ff8fd0"/><stop offset=".75" stop-color="#d9329f"/><stop offset="1" stop-color="#ffc4ea"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f6f0ff"/><stop offset=".35" stop-color="#b89cff"/><stop offset=".75" stop-color="#6a47e0"/><stop offset="1" stop-color="#e2d6ff"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#cfcbe0"/><stop offset=".7" stop-color="#8a85a8"/><stop offset="1" stop-color="#f4f2fb"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#eef7ff"/><stop offset=".45" stop-color="#8ec2ff"/><stop offset="1" stop-color="#4a6ef0"/></linearGradient>
+<linearGradient id="gy" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd84a"/><stop offset="1" stop-color="#f2a400"/></linearGradient>
+</defs></svg>
+
+<main class="stage">
+ <div class="monitor">
+  <div class="screen" id="screen">
+   <div class="bgz" id="bgz"></div>
+   <div id="sparks"></div>
+   <div class="marq" aria-hidden="true"><span id="mq"></span></div>
+   <section class="view on" id="title">
+    <div class="icons hide-t" data-icons></div>
+    <div id="tdeco"></div>
+    <div class="mid">
+     <h1 class="logo"><i>sticker</i><i>pang!</i></h1>
+     <div class="ransom" aria-label="스티커 팡"><b>스</b><b>티</b><b class="leo">커</b><b>팡</b></div>
+     <p class="sub">같은 스티커 <mark>3개 나란히</mark> 붙이면 팡! <mark>4개 이상</mark>이면 반짝이 스티커가 생겨서 가로세로 한 줄을 통째로 터뜨려요. 60초 동안 다꾸 페이지를 채워라 ♡</p>
+     <div class="row"><button class="px" id="go">START</button><button class="px b" id="how">RULES</button></div>
+     <div class="hits">TODAY <b>0217</b> TOTAL <b>200000</b> BEST <b class="p" id="bestT">0000</b></div>
+    </div>
+   </section>
+   <section class="view" id="game">
+    <div class="icons" data-icons></div>
+    <div class="win bwin" id="bwin"><div class="bar"><b>sticker_pang.exe</b><span class="x" style="display:grid;place-items:center">×</span></div><div class="board" id="board"></div></div>
+    <div class="win side" id="side"><div class="bar"><b>다꾸.bmp</b></div><div class="sbook" id="sbook"></div><p>콤보 3번 = 스티커 1장</p></div>
+    <div class="layer" id="layer"></div>
+    <div class="combo" id="combo"></div>
+   </section>
+   <div class="task" id="task">
+    <span class="chip st0 leo">♡ start</span>
+    <div class="vibe"><span>시간</span><div class="meter"><i id="vbar" style="width:100%"></i></div></div>
+    <span class="chip" id="sc">0</span>
+    <span class="chip" id="stk">★ 0</span>
+    <span class="chip clock" id="clk">01:00</span>
+    <button class="mute" id="mute" aria-label="소리 끄기">♪</button>
+   </div>
+  </div>
+ </div>
+ <div id="deco"></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
+const HEART='M50 90C20 68 4 50 4 31 4 14 16 4 30 4c10 0 17 6 20 14 3-8 10-14 20-14 14 0 26 10 26 27 0 19-16 37-46 59z';
+const svg={
+ heart:g=>`<svg viewBox="0 0 100 94"><path d="${HEART}" fill="url(#${g})" stroke="#fff" stroke-width="3"/><ellipse cx="30" cy="26" rx="12" ry="7" fill="#fff" opacity=".75" transform="rotate(-30 30 26)"/></svg>`,
+ star:g=>`<svg viewBox="0 0 100 100"><polygon points="50,4 62,37 97,38 69,59 80,94 50,73 20,94 31,59 3,38 38,37" fill="url(#${g})" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="38" r="6" fill="#fff" opacity=".8"/></svg>`,
+ spark:g=>`<svg viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0z" fill="${g}"/></svg>`,
+ fly:g=>`<svg viewBox="0 0 100 100"><g fill="url(#${g})" stroke="#fff" stroke-width="2.5"><path d="M48 48C30 8 0 10 6 36c4 18 26 20 42 12z"/><path d="M48 54C32 58 12 70 20 86c8 12 24-6 28-32z"/><g transform="translate(100 0) scale(-1 1)"><path d="M48 48C30 8 0 10 6 36c4 18 26 20 42 12z"/><path d="M48 54C32 58 12 70 20 86c8 12 24-6 28-32z"/></g></g><rect x="46" y="34" width="8" height="40" rx="4" fill="#3a2470"/><path d="M48 36Q42 22 36 20M52 36Q58 22 64 20" stroke="#3a2470" stroke-width="2" fill="none"/><ellipse cx="22" cy="30" rx="8" ry="4" fill="#fff" opacity=".6"/><ellipse cx="78" cy="30" rx="8" ry="4" fill="#fff" opacity=".6"/></svg>`,
+ phone:g=>`<svg viewBox="0 0 64 124"><rect x="4" y="2" width="56" height="56" rx="12" fill="url(#${g})" stroke="#fff" stroke-width="2"/><rect x="12" y="10" width="40" height="34" rx="4" fill="#2a1650"/><path d="M32 36c-6-4-10-7-10-11 0-3 2-5 5-5 2 0 4 1 5 3 1-2 3-3 5-3 3 0 5 2 5 5 0 4-4 7-10 11z" fill="#ff7fc8"/><rect x="8" y="57" width="48" height="8" rx="3" fill="#9d90c9"/><rect x="4" y="64" width="56" height="58" rx="12" fill="url(#${g})" stroke="#fff" stroke-width="2"/><g fill="#fff" opacity=".85">${[0,1,2,3].map(r=>[0,1,2].map(c=>`<ellipse cx="${18+c*14}" cy="${82+r*10}" rx="5" ry="3.5"/>`).join('')).join('')}</g><circle cx="32" cy="72" r="4" fill="#fff"/></svg>`,
+ egg:g=>`<svg viewBox="0 0 100 110"><path d="M50 4C80 4 96 34 94 62c-2 28-22 44-44 44S8 90 6 62C4 34 20 4 50 4z" fill="url(#${g})" stroke="#fff" stroke-width="3"/><rect x="26" y="30" width="48" height="40" rx="8" fill="#dfe8c8" stroke="#6a47e0" stroke-width="3"/><g fill="#3a3a2a"><rect x="42" y="40" width="4" height="4"/><rect x="54" y="40" width="4" height="4"/><rect x="46" y="50" width="8" height="4"/><rect x="38" y="46" width="24" height="4" opacity=".25"/></g><g fill="#ff7fc8" stroke="#fff" stroke-width="2"><circle cx="34" cy="86" r="6"/><circle cx="50" cy="90" r="6"/><circle cx="66" cy="86" r="6"/></g><ellipse cx="34" cy="16" rx="10" ry="5" fill="#fff" opacity=".7" transform="rotate(-25 34 16)"/></svg>`
+};
+const STK={
+ hp:()=>svg.heart('gp'),hl:()=>svg.heart('gl'),hs:()=>svg.heart('gs'),sb:()=>svg.star('gb'),sy:()=>svg.star('gy'),sl:()=>svg.star('gl'),
+ fl:()=>svg.fly('gl'),fp:()=>svg.fly('gp'),fb:()=>svg.fly('gb'),ph:()=>svg.phone('gp'),ps:()=>svg.phone('gs'),pb:()=>svg.phone('gb'),eg:()=>svg.egg('gl'),
+ cd:()=>'<div class="cd" style="width:100%;height:100%"></div>',b8:()=>'<div class="ball" style="width:100%;height:100%"></div>',
+ hot:()=>'<div class="badge" style="width:100%;height:100%">hot!</div>',ang:()=>'<div class="badge" style="width:100%;height:100%;--f:#b89cff;--c:#5b34c9">angel</div>',
+ y2k:()=>'<div class="badge" style="width:100%;height:100%;--f:#8ec2ff;--c:#2a52d6">y2k</div>'
+};
+const KEYS=Object.keys(STK);
+const st=(k,css,cls='')=>`<div class="st ${cls}" style="${css}">${STK[k]()}</div>`;
+
+// decoration: stickers stuck on the monitor + sparkles inside
+$('#deco').innerHTML=[
+ st('hp','width:clamp(70px,11vw,110px);height:clamp(66px,10vw,104px);right:-14px;top:-26px;transform:rotate(14deg)'),
+ st('fl','width:clamp(70px,11vw,120px);height:clamp(70px,11vw,120px);right:-20px;bottom:-30px;transform:rotate(-12deg)'),
+ st('sy','width:56px;height:56px;left:-14px;top:-18px;transform:rotate(-14deg)'),
+ st('sl','width:40px;height:40px;left:40px;top:-22px;transform:rotate(20deg)','deco-o'),
+ st('cd','width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);left:-24px;bottom:-24px'),
+ st('hot','width:84px;height:84px;left:22%;bottom:-34px;transform:rotate(-8deg)','deco-o'),
+ st('ang','width:78px;height:78px;right:24%;top:-36px;transform:rotate(6deg)','deco-o')
+].join('');
+$('#tdeco').innerHTML=[
+ st('eg','width:80px;height:88px;right:7%;top:9%;transform:rotate(12deg)'),
+ st('b8','width:54px;height:54px;left:17%;bottom:14%','hide-m'),
+ st('fp','width:96px;height:96px;right:6%;bottom:13%;transform:rotate(-10deg)'),
+ st('hl','width:52px;height:50px;left:26%;top:13%;transform:rotate(-20deg)','hide-m'),
+ st('sb','width:44px;height:44px;right:28%;bottom:8%','hide-m'),
+ st('ps','width:44px;height:86px;left:5%;top:8%;transform:rotate(-14deg)','deco-m'),
+ st('sy','width:40px;height:40px;left:6%;bottom:12%','deco-m'),
+ `<div class="note98 st hide-t" style="right:4%;top:37%;transform:rotate(4deg)"><div class="bar"><b>note to self</b><span class="x" style="display:grid;place-items:center">×</span></div><p>be kind to<br>yourself ♡</p></div>`
+].join('');
+$('#bgz').innerHTML=[
+ '<div class="patch leo" style="left:-36px;bottom:70px;width:190px;height:130px;transform:rotate(-12deg)"></div>',
+ '<div class="tape" style="left:40px;bottom:180px;transform:rotate(-30deg)"></div>',
+ '<div class="patch leo" style="right:-44px;top:70px;width:170px;height:120px;transform:rotate(9deg)"></div>',
+ '<div class="tape" style="right:70px;top:66px;transform:rotate(20deg)"></div>',
+ '<div class="yr" style="right:3%;bottom:56px;transform:rotate(-6deg)">2000</div>',
+ '<div class="scr hide-m" style="left:36%;top:46px;transform:rotate(-5deg)">it\'s a vibe ~</div>',
+ '<div class="plate hide-m" style="right:16%;top:52px;transform:rotate(5deg)">PRINCESS ♛</div>',
+ '<div class="plate hide-m" style="left:20%;bottom:70px;transform:rotate(-4deg);--pf:#7fa6ff;--pc:#2a52d6">GOOD VIBES</div>',
+ st('cd','width:130px;height:130px;left:44%;bottom:-50px;opacity:.85','hide-m')
+].join('');
+const ICONS=[['cd','my_mix.mp3'],['ph','문자함 (3)'],['eg','다마고치.exe'],['hp','일촌 목록'],['b8','운세.exe'],['fb','배경화면.bmp']];
+document.querySelectorAll('[data-icons]').forEach(e=>e.innerHTML=ICONS.map(([k,l])=>`<div class="icon">${st(k,'')}<span>${l}</span></div>`).join(''));
+const MQ='♡ welcome to sticker pang ♡ 오늘의 기분: 핑크 ★ 일촌 신청 환영 ★ 3개 맞추면 팡 ★ 4개면 반짝이 ★ 콤보 3번이면 스티커 득템 ★ 악플 팝업은 idc로 닫기 ★ BGM: 두근두근 8bit ★ ';
+$('#mq').textContent=MQ+MQ;
+$('#sparks').innerHTML=Array.from({length:14},(_,i)=>`<div class="spark" style="left:${R(2,96)}%;top:${R(2,86)}%;animation-delay:${(i*.37)%2.4}s;width:${R(10,22)}px;height:${R(10,22)}px">${svg.spark(i%3?'#fff':'#ffe56b')}</div>`).join('');
+
+const KINDS=['hp','hl','sy','fb','cd','eg'],N=7,ROUND=60,PER=30;
+const RANKS=[[7000,'100% that girl','스티커 장인. 다꾸계의 전설'],[4500,'princess','손이 빛보다 빠름'],[2800,'angel','반짝반짝 잘한다'],[1400,"it's a vibe",'감은 잡았다 감은'],[0,'drama queen','스티커가 너를 놀림 ㅠ']];
+const HATE=[['message.exe','다들 너 싫어함 ㅋ','b8'],['message.exe','Everyone hates you.','b8'],['!!! WINNER !!!','도토리 9999개 무료 증정','sy'],['행운의 편지','이 문자 안 보내면 3년 솔로','fl']];
+const scr=$('#screen'),layer=$('#layer'),vbar=$('#vbar'),board=$('#board');
+let S=null,G=[],SZ=60,sel=null,busy=false,raf=0,ac=null,muted=false,z=10,best=0,drag=null;
+try{best=+localStorage.getItem('spBest')||0}catch(e){}
+const showBest=()=>$('#bestT').textContent=String(best).padStart(4,'0');
+showBest();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function beep(f,d,type='square'){if(muted)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'×':'♪';$('#mute').setAttribute('aria-label',muted?'소리 켜기':'소리 끄기')};
+function view(id){for(const v of document.querySelectorAll('.view'))v.classList.toggle('on',v.id===id)}
+function closeBig(){document.querySelectorAll('.big').forEach(e=>e.remove())}
+function bigWin(title,html,cls='t-love'){closeBig();const w=document.createElement('div');w.className='win big '+cls;w.innerHTML=`<div class="bar"><b>${title}</b><button class="x" data-close aria-label="닫기">×</button></div><div class="bd">${html}</div>`;scr.appendChild(w);w.querySelector('[data-close]').onclick=closeBig;return w}
+$('#how').onclick=()=>bigWin('rules.txt',`<ul class="rules">
+ <li><span>옆 칸 스티커랑 자리 바꾸기</span><em>드래그 or 탭 두 번</em></li>
+ <li><span>같은 스티커 3개 나란히</span><em>팡!</em></li>
+ <li><span>4개 이상 한 번에</span><em>반짝이 스티커</em></li>
+ <li><span>반짝이 스티커가 터지면</span><em>가로+세로 싹쓸이</em></li>
+ <li><span>악플 팝업이 판을 가리면</span><em>idc 로 닫기</em></li></ul>
+ <p class="note">연쇄로 터질수록 점수가 배로 뛰어요. 한 번에 콤보 3 이상이면 스티커 한 장 득템! 팝업에서 cry 누르면 3초 깎여요 ㅠ</p>
+ <div class="row" style="margin-top:12px"><button class="px" id="go2">START</button></div>`,'t-remind').querySelector('#go2').onclick=start;
+$('#go').onclick=start;
+
+const rnd=()=>Math.floor(Math.random()*KINDS.length);
+function pos(t){t.el.style.transform=`translate(${t.c*SZ}px,${t.r*SZ}px)`}
+function paint(t){t.el.innerHTML=STK[KINDS[t.t]]();t.el.classList.toggle('gl',!!t.sp)}
+function mk(type,r,c,fromR){const t={t:type,sp:0,r,c,el:document.createElement('div')};t.el.className='tile nt';t.el._t=t;paint(t);t.r=fromR;pos(t);board.appendChild(t.el);t.r=r;requestAnimationFrame(()=>requestAnimationFrame(()=>{t.el.classList.remove('nt');pos(t)}));return t}
+function size(){
+ const g=$('#game'),W=g.clientWidth-36,H=g.clientHeight-82-64;
+ SZ=Math.max(36,Math.floor(Math.min(W,H,600)/N));board.style.width=board.style.height=SZ*N+'px';board.style.setProperty('--S',SZ+'px');
+ for(const row of G)for(const t of row)if(t){t.el.classList.add('nt');pos(t);requestAnimationFrame(()=>t.el.classList.remove('nt'))}
+}
+addEventListener('resize',()=>{if(G.length)size()});
+function find(){
+ const runs=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N;){let e=c;while(e+1<N&&G[r][e+1].t===G[r][c].t)e++;if(e-c>=2)runs.push(G[r].slice(c,e+1));c=e+1}
+ for(let c=0;c<N;c++)for(let r=0;r<N;){let e=r;while(e+1<N&&G[e+1][c].t===G[r][c].t)e++;if(e-r>=2){const a=[];for(let k=r;k<=e;k++)a.push(G[k][c]);runs.push(a)}r=e+1}
+ return runs;
+}
+function moveAvail(){
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const[dr,dc]of[[0,1],[1,0]]){
+  const r2=r+dr,c2=c+dc;if(r2>=N||c2>=N)continue;
+  const a=G[r][c],b=G[r2][c2];G[r][c]=b;G[r2][c2]=a;const ok=find().length>0;G[r][c]=a;G[r2][c2]=b;if(ok)return[a,b];
+ }return null;
+}
+function fill(){
+ board.innerHTML='';G=[];
+ for(let r=0;r<N;r++){G.push([]);for(let c=0;c<N;c++){let t;do t=rnd();while((c>1&&G[r][c-1].t===t&&G[r][c-2].t===t)||(r>1&&G[r-1][c].t===t&&G[r-2][c].t===t));G[r].push(mk(t,r,c,r-N-1))}}
+ if(!moveAvail())fill();
+}
+async function shuffle(){
+ do{for(const row of G)for(const t of row)t.t=rnd()}while(find().length||!moveAvail());
+ for(const row of G)for(const t of row){t.sp=0;paint(t)}
+ board.classList.remove('shuf');void board.offsetWidth;board.classList.add('shuf');floatAt(SZ*N/2-40,SZ*N/2,'shuffle!');
+}
+function swap(a,b){G[a.r][a.c]=b;G[b.r][b.c]=a;[a.r,b.r]=[b.r,a.r];[a.c,b.c]=[b.c,a.c];pos(a);pos(b)}
+function unsel(){if(sel)sel.el.classList.remove('sel');sel=null}
+function clearHint(){board.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'))}
+async function trySwap(a,b){
+ if(busy||!S||S.over)return;busy=true;unsel();clearHint();S.idle=0;
+ swap(a,b);beep(520,.06,'triangle');await wait(200);
+ if(!find().length){swap(a,b);beep(160,.15,'sawtooth');await wait(200);busy=false;return}
+ await resolve([a,b]);
+ if(!moveAvail())await shuffle();
+ busy=false;
+}
+function floatAt(x,y,txt,bad){const f=document.createElement('div');f.className='float'+(bad?' bad':'');f.textContent=txt;f.style.left=x+'px';f.style.top=y+'px';board.appendChild(f);setTimeout(()=>f.remove(),800)}
+function earn(){const k=pick(KEYS);S.stk.push(k);const d=document.createElement('div');d.innerHTML=st(k,'');$('#sbook').appendChild(d.firstChild);$('#stk').textContent='★ '+S.stk.length;beep(1320,.22,'triangle')}
+async function resolve(moved){
+ let combo=0,got=false;
+ for(;;){
+  const runs=find();if(!runs.length)break;combo++;
+  const kill=new Set(),made=new Set();
+  for(const run of runs){run.forEach(t=>kill.add(t));if(run.length>=4){const k=run.find(t=>moved&&moved.includes(t))||run[run.length>>1];made.add(k)}}
+  for(const k of made){kill.delete(k);k.sp=1;paint(k)}
+  const q=[...kill].filter(t=>t.sp);
+  while(q.length){const g=q.pop();for(let i=0;i<N;i++)for(const t of[G[g.r][i],G[i][g.c]])if(!kill.has(t)&&!made.has(t)){kill.add(t);if(t.sp)q.push(t)}}
+  if([...kill].some(t=>t.sp))beep(990,.3,'triangle');
+  const pts=kill.size*PER*combo;S.score+=pts;
+  let cx=0,cy=0;kill.forEach(t=>{cx+=t.c;cy+=t.r});floatAt((cx/kill.size)*SZ,(cy/kill.size)*SZ,'+'+pts);
+  beep(480+combo*90,.12);
+  S.max=Math.max(S.max,combo);$('#combo').textContent=combo>=2?combo+' combo!':'';
+  if(combo>=3&&!got){got=true;earn()}
+  for(const t of kill){t.el.classList.add('pop');G[t.r][t.c]=null;setTimeout(()=>t.el.remove(),230)}
+  hud();await wait(230);
+  for(let c=0;c<N;c++){let w=N-1;for(let r=N-1;r>=0;r--)if(G[r][c]){const t=G[r][c];if(r!==w){G[w][c]=t;G[r][c]=null;t.r=w;pos(t)}w--}
+   for(let r=w;r>=0;r--)G[r][c]=mk(rnd(),r,c,r-w-1)}
+  await wait(300);moved=null;
+ }
+ setTimeout(()=>{if(!busy)$('#combo').textContent=''},700);
+}
+board.addEventListener('pointerdown',e=>{const el=e.target.closest('.tile');if(!el||busy)return;drag={t:el._t,x:e.clientX,y:e.clientY,moved:false};try{board.setPointerCapture(e.pointerId)}catch(_){}});
+board.addEventListener('pointermove',e=>{if(!drag||drag.moved)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.max(Math.abs(dx),Math.abs(dy))<SZ*.35)return;drag.moved=true;const a=drag.t;let r=a.r,c=a.c;if(Math.abs(dx)>Math.abs(dy))c+=Math.sign(dx);else r+=Math.sign(dy);if(r>=0&&r<N&&c>=0&&c<N)trySwap(a,G[r][c])});
+board.addEventListener('pointerup',()=>{if(!drag)return;const{t,moved}=drag;drag=null;if(moved||busy||!S||S.over)return;
+ if(sel&&sel!==t&&Math.abs(sel.r-t.r)+Math.abs(sel.c-t.c)===1){trySwap(sel,t);return}
+ if(sel===t){unsel();return}unsel();sel=t;t.el.classList.add('sel');beep(700,.04,'triangle')});
+
+function spawnPop(){
+ if(layer.children.length>=2)return;
+ const [ti,m,ic]=pick(HATE),w=document.createElement('div');w.className='win t-'+(ti[0]==='!'?'virus':ti[0]==='m'?'hater':'chain');w.style.zIndex=++z;
+ w.innerHTML=`<div class="pin" style="transform:rotate(${R(-25,25)}deg)">${STK[pick(['hp','sy','sb','fp'])]()}</div><div class="bar"><b>${ti}</b><button class="x" data-v="0" aria-label="닫기">×</button></div><div class="bd"><div class="ic">${st(ic,'inset:0')}</div><p>${m}</p></div><div class="bt">${[['idc',0],['cry',-3],['eat',0]].sort(()=>Math.random()-.5).map(([l,v])=>`<button data-v="${v}">${l}</button>`).join('')}</div>`;
+ layer.appendChild(w);
+ w.style.left=R(4,Math.max(5,layer.clientWidth-w.offsetWidth-4))+'px';w.style.top=R(30,Math.max(31,layer.clientHeight-w.offsetHeight-30))+'px';
+ beep(880,.08,'triangle');
+}
+layer.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const w=b.closest('.win'),v=+b.dataset.v;
+ if(v<0&&S&&!S.over){S.left+=v;const f=document.createElement('div');f.className='float bad';f.textContent='-3초 ㅠ';f.style.left=w.offsetLeft+60+'px';f.style.top=w.offsetTop+'px';layer.appendChild(f);setTimeout(()=>f.remove(),800);beep(180,.25,'sawtooth')}else beep(760,.08);
+ w.classList.add('out');setTimeout(()=>w.remove(),200)});
+
+function hud(){
+ vbar.style.width=Math.max(0,S.left/ROUND*100)+'%';$('#sc').textContent=S.score;
+ const s=Math.ceil(Math.max(0,S.left));$('#clk').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function start(){
+ closeBig();cancelAnimationFrame(raf);layer.innerHTML='';$('#sbook').innerHTML='';$('#combo').textContent='';unsel();
+ S={left:ROUND,score:0,max:0,stk:[],last:performance.now(),idle:0,pop:R(8,12),over:false};busy=false;
+ view('game');size();fill();hud();$('#stk').textContent='★ 0';beep(523,.12);beep(784,.18);
+ raf=requestAnimationFrame(tick);
+}
+function tick(now){
+ const dt=Math.min(.1,(now-S.last)/1000);S.last=now;
+ if(!S.over){S.left-=dt;S.idle+=dt;S.pop-=dt;
+  if(S.pop<=0){S.pop=R(9,14);spawnPop()}
+  if(S.idle>5&&!busy&&!board.querySelector('.hint')){const m=moveAvail();if(m)m.forEach(t=>t.el.classList.add('hint'))}
+  if(S.left<=0){S.left=0;S.over=true;unsel();clearHint()}
+  hud();
+ }
+ if(S.over&&!busy){end();return}
+ raf=requestAnimationFrame(tick);
+}
+function end(){
+ layer.innerHTML='';
+ const r=RANKS.find(x=>S.score>=x[0]);
+ const nb=S.score>best;if(nb){best=S.score;try{localStorage.setItem('spBest',best)}catch(e){}}showBest();
+ beep(784,.3,'triangle');
+ const n=S.stk.length,cols=Math.max(1,Math.ceil(Math.sqrt(n*2.2)));
+ const book=n?S.stk.map((k,i)=>st(k,`left:calc(${((i%cols)+.5)/cols*100}% - 27px + ${R(-10,10)}px);top:calc(${(Math.floor(i/cols)+.5)/Math.ceil(n/cols)*100}% - 27px + ${R(-8,8)}px);transform:rotate(${R(-25,25)}deg)`)).join(''):'<div class="empty">콤보 3번 터뜨리면 스티커가 붙어요</div>';
+ const w=bigWin('result.exe',`<div class="end-c">
+  <div style="font-size:18px;color:#5a4590">TIME UP!${nb?' · NEW BEST':''}</div>
+  <div class="rank">${r[1]}</div><div style="margin-bottom:10px">${r[2]}</div>
+  <div class="stats"><div>점수<b>${S.score}</b></div><div>콤보<b>${S.max}</b></div><div>스티커<b>${n}</b></div></div>
+  <div class="book">${book}</div>
+  <div class="row" style="margin-top:14px"><button class="px" id="again">AGAIN</button><button class="px b" id="cp">COPY</button></div></div>`,'t-love');
+ w.querySelector('[data-close]').onclick=()=>{closeBig();view('title')};
+ w.querySelector('#again').onclick=start;
+ w.querySelector('#cp').onclick=e=>{const t=`sticker pang ♡ ${r[1]} · ${S.score}점 · 최대 ${S.max}콤보 · 스티커 ${n}개`;navigator.clipboard.writeText(t).then(()=>e.target.textContent='COPIED',()=>e.target.textContent='실패')};
+}
+}
+</script>
+</body>
+</html>
