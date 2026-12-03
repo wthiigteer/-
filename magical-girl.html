@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>반짝반짝 마법소녀 변신</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* 90년대 셀 애니 마법소녀 톤: 하늘→보라 밤하늘, 별가루, 보케 방울, 핑크 별 요술봉, 변신 빛줄기 */
+:root{
+  --sky:#6fb6ee;
+  --violet:#7a64d8;
+  --night:#2c2373;
+  --pink:#ff8fc8;
+  --pink-deep:#e2509b;
+  --pink-pale:#ffd9ec;
+  --gold:#ffd84d;
+  --cream:#fff6fb;
+  --ink:#3a2468;
+  --font-display:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  color:var(--cream);
+  background:linear-gradient(180deg,var(--sky) 0%,#8a8fe6 38%,var(--violet) 62%,var(--night) 100%);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+/* 보케 방울 */
+.bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bokeh i{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.35),rgba(255,170,220,.18) 55%,rgba(255,170,220,0) 72%);
+  border:1px solid rgba(255,220,240,.25);
+  animation:float 14s ease-in-out infinite alternate;
+}
+@keyframes float{to{transform:translate(20px,-30px) scale(1.06)}}
+canvas#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* 셀 화면 결 */
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.screen{
+  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  text-align:center;transition:opacity .6s ease;
+}
+.hidden{opacity:0;pointer-events:none}
+
+h1{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(40px,11vw,60px);line-height:1.05;letter-spacing:.02em;
+  color:#fff;
+  text-shadow:0 0 0 #fff,3px 3px 0 var(--pink-deep),-2px -2px 0 var(--pink-deep),2px -2px 0 var(--pink-deep),-2px 2px 0 var(--pink-deep),0 0 24px rgba(255,150,210,.9);
+}
+h1 small{display:block;font-size:.42em;color:var(--gold);text-shadow:2px 2px 0 var(--ink);margin-bottom:6px;letter-spacing:.2em}
+.hint{margin-top:14px;font-size:16px;color:var(--pink-pale);text-shadow:0 1px 6px rgba(60,30,120,.6)}
+
+/* 요술봉 */
+.wand-wrap{position:relative;margin:22px 0 4px;width:min(78vw,340px);aspect-ratio:1/1.25;cursor:pointer;touch-action:manipulation}
+.wand{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(255,160,215,.8));animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+.wand-wrap.tap .wand{animation:tap .35s ease}
+@keyframes tap{40%{transform:scale(1.08) rotate(4deg)}}
+.charge{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.charge span{width:22px;height:22px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:rgba(255,255,255,.28);transition:background .3s,transform .3s}
+.charge span.on{background:var(--gold);transform:scale(1.25);filter:drop-shadow(0 0 6px var(--gold))}
+
+/* 변신 연출 */
+#transform{background:transparent;overflow:hidden}
+.rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.0) 0deg 7deg,rgba(255,200,235,.55) 8deg 10deg,rgba(255,255,255,0) 11deg 18deg);
+  animation:spin 6s linear infinite;opacity:0}
+.rays.b{animation-direction:reverse;animation-duration:9s;
+  background:repeating-conic-gradient(from 4deg,rgba(255,255,255,0) 0deg 13deg,rgba(255,240,140,.45) 14deg 15deg,rgba(255,255,255,0) 16deg 26deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);
+  background:#fff;box-shadow:0 0 60px 40px #fff,0 0 160px 120px rgba(255,140,210,.85),0 0 320px 220px rgba(160,120,255,.6)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.ribbon{position:absolute;left:50%;top:50%;width:14px;height:70vmax;border-radius:7px;transform-origin:50% 0;
+  background:linear-gradient(var(--pink),var(--pink-deep) 60%,rgba(226,80,155,0));opacity:0}
+.chant{position:absolute;bottom:16%;left:0;right:0;font-family:var(--font-display);font-size:clamp(26px,7.5vw,40px);
+  color:#fff;text-shadow:3px 3px 0 var(--pink-deep),0 0 20px #fff;opacity:0;letter-spacing:.04em;padding:0 16px}
+.playing .rays{animation:spin 6s linear infinite,fadeIn .8s .2s forwards}
+.playing .rays.b{animation:spin 9s linear infinite reverse,fadeIn .8s .5s forwards}
+.playing .glow{animation:pulse 1.2s ease-in-out infinite}
+.playing .ribbon{animation:ribbon 2.6s cubic-bezier(.3,.6,.3,1) forwards}
+.playing .chant{animation:chant 3.4s .6s forwards}
+.playing .flash{animation:flash 4.4s forwards}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.35)}}
+@keyframes ribbon{0%{opacity:0;transform:rotate(var(--r)) scaleY(.05)}25%{opacity:1}100%{opacity:.9;transform:rotate(calc(var(--r) + 220deg)) scaleY(1)}}
+@keyframes chant{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}30%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes flash{0%,82%{opacity:0}90%{opacity:1}100%{opacity:0}}
+
+/* 결과 카드 */
+.card{
+  position:relative;width:min(92vw,400px);padding:30px 22px 24px;border-radius:26px;color:var(--ink);
+  background:linear-gradient(180deg,#fff 0%,var(--pink-pale) 100%);
+  box-shadow:0 0 0 4px #fff,0 0 0 8px var(--pink),0 14px 40px rgba(40,20,100,.5),0 0 50px rgba(255,150,210,.6);
+  animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.card .bow{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:110px}
+.card h2{font-family:var(--font-display);font-weight:400;font-size:30px;color:var(--pink-deep);margin:6px 0 2px;
+  text-shadow:2px 2px 0 #fff}
+.card .sub{font-size:14px;opacity:.75}
+.stats{margin:16px 0 18px;display:grid;gap:8px;text-align:left}
+.stats div{display:flex;justify-content:space-between;gap:10px;background:#fff;border:2px solid var(--pink-pale);border-radius:14px;padding:9px 14px;font-size:15px}
+.stats b{font-family:var(--font-display);font-weight:400;color:var(--violet);white-space:nowrap}
+.stats span{text-align:right}
+
+input{
+  width:min(80vw,300px);margin-top:18px;padding:13px 16px;border-radius:999px;border:3px solid #fff;outline:none;
+  font:inherit;font-size:17px;text-align:center;color:var(--ink);background:rgba(255,255,255,.92);
+  box-shadow:0 0 0 3px var(--pink),0 0 20px rgba(255,150,210,.7);user-select:text;
+}
+button{
+  margin-top:14px;padding:13px 30px;border:none;border-radius:999px;cursor:pointer;
+  font-family:var(--font-display);font-size:20px;color:#fff;
+  background:linear-gradient(180deg,var(--pink) 0%,var(--pink-deep) 100%);
+  box-shadow:0 4px 0 #a92e70,0 0 18px rgba(255,150,210,.8);
+}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #a92e70}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="bokeh" id="bokeh"></div>
+<canvas id="stars"></canvas>
+
+<!-- 1. 시작 -->
+<section class="screen" id="intro">
+  <h1><small>✧ 오늘 밤의 ✧</small>반짝반짝<br>마법소녀 변신!</h1>
+  <input id="name" maxlength="8" placeholder="이름을 적어 주세요" autocomplete="off">
+  <div class="wand-wrap" id="wandBtn" role="button" aria-label="요술봉 누르기">
+    <svg class="wand" viewBox="0 0 200 250" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-handle" x1="0" x2="1"><stop offset="0" stop-color="#ffb3da"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#ff8fc8"/></linearGradient>
+        <radialGradient id="g-gem" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd84d"/><stop offset="1" stop-color="#f2a81c"/></radialGradient>
+      </defs>
+      <!-- 날개 -->
+      <g stroke="#a93a7d" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M100 148 C130 128 175 132 186 150 C170 156 160 166 150 180 C135 170 115 164 100 160Z" fill="#ffc0e0"/>
+        <path d="M100 148 C70 128 25 132 14 150 C30 156 40 166 50 180 C65 170 85 164 100 160Z" fill="#ffc0e0"/>
+        <path d="M120 150 h40 M116 158 h32" stroke="#8fa8f0" stroke-width="4" stroke-linecap="round"/>
+        <path d="M80 150 h-40 M84 158 h-32" stroke="#8fa8f0" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- 손잡이 -->
+      <rect x="92" y="140" width="16" height="104" rx="8" fill="url(#g-handle)" stroke="#a93a7d" stroke-width="2.5"/>
+      <circle cx="100" cy="244" r="7" fill="#ffd84d" stroke="#a93a7d" stroke-width="2.5"/>
+      <!-- 별 테두리 -->
+      <path d="M100 10 L124 62 L180 68 L138 106 L150 162 L100 134 L50 162 L62 106 L20 68 L76 62 Z"
+            fill="none" stroke="#a93a7d" stroke-width="26" stroke-linejoin="round"/>
+      <path d="M100 10 L124 62 L180 68 L138 106 L150 162 L100 134 L50 162 L62 106 L20 68 L76 62 Z"
+            fill="rgba(255,255,255,.12)" stroke="#ff8fc8" stroke-width="20" stroke-linejoin="round"/>
+      <path d="M100 18 L120 64" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <g fill="#e23d6a" stroke="#a93a7d" stroke-width="1.5">
+        <circle cx="100" cy="14" r="5"/><circle cx="176" cy="69" r="5"/><circle cx="148" cy="158" r="5"/><circle cx="52" cy="158" r="5"/><circle cx="24" cy="69" r="5"/>
+      </g>
+      <!-- 하트 보석 -->
+      <path d="M100 138 C88 126 76 120 80 108 C84 98 96 100 100 108 C104 100 116 98 120 108 C124 120 112 126 100 138Z"
+            fill="url(#g-gem)" stroke="#a93a7d" stroke-width="2.5"/>
+      <ellipse cx="91" cy="109" rx="4" ry="2.5" fill="#fff" transform="rotate(-30 91 109)"/>
+    </svg>
+  </div>
+  <div class="charge" id="charge"><span></span><span></span><span></span></div>
+  <p class="hint" id="hint">요술봉을 세 번 톡톡 눌러 주세요</p>
+</section>
+
+<!-- 2. 변신 -->
+<section class="screen hidden" id="transform" aria-live="polite">
+  <div class="rays"></div><div class="rays b"></div>
+  <div id="ribbons"></div>
+  <div class="glow"></div>
+  <p class="chant">별가루 하트 파워,<br>트윙클 체인지!</p>
+  <div class="flash"></div>
+</section>
+
+<!-- 3. 결과 -->
+<section class="screen hidden" id="result">
+  <div class="card" id="card">
+    <svg class="bow" viewBox="0 0 120 60" aria-hidden="true">
+      <g stroke="#7a2458" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M60 30 C40 6 10 4 6 20 C2 36 30 48 60 30Z" fill="#c2357f"/>
+        <path d="M60 30 C80 6 110 4 114 20 C118 36 90 48 60 30Z" fill="#c2357f"/>
+        <path d="M54 32 L40 58 L50 54 L56 60Z M66 32 L80 58 L70 54 L64 60Z" fill="#a62a6c"/>
+        <circle cx="60" cy="30" r="10" fill="#ffd84d"/>
+      </g>
+      <path d="M60 22 l2.4 5.6 6 .5-4.6 4 1.4 5.9-5.2-3.2-5.2 3.2 1.4-5.9-4.6-4 6-.5Z" fill="#fff"/>
+    </svg>
+    <p class="sub">✧ 변신 완료 ✧</p>
+    <h2 id="title">마법소녀</h2>
+    <p class="sub" id="motto"></p>
+    <div class="stats" id="stats"></div>
+    <button id="again">한 번 더 변신</button>
+  </div>
+</section>
+
+<div class="grain"></div>
+
+<script>
+// ── 별가루 배경 + 터치 반짝이
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');
+let W,H,DPR=Math.min(devicePixelRatio||1,2),stars=[],bursts=[];
+function resize(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  stars=Array.from({length:Math.round(W*H/2600)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,p:Math.random()*6.28,s:Math.random()*.03+.01,big:Math.random()<.06}))}
+addEventListener('resize',resize);resize();
+function sparkle(x,y,r,a,col){cx.globalAlpha=a;cx.fillStyle=col;cx.beginPath();
+  cx.moveTo(x,y-r);cx.quadraticCurveTo(x,y,x+r,y);cx.quadraticCurveTo(x,y,x,y+r);cx.quadraticCurveTo(x,y,x-r,y);cx.quadraticCurveTo(x,y,x,y-r);cx.fill()}
+function burst(x,y,n=24,spd=5){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*spd+1;
+  bursts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,r:Math.random()*8+4,c:['#fff','#ffd84d','#ffb3da','#c9b8ff'][i%4]})}}
+(function loop(){cx.clearRect(0,0,W,H);
+  for(const s of stars){s.p+=s.s;const a=.35+.65*Math.abs(Math.sin(s.p));
+    if(s.big)sparkle(s.x,s.y,s.r*5*a,a,'#fff');else{cx.globalAlpha=a;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}}
+  bursts=bursts.filter(b=>(b.life-=.018)>0);
+  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vy+=.06;b.vx*=.98;sparkle(b.x,b.y,b.r*b.life,b.life,b.c)}
+  cx.globalAlpha=1;requestAnimationFrame(loop)})();
+addEventListener('pointerdown',e=>{if(e.target.tagName!=='INPUT')burst(e.clientX,e.clientY,10,3)});
+
+// 보케 방울
+const bk=document.getElementById('bokeh');
+for(let i=0;i<9;i++){const d=document.createElement('i'),s=60+Math.random()*160;
+  Object.assign(d.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',top:Math.random()*100+'%',
+    marginLeft:-s/2+'px',marginTop:-s/2+'px',animationDelay:-Math.random()*14+'s'});bk.appendChild(d)}
+
+// ── 변신 흐름
+const $=id=>document.getElementById(id);
+const show=id=>['intro','transform','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+let taps=0,busy=false;
+const wand=$('wandBtn');
+wand.addEventListener('click',e=>{
+  if(busy)return;
+  wand.classList.remove('tap');void wand.offsetWidth;wand.classList.add('tap');
+  const r=wand.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.35,18+taps*12,4+taps*2);
+  taps++;[...$('charge').children].forEach((s,i)=>s.classList.toggle('on',i<taps));
+  $('hint').textContent=['요술봉을 세 번 톡톡 눌러 주세요','반짝! 두 번 더!','반짝반짝! 한 번 더!'][taps]||'변신 시작!';
+  if(taps>=3){busy=true;setTimeout(transform,450)}
+});
+
+function transform(){
+  const rib=$('ribbons');rib.innerHTML='';
+  for(let i=0;i<8;i++){const d=document.createElement('div');d.className='ribbon';d.style.setProperty('--r',i*45+'deg');
+    d.style.animationDelay=(.3+i*.08)+'s';rib.appendChild(d)}
+  show('transform');const t=$('transform');t.classList.remove('playing');void t.offsetWidth;t.classList.add('playing');
+  const iv=setInterval(()=>burst(W/2+(Math.random()-.5)*W*.6,H/2+(Math.random()-.5)*H*.5,16,6),220);
+  setTimeout(()=>{clearInterval(iv);makeCard();show('result');burst(W/2,H*.3,60,9)},4400);
+}
+
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function makeCard(){
+  const name=$('name').value.trim()||'별님';
+  const el=pick([['별빛','★'],['달빛','☾'],['물방울','◇'],['꽃잎','✿'],['무지개','☆'],['솜사탕','♡']]);
+  const titles={별빛:'트윙클',달빛:'루나',물방울:'아쿠아',꽃잎:'블로썸',무지개:'프리즘',솜사탕:'캔디'};
+  const skill=pick(['샤이닝','러블리','스위트','미라클','드림','스타라이트'])+' '+pick(['하트 샤워','리본 스톰','스타 플래시','문 퍼레이드','버블 키스','크리스탈 윙크']);
+  $('title').textContent=`마법소녀 ${titles[el[0]]} ${name}`;
+  $('motto').textContent=pick(['"오늘 밤은 내가 지켜 줄게!"','"반짝임은 포기하지 않아!"','"별님 대신 혼내 주겠어!"','"꿈은 절대 사라지지 않아!"']);
+  $('stats').innerHTML=[
+    ['속성',`${el[1]} ${el[0]}`],
+    ['필살기',skill+'!'],
+    ['변신 아이템',pick(['별 요술봉','하트 브로치','리본 콤팩트','달 티아라','별 귀걸이'])],
+    ['파트너',pick(['말하는 흰 고양이','날개 달린 토끼','별 모양 햄스터','구름 강아지'])],
+    ['행운의 색',pick(['라벤더','체리 핑크','하늘색','레몬 옐로','민트'])]
+  ].map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('');
+  const c=$('card');c.style.animation='none';void c.offsetWidth;c.style.animation='';
+}
+
+$('again').addEventListener('click',()=>{taps=0;busy=false;[...$('charge').children].forEach(s=>s.classList.remove('on'));
+  $('hint').textContent='요술봉을 세 번 톡톡 눌러 주세요';show('intro')});
+</script>
+</body>
+</html>
