@@ -207,7 +207,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 .prism{animation:prismHue 2.4s linear infinite}
 .brooch-big.go svg.prism{animation:bobY 2s 1.1s ease-in-out infinite,prismHue 2.4s linear infinite}
 @keyframes prismHue{from{filter:hue-rotate(0) drop-shadow(0 0 10px #fff) drop-shadow(0 0 30px #fff)}to{filter:hue-rotate(360deg) drop-shadow(0 0 10px #fff) drop-shadow(0 0 30px #fff)}}
-.reveal{position:absolute;left:0;right:0;bottom:9%;padding:0 14px;text-align:center;opacity:0;pointer-events:none}
+.reveal{position:absolute;left:0;right:0;top:57%;padding:0 14px;text-align:center;opacity:0;pointer-events:none}
 .reveal small{display:block;font-family:var(--font-display);font-size:18px;color:#fff;letter-spacing:.1em;text-shadow:0 0 10px #fff,2px 2px 0 var(--deep)}
 .reveal span{display:block;margin-top:8px;font-family:var(--font-display);font-size:clamp(30px,9.5vw,50px);line-height:1.2;
   background:linear-gradient(90deg,#fff,var(--pale),#ffe680,#fff,var(--pale),#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -223,20 +223,9 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   -webkit-mask-image:radial-gradient(circle at 50% 45%,transparent 20%,#000 55%);mask-image:radial-gradient(circle at 50% 45%,transparent 20%,#000 55%)}
 .speed.go{animation:speed 1s ease-out}
 @keyframes speed{0%{opacity:0;transform:scale(1.35) rotate(0)}15%{opacity:1}100%{opacity:0;transform:scale(1) rotate(6deg)}}
-.girl{position:absolute;left:50%;top:45%;height:min(66vh,600px);aspect-ratio:200/320;transform:translate(-50%,-50%) scale(.2);opacity:0;perspective:700px;pointer-events:none}
-.girl svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 22px rgba(var(--ray),1));transition:filter .6s}
-.girl .p{transition:fill .7s ease,stroke .7s ease}
-.girl .face{opacity:0;transition:opacity .9s}.girl.face-on .face{opacity:1}
-.girl .gb{opacity:0;transition:opacity .3s}.girl.has-b .gb{opacity:1}
-.girl.go{animation:girlIn 1s cubic-bezier(.2,1.3,.4,1) forwards}
-.girl.go svg{animation:bobY 2.6s ease-in-out infinite}
-.girl.go.spin svg{animation:spinY .8s ease-in-out}
-.girl.dim svg{filter:brightness(.45) drop-shadow(0 0 22px rgba(var(--ray),1))}
-@keyframes girlIn{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes spinY{to{transform:rotateY(360deg)}}
 .power{position:absolute;left:50%;top:calc(62px + env(safe-area-inset-top));width:min(80vw,320px);transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;z-index:2}
 .power.on{opacity:1}
-#transform.secret .power{top:calc(150px + env(safe-area-inset-top))}
+#transform.secret .power{top:calc(178px + env(safe-area-inset-top))}
 .power p{font-family:var(--font-display);font-size:15px;color:#fff;text-shadow:0 0 8px rgba(var(--ray),1),1px 1px 0 var(--deep);animation:blink 1s ease-in-out infinite}
 @keyframes blink{50%{opacity:.55}}
 .power .bar{position:relative;height:12px;margin-top:6px;border-radius:999px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);overflow:hidden}
@@ -483,7 +472,6 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   <svg class="mcircle" id="mcircle" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   <div class="pillar" id="pillar"></div>
   <div class="orb" id="orb"></div>
-  <div class="girl" id="girl"></div>
   <div class="brooch-big" id="broochBig"></div>
   <div class="power" id="power"><p>✧ 화면을 톡톡! 마력을 모아요 ✧</p><div class="bar"><i id="powerFill"></i></div><b id="powerNum">0</b></div>
   <div class="reveal" id="reveal"><small>✧ 새로운 마법소녀 탄생 ✧</small><span id="revealName"></span></div>
@@ -718,7 +706,7 @@ function broochSVG(k,tk,attrs=''){const B=BROOCH[k]||BROOCH.heart,T=THEMES[tk]||
     `<linearGradient id="${u}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c8"/><stop offset=".45" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a10"/></linearGradient>`+
     `<linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1">${['#ff7ac8','#ffd84d','#7affc4','#7ad9ff','#b48cff'].map((x,i)=>`<stop offset="${i/4}" stop-color="${x}"/>`).join('')}</linearGradient>`+
     `</defs>${B.d(c)}</svg>`}
-const portImg=(k,tk,g)=>g?girlSVG(g,tk,true,'class="gp"').replace('viewBox="0 0 200 320"','viewBox="40 6 120 120"'):broochSVG(k,tk);
+const portImg=(k,tk)=>broochSVG(k,tk);
 let look='heart';
 // 마법진
 (function(){const R=(r,cl='d c',w=1.4)=>`<circle r="${r}" class="${cl}" pathLength="1" stroke-width="${w}"/>`;
@@ -733,48 +721,7 @@ function renderLooks(){const b=loadBook(),keys=Object.keys(BROOCH).filter(k=>!BR
     return `<div class="look${has?'':' unk'}"><div class="bz">${broochSVG(k,has?first[k]:'lavender')}</div><b>${has?B.label:'???'}</b><small>${has?B.desc:'아직 못 만났어요'}</small></div>`}).join('')
    +`<div class="look sec">${sec?`<div class="bz">${broochSVG('prism',sec.theme)}</div>`:'<div class="q">?</div>'}<b>${sec?'프리즘 스타':'???'}</b><small>${sec?'시크릿 레어 ✦':'2% 확률의 초희귀'}</small></div>`;
   $('found').textContent=`브로치 도감 ${keys.filter(k=>k in first).length} / ${keys.length}`+(sec?' · 시크릿 ✦':'')+` · 칭호 ${badgeOn(b).filter(Boolean).length} / ${BADGES.length}`}
-let pendingEl=null,pendingGirl=null,power=0;
-// ── 마법소녀 (코드로 그린 빛의 실루엣 → 옷이 입혀짐)
-const HAIRS=[['twin','트윈테일'],['pony','포니테일'],['long','롱 스트레이트']];
-const SKIRTS=[['frill','프릴 미니'],['ball','벌룬 드레스'],['gown','롱 드레스']];
-const HAIRCOL=[['#ff9fd0','#d9579b'],['#ffd86b','#d99a10'],['#c7b2ff','#7a5fd0'],['#f0f2ff','#9aa3c8'],['#8fd8ff','#3a92c8']];
-function girlSVG(g,tk,dressed=false,attrs=''){const T=THEMES[tk]||THEMES.pink,[hc,hd]=HAIRCOL[g.hc]||HAIRCOL[0];
-  const C={skin:'#ffe8dc',hair:hc,body:T.pale,skirt:T.main,frill:'#fff',glove:'#fff',cuff:T.main,boot:T.main,bow:T.deep,sleeve:T.main,fold:T.deep,wand:'#ffd84d',line:T.shadow};
-  const P=(k,d,o='')=>`<path class="p" data-c="${k}" d="${d}" style="fill:${dressed?C[k]:'#fff'};stroke:${dressed?(k==='fold'?'none':C.line):'#fff'}" stroke-width="1.4" stroke-linejoin="round" ${o}/>`;
-  const E=(k,cx,cy,rx,ry)=>`<ellipse class="p" data-c="${k}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" style="fill:${dressed?C[k]:'#fff'};stroke:${dressed?C.line:'#fff'}" stroke-width="1.4"/>`;
-  const mir=x=>`<g transform="translate(200 0) scale(-1 1)">${x}</g>`;
-  const TAIL='M78 38 C54 34 38 60 40 100 C42 140 32 176 16 210 C36 200 48 180 54 160 C52 186 42 206 32 224 C58 208 66 178 64 140 C62 102 68 68 84 52Z';
-  const hairBack=P('hair','M68 66 C64 30 84 14 100 14 C116 14 136 30 132 66 C132 82 128 94 124 100 L76 100 C72 94 68 82 68 66Z')+{
-    twin:P('hair',TAIL)+mir(P('hair',TAIL)),
-    pony:P('hair','M112 20 C150 4 184 40 178 92 C174 130 188 168 198 196 C178 186 168 166 162 146 C164 170 170 190 178 208 C152 192 146 152 148 114 C150 78 140 48 118 34Z'),
-    long:P('hair','M70 50 C56 82 54 142 58 192 C60 212 52 230 42 242 C64 240 80 228 86 212 C88 228 94 238 100 242 C106 238 112 228 114 212 C120 228 136 240 158 242 C148 230 140 212 142 192 C146 142 144 82 130 50Z')}[g.h];
-  const tails=P('bow','M95 140 C80 166 64 190 44 210 L55 209 L54 222 C74 200 88 174 101 144Z')+mir(P('bow','M95 140 C80 166 64 190 44 210 L55 209 L54 222 C74 200 88 174 101 144Z'))
-    +P('bow','M100 138 C86 124 66 126 68 138 C70 150 88 148 100 138Z')+P('bow','M100 138 C114 124 134 126 132 138 C130 150 112 148 100 138Z');
-  const legs=g.s==='gown'?'':P('skin','M92 186 L98 186 L96.5 270 L90.5 270Z')+P('skin','M103 186 L109 186 L114 236 L106 262 L100.5 260 L107 236Z')
-    +P('boot','M89.5 242 L97.5 242 L96.5 272 C96.5 280 82 282 80 276 C82 272 86 270 88.5 266Z')+P('boot','M110.5 226 L115 236 L106.5 264 C104.5 270 94 268 96 262 L101 258 L107.5 236Z');
-  const skirt={frill:P('frill','M55 182 q5 10 10 2 q5 10 10 2 q5 10 10 2 q5 10 10 2 q5 10 10 2 q5 10 10 2 q5 10 10 2 q5 10 10 2 q5 10 10 2 L145 178 L57 178Z')+P('skirt','M85 136 C73 154 63 170 55 182 C80 192 120 192 145 182 C137 170 127 154 115 136Z')+P('fold','M92 146 L84 186 L90 187Z M108 146 L116 186 L110 187Z M100 146 L100 189 L103 189Z','opacity=".35"'),
-    ball:P('skirt','M85 136 C61 150 50 176 56 192 C82 204 118 204 144 192 C150 176 139 150 115 136Z')+P('frill','M56 192 C82 204 118 204 144 192 C146 198 140 204 134 204 C112 212 88 212 66 204 C60 204 54 198 56 192Z')+P('fold','M92 146 C80 160 74 178 76 198 L82 200 C80 180 86 162 96 148Z M108 146 C120 160 126 178 124 198 L118 200 C120 180 114 162 104 148Z','opacity=".35"'),
-    gown:P('skirt','M86 136 C76 186 64 240 52 280 C84 292 116 292 148 280 C136 240 124 186 114 136Z')+P('frill','M52 280 C84 292 116 292 148 280 C150 286 144 292 138 292 C110 300 90 300 62 292 C56 292 50 286 52 280Z')+P('fold','M94 150 C88 196 80 240 74 286 L80 287 C86 240 94 196 98 150Z M106 150 C112 196 120 240 126 286 L120 287 C114 240 106 196 102 150Z','opacity=".35"')}[g.s];
-  const armL=P('skin','M86 106 C78 98 70 92 66 84 C62 74 60 66 60 58 L66 58 C66 66 68 74 72 82 C76 90 84 98 90 103Z')+P('glove','M64 87 C61 77 59 67 59 58 L67 58 C67 66 69 75 72.5 84Z')+P('cuff','M61.5 87.5 L73.5 83 L75 88 L63.5 92Z')
-    +P('wand','M62.5 52 L66 22 L68.5 22 L66 52Z')+`<path class="p" data-c="wand" d="${starP(67.5,18,10,4.2)}" style="fill:${dressed?C.wand:'#fff'};stroke:${dressed?'#c98b00':'#fff'}" stroke-width="1.4"/>`+E('glove',63.5,55,5,5);
-  const armR=P('skin','M113 104 C123 110 131 118 137 124 C143 130 149 134 155 136 L153 142 C147 140 139 134 133 128 C127 122 119 116 111 110Z')+P('glove','M135.5 121.5 C141.5 127.5 147.5 131.5 155.5 135.5 L153.5 142 C145.5 140 137.5 134 131.5 128Z')+P('cuff','M133 119 L140 126 L136 130.5 L129 123.5Z')+E('glove',158,139.5,5,4.5);
-  const top=P('skin','M95 92 L105 92 L104.5 106 L95.5 106Z')+P('body','M87 104 C92 101 108 101 113 104 L117 138 C112 146 88 146 83 138Z')+P('fold','M89 110 C96 116 104 116 111 110 L112 116 C104 122 96 122 88 116Z','opacity=".3"')
-    +E('sleeve',85.5,107,9,7.5)+E('sleeve',114.5,107,9,7.5)+P('cuff','M100 104 L91 99 L91 108Z')+P('cuff','M100 104 L109 99 L109 108Z');
-  const head=P('skin','M72 60 C72 40 86 30 100 30 C114 30 128 40 128 60 C128 78 116 94 100 96 C84 94 72 78 72 60Z');
-  const front={twin:`<path d="${starP(78,30,8,3.4)}" fill="#ffd84d" stroke="#c98b00" stroke-width="1.2"/><path d="${starP(122,30,8,3.4)}" fill="#ffd84d" stroke="#c98b00" stroke-width="1.2"/>`,
-    pony:`<path d="${starP(114,20,8,3.4)}" fill="#ffd84d" stroke="#c98b00" stroke-width="1.2"/>`,
-    long:`<path d="M80 26 C90 18 110 18 120 26" stroke="#ffd84d" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="${starP(100,17,7,3)}" fill="#ffd84d" stroke="#c98b00" stroke-width="1.2"/>`}[g.h];
-  const bangs=P('hair','M69 66 C64 34 84 22 100 22 C118 22 136 34 131 66 L125 50 L121 68 L113 46 L106 62 L100 40 L94 62 L87 46 L80 68 L76 50Z')
-    +P('hair','M72 54 C67 76 69 98 76 112 C78 98 80 82 81 66Z')+mir(P('hair','M72 54 C67 76 69 98 76 112 C78 98 80 82 81 66Z'));
-  const eye=(x,flip)=>`<ellipse cx="${x}" cy="69" rx="6.2" ry="8.4" fill="${hd}"/><ellipse cx="${x}" cy="71" rx="4.2" ry="5.6" fill="${T.shadow}"/><ellipse cx="${x}" cy="74" rx="3.4" ry="2.6" fill="${hc}" opacity=".85"/><circle cx="${x-2.2}" cy="65.5" r="2.4" fill="#fff"/><circle cx="${x+2.4}" cy="73.5" r="1.1" fill="#fff"/>
-    <path d="M${x-8} ${62} Q${x} ${56} ${x+8} ${62}" stroke="#3a2468" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${flip?x+8:x-8} 62 l${flip?3:-3} -2" stroke="#3a2468" stroke-width="2" stroke-linecap="round"/>`;
-  const face=`<g class="face">${eye(88,false)}${eye(112,true)}<path d="M84 55 q4 -2 8 0 M108 55 q4 -2 8 0" stroke="${hd}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M96 83 Q100 88 104 83 Q100 85 96 83Z" fill="#e05a7a" stroke="#c0405f" stroke-width="1" stroke-linejoin="round"/><ellipse cx="82" cy="80" rx="5" ry="2.6" fill="#ff9fb8" opacity=".65"/><ellipse cx="118" cy="80" rx="5" ry="2.6" fill="#ff9fb8" opacity=".65"/><path d="M80 34 C88 27 100 25 112 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
-  const br=`<g class="gb"><svg x="91" y="110" width="18" height="18" viewBox="0 0 200 200" id="gbSlot">${broochSVG(g.b||'heart',tk).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg></g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" ${attrs}>${hairBack}${tails}${legs}${armR}${skirt}${top}${armL}${head}${face}${bangs}${front}${br}</svg>`}
-function colorParts(keys){const g=$('girl'),T=THEMES[theme],[hc]=HAIRCOL[pendingGirl.hc];
-  const C={skin:'#ffe8dc',hair:hc,body:T.pale,skirt:T.main,frill:'#fff',glove:'#fff',cuff:T.main,boot:T.main,bow:T.deep,sleeve:T.main,fold:T.deep,wand:'#ffd84d'};
-  g.querySelectorAll('.p').forEach(el=>{const k=el.dataset.c;if(keys.includes(k)){el.style.fill=C[k];el.style.stroke=k==='fold'?'none':k==='wand'&&el.tagName==='path'&&el.getAttribute('d').length>40?'#c98b00':T.shadow}})}
-function girlPt(x,y){const r=$('girl').getBoundingClientRect();return [r.left+r.width*x/200,r.top+r.height*y/320]}
+let pendingEl=null,power=0;
 // 마력 모으기
 function addPower(e){const t=$('transform');if(!t.classList.contains('tapping')||e.target.closest('.skip'))return;
   power=Math.min(30,power+1);$('powerFill').style.width=(power/30*100)+'%';$('powerNum').textContent=power;
@@ -790,12 +737,9 @@ function transform(){
   const secret=location.hash==='#secret'||Math.random()<.02;rolled=secret?RANKS[0]:null;
   look=secret?'prism':pick(Object.keys(BROOCH).filter(k=>!BROOCH[k].secret));
   pendingEl=pick(ELEMENTS);const nm=$('name').value.trim()||'별님';
-  pendingGirl={h:pick(HAIRS)[0],s:pick(SKIRTS)[0],hc:Math.floor(Math.random()*HAIRCOL.length),b:look};
-  if(secret){pendingGirl.s='gown';pendingGirl.h='long';pendingGirl.hc=3}
   power=0;$('powerFill').style.width='0';$('powerNum').textContent='0';const pw=$('power');pw.className='power';pw.querySelector('p').textContent='✧ 화면을 톡톡! 마력을 모아요 ✧';
-  const mc=$('mcircle'),orb=$('orb'),pil=$('pillar'),bb=$('broochBig'),rv=$('reveal'),gl=$('girl'),sp=$('speed');
-  mc.classList.remove('fast','boom');orb.className='orb';pil.className='pillar';bb.className='brooch-big';bb.getAnimations().forEach(a=>a.cancel());bb.innerHTML=broochSVG(look,theme);rv.className='reveal';
-  gl.className='girl';gl.innerHTML=girlSVG(pendingGirl,theme,false);
+  const mc=$('mcircle'),orb=$('orb'),pil=$('pillar'),bb=$('broochBig'),rv=$('reveal'),sp=$('speed');
+  mc.classList.remove('fast','boom');orb.className='orb';pil.className='pillar';bb.className='brooch-big';bb.innerHTML=broochSVG(look,theme);rv.className='reveal';
   $('revealName').textContent=`마법소녀 ${pendingEl[2]} ${nm}`;
   show('transform');const t=$('transform');t.classList.remove('playing','ph2','ph3','ph4');void t.offsetWidth;t.classList.add('playing','tapping');
   t.classList.toggle('secret',secret);fxPal=secret?['#fff','#ffd84d','#ff7ac8','#7ad9ff','#b48cff','#7affc4']:null;
@@ -806,32 +750,26 @@ function transform(){
   const timers=[],T=(ms,f)=>timers.push(setTimeout(f,ms));
   const ring=(y=.46,n=40,v=7)=>burst(W/2,H*y,n,v);
   const cut=()=>{sp.classList.remove('go');void sp.offsetWidth;sp.classList.add('go')};
-  const at=(x,y,n=30,v=6)=>{const [px,py]=girlPt(x,y);burst(px,py,n,v)};
   const label=(html,name,i)=>{const p=$('itemPop');p.innerHTML=html+`<p>✧ ${name} ✧</p>`;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)};
-  let end=9200;
+  let end=7800;
+  // 마법진 → 빛 구슬 → (컬러 전환·집중선) → 빛기둥 → 브로치 → 장신구 → 이름 공개
   T(300,()=>pw.classList.add('on'));
-  if(secret){T(500,()=>{$('banner').classList.add('go');arpeggio(0,16,.04);buzz([50,30,50,30,120])});end=10200}
+  if(secret){T(500,()=>{$('banner').classList.add('go');arpeggio(0,16,.04);buzz([50,30,50,30,120])});end=8800}
   T(900,()=>{orb.classList.add('go');ring(.45,50,6);bell(note(9),0,1.2,.18)});
   T(1700,()=>{mc.classList.add('fast');arpeggio(0,8,.05);buzz(30)});
-  T(2500,()=>{orb.classList.add('gone');gl.classList.add('go');t.classList.add('ph2');cut();ring(.45,60,9);whoosh(0,1,.16);bell(note(11),0,1.4,.2)});
-  T(3300,()=>{colorParts(['glove','cuff','sleeve','wand']);at(64,40,40,7);at(158,139,36,6);bell(note(12),0,1,.18);bell(note(14),.08,1,.12);buzz(30)});
-  T(4000,()=>{colorParts(['boot','skin']);at(88,262,36,6);at(108,256,36,6);bell(note(13),0,1,.18);bell(note(15),.08,1,.12);buzz(30)});
-  T(4700,()=>{colorParts(['skirt','frill','body','fold']);gl.classList.add('spin');pil.classList.add('go');cut();ring(.5,60,10);arpeggio(0,10,.04);whoosh(0,.9,.14);
+  T(2500,()=>{t.classList.add('ph2');cut();ring(.45,60,9);whoosh(0,1,.16);bell(note(11),0,1.4,.2);bell(note(13),.1,1.2,.12)});
+  T(3200,()=>{pil.classList.add('go');ring(.5,50,9);arpeggio(0,10,.04);whoosh(0,.9,.14);
     for(let i=0;i<14;i++){const b=document.createElement('i'),z=30+Math.random()*90;
       b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${40+Math.random()*60}%;--d:${2+Math.random()*1.5}s;animation-delay:${Math.random()*.8}s`;bu.appendChild(b)}});
-  T(5600,()=>{gl.classList.remove('spin');gl.classList.add('dim');mc.classList.add('boom');bb.classList.add('go');be.classList.add('go');t.classList.remove('ph2');t.classList.add('ph3');
+  T(4000,()=>{orb.classList.add('gone');mc.classList.add('boom');bb.classList.add('go');be.classList.add('go');t.classList.remove('ph2');t.classList.add('ph3');cut();
     if(secret){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');burst(W*.15,H*.3,60,10);burst(W*.85,H*.3,60,10)}
     chord(0);whoosh(0,1,.12);buzz([80,40,80]);ring(.45,80,11);arpeggio(.5,10,.06)});
-  T(6900,()=>{be.classList.remove('go');gl.classList.remove('dim');t.classList.remove('ph3');t.classList.add('ph4');
-    const slot=gl.querySelector('#gbSlot').getBoundingClientRect(),r=bb.getBoundingClientRect(),dx=slot.left+slot.width/2-(r.left+r.width/2),dy=slot.top+slot.height/2-(r.top+r.height/2);
-    bb.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${(slot.width/r.width).toFixed(3)})`,opacity:1}],{duration:600,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'});
-  });
-  T(7500,()=>{bb.style.opacity=0;gl.classList.add('has-b');at(100,119,50,8);bell(2093,0,1.2,.16);label(ITEMS[acc],acc,2)});
-  T(8100,()=>{colorParts(['hair','bow']);gl.classList.add('face-on');rv.classList.add('go');t.classList.remove('tapping');pw.classList.remove('on');cut();ring(.35,80,11);arpeggio(.1,10,.05)});
-  if(secret){T(8600,()=>ring(.25,90,12));T(9100,()=>{burst(W*.2,H*.6,70,11);burst(W*.8,H*.6,70,11)});T(9700,()=>ring(.45,120,13))}
+  T(5300,()=>{be.classList.remove('go');$('banner').classList.remove('go');t.classList.remove('tapping');pw.classList.remove('on');t.classList.remove('ph3');t.classList.add('ph4');ring(.45,40,7);label(ITEMS[acc],acc,2)});
+  T(6300,()=>{bb.classList.add('up');rv.classList.add('go');cut();ring(.4,80,11);arpeggio(.1,10,.05)});
+  if(secret){T(6900,()=>ring(.25,90,12));T(7400,()=>{burst(W*.2,H*.6,70,11);burst(W*.8,H*.6,70,11)});T(8000,()=>ring(.45,120,13))}
   let done=false;
-  const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);clearInterval(iv);stopSong();t.classList.remove('tapping');bb.style.opacity='';
+  const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);clearInterval(iv);stopSong();t.classList.remove('tapping');
     if(!rolled){const p=power/30,roll=.02+Math.random()*.98*(1-.45*p);rolled=RANKS.find(r=>roll<r[2])}
     const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');chord(0);whoosh(0,.6,.15);buzz([100,50,150]);
     setTimeout(()=>{makeCard();show('result');rain=true;burst(W/2,H*.3,70,10)},250)};
@@ -851,16 +789,15 @@ function makeCard(){
       ['필살기',pick(['샤이닝','러블리','스위트','미라클','드림','스타라이트','슈가'])+' '+pick(['하트 샤워','리본 스톰','스타 플래시','문 퍼레이드','버블 키스','크리스탈 윙크','캔디 레인'])+'!'],
       ['아이템',`${wandType==='heart'?'하트 요술봉':'별 요술봉'} · ${lastItems[0]||pick(Object.keys(ITEMS))}`],
       ['브로치',BROOCH[look].label],
-      ['코디',`${HAIRS.find(h=>h[0]===pendingGirl.h)[1]} · ${SKIRTS.find(x=>x[0]===pendingGirl.s)[1]}`],
       ['마력',`${'✦'.repeat(Math.max(1,Math.ceil(power/6)))} ${power}`],
       ['파트너',pick(['말하는 흰 고양이','날개 달린 토끼','별 모양 햄스터','구름 강아지','왕관 쓴 펭귄'])],
       ['약점',pick(['아침잠','당근','무서운 영화','숙제','매운 떡볶이','줄 서기'])]],
-    look,girl:{...pendingGirl},power,date:Date.now()};
+    look,power,date:Date.now()};
   renderCard();saveToBook(current);
 }
 function renderCard(){const c=current,card=$('card');applyTheme(c.theme,card);
   $('rarity').innerHTML=(c.rank===6?'✦✦✦✦✦✦':'★'.repeat(c.rank)+'<span style="opacity:.3">'+'★'.repeat(Math.max(0,5-c.rank))+'</span>')+'<em>'+c.rankName+'</em>';
-  $('emblem').textContent=c.sym;$('portrait').innerHTML=portImg(c.look,c.theme,c.girl);$('title').textContent=c.title;$('motto').textContent=c.motto;
+  $('emblem').textContent=c.sym;$('portrait').innerHTML=portImg(c.look,c.theme);$('title').textContent=c.title;$('motto').textContent=c.motto;
   $('stats').innerHTML=c.stats.map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('');
   card.classList.toggle('legend',c.rank===5);card.classList.toggle('secret',c.rank===6);
   const w=$('cardWrap');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');$('result').scrollTop=0;
@@ -902,9 +839,9 @@ async function cardImage(c){
   g.font='36px Jua';g.fillStyle='#ffc21a';g.fillText((c.rank===6?'✦✦✦✦✦✦':'★'.repeat(c.rank)+'☆'.repeat(Math.max(0,5-c.rank)))+'  '+c.rankName,360,y+118);
   // 엠블럼
   const ex=360,ey=y+200;
-  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.girl?girlSVG(c.girl,c.theme,true,'width="400" height="400"').replace('viewBox="0 0 200 320"','viewBox="40 6 120 120"'):broochSVG(c.look,c.theme,'width="400" height="400"'))});
+  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(broochSVG(c.look,c.theme,'width="400" height="400"'))});
   if(pimg){g.save();g.beginPath();g.arc(ex,ey+4,84,0,6.28);const pg=g.createRadialGradient(ex,ey-20,10,ex,ey+4,90);pg.addColorStop(0,'#fff');pg.addColorStop(1,T.pale);g.fillStyle=pg;g.fill();g.clip();
-    g.shadowColor=`rgba(${T.ray},1)`;g.shadowBlur=14;g.drawImage(pimg,...(c.girl?[ex-86,ey-82,172,172]:[ex-74,ey-70,148,148]));g.restore();
+    g.shadowColor=`rgba(${T.ray},1)`;g.shadowBlur=14;g.drawImage(pimg,ex-74,ey-70,148,148);g.restore();
     g.lineWidth=6;g.strokeStyle='#fff';g.beginPath();g.arc(ex,ey+4,84,0,6.28);g.stroke();g.lineWidth=4;g.strokeStyle=T.main;g.beginPath();g.arc(ex,ey+4,89,0,6.28);g.stroke()}
   else{g.fillStyle=T.main;g.beginPath();for(let i=0;i<10;i++){const r=i%2?32:72,t=i*Math.PI/5-Math.PI/2;g.lineTo(ex+Math.cos(t)*r,ey+Math.sin(t)*r)}g.closePath();g.fill();
   g.fillStyle='#fff';g.font='48px Jua';g.fillText(c.sym,ex,ey+18)}
@@ -940,7 +877,7 @@ const BADGES=[
   ['✦','시크릿 레어','2%를 뚫었다!',b=>b.some(c=>c.rank===6)],
   ['⚡','마력 MAX','마력 30 모으기',b=>b.some(c=>c.power>=30)],
   ['🌈','일곱 빛깔','7가지 컬러로 변신',b=>new Set(b.map(c=>c.theme)).size>=7],
-  ['👗','패셔니스타','코디 6가지',b=>new Set(b.filter(c=>c.girl).map(c=>c.girl.h+c.girl.s)).size>=6]];
+  ['🍀','럭키 걸','레어 이상 5번',b=>b.filter(c=>c.rank>=3).length>=5]];
 const badgeOn=b=>BADGES.map(x=>x[3](b));
 function saveToBook(c){const before=badgeOn(loadBook()),b=loadBook();b.unshift(c);store.set(KEY,JSON.stringify(b.slice(0,60)));updateCount();
   const after=badgeOn(b),got=BADGES.filter((x,i)=>after[i]&&!before[i]);
@@ -949,7 +886,7 @@ function updateCount(){$('count').textContent=loadBook().length}
 function openBook(){const b=loadBook(),on=badgeOn(b);
   $('badges').innerHTML=BADGES.map((x,i)=>`<div class="badge${on[i]?' on':''}"><i>${on[i]?x[0]:'🔒'}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');$('badgeTitle').textContent=`🏅 칭호 ${on.filter(Boolean).length} / ${BADGES.length}`;
   $('grid').innerHTML=b.length?b.map((c,i)=>{const T=THEMES[c.theme]||THEMES.pink;
-    return `<button class="mini" data-i="${i}" style="--main:${T.main};--deep:${T.deep};--pale:${T.pale}"><div class="pt">${portImg(c.look,c.theme,c.girl)}</div><h4>${esc(c.title)}</h4><div class="r">${'★'.repeat(c.rank)}</div><p>${esc(c.stats[1][1])}</p></button>`}).join('')
+    return `<button class="mini" data-i="${i}" style="--main:${T.main};--deep:${T.deep};--pale:${T.pale}"><div class="pt">${portImg(c.look,c.theme)}</div><h4>${esc(c.title)}</h4><div class="r">${'★'.repeat(c.rank)}</div><p>${esc(c.stats[1][1])}</p></button>`}).join('')
     :'<p class="empty">아직 변신한 마법소녀가 없어요.<br>요술봉을 톡톡 눌러 첫 변신을 해 보세요!</p>';
   $('clearBook').style.display=b.length?'block':'none';$('book').classList.remove('hidden')}
 $('bookBtn').onclick=openBook;$('bookClose').onclick=()=>$('book').classList.add('hidden');
