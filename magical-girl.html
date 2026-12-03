@@ -93,6 +93,17 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 .compact .core{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);z-index:1;filter:drop-shadow(0 2px 3px rgba(150,90,0,.4))}
 .cname{margin-top:18px;font-family:var(--font-display);font-size:20px;color:#fff;text-shadow:2px 2px 0 var(--deep),0 0 12px rgba(var(--ray),1)}
 .next{margin-top:14px}
+.pick-title{margin-top:18px;font-family:var(--font-display);font-size:19px;color:#fff;text-shadow:2px 2px 0 var(--deep)}
+.looks{display:flex;gap:12px;width:calc(100% + 40px);margin:10px -20px 0;padding:8px 20px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.looks::-webkit-scrollbar{display:none}
+.look{flex:none;width:min(40vw,170px);scroll-snap-align:center;border-radius:20px;padding:6px 6px 10px;background:rgba(255,255,255,.14);
+  border:2px solid rgba(255,255,255,.4);color:#fff;transition:transform .25s,box-shadow .25s}
+.look img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:15px}
+.look b{display:block;margin-top:7px;font-family:var(--font-display);font-weight:400;font-size:17px}
+.look small{display:block;font-size:12px;opacity:.85;margin-top:1px}
+.look[aria-pressed=true]{transform:translateY(-4px);background:rgba(255,255,255,.28);border-color:#fff;box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(var(--ray),.9)}
+#intro{justify-content:flex-start;overflow-y:auto}
+#intro h1{margin-top:auto}#intro .next{margin-bottom:auto}
 
 /* 요술봉 고르기 */
 .wand-tabs{display:flex;gap:8px;padding:4px;border-radius:999px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45)}
@@ -155,6 +166,10 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 .seq img.on{opacity:1;animation:kb 1.8s ease-out forwards}
 .seq img.on.flip{animation:flipIn 1.1s cubic-bezier(.2,1.2,.4,1) forwards}
 .seq img.on.zoom{animation:zoomOut 2.4s ease-out forwards}
+.seq.tall{aspect-ratio:3/4;width:min(100vw,52vh,480px)}
+.seq img.on.reveal{animation:zoomOut 1.4s ease-out forwards,floaty 2.4s 1.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.02) translateY(-10px)}}
+.portrait img.top,.mini .pt img.top{object-position:50% 16%}
 @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
 @keyframes flipIn{0%{transform:scale(.3) rotateY(540deg)}60%{transform:scale(1.06) rotateY(0)}100%{transform:scale(1)}}
 @keyframes zoomOut{from{transform:scale(1.25)}to{transform:scale(1.02)}}
@@ -261,6 +276,13 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 <section class="screen" id="intro">
   <h1><small>✧ 오늘 밤의 ✧</small><span class="holo">반짝반짝<br>마법소녀 변신!</span></h1>
   <input id="name" maxlength="8" placeholder="이름을 적어 주세요" autocomplete="off">
+  <p class="pick-title">✧ 오늘의 코디 ✧</p>
+  <div class="looks" id="looks" role="group" aria-label="코디 고르기"></div>
+  <button class="btn next" id="toColor">✧ 컬러 고르기 ›</button>
+</section>
+
+<!-- 1-2. 컬러 -->
+<section class="screen hidden" id="colorScreen">
   <div class="compact" id="compact" role="group" aria-label="변신 컬러 콤팩트">
     <svg class="lidbow" viewBox="0 0 80 40" aria-hidden="true"><g stroke="#c2357f" stroke-width="2" stroke-linejoin="round" fill="#ff9fd0">
       <path d="M40 20 C28 2 6 2 4 14 C2 28 26 30 40 20Z"/><path d="M40 20 C52 2 74 2 76 14 C78 28 54 30 40 20Z"/>
@@ -274,9 +296,10 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   </div>
   <p class="cname" id="cname">✧ 체리 핑크 ✧</p>
   <button class="btn next" id="toWand">✧ 요술봉 꺼내기 ✧</button>
+  <button class="back" id="backIntro">← 코디 다시 고르기</button>
 </section>
 
-<!-- 1-2. 요술봉 -->
+<!-- 1-3. 요술봉 -->
 <section class="screen hidden" id="wandScreen">
   <div class="wand-tabs" role="group" aria-label="요술봉 고르기">
     <button data-w="star" aria-pressed="true">★ 별 요술봉</button><button data-w="heart" aria-pressed="false">♥ 하트 요술봉</button>
@@ -483,7 +506,7 @@ for(let i=0;i<8;i++){const f=document.createElement('div');f.className='flare';f
   f.style.cssText=`left:${5+Math.random()*90}%;top:${5+Math.random()*90}%;--s:${50+Math.random()*80}px;--d:${2.6+Math.random()*2.5}s;animation-delay:${-Math.random()*5}s`;$('flares').appendChild(f)}
 
 // ── 화면 전환
-const show=id=>['intro','wandScreen','transform','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+const show=id=>['intro','colorScreen','wandScreen','transform','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
 let taps=0,busy=false;
 const wand=$('wandBtn');
 let wandType='star';
@@ -495,7 +518,9 @@ document.querySelector('.wand-tabs').addEventListener('click',e=>{const b=e.targ
 for(let i=0;i<12;i++){const t=document.createElement('i');t.className='tw';const a=Math.random()*6.28,d=.28+Math.random()*.22;
   t.style.cssText=`left:${50+Math.cos(a)*d*100}%;top:${30+Math.sin(a)*d*80}%;--s:${8+Math.random()*16}px;--d:${1+Math.random()*1.4}s;animation-delay:${-Math.random()*2}s`;wand.appendChild(t)}
 $('toWand').addEventListener('click',()=>{show('wandScreen');bell(1046.5,0,.8,.12);bell(1568,.1,.8,.1)});
-$('backBtn').addEventListener('click',()=>{if(!busy)show('intro')});
+$('backBtn').addEventListener('click',()=>{if(!busy)show('colorScreen')});
+$('toColor').addEventListener('click',()=>{show('colorScreen');bell(1318.5,0,.8,.12)});
+$('backIntro').addEventListener('click',()=>show('intro'));
 function tapWand(){
   if(busy)return;
   wand.classList.remove('tap');void wand.offsetWidth;wand.classList.add('tap');
@@ -523,8 +548,23 @@ const ITEMS={
 delete ITEMS._old_earring;
 
 // ── 변신 컷: 직접 만든 이미지 순서 (p3 = 브로치)
-const SEQ=['p1.jpg','p2.jpg','p4.jpg','p6.jpg','p5.jpg','p7.jpg','p3.jpg','p8.jpg','p9.jpg','float.gif'].map(f=>'magical-girl/'+f);
-SEQ.forEach(src=>{const i=new Image();i.src=src});
+const IMG=f=>'magical-girl/'+f;
+const LOOKS={
+  twin:{label:'트윈테일',desc:'프릴 미니 드레스',theme:'pink',port:'twin7.jpg',files:[1,2,3,4,5,6,7].map(n=>`twin${n}.jpg`)},
+  bob:{label:'리본 단발',desc:'벌룬 드레스',theme:'lavender',port:'bob7.jpg',files:[1,2,3,4,5,6,7].map(n=>`bob${n}.jpg`)},
+  wave:{label:'롱 웨이브',desc:'프린세스 드레스 · 요정 날개',theme:'aqua',port:'wave7.jpg',files:[1,2,3,4,5,6,7].map(n=>`wave${n}.jpg`)},
+  classic:{label:'기본 코디',desc:'처음 만든 실루엣',theme:null,port:'p9.jpg',files:['p1.jpg','p2.jpg','p4.jpg','p6.jpg','p5.jpg','p7.jpg','p3.jpg','p8.jpg','p9.jpg','float.gif']}
+};
+const portImg=k=>{const L=LOOKS[k]||LOOKS.classic;return `<img src="${IMG(L.port)}" alt=""${L.files.length===7?' class="top"':''}>`};
+const preload=k=>LOOKS[k].files.forEach(f=>{const i=new Image();i.src=IMG(f)});
+let look='twin';
+$('looks').innerHTML=Object.entries(LOOKS).map(([k,L])=>`<button class="look" data-k="${k}" aria-pressed="${k===look}"><img src="${IMG(L.port)}" alt=""><b>${L.label}</b><small>${L.desc}</small></button>`).join('');
+$('looks').addEventListener('click',e=>{const b=e.target.closest('.look');if(!b)return;look=b.dataset.k;
+  document.querySelectorAll('.look').forEach(x=>x.setAttribute('aria-pressed',x===b));preload(look);
+  const L=LOOKS[look];if(L.theme)chooseTheme(L.theme,b);else{const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,18,3.5);bell(1568,0,.6,.12)}
+  b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+preload(look);applyTheme(LOOKS[look].theme);theme=LOOKS[look].theme;
+document.querySelectorAll('.gem').forEach(g=>g.setAttribute('aria-pressed',g.dataset.k===theme));$('cname').textContent=`✧ ${THEMES[theme].label} ✧`;
 
 function transform(){
   const rib=$('ribbons');rib.innerHTML='';
@@ -535,13 +575,15 @@ function transform(){
   whoosh(0,1.8);arpeggio(.2,14,.07);buzz([60,40,60]);
   const iv=setInterval(()=>burst(W/2+(Math.random()-.5)*W*.7,H/2+(Math.random()-.5)*H*.6,16,6),180);
   const acc=pick(Object.keys(ITEMS));lastItems=[acc];
-  const seq=$('seq');seq.innerHTML=SEQ.map(src=>`<img src="${src}" alt="">`).join('');const imgs=[...seq.children];
+  const L=LOOKS[look],seq=$('seq');seq.classList.toggle('tall',look!=='classic');seq.innerHTML=L.files.map(f=>`<img src="${IMG(f)}" alt="">`).join('');const imgs=[...seq.children];
   const be=$('beams'),bu=$('bubbles');be.classList.remove('go');bu.innerHTML='';
   const timers=[],T=(ms,f)=>timers.push(setTimeout(f,ms));
   const shot=(n,mode='')=>{imgs.forEach((im,k)=>{if(k!==n)im.classList.remove('on')});const im=imgs[n];im.className='';void im.offsetWidth;im.className='on '+mode};
   const ring=(y=.46,n=40,v=7)=>burst(W/2,H*y,n,v);
   const label=(html,name,i)=>{const p=$('itemPop');p.innerHTML=html+`<p>✧ ${name} ✧</p>`;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)};
+  let end=8900;
+  if(look==='classic'){
   shot(0);                                                        // 1 옆모습 실루엣
   T(1100,()=>{shot(1);ring(.46,50,6);bell(note(9),0,1.2,.18)});   // 2 가슴의 하트가 빛남
   T(2000,()=>{shot(2);arpeggio(0,8,.05);buzz(30)});               // 4 두 손으로 빛을 들어 올림
@@ -554,11 +596,23 @@ function transform(){
   T(6500,()=>{shot(7);be.classList.remove('go');ring(.46,40,7)}); // 8 빛나는 마법소녀
   T(7200,()=>{shot(8);bell(note(14),0,1.5,.16)});                 // 9 디테일 완성
   T(7900,()=>{shot(9,'zoom');arpeggio(0,8,.06)});                 // 움짤: 둥실 떠오름
+  }else{ // 새 코디 7컷: 옆모습 → 가슴의 빛 → 빛 들어 올리기 → 회전 → 브로치 → 빛의 윤곽 → 완성
+  end=7700;
+  shot(0);
+  T(1000,()=>{shot(1);ring(.46,50,6);bell(note(9),0,1.2,.18)});
+  T(1900,()=>{shot(2);arpeggio(0,8,.05);buzz(30)});
+  T(2800,()=>{shot(3);whoosh(0,.9,.14);ring(.5,40,9)});
+  T(3700,()=>{shot(4,'flip');be.classList.add('go');chord(0);whoosh(0,1,.12);buzz([80,40,80]);ring(.46,80,11);arpeggio(.5,10,.06);
+    for(let i=0;i<14;i++){const b=document.createElement('i'),z=30+Math.random()*90;
+      b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${40+Math.random()*60}%;--d:${2+Math.random()*1.5}s;animation-delay:${Math.random()*.8}s`;bu.appendChild(b)}});
+  T(5000,()=>{shot(5);be.classList.remove('go');ring(.46,40,7);label(ITEMS[acc],acc,2)});
+  T(6000,()=>{shot(6,'reveal');chord(0);ring(.4,70,10);arpeggio(.2,8,.06)});
+  }
   let done=false;
   const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);clearInterval(iv);
     const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');chord(0);whoosh(0,.6,.15);buzz([100,50,150]);
     setTimeout(()=>{makeCard();show('result');rain=true;burst(W/2,H*.3,70,10)},250)};
-  T(8900,finish);$('skipBtn').onclick=finish;
+  T(end,finish);$('skipBtn').onclick=finish;
 }
 
 // ── 결과 카드
@@ -572,15 +626,15 @@ function makeCard(){
     stats:[['속성',`${el[1]} ${el[0]}`],
       ['필살기',pick(['샤이닝','러블리','스위트','미라클','드림','스타라이트','슈가'])+' '+pick(['하트 샤워','리본 스톰','스타 플래시','문 퍼레이드','버블 키스','크리스탈 윙크','캔디 레인'])+'!'],
       ['아이템',`${wandType==='heart'?'하트 요술봉':'별 요술봉'} · ${lastItems[0]||pick(Object.keys(ITEMS))}`],
-      ['변신 컬러',THEMES[theme].label],
+      ['코디',`${LOOKS[look].label} · ${LOOKS[look].desc}`],
       ['파트너',pick(['말하는 흰 고양이','날개 달린 토끼','별 모양 햄스터','구름 강아지','왕관 쓴 펭귄'])],
       ['약점',pick(['아침잠','당근','무서운 영화','숙제','매운 떡볶이','줄 서기'])]],
-    date:Date.now()};
+    look,date:Date.now()};
   renderCard();saveToBook(current);
 }
 function renderCard(){const c=current,card=$('card');applyTheme(c.theme,card);
   $('rarity').innerHTML='★'.repeat(c.rank)+'<span style="opacity:.3">'+'★'.repeat(5-c.rank)+'</span><em>'+c.rankName+'</em>';
-  $('emblem').textContent=c.sym;$('portrait').innerHTML=`<img src="${SEQ[8]}" alt="">`;$('title').textContent=c.title;$('motto').textContent=c.motto;
+  $('emblem').textContent=c.sym;$('portrait').innerHTML=portImg(c.look);$('title').textContent=c.title;$('motto').textContent=c.motto;
   $('stats').innerHTML=c.stats.map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('');
   card.classList.toggle('legend',c.rank===5);
   const w=$('cardWrap');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');$('result').scrollTop=0;
@@ -597,7 +651,7 @@ function tilt(){if($('result').classList.contains('hidden'))return;let x=tx,y=ty
   c.setProperty('--mx',(50+x*100).toFixed(1)+'%');c.setProperty('--my',(50+y*100).toFixed(1)+'%')}
 
 $('again').addEventListener('click',()=>{taps=0;busy=false;rain=false;wand.classList.remove('lv1','lv2');
-  [...$('charge').children].forEach(s=>s.classList.remove('on'));$('hint').textContent='요술봉을 세 번 톡톡 눌러 주세요';show('wandScreen')});
+  [...$('charge').children].forEach(s=>s.classList.remove('on'));$('hint').textContent='요술봉을 세 번 톡톡 눌러 주세요';show('intro')});
 
 // ── 카드 이미지로 저장
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -621,8 +675,8 @@ async function cardImage(c){
   g.font='36px Jua';g.fillStyle='#ffc21a';g.fillText('★'.repeat(c.rank)+'☆'.repeat(5-c.rank)+'  '+c.rankName,360,y+118);
   // 엠블럼
   const ex=360,ey=y+200;
-  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=SEQ[8]});
-  if(pimg){g.save();g.beginPath();g.arc(ex,ey+4,80,0,6.28);g.clip();g.drawImage(pimg,ex-80,ey-76,160,160);g.restore();
+  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=IMG((LOOKS[c.look]||LOOKS.classic).port)});
+  if(pimg){g.save();g.beginPath();g.arc(ex,ey+4,80,0,6.28);g.clip();const sw=Math.min(pimg.width,pimg.height),sy=Math.round((pimg.height-sw)*.2);g.drawImage(pimg,(pimg.width-sw)/2,sy,sw,sw,ex-80,ey-76,160,160);g.restore();
     g.lineWidth=6;g.strokeStyle='#fff';g.beginPath();g.arc(ex,ey+4,82,0,6.28);g.stroke();g.lineWidth=4;g.strokeStyle=T.main;g.beginPath();g.arc(ex,ey+4,87,0,6.28);g.stroke()}
   else{g.fillStyle=T.main;g.beginPath();for(let i=0;i<10;i++){const r=i%2?32:72,t=i*Math.PI/5-Math.PI/2;g.lineTo(ex+Math.cos(t)*r,ey+Math.sin(t)*r)}g.closePath();g.fill();
   g.fillStyle='#fff';g.font='48px Jua';g.fillText(c.sym,ex,ey+18)}
@@ -651,7 +705,7 @@ function saveToBook(c){const b=loadBook();b.unshift(c);store.set(KEY,JSON.string
 function updateCount(){$('count').textContent=loadBook().length}
 function openBook(){const b=loadBook();
   $('grid').innerHTML=b.length?b.map((c,i)=>{const T=THEMES[c.theme]||THEMES.pink;
-    return `<button class="mini" data-i="${i}" style="--main:${T.main};--deep:${T.deep};--pale:${T.pale}"><div class="pt"><img src="${SEQ[8]}" alt=""></div><h4>${esc(c.title)}</h4><div class="r">${'★'.repeat(c.rank)}</div><p>${esc(c.stats[1][1])}</p></button>`}).join('')
+    return `<button class="mini" data-i="${i}" style="--main:${T.main};--deep:${T.deep};--pale:${T.pale}"><div class="pt">${portImg(c.look)}</div><h4>${esc(c.title)}</h4><div class="r">${'★'.repeat(c.rank)}</div><p>${esc(c.stats[1][1])}</p></button>`}).join('')
     :'<p class="empty">아직 변신한 마법소녀가 없어요.<br>요술봉을 톡톡 눌러 첫 변신을 해 보세요!</p>';
   $('clearBook').style.display=b.length?'block':'none';$('book').classList.remove('hidden')}
 $('bookBtn').onclick=openBook;$('bookClose').onclick=()=>$('book').classList.add('hidden');
