@@ -159,8 +159,11 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 @keyframes twirl{to{transform:rotateY(360deg)}}
 .girl.dim .spin svg{opacity:.45}
 .arm{transform-box:view-box;transition:transform .7s cubic-bezier(.3,1.45,.4,1)}
-.armL{transform-origin:100px 130px;transform:rotate(var(--la,0deg))}
-.armR{transform-origin:140px 130px;transform:rotate(var(--ra,0deg))}
+.armL{transform-origin:102px 132px;transform:rotate(var(--la,0deg))}
+.armR{transform-origin:138px 132px;transform:rotate(var(--ra,0deg))}
+.fore{transform-box:view-box;transition:transform .7s cubic-bezier(.3,1.3,.4,1) .05s}
+.foreL{transform-origin:79px 97px;transform:rotate(var(--le,0deg))}
+.foreR{transform-origin:161px 97px;transform:rotate(var(--re,0deg))}
 .sway,.flutter,.wave{transform-box:view-box}
 .sway{transform-origin:120px 70px;animation:hairSway 1.5s ease-in-out infinite alternate}
 @keyframes hairSway{from{transform:skewX(-4deg)}to{transform:skewX(5deg) scaleX(1.05)}}
@@ -547,7 +550,7 @@ const TAILS=both('M116 184 C106 222 92 252 76 276 L88 272 L88 288 C106 258 116 2
 const DRESSES={
   '프릴 미니':{skirt:'<path d="M104 176 L136 176 C150 196 166 214 176 230 C168 236 160 232 154 238 C148 232 140 240 132 236 C126 242 114 242 108 236 C100 240 92 232 86 238 C80 232 72 236 64 230 C74 214 90 196 104 176Z"/><path d="M68 238 C80 246 100 250 120 250 C140 250 160 246 172 238 L168 230 L72 230Z" opacity=".75"/>',sleeve:13,tails:true},
   '롱 드레스':{skirt:'<path d="M104 176 L136 176 C150 220 168 280 182 330 C172 336 164 330 156 338 C148 332 138 340 130 336 C124 342 116 342 110 336 C102 340 92 332 84 338 C76 330 68 336 58 330 C72 280 90 220 104 176Z"/>',sleeve:11,tails:false},
-  '벌룬 드레스':{skirt:'<path d="M104 176 L136 176 C172 186 182 214 162 232 C146 244 94 244 78 232 C58 214 68 186 104 176Z"/><path d="M96 190 C92 210 96 226 102 238 M120 186 L120 242 M144 190 C148 210 144 226 138 238" stroke="#000" stroke-opacity=".12" stroke-width="3" fill="none"/>',sleeve:17,tails:true},
+  '벌룬 드레스':{skirt:'<path d="M104 176 L136 176 C164 186 172 212 156 228 C142 238 98 238 84 228 C68 212 76 186 104 176Z"/><path d="M96 190 C92 210 96 226 102 238 M120 186 L120 242 M144 190 C148 210 144 226 138 238" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" fill="none"/>',sleeve:14,tails:true},
   '튤 발레':{skirt:'<path d="M98 124 C82 170 70 220 60 266 C90 258 150 258 180 266 C170 220 158 170 142 124Z" opacity=".55"/><ellipse cx="120" cy="190" rx="42" ry="9"/><ellipse cx="120" cy="198" rx="56" ry="10"/><ellipse cx="120" cy="206" rx="64" ry="8" opacity=".8"/>',sleeve:0,tails:false}
 };
 const WINGS={
@@ -559,41 +562,52 @@ function accSVG(name,o){
   const G=o.gold,A=o.accent;
   return {
     '하트 브로치':`<path d="M120 152 C112 146 106 142 107 136 C108 131 115 130 120 135 C125 130 132 131 133 136 C134 142 128 146 120 152Z" fill="${G}" stroke="${A}" stroke-width="2"/>`,
-    '별 귀걸이':`<circle cx="97" cy="102" r="3.5" fill="${G}"/><circle cx="143" cy="102" r="3.5" fill="${G}"/><path d="${burstPts(97,116,10,6,2)}" fill="${G}"/><path d="${burstPts(143,116,10,6,2)}" fill="${G}"/>`,
+    '별 귀걸이':`<circle cx="99" cy="98" r="3.2" fill="${G}"/><circle cx="141" cy="98" r="3.2" fill="${G}"/><path d="${burstPts(99,111,10,6,2)}" fill="${G}"/><path d="${burstPts(141,111,10,6,2)}" fill="${G}"/>`,
     '별빛 티아라':`<path d="M98 72 C108 62 132 62 142 72 L138 77 C128 70 112 70 102 77Z" fill="${G}"/><path d="${burstPts(120,60,11,7,3)}" fill="${G}"/><circle cx="120" cy="69" r="2.5" fill="${A}"/>`,
-    '별 초커':`<rect x="111" y="116" width="18" height="6" rx="3" fill="${o.ink}"/><path d="${burstPts(120,128,9,6,2)}" fill="#eef2ff" stroke="${o.ink}" stroke-width=".8"/>`,
+    '별 초커':`<rect x="112.5" y="116" width="15" height="5.5" rx="2.7" fill="${o.ink}"/><path d="${burstPts(120,128,9,6,2)}" fill="#eef2ff" stroke="${o.ink}" stroke-width=".8"/>`,
     '리본 브로치':`<path d="M120 140 C110 128 96 130 98 140 C100 150 112 148 120 140Z M120 140 C130 128 144 130 142 140 C140 150 128 148 120 140Z M118 142 L112 158 L117 155 L119 160Z M122 142 L128 158 L123 155 L121 160Z" fill="${A}"/><circle cx="120" cy="140" r="3.5" fill="${G}"/>`
   }[name]||'';
 }
 function wandMini(type,o){
-  return `<path d="M190 46 L198 2" stroke="${o.gold}" stroke-width="4" stroke-linecap="round"/>`+(type==='heart'
+  return `<g transform="translate(-8 4)"><path d="M190 46 L198 2" stroke="${o.gold}" stroke-width="4" stroke-linecap="round"/>`+(type==='heart'
     ?`<path d="M199 4 C191 -2 184 -6 185 -13 C186 -19 194 -20 199 -14 C204 -20 212 -19 213 -13 C214 -6 207 -2 199 4Z" fill="${o.gold}" stroke="${o.accent}" stroke-width="2"/>`
-    :`<path d="${burstPts(199,-6,13,9,5).replace(/L/g,' L')}" fill="${o.gold}"/>`);
+    :`<path d="${burstPts(199,-6,13,9,5)}" fill="${o.gold}"/>`)+'</g>';
+}
+// 끝으로 갈수록 가늘어지는 팔 조각(양 끝 둥글게)
+function seg(x1,y1,x2,y2,w1,w2){const a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a),ny=Math.cos(a),f=n=>n.toFixed(1);
+  return `<path d="M${f(x1+nx*w1)} ${f(y1+ny*w1)} L${f(x2+nx*w2)} ${f(y2+ny*w2)} L${f(x2-nx*w2)} ${f(y2-ny*w2)} L${f(x1-nx*w1)} ${f(y1-ny*w1)}Z"/><circle cx="${f(x1)}" cy="${f(y1)}" r="${w1}"/><circle cx="${f(x2)}" cy="${f(y2)}" r="${w2}"/>`}
+// 왼팔 기준 좌표(어깨→팔꿈치→손목→손끝), 오른팔은 좌우 대칭
+const ARM={sh:[102,132],el:[79,97],wr:[62,56],tip:[56,40]};
+function armSVG(side,o,vis,extra=''){
+  const m=side==='R'?(([x,y])=>[240-x,y]):(p=>p),[s,e,w,t]=[ARM.sh,ARM.el,ARM.wr,ARM.tip].map(m);
+  const hand=`<ellipse cx="${(w[0]+t[0])/2}" cy="${(w[1]+t[1])/2}" rx="4.4" ry="7.6" transform="rotate(${(Math.atan2(t[1]-w[1],t[0]-w[0])*180/Math.PI-90).toFixed(1)} ${(w[0]+t[0])/2} ${(w[1]+t[1])/2})"/>`;
+  const cuff=`<g class="layer${vis('acc')}" data-l="cuff${side}">${seg(w[0]+(e[0]-w[0])*.12,w[1]+(e[1]-w[1])*.12,w[0]+(e[0]-w[0])*.02,w[1]+(e[1]-w[1])*.02,7.5,6.5)}</g>`;
+  return `<g class="arm arm${side}">${seg(s[0],s[1],e[0],e[1],7.2,5.4)}<g class="fore fore${side}">${seg(e[0],e[1],w[0],w[1],5.4,3.9)}${hand}${cuff}${extra}</g></g>`;
 }
 // on: 이미 보이는 레이어 목록(true면 전부)
 function girlSVG(look,o,on=true){
   const vis=l=>on===true||on.includes(l)?' on':'';const D=DRESSES[look.dress];
   const sl=D.sleeve?`<circle cx="96" cy="130" r="${D.sleeve}"/><circle cx="144" cy="130" r="${D.sleeve}"/>`:'';
-  const cuffL='<path d="M44 52 L60 52 L58 62 L46 62Z"/>';
   return `<svg viewBox="0 0 240 400" aria-hidden="true"><g class="body-sway" fill="${o.fill}">
-    <g class="layer wings${vis('wings')}" data-l="wings" opacity=".8">${WINGS[look.wings]}</g>
-    <g class="layer${vis('hair')}" data-l="hair"><g class="sway">${HAIRS[look.hair]}</g></g>
-    <g class="layer${vis('dress')}" data-l="dress">${D.tails?`<g class="wave">${TAILS}</g>`:''}</g>
-    <ellipse cx="120" cy="92" rx="22" ry="25"/>
-    <path d="M96 96 C90 62 108 56 120 56 C134 56 152 62 144 96 C150 110 148 122 140 126 L136 104 L104 104 L100 126 C92 122 90 110 96 96Z"/>
-    <rect x="114" y="112" width="12" height="16"/>
-    <path d="M96 126 C104 121 136 121 144 126 L140 150 C136 162 134 172 132 182 L108 182 C106 172 104 162 100 150Z"/>
-    <path d="M108 178 L132 178 L146 214 L94 214Z"/>
-    <path d="M106 208 C102 244 106 282 110 318 L118 318 C118 284 117 248 119 214Z M134 208 C138 244 134 282 130 318 L122 318 C122 284 123 248 121 214Z"/>
-    <path d="M110 316 L118 316 L115 340Z M122 316 L130 316 L125 340Z"/>
-    <g class="arm armL"><path d="M100 130 L72 92 L54 44" stroke="${o.fill}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="52" cy="38" r="8"/><g class="layer${vis('acc')}" data-l="cuffL">${cuffL}</g></g>
-    <g class="arm armR"><path d="${mir('M100 130 L72 92 L54 44')}" stroke="${o.fill}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="188" cy="38" r="8"/><g class="layer${vis('acc')}" data-l="cuffR"><path d="${mir('M44 52 L60 52 L58 62 L46 62Z')}"/></g>${wandMini(look.wand,o)}</g>
+    <g class="layer wings${vis('wings')}" data-l="wings" opacity=".8" fill="${o.wing}">${WINGS[look.wings]}</g>
+    <g class="layer${vis('hair')}" data-l="hair" fill="${o.hair}"><g class="sway">${HAIRS[look.hair]}</g></g>
+    <g class="layer${vis('dress')}" data-l="dress">${D.tails?`<g class="wave" fill="${o.accent}">${TAILS}</g>`:''}</g>
+    <path fill="${o.hair}" d="M94 88 C90 62 104 49 121 49 C138 49 151 62 146 90 C148 102 147 112 143 122 C140 114 139 108 138 100 L102 100 C101 108 100 114 97 122 C93 112 92 100 94 88Z"/>
+    <path d="M104 84 C104 72 112 67 120 67 C128 67 136 72 136 84 C136 98 129 110 120 116 C111 110 104 98 104 84Z"/>
+    <path fill="${o.hair}" d="M99 78 C102 57 138 57 141 78 L141 92 C139 86 136 82 132 80 C130 86 127 90 124 92 C124 86 122 82 119 80 C116 84 112 87 107 88 C109 84 110 81 109 79 C105 82 102 87 99 92Z"/>
+    <path d="M114 112 L126 112 L125.5 127 L114.5 127Z"/>
+    <path d="M98 131 C105 125 113 124 120 124 C127 124 135 125 142 131 C146 135 144 141 141 147 C139 156 136 162 134 168 C133 176 135 182 137 188 L103 188 C105 182 107 176 106 168 C104 162 101 156 99 147 C96 141 94 135 98 131Z"/>
+    <path d="M103 186 L137 186 C142 196 146 206 148 214 L92 214 C94 206 98 196 103 186Z"/>
+    <path d="M100 206 C97 230 99 252 104 270 C107 282 106 296 108 312 C109 322 110 330 111 342 L117 342 C117 332 117 320 117 310 C118 296 119 284 118 270 C119 252 120 232 120 212Z"/>
+    <path d="M120 212 C121 232 124 250 128 266 C128 276 124 286 124 300 C124 314 126 326 126 338 L132 338 C133 326 134 312 134 298 C135 284 138 272 139 262 C142 246 141 228 140 206Z"/>
+    <path d="M110.5 340 L117.5 340 C117.5 350 116 358 114 366 C112 358 110.5 348 110.5 340Z M125.5 336 L132.5 336 C132.5 346 131.5 353 129.5 360 C127.5 352 126 344 125.5 336Z"/>
+    ${armSVG('L',o,vis)}${armSVG('R',o,vis,wandMini(look.wand,o))}
     <g class="layer${vis('dress')}" data-l="dress2"><g class="flutter">${D.skirt}</g>${sl}</g>
     <g class="layer${vis('acc')}" data-l="acc"><path d="M102 276 L121 276 L119 288 L105 288Z M119 276 L138 276 L135 288 L121 288Z"/>${accSVG(look.acc,o)}</g>
   </g></svg>`;
 }
 const rollLook=acc=>({hair:pick(Object.keys(HAIRS)),dress:pick(Object.keys(DRESSES)),wings:pick(Object.keys(WINGS)),acc,wand:wandType});
-const lookColors=(k,inScene)=>{const T=THEMES[k]||THEMES.pink;return inScene?{fill:'#fff',accent:T.main,gold:'#ffd84d',ink:'#241a4a'}:{fill:T.deep,accent:T.main,gold:'#ffd84d',ink:'#241a4a'}};
+const lookColors=(k,inScene)=>{const T=THEMES[k]||THEMES.pink;return inScene?{fill:'#fff',hair:T.main,wing:T.pale,accent:T.main,gold:'#ffd84d',ink:'#241a4a'}:{fill:T.deep,hair:T.main,wing:T.main,accent:T.main,gold:'#ffd84d',ink:'#241a4a'}};
 const BROOCH=()=>`<svg viewBox="0 0 220 210"><defs>
   <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a12"/></linearGradient>
   <clipPath id="cr"><path d="M110 168 C70 140 52 118 54 94 C56 72 84 64 110 86 C136 64 164 72 166 94 C168 118 150 140 110 168Z"/></clipPath>
@@ -624,25 +638,25 @@ function transform(){
   const acc=pick(Object.keys(ITEMS));look=rollLook(acc);lastItems=[acc];
   const girl=$('girl'),sp=$('girlSpin');girl.classList.remove('dim');sp.innerHTML=girlSVG(look,lookColors(theme,true),[]);
   const svgEl=sp.firstElementChild;
-  const pose=(la,ra)=>{svgEl.style.setProperty('--la',la+'deg');svgEl.style.setProperty('--ra',ra+'deg')};
+  const pose=(la,le,ra=-la,re=-le)=>{for(const [k,v] of Object.entries({la,le,ra,re}))svgEl.style.setProperty('--'+k,v+'deg')};
   const twirl=()=>{sp.classList.remove('twirl');void sp.offsetWidth;sp.classList.add('twirl');whoosh(0,.7,.1)};
   const dress=(ls,y)=>{ls.forEach(l=>svgEl.querySelectorAll(`[data-l=${l}]`).forEach(g=>g.classList.add('on')));const r=girl.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*y,50,7)};
   const label=(html,name,i)=>{const p=$('itemPop');p.innerHTML=html+`<p>✧ ${name} ✧</p>`;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)};
-  pose(-143,143);
+  pose(-136,-22);
   const bm=$('brooch'),be=$('beams'),bu=$('bubbles');bm.innerHTML=BROOCH();bm.classList.remove('go');be.classList.remove('go');bu.innerHTML='';
   const T=(ms,f)=>setTimeout(f,ms);
-  T(700,()=>{pose(-60,60);twirl()});
+  T(700,()=>{pose(-66,12);twirl()});
   T(1300,()=>pose(0,0));
   // 1) 드레스
-  T(1800,()=>{twirl();pose(-45,45);dress(['dress','dress2'],.55);label('',look.dress,0)});
-  T(2250,()=>pose(-10,10));
+  T(1800,()=>{twirl();pose(-58,-30);dress(['dress','dress2'],.55);label('',look.dress,0)});
+  T(2250,()=>pose(-12,8));
   // 2) 헤어: 요술봉 든 손을 번쩍
-  T(2600,()=>{pose(-115,22);dress(['hair'],.3);label('',look.hair,1)});
+  T(2600,()=>{pose(-96,-120,-24,7);dress(['hair'],.3);label('',look.hair,1)});
   // 3) 액세서리: 두 손을 머리 위로 모으기
-  T(3400,()=>{twirl();pose(35,-35);dress(['acc','cuffL','cuffR'],.25);label(ITEMS[acc],acc,2)});
+  T(3400,()=>{twirl();pose(19,33);dress(['acc','cuffL','cuffR'],.25);label(ITEMS[acc],acc,2)});
   // 클라이맥스: X자 빛기둥 + 하트 브로치 + 비눗방울
-  setTimeout(()=>{pose(-55,55);dress(['wings'],.35);label('',look.wings,3);$('girl').classList.add('dim');void bm.offsetWidth;bm.classList.add('go');be.classList.add('go');chord(0);whoosh(0,1,.12);buzz([80,40,80]);
+  setTimeout(()=>{pose(-40,24);dress(['wings'],.35);label('',look.wings,3);$('girl').classList.add('dim');void bm.offsetWidth;bm.classList.add('go');be.classList.add('go');chord(0);whoosh(0,1,.12);buzz([80,40,80]);
     for(let i=0;i<14;i++){const b=document.createElement('i'),z=30+Math.random()*90;
       b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${40+Math.random()*60}%;--d:${2+Math.random()*1.5}s;animation-delay:${Math.random()*.8}s`;bu.appendChild(b)}
     burst(W/2,H*.46,80,11);arpeggio(.5,10,.06)},4300);
