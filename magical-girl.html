@@ -71,15 +71,41 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   font:inherit;font-size:17px;text-align:center;color:var(--ink);background:rgba(255,255,255,.93);
   box-shadow:0 0 0 3px var(--main),0 0 20px rgba(var(--ray),.8);user-select:text;-webkit-user-select:text}
 
-/* 변신 컬러 고르기 */
-.themes{display:flex;gap:12px;margin-top:14px}
-.themes button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(40,20,100,.7)}
-.themes i{width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--c);
-  box-shadow:inset -4px -5px 0 rgba(0,0,0,.12),inset 4px 4px 0 rgba(255,255,255,.5);transition:transform .25s}
-.themes button[aria-pressed=true] i{transform:scale(1.2);box-shadow:0 0 0 3px var(--gold),0 0 16px var(--c),inset 4px 4px 0 rgba(255,255,255,.5)}
+/* 보석 콤팩트(변신 컬러 고르기) */
+.compact{position:relative;width:min(72vw,280px,38vh);aspect-ratio:1;margin-top:26px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff 0 18%,#fdeaf5 52%,#f1bfdc 100%);
+  box-shadow:0 0 0 6px #fff,0 0 0 10px #f5b6d8,0 0 0 12px #fff,inset 0 -10px 18px rgba(200,100,160,.35),inset 0 8px 12px #fff,
+    0 12px 30px rgba(40,20,100,.45),0 0 44px rgba(var(--ray),.8);animation:compactIn .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes compactIn{from{transform:scale(.3) rotate(-30deg);opacity:0}}
+.compact::before{content:"";position:absolute;inset:9%;border-radius:50%;border:3px dotted rgba(226,120,180,.55);
+  box-shadow:inset 0 0 0 7px rgba(255,255,255,.6)}
+.compact::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.85) 47%,transparent 58%);background-size:300% 300%;animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,40%{background-position:100% 100%}100%{background-position:-100% -100%}}
+.compact .lidbow{position:absolute;left:50%;top:-24px;width:78px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 3px 2px rgba(150,40,110,.35))}
+.gem{position:absolute;left:50%;top:50%;width:20%;aspect-ratio:1;margin:-10% 0 0 -10%;border-radius:50%;z-index:1;
+  transform:rotate(var(--a)) translateY(-168%) rotate(calc(-1 * var(--a)));
+  background:radial-gradient(circle at 34% 28%,#fff 0 10%,var(--c) 42%,var(--c2) 100%);
+  box-shadow:0 0 0 3px #fff,0 0 0 5px #f2b8d8,inset 0 -4px 6px rgba(0,0,0,.18);transition:box-shadow .25s,filter .25s}
+.gem::after{content:"";position:absolute;left:22%;top:16%;width:26%;height:16%;border-radius:50%;background:rgba(255,255,255,.9);transform:rotate(-30deg)}
+.gem[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--gold),0 0 24px 8px var(--c);animation:gemPulse 1.2s ease-in-out infinite;filter:brightness(1.12)}
+@keyframes gemPulse{50%{filter:brightness(1.35)}}
+.compact .core{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);z-index:1;filter:drop-shadow(0 2px 3px rgba(150,90,0,.4))}
+.cname{margin-top:18px;font-family:var(--font-display);font-size:20px;color:#fff;text-shadow:2px 2px 0 var(--deep),0 0 12px rgba(var(--ray),1)}
+.next{margin-top:14px}
+
+/* 요술봉 고르기 */
+.wand-tabs{display:flex;gap:8px;padding:4px;border-radius:999px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45)}
+.wand-tabs button{padding:8px 16px;border-radius:999px;font-family:var(--font-display);font-size:16px;color:#fff}
+.wand-tabs button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 0 14px rgba(var(--ray),.9)}
+.wand-wrap .wand.off{display:none}
+.tw{position:absolute;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2);background:#fff;pointer-events:none;z-index:2;
+  clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:tw var(--d) ease-in-out infinite;transform:scale(0)}
+@keyframes tw{0%,100%{transform:scale(0) rotate(0)}50%{transform:scale(1) rotate(45deg)}}
+.back{margin-top:8px;font-size:14px;color:var(--pale);text-decoration:underline;opacity:.85}
 
 /* 요술봉 */
-.wand-wrap{position:relative;margin:8px 0 0;height:min(40vh,370px);aspect-ratio:1/1.25;cursor:pointer;touch-action:manipulation}
+.wand-wrap{position:relative;margin:8px 0 0;height:min(48vh,420px);aspect-ratio:1/1.25;cursor:pointer;touch-action:manipulation}
 .wand{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(var(--ray),.85));animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
 .wand-wrap.tap .wand{animation:tap .4s ease}
@@ -111,7 +137,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 .chant span{display:inline-block;opacity:0}
 .playing .chant span{animation:letter .5s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes letter{from{opacity:0;transform:translateY(20px) scale(.3)}to{opacity:1;transform:none}}
-.playing .chant{animation:fadeOut .5s 4.4s forwards}
+.playing .chant{animation:fadeOut .5s 4s forwards}
 .playing .rays{animation:spin 6s linear infinite,fadeIn .8s .2s forwards}
 .playing .rays.b{animation:spin 9s linear infinite reverse,fadeIn .8s .5s forwards}
 .playing .glow{animation:pulse 1.1s ease-in-out infinite}
@@ -126,6 +152,23 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 .item-pop.go{animation:itemPop .8s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes itemPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-160deg)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}
   80%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+/* 클라이맥스: X자 빛기둥 + 하트 브로치 */
+.beams{position:absolute;inset:0;opacity:0;pointer-events:none}
+.beams i{position:absolute;left:50%;top:46%;width:220vmax;height:var(--h,96px);margin:calc(var(--h,96px)/-2) 0 0 -110vmax;transform:rotate(var(--a));
+  background:linear-gradient(transparent,rgba(var(--ray),.75) 30%,#fff 50%,rgba(var(--ray),.75) 70%,transparent);filter:blur(3px)}
+.beams.go{animation:fadeIn .25s forwards}
+.beams.go i{animation:beam 1s ease-in-out infinite alternate}
+@keyframes beam{to{filter:blur(6px) brightness(1.2);transform:rotate(var(--a)) scaleY(1.25)}}
+.bubbles i{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.55);
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),rgba(var(--ray),.15) 60%,transparent 72%);animation:rise var(--d) linear forwards;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-260px) scale(1.1)}}
+.brooch{position:absolute;left:50%;top:46%;width:min(66vw,290px);transform:translate(-50%,-50%) scale(0);opacity:0}
+.brooch svg{width:100%;filter:drop-shadow(0 0 24px #fff) drop-shadow(0 0 40px rgba(var(--ray),1))}
+.brooch.go{animation:broochIn 1.5s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes broochIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotateY(720deg)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotateY(0)}
+  65%{transform:translate(-50%,-50%) scale(1)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.brooch .glint{animation:glint 1.1s .7s ease-in-out infinite}
+@keyframes glint{from{transform:translateX(-160px) skewX(-20deg)}to{transform:translateX(200px) skewX(-20deg)}}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .flash.go{animation:flash 1s ease-out}
 @keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
@@ -204,9 +247,56 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 <section class="screen" id="intro">
   <h1><small>✧ 오늘 밤의 ✧</small><span class="holo">반짝반짝<br>마법소녀 변신!</span></h1>
   <input id="name" maxlength="8" placeholder="이름을 적어 주세요" autocomplete="off">
-  <div class="themes" id="themes" role="group" aria-label="변신 컬러"></div>
+  <div class="compact" id="compact" role="group" aria-label="변신 컬러 콤팩트">
+    <svg class="lidbow" viewBox="0 0 80 40" aria-hidden="true"><g stroke="#c2357f" stroke-width="2" stroke-linejoin="round" fill="#ff9fd0">
+      <path d="M40 20 C28 2 6 2 4 14 C2 28 26 30 40 20Z"/><path d="M40 20 C52 2 74 2 76 14 C78 28 54 30 40 20Z"/>
+      <path d="M36 22 L28 38 L35 35 L38 40Z M44 22 L52 38 L45 35 L42 40Z"/><circle cx="40" cy="20" r="7" fill="#ffc6e4"/></g>
+      <path d="M14 10 C10 14 11 20 15 21" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    <svg class="core" id="coreHeart" viewBox="0 0 100 92" role="button" aria-label="랜덤 컬러"><defs>
+      <radialGradient id="g-core" cx=".35" cy=".3"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd84d"/><stop offset="1" stop-color="#e09a10"/></radialGradient></defs>
+      <path d="M50 88 C22 66 4 50 6 28 C8 10 34 2 50 22 C66 2 92 10 94 28 C96 50 78 66 50 88Z" fill="url(#g-core)" stroke="#fff" stroke-width="5"/>
+      <path d="M50 70 C36 58 28 50 30 38 M50 30 C56 22 66 22 70 30" stroke="#c98b00" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="30" cy="26" rx="9" ry="5" fill="#fff" transform="rotate(-35 30 26)"/></svg>
+  </div>
+  <p class="cname" id="cname">✧ 체리 핑크 ✧</p>
+  <button class="btn next" id="toWand">✧ 요술봉 꺼내기 ✧</button>
+</section>
+
+<!-- 1-2. 요술봉 -->
+<section class="screen hidden" id="wandScreen">
+  <div class="wand-tabs" role="group" aria-label="요술봉 고르기">
+    <button data-w="star" aria-pressed="true">★ 별 요술봉</button><button data-w="heart" aria-pressed="false">♥ 하트 요술봉</button>
+  </div>
   <div class="wand-wrap" id="wandBtn" role="button" tabindex="0" aria-label="요술봉 누르기">
-    <svg class="wand" viewBox="0 0 200 250" aria-hidden="true">
+    <svg class="wand off" id="wandHeart" viewBox="0 0 200 250" aria-hidden="true">
+      <defs>
+        <radialGradient id="g-hgem" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff3a0"/><stop offset=".75" stop-color="#ffd84d"/><stop offset="1" stop-color="#f0a818"/></radialGradient>
+        <linearGradient id="g-handle2" x1="0" x2="1"><stop offset="0" style="stop-color:var(--main)"/><stop offset=".45" stop-color="#fff"/><stop offset="1" style="stop-color:var(--main)"/></linearGradient>
+      </defs>
+      <rect x="93" y="118" width="14" height="126" rx="7" fill="url(#g-handle2)" stroke-width="2.5" style="stroke:var(--shadow)"/>
+      <circle cx="100" cy="244" r="7" fill="#ffd84d" stroke-width="2.5" style="stroke:var(--shadow)"/>
+      <!-- 작은 날개 -->
+      <g stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--shadow);fill:#fff">
+        <path d="M150 64 C170 50 192 54 196 66 C186 68 182 74 178 82 C186 84 188 92 184 98 C172 96 160 90 152 84Z"/>
+        <path d="M50 64 C30 50 8 54 4 66 C14 68 18 74 22 82 C14 84 12 92 16 98 C28 96 40 90 48 84Z"/>
+      </g>
+      <!-- 하트 프레임 -->
+      <path d="M100 136 C60 110 30 88 32 58 C34 32 68 20 100 46 C132 20 166 32 168 58 C170 88 140 110 100 136Z" stroke-width="5" style="fill:var(--main);stroke:var(--shadow)"/>
+      <path d="M100 122 C70 102 48 84 50 60 C52 42 76 34 100 56 C124 34 148 42 150 60 C152 84 130 102 100 122Z" fill="url(#g-hgem)" stroke="#fff" stroke-width="3"/>
+      <path d="M68 62 C72 52 84 50 92 58 M78 88 C96 74 116 92 134 74" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M118 96 C128 90 134 82 136 70" stroke="#e0a000" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+      <!-- 위쪽 별 -->
+      <path d="M100 4 l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2Z" fill="#ffd84d" stroke="#c98b00" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="100" cy="44" r="5" fill="#fff" stroke-width="2" style="stroke:var(--shadow)"/>
+      <!-- 목 장식: 금테 + 리본 -->
+      <rect x="88" y="136" width="24" height="10" rx="4" fill="#ffd84d" stroke="#c98b00" stroke-width="2"/>
+      <g stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--shadow);fill:var(--pale)">
+        <path d="M100 152 C86 140 66 142 68 154 C70 166 88 164 100 152Z"/><path d="M100 152 C114 140 134 142 132 154 C130 166 112 164 100 152Z"/>
+        <path d="M96 154 L88 178 L95 174 L98 180Z M104 154 L112 178 L105 174 L102 180Z"/>
+      </g>
+      <circle cx="100" cy="152" r="6" fill="#ffd84d" stroke="#c98b00" stroke-width="2"/>
+    </svg>
+    <svg class="wand" id="wandStar" viewBox="0 0 200 250" aria-hidden="true">
       <defs>
         <linearGradient id="g-handle" x1="0" x2="1"><stop offset="0" style="stop-color:var(--pale)"/><stop offset=".5" stop-color="#fff"/><stop offset="1" style="stop-color:var(--main)"/></linearGradient>
         <radialGradient id="g-gem" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd84d"/><stop offset="1" stop-color="#f2a81c"/></radialGradient>
@@ -234,6 +324,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   </div>
   <div class="charge" id="charge"><span></span><span></span><span></span></div>
   <p class="hint" id="hint">요술봉을 세 번 톡톡 눌러 주세요</p>
+  <button class="back" id="backBtn">← 컬러 다시 고르기</button>
 </section>
 
 <!-- 2. 변신 -->
@@ -241,7 +332,10 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   <div class="rays"></div><div class="rays b"></div>
   <div id="ribbons"></div>
   <div class="glow"></div>
+  <div class="beams" id="beams"><i style="--a:32deg"></i><i style="--a:-32deg"></i><i style="--a:90deg;--h:40px"></i><i style="--a:0deg;--h:26px"></i></div>
+  <div class="bubbles" id="bubbles"></div>
   <div class="item-pop" id="itemPop"></div>
+  <div class="brooch" id="brooch"></div>
   <p class="chant" id="chant"></p>
   <div class="flash" id="flash"></div>
 </section>
@@ -294,13 +388,20 @@ const THEMES={
   pink:{label:'체리 핑크',main:'#ff8fc8',deep:'#e2509b',pale:'#ffd9ec',shadow:'#a92e70',ray:'255,190,230'},
   lavender:{label:'라벤더',main:'#b79bff',deep:'#7a52e0',pale:'#ece3ff',shadow:'#5532b0',ray:'215,195,255'},
   aqua:{label:'아쿠아',main:'#72cff5',deep:'#2f8fd0',pale:'#dff4ff',shadow:'#1f6aa0',ray:'190,235,255'},
-  lemon:{label:'레몬',main:'#ffd34d',deep:'#e8920c',pale:'#fff4cc',shadow:'#b06d06',ray:'255,240,170'}
+  lemon:{label:'레몬',main:'#ffd34d',deep:'#e8920c',pale:'#fff4cc',shadow:'#b06d06',ray:'255,240,170'},
+  ruby:{label:'루비',main:'#ff6f8e',deep:'#d6285a',pale:'#ffdbe3',shadow:'#931a3e',ray:'255,170,190'},
+  peach:{label:'피치 오렌지',main:'#ffa66b',deep:'#e8692a',pale:'#ffe6d4',shadow:'#a8461a',ray:'255,205,170'},
+  mint:{label:'민트',main:'#5fdcae',deep:'#1fa87a',pale:'#d8f8ec',shadow:'#137455',ray:'180,245,220'}
 };
 let theme='pink';
 function applyTheme(k,el=document.documentElement){const t=THEMES[k];for(const p of ['main','deep','pale','shadow','ray'])el.style.setProperty('--'+p,t[p])}
-$('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===theme}"><i style="--c:${t.main}"></i>${t.label}</button>`).join('');
-$('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;applyTheme(theme);
-  [...$('themes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+17,14,3);bell(1568,0,.6,.12)});
+const GEM_ORDER=['pink','ruby','peach','lemon','mint','aqua','lavender'];
+$('compact').insertAdjacentHTML('beforeend',GEM_ORDER.map((k,i)=>`<button class="gem" data-k="${k}" aria-label="${THEMES[k].label}" aria-pressed="${k===theme}" style="--a:${i*360/7}deg;--c:${THEMES[k].main};--c2:${THEMES[k].deep}"></button>`).join(''));
+function chooseTheme(k,el){theme=k;applyTheme(k);$('cname').textContent=`✧ ${THEMES[k].label} ✧`;
+  document.querySelectorAll('.gem').forEach(g=>g.setAttribute('aria-pressed',g.dataset.k===k));
+  const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,18,3.5);bell(note(8+GEM_ORDER.indexOf(k)),0,.8,.14);buzz(20)}
+$('compact').addEventListener('click',e=>{const g=e.target.closest('.gem');if(g)chooseTheme(g.dataset.k,g)});
+$('coreHeart').addEventListener('click',()=>{const k=pick(GEM_ORDER.filter(x=>x!==theme));chooseTheme(k,$('coreHeart'));arpeggio(0,6,.05)});
 
 // ── 효과음 (WebAudio로 직접 합성)
 let ac=null,soundOn=localStorage.getItem('mg-sound')!=='off';
@@ -360,9 +461,19 @@ for(let i=0;i<8;i++){const f=document.createElement('div');f.className='flare';f
   f.style.cssText=`left:${5+Math.random()*90}%;top:${5+Math.random()*90}%;--s:${50+Math.random()*80}px;--d:${2.6+Math.random()*2.5}s;animation-delay:${-Math.random()*5}s`;$('flares').appendChild(f)}
 
 // ── 화면 전환
-const show=id=>['intro','transform','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+const show=id=>['intro','wandScreen','transform','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
 let taps=0,busy=false;
 const wand=$('wandBtn');
+let wandType='star';
+document.querySelector('.wand-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;wandType=b.dataset.w;
+  document.querySelectorAll('.wand-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('wandStar').classList.toggle('off',wandType!=='star');$('wandHeart').classList.toggle('off',wandType!=='heart');
+  const r=wand.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.3,24,4);bell(1318.5,0,.7,.12)});
+// 요술봉 주변에 깜빡이는 반짝이
+for(let i=0;i<12;i++){const t=document.createElement('i');t.className='tw';const a=Math.random()*6.28,d=.28+Math.random()*.22;
+  t.style.cssText=`left:${50+Math.cos(a)*d*100}%;top:${30+Math.sin(a)*d*80}%;--s:${8+Math.random()*16}px;--d:${1+Math.random()*1.4}s;animation-delay:${-Math.random()*2}s`;wand.appendChild(t)}
+$('toWand').addEventListener('click',()=>{show('wandScreen');bell(1046.5,0,.8,.12);bell(1568,.1,.8,.1)});
+$('backBtn').addEventListener('click',()=>{if(!busy)show('intro')});
 function tapWand(){
   if(busy)return;
   wand.classList.remove('tap');void wand.offsetWidth;wand.classList.add('tap');
@@ -377,12 +488,35 @@ wand.addEventListener('click',tapWand);
 wand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapWand()}});
 
 // 변신 아이템
+// 길쭉한 8갈래 별(스타버스트) 좌표
+function burstPts(cx,cy,L,M,s){let d='';for(let i=0;i<16;i++){const r=i%2?s:(i%4===0?L:M),t=i*Math.PI/8-Math.PI/2;d+=(i?'L':'M')+(cx+Math.cos(t)*r).toFixed(1)+' '+(cy+Math.sin(t)*r).toFixed(1)}return d+'Z'}
 const ITEMS={
   '하트 브로치':`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ffd84d" stroke="#b98400" stroke-width="4"/><circle cx="60" cy="60" r="40" style="fill:var(--main)" stroke="#fff" stroke-width="3"/><path d="M60 88C44 74 30 66 34 50C38 38 54 38 60 50C66 38 82 38 86 50C90 66 76 74 60 88Z" fill="#fff"/><circle cx="48" cy="50" r="5" fill="#fff" opacity=".9"/></svg>`,
-  '별 귀걸이':`<svg viewBox="0 0 120 120"><circle cx="60" cy="22" r="14" fill="#cfe0ff" stroke="#5a6ea8" stroke-width="3"/><circle cx="55" cy="17" r="4" fill="#fff"/><path d="M60 36V50" stroke="#b98400" stroke-width="3"/><path d="M60 46 L66 76 L96 80 L66 86 L60 116 L54 86 L24 80 L54 76Z" fill="#ffd84d" stroke="#b98400" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  '별 귀걸이':`<svg viewBox="0 0 120 120"><circle cx="60" cy="20" r="13" fill="#dfe8ff" stroke="#6b7fb8" stroke-width="3"/><path d="M52 18 a8 8 0 0 1 14 -6" stroke="#fff" stroke-width="3" fill="none"/><path d="M60 33V44" stroke="#b98400" stroke-width="3"/><path d="${burstPts(60,80,38,20,5)}" fill="#ffd84d" stroke="#b98400" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="80" r="4" fill="#fff"/></svg>`,
+  '별 초커':`<svg viewBox="0 0 120 120"><path d="M8 40 C36 62 84 62 112 40" stroke="#241a4a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M10 38 C38 58 82 58 110 38" stroke="#5a4a9a" stroke-width="2" fill="none" opacity=".7"/><path d="${burstPts(60,84,32,16,4)}" fill="#eef2ff" stroke="#8a96c8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="84" r="4" style="fill:var(--main)"/></svg>`,
+  '_old_earring':`<svg viewBox="0 0 120 120"><circle cx="60" cy="22" r="14" fill="#cfe0ff" stroke="#5a6ea8" stroke-width="3"/><circle cx="55" cy="17" r="4" fill="#fff"/><path d="M60 36V50" stroke="#b98400" stroke-width="3"/><path d="M60 46 L66 76 L96 80 L66 86 L60 116 L54 86 L24 80 L54 76Z" fill="#ffd84d" stroke="#b98400" stroke-width="3" stroke-linejoin="round"/></svg>`,
   '별빛 티아라':`<svg viewBox="0 0 120 120"><path d="M12 84 C30 60 90 60 108 84 L100 92 C80 76 40 76 20 92Z" fill="#ffd84d" stroke="#b98400" stroke-width="3"/><path d="M60 26 L68 50 L92 52 L72 66 L60 72 L48 66 L28 52 L52 50Z" fill="#ffd84d" stroke="#b98400" stroke-width="3" stroke-linejoin="round"/><path d="M60 56 l5 9-5 9-5-9Z" style="fill:var(--deep)" stroke="#fff" stroke-width="2"/><circle cx="32" cy="76" r="4" style="fill:var(--main)"/><circle cx="88" cy="76" r="4" style="fill:var(--main)"/></svg>`,
-  '리본 초커':`<svg viewBox="0 0 120 120"><path d="M10 70 C40 84 80 84 110 70" stroke="#2a1d55" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M60 72 L50 106 L60 98 L70 106Z" style="fill:var(--deep)"/><path d="M60 72 C46 50 22 54 26 70 C30 84 50 82 60 72Z M60 72 C74 50 98 54 94 70 C90 84 70 82 60 72Z" style="fill:var(--main)" stroke="#fff" stroke-width="3"/><circle cx="60" cy="72" r="8" fill="#ffd84d" stroke="#fff" stroke-width="2"/></svg>`
+  '리본 브로치':`<svg viewBox="0 0 120 120"><path d="M60 72 L50 106 L60 98 L70 106Z" style="fill:var(--deep)"/><path d="M60 72 C46 50 22 54 26 70 C30 84 50 82 60 72Z M60 72 C74 50 98 54 94 70 C90 84 70 82 60 72Z" style="fill:var(--main)" stroke="#fff" stroke-width="3"/><circle cx="60" cy="72" r="8" fill="#ffd84d" stroke="#fff" stroke-width="2"/></svg>`
 };
+delete ITEMS._old_earring;
+const BROOCH=()=>`<svg viewBox="0 0 220 210"><defs>
+  <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a12"/></linearGradient>
+  <clipPath id="cr"><path d="M110 168 C70 140 52 118 54 94 C56 72 84 64 110 86 C136 64 164 72 166 94 C168 118 150 140 110 168Z"/></clipPath>
+  <linearGradient id="g-glint" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <path d="M110 204 C46 160 8 124 12 80 C16 38 66 20 110 58 C154 20 204 38 208 80 C212 124 174 160 110 204Z" fill="url(#g-gold)" stroke="#a8730a" stroke-width="4"/>
+  <path d="M110 188 C58 152 28 122 31 84 C34 52 72 40 110 72 C148 40 186 52 189 84 C192 122 162 152 110 188Z" fill="#fff6fb" stroke="#e8b84a" stroke-width="3"/>
+  <path d="M110 168 C70 140 52 118 54 94 C56 72 84 64 110 86 C136 64 164 72 166 94 C168 118 150 140 110 168Z" style="fill:var(--main)" stroke="#fff" stroke-width="3"/>
+  <g clip-path="url(#cr)">
+    <path d="M110 86 L84 104 L110 168Z" fill="#fff" opacity=".35"/><path d="M110 86 L136 104 L110 168Z" style="fill:var(--deep)" opacity=".35"/>
+    <path d="M54 94 L84 104 L110 168 L60 120Z" style="fill:var(--deep)" opacity=".25"/><path d="M166 94 L136 104 L110 168 L160 120Z" fill="#fff" opacity=".2"/>
+    <path d="M84 104 L110 86 L136 104 L110 112Z" fill="#fff" opacity=".55"/>
+    <rect class="glint" x="40" y="60" width="34" height="130" fill="url(#g-glint)"/>
+  </g>
+  <path d="${burstPts(46,108,16,9,4)}" fill="#ffd84d" stroke="#a8730a" stroke-width="1.5"/><path d="${burstPts(174,108,16,9,4)}" fill="#ffd84d" stroke="#a8730a" stroke-width="1.5"/>
+  <g fill="#ffd84d" stroke="#a8730a" stroke-width="1.5"><circle cx="96" cy="50" r="4"/><circle cx="110" cy="46" r="5"/><circle cx="124" cy="50" r="4"/></g>
+  <path d="M110 186 C96 176 82 178 82 186 C82 194 96 194 110 186Z M110 186 C124 176 138 178 138 186 C138 194 124 194 110 186Z" fill="#ffd84d" stroke="#a8730a" stroke-width="2"/>
+  <circle cx="110" cy="186" r="5" style="fill:var(--deep)" stroke="#fff" stroke-width="1.5"/>
+  <ellipse cx="78" cy="98" rx="8" ry="4" fill="#fff" transform="rotate(-35 78 98)"/></svg>`;
 
 function transform(){
   const rib=$('ribbons');rib.innerHTML='';
@@ -392,26 +526,32 @@ function transform(){
   show('transform');const t=$('transform');t.classList.remove('playing');void t.offsetWidth;t.classList.add('playing');
   whoosh(0,1.8);arpeggio(.2,14,.07);buzz([60,40,60]);
   const iv=setInterval(()=>burst(W/2+(Math.random()-.5)*W*.7,H/2+(Math.random()-.5)*H*.6,16,6),180);
-  const order=Object.keys(ITEMS).sort(()=>Math.random()-.5).slice(0,3);
+  const order=Object.keys(ITEMS).sort(()=>Math.random()-.5).slice(0,3);lastItems=order;
+  const bm=$('brooch'),be=$('beams'),bu=$('bubbles');bm.innerHTML=BROOCH();bm.classList.remove('go');be.classList.remove('go');bu.innerHTML='';
   order.forEach((name,i)=>setTimeout(()=>{const p=$('itemPop');p.innerHTML=ITEMS[name]+`<p>✧ ${name} ✧</p>`;
-    p.classList.remove('go');void p.offsetWidth;p.classList.add('go');burst(W/2,H*.44,40,8);bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)},1900+i*850));
-  setTimeout(()=>{const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');chord(0);whoosh(0,.6,.15);buzz([100,50,150])},4600);
-  setTimeout(()=>{clearInterval(iv);makeCard();show('result');rain=true;burst(W/2,H*.3,70,10)},4850);
+    p.classList.remove('go');void p.offsetWidth;p.classList.add('go');burst(W/2,H*.44,40,8);bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)},1800+i*800));
+  // 클라이맥스: X자 빛기둥 + 하트 브로치 + 비눗방울
+  setTimeout(()=>{void bm.offsetWidth;bm.classList.add('go');be.classList.add('go');chord(0);whoosh(0,1,.12);buzz([80,40,80]);
+    for(let i=0;i<14;i++){const b=document.createElement('i'),z=30+Math.random()*90;
+      b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${40+Math.random()*60}%;--d:${2+Math.random()*1.5}s;animation-delay:${Math.random()*.8}s`;bu.appendChild(b)}
+    burst(W/2,H*.46,80,11);arpeggio(.5,10,.06)},4300);
+  setTimeout(()=>{const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');chord(0);whoosh(0,.6,.15);buzz([100,50,150])},6100);
+  setTimeout(()=>{clearInterval(iv);makeCard();show('result');rain=true;burst(W/2,H*.3,70,10)},6350);
 }
 
 // ── 결과 카드
 const ELEMENTS=[['별빛','★','트윙클'],['달빛','☾','루나'],['물방울','◆','아쿠아'],['꽃잎','✿','블로썸'],['무지개','✦','프리즘'],['솜사탕','♥','캔디'],['눈꽃','✽','스노우'],['노을','✺','선셋']];
 const RANKS=[[5,'레전드',.05],[4,'슈퍼 레어',.2],[3,'레어',.5],[2,'노멀',1]];
-let current=null;
+let current=null,lastItems=[];
 function makeCard(){
   const name=$('name').value.trim()||'별님';const el=pick(ELEMENTS);const roll=Math.random();const rank=RANKS.find(r=>roll<r[2]);
   current={name,theme,el:el[0],sym:el[1],title:`마법소녀 ${el[2]} ${name}`,rank:rank[0],rankName:rank[1],
     motto:pick(['"오늘 밤은 내가 지켜 줄게!"','"반짝임은 포기하지 않아!"','"별님이 다 보고 있어!"','"꿈은 절대 사라지지 않아!"','"눈물은 별가루로 바꿔 줄게!"','"사랑과 간식의 이름으로!"']),
     stats:[['속성',`${el[1]} ${el[0]}`],
       ['필살기',pick(['샤이닝','러블리','스위트','미라클','드림','스타라이트','슈가'])+' '+pick(['하트 샤워','리본 스톰','스타 플래시','문 퍼레이드','버블 키스','크리스탈 윙크','캔디 레인'])+'!'],
-      ['변신 아이템',pick(Object.keys(ITEMS))],
+      ['요술봉',wandType==='heart'?'♥ 하트 요술봉':'★ 별 요술봉'],
+      ['액세서리',pick(lastItems.length?lastItems:Object.keys(ITEMS))],
       ['파트너',pick(['말하는 흰 고양이','날개 달린 토끼','별 모양 햄스터','구름 강아지','왕관 쓴 펭귄'])],
-      ['변신 컬러',THEMES[theme].label],
       ['약점',pick(['아침잠','당근','무서운 영화','숙제','매운 떡볶이','줄 서기'])]],
     date:Date.now()};
   renderCard();saveToBook(current);
@@ -435,7 +575,7 @@ function tilt(){if($('result').classList.contains('hidden'))return;let x=tx,y=ty
   c.setProperty('--mx',(50+x*100).toFixed(1)+'%');c.setProperty('--my',(50+y*100).toFixed(1)+'%')}
 
 $('again').addEventListener('click',()=>{taps=0;busy=false;rain=false;wand.classList.remove('lv1','lv2');
-  [...$('charge').children].forEach(s=>s.classList.remove('on'));$('hint').textContent='요술봉을 세 번 톡톡 눌러 주세요';show('intro')});
+  [...$('charge').children].forEach(s=>s.classList.remove('on'));$('hint').textContent='요술봉을 세 번 톡톡 눌러 주세요';show('wandScreen')});
 
 // ── 카드 이미지로 저장
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
