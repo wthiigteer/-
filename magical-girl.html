@@ -329,6 +329,15 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 @keyframes zoomOut{from{transform:scale(1.2)}to{transform:scale(1.02)}}
 @keyframes floaty{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.02) translateY(-10px)}}
 #transform.has-art .mcircle{opacity:.5!important}
+/* 클로즈업 컷인: 장갑 → 부츠 → 치마 → 눈 반짝 */
+.cutin{position:absolute;left:-12%;right:-12%;top:var(--y,46%);height:min(30vh,250px);transform:translateY(-50%) rotate(var(--r,-7deg));opacity:0;pointer-events:none;z-index:2}
+.cutin .cb{position:absolute;inset:0;overflow:hidden;background:#140b38;border-top:5px solid #fff;border-bottom:5px solid #fff;
+  box-shadow:0 0 0 3px var(--main),0 0 34px rgba(var(--ray),1),0 0 80px rgba(255,255,255,.5)}
+.cutin img{position:absolute;left:12%;right:12%;top:-12%;width:76%;height:124%;object-fit:cover;object-position:var(--op,50% 50%);transform:rotate(calc(var(--r,-7deg) * -1))}
+.cutin.go{animation:cutin .8s cubic-bezier(.2,.9,.3,1) forwards}
+.cutin.go img{animation:ciZoom .8s linear forwards}
+@keyframes cutin{0%{opacity:1;clip-path:inset(0 100% 0 0)}22%{clip-path:inset(0 0 0 0)}78%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:1;clip-path:inset(0 0 0 100%)}}
+@keyframes ciZoom{from{transform:rotate(calc(var(--r,-7deg) * -1)) scale(1.18)}to{transform:rotate(calc(var(--r,-7deg) * -1)) scale(1.02)}}
 #transform.has-art .reveal{top:auto;bottom:7%}
 .emblem{display:none}
 .mini .pt{width:84px;height:84px;margin:0 auto 4px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--main)}
@@ -486,6 +495,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   <svg class="mcircle" id="mcircle" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   <div class="pillar" id="pillar"></div>
   <div class="seq" id="seq"></div>
+  <div class="cutin" id="cutin"><div class="cb"><img alt=""></div></div>
   <div class="orb" id="orb"></div>
   <div class="brooch-big" id="broochBig"></div>
   <div class="power" id="power"><p>✧ 화면을 톡톡! 마력을 모아요 ✧</p><div class="bar"><i id="powerFill"></i></div><b id="powerNum">0</b></div>
@@ -586,7 +596,7 @@ function arpeggio(t0,n=14,step=.07){for(let i=0;i<n;i++)bell(note(i+3),t0+i*step
 function chord(t0){[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>bell(f,t0+i*.03,2.6,.13))}
 // ── 변신 노래 (오리지널 곡, WebAudio로 직접 연주): C–Am–F–G, 150bpm
 function playSong(secret){
-  if(!soundOn)return()=>{};const a=A(),t0=a.currentTime+.06,E=.2,out=a.createGain();out.gain.value=.85;out.connect(a.destination);
+  if(!soundOn)return()=>{};const a=A(),t0=a.currentTime+.06,E=.21,out=a.createGain();out.gain.value=.85;out.connect(a.destination);
   const nb=a.createBuffer(1,a.sampleRate*.3,a.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const hz=st=>523.25*2**(st/12);
   const tone=(type,f,t,d,v,cut=0)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;let n=o;
@@ -599,8 +609,9 @@ function playSong(secret){
     g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(out);o.start(t);o.stop(t+.22)};
   // [음(C5 기준 반음), 8분음표 길이]
   const MEL=[[[4,1],[7,1],[12,2],[11,1],[9,1],[7,2]],[[9,1],[12,1],[16,2],[14,1],[12,1],[9,2]],
-             [[5,1],[9,1],[12,1],[17,1],[16,1],[14,1],[12,2]],[[11,1],[14,1],[19,2],[17,1],[16,1],[14,1],[11,1]]];
-  const BARS=[[-24,[0,4,7]],[-27,[-3,0,4]],[-31,[-7,-3,0]],[-29,[-5,-1,2]]];
+             [[5,1],[9,1],[12,1],[17,1],[16,1],[14,1],[12,2]],[[11,1],[14,1],[19,2],[17,1],[16,1],[14,1],[11,1]],
+             [[12,1],[11,1],[9,1],[7,1],[9,2],[12,2]],[[14,1],[16,1],[17,1],[19,1],[21,2],[23,2]]];
+  const BARS=[[-24,[0,4,7]],[-27,[-3,0,4]],[-31,[-7,-3,0]],[-29,[-5,-1,2]],[-27,[-3,0,4]],[-29,[-5,-1,2]]];
   if(secret){MEL.push([[9,1],[12,1],[17,2],[19,1],[21,1],[23,2]]);BARS.push([-31,[-7,-3,0]])}
   MEL.forEach((bar,b)=>{let t=t0+b*8*E;const [root,tri]=BARS[b];
     tri.forEach(st=>tone('sine',hz(st),t0+b*8*E,8*E,.035));
@@ -721,9 +732,10 @@ function broochSVG(k,tk,attrs=''){const B=BROOCH[k]||BROOCH.heart,T=THEMES[tk]||
     `<linearGradient id="${u}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c8"/><stop offset=".45" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a10"/></linearGradient>`+
     `<linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1">${['#ff7ac8','#ffd84d','#7affc4','#7ad9ff','#b48cff'].map((x,i)=>`<stop offset="${i/4}" stop-color="${x}"/>`).join('')}</linearGradient>`+
     `</defs>${B.d(c)}</svg>`}
-const ART={twin:{label:'트윈테일',files:['twin1.jpg','twin2.jpg','twin4.jpg','twin6.jpg','twin7.jpg'],port:'twin7.jpg'}};
+const ART={twin:{label:'트윈테일',files:['twin1.jpg','twin2.jpg','twin4.jpg','twin6.jpg','twin7.jpg'],port:'twin7.jpg',
+  cuts:[['twin_c_glove.jpg','50% 50%','✧ 장갑 ✧'],['twin_c_boot.jpg','50% 60%','✧ 부츠 ✧'],['twin_c_skirt.jpg','50% 40%','✧ 드레스 ✧'],['twin_c_eye.jpg','50% 52%','']]}};
 const ARTSRC=f=>'magical-girl/'+f;
-Object.values(ART).forEach(a=>a.files.forEach(f=>{const i=new Image();i.src=ARTSRC(f)}));
+Object.values(ART).forEach(a=>[...a.files,...a.cuts.map(c=>c[0])].forEach(f=>{const i=new Image();i.src=ARTSRC(f)}));
 const portImg=(k,tk,ch)=>ART[ch]?`<img src="${ARTSRC(ART[ch].port)}" alt="">`:broochSVG(k,tk);
 let look='heart';
 // 마법진
@@ -772,10 +784,13 @@ function transform(){
   const cut=()=>{sp.classList.remove('go');void sp.offsetWidth;sp.classList.add('go')};
   const label=(html,name,i)=>{const p=$('itemPop');p.innerHTML=html+`<p>✧ ${name} ✧</p>`;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)};
-  let end=9000;
+  const ci=$('cutin'),ciImg=ci.querySelector('img');ci.className='cutin';
+  const cutIn=(i,y,r)=>{const [f,op]=ART.twin.cuts[i];ciImg.src=ARTSRC(f);ci.style.setProperty('--op',op);ci.style.setProperty('--y',y);ci.style.setProperty('--r',r);
+    ci.classList.remove('go');void ci.offsetWidth;ci.classList.add('go');cut();whoosh(0,.4,.1);bell(note(12+i*2),.12,.9,.16);bell(note(14+i*2),.2,.8,.1);buzz(25);burst(W/2,H*parseFloat(y)/100,30,8)};
+  let end=11000;
   // 마법진 → 빛 구슬 → 옆모습 실루엣 → 가슴의 빛 → 회전 + 빛기둥 → 브로치 → 빛나는 몸 → 완성
   T(300,()=>pw.classList.add('on'));
-  if(secret){T(500,()=>{$('banner').classList.add('go');arpeggio(0,16,.04);buzz([50,30,50,30,120])});end=10000}
+  if(secret){T(500,()=>{$('banner').classList.add('go');arpeggio(0,16,.04);buzz([50,30,50,30,120])});end=12000}
   T(900,()=>{orb.classList.add('go');ring(.45,50,6);bell(note(9),0,1.2,.18)});
   T(1700,()=>{mc.classList.add('fast');arpeggio(0,8,.05);buzz(30)});
   T(2300,()=>{orb.classList.add('gone');shot(0);t.classList.add('ph2');cut();ring(.45,60,9);whoosh(0,1,.16);bell(note(11),0,1.4,.2)});
@@ -788,8 +803,12 @@ function transform(){
     chord(0);whoosh(0,1,.12);buzz([80,40,80]);ring(.45,80,11);arpeggio(.5,10,.06)});
   T(6500,()=>{be.classList.remove('go');bb.className='brooch-big';$('banner').classList.remove('go');t.classList.remove('ph3','tapping');t.classList.add('ph4');pw.classList.remove('on');
     shot(3);ring(.45,50,8);label(ITEMS[acc],acc,2)});
-  T(7400,()=>{shot(4,'reveal');rv.classList.add('go');cut();ring(.35,80,11);arpeggio(.1,10,.05)});
-  if(secret){T(8000,()=>ring(.25,90,12));T(8500,()=>{burst(W*.2,H*.6,70,11);burst(W*.8,H*.6,70,11)});T(9100,()=>ring(.45,120,13))}
+  T(7300,()=>cutIn(0,'34%','-7deg'));
+  T(8000,()=>cutIn(1,'62%','6deg'));
+  T(8700,()=>cutIn(2,'42%','-5deg'));
+  T(9400,()=>{cutIn(3,'40%','0deg');T(400,()=>{burst(W*.38,H*.4,24,4);burst(W*.62,H*.4,24,4);bell(3136,0,.8,.12)})});
+  T(10100,()=>{shot(4,'reveal');rv.classList.add('go');cut();ring(.35,80,11);arpeggio(.1,10,.05);chord(.1)});
+  if(secret){T(10600,()=>ring(.25,90,12));T(11000,()=>{burst(W*.2,H*.6,70,11);burst(W*.8,H*.6,70,11)});T(11500,()=>ring(.45,120,13))}
   let done=false;
   const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);clearInterval(iv);stopSong();t.classList.remove('tapping');
     if(!rolled){const p=power/30,roll=.02+Math.random()*.98*(1-.45*p);rolled=RANKS.find(r=>roll<r[2])}
