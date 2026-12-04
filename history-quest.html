@@ -162,6 +162,13 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .stp.stamp .ink{animation:stampin .45s steps(3)}@keyframes stampin{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
 .nudge{animation:bob 1s steps(2) infinite}
 @media (max-width:640px){.stamps{grid-template-columns:repeat(3,1fr)}.stp.big{grid-column:span 3}}
+.ahead{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:20px}
+.ab{height:18px}.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ach{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px}
+.ach h3{font-size:19px}.ach p{margin:2px 0 6px;font-size:14px;color:var(--bl2)}.ach .bar{height:12px}.ach .pxf{font-size:9px;color:var(--bl2)}
+.ach.lk .ai{filter:grayscale(1) opacity(.45)}.ach.clr{background:var(--pk3)}.ach.rdy{border-color:var(--pk);background:#fff8c9;animation:glow 1s steps(2) infinite}
+.ar{text-align:center}.ar .btn{line-height:1.3;font-size:14px}.rw{word-break:keep-all;font-size:13px;color:var(--pk);font-family:'Jua';display:inline-block;max-width:84px}
+@media (max-width:640px){.achs{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -287,6 +294,7 @@ bunny:["..K...K..",".KWK.KWK.",".KPK.KPK.","..KWWWK..",".KWWWWWK.","KWEWWWEWK","
 puppy:[".KK...KK.","KNNKKKNNK","KNWWWWWNK",".KWEWEWK.",".KWWKWWK.",".KWRWRWK.","..KWWWK..","...KKK..."],
 gacha:["..KKKKKKKKKK..",".KWWWWWWWWWWK.","KWLPWWYWWRWWWK","KWPPWYYWRRWLWK","KWWWVVWWWGGWWK","KWWWVVWWWGGWWK","KKKKKKKKKKKKKK","KMMMMMMMMMMMMK","KMMKKMMMMMMMMK","KMKYYKMMMKKKMK","KMKYYKMMMKEKMK","KMMKKMMMMKKKMK","KMMMMMMMMMMMMK","KKKKKKKKKKKKKK",".KK........KK."],
 cap:["..KKKK..",".KMMMMK.","KMWMMMMK","KKKKKKKK","KWWWWWWK",".KWWWWK.","..KKKK.."],
+trophy:["KKKKKKKKKK","KYKYYYYKYK","KYKYYWYKYK",".KKYYYYKK.","..KYYYYK..","...KYYK...","....KK....","...KYYK...","..KKKKKK.."],
 frog:[".KK..KK.","KWEKKWEK","KGGGGGGK","KGRGGRGK","KGGKKGGK",".KGGGGK.","..KKKK.."]};
 const PAL={K:"#2a1f9e",H:"#a3cfff",Y:"#ffd23f",S:"#ffe6ea",E:"#2a1f9e",B:"#a3cfff",W:"#ffffff",L:"#ffffff",D:"#2a1f9e",P:"#ff4fb4",R:"#ff9fd2",G:"#7ee081",N:"#c98a5a",O:"#ffb35c",V:"#9a7bff"};
 CH.forEach((c,i)=>c.c=["#a3cfff","#ffb8f5","#ff7cc8","#9aa6ff","#ffffff"][i%5]);
@@ -296,7 +304,8 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 function spr(n,col,px){const r=SPR[n],w=Math.max(...r.map(x=>x.length)),h=r.length;let s='';r.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;s+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${c==='M'?col:PAL[c]}"/>`}));return `<svg viewBox="0 0 ${w} ${h}" width="${w*px}" height="${h*px}" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`}
 let S={exp:0,gold:0,stars:{},wrong:[],hide:true,mode:'c'};
 try{const t=JSON.parse(localStorage.getItem('ksq1'));if(t)S=Object.assign(S,t)}catch(e){}
-const save=()=>{try{localStorage.setItem('ksq1',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('ksq1',JSON.stringify(S))}catch(e){};if(window.ACHOK)achk()};
+const ST=()=>S.st||(S.st={ok:0,maxc:0,win:0,perf:0,sr:0,ssr:0});
 const ITEMS=[];CH.forEach((c,ci)=>c.q.forEach((q,qi)=>ITEMS.push({q:q[0],a:q[1],t:q[2],x:q[3],ci,id:ci+'-'+qi})));
 DEEP.forEach((d,ci)=>d.forEach((q,qi)=>ITEMS.push({q:q[0],a:q[1],t:'h',x:q[2],e:q[3],ci,id:'h'+ci+'-'+qi})));
 const BASIC=ITEMS.filter(o=>o.t!=='h'),HARD=ITEMS.filter(o=>o.t==='h');
@@ -360,6 +369,7 @@ function gpick(){let r=Math.random()*100,t=0;for(t=0;t<3&&r>=RAR[t][2];t++)r-=RA
 function gpull(n,tk){if(GBUSY)return;if(tk){const k=n===5?'tix5':'tix';if(!(S[k]>0))return;S[k]--}else{const cost=n===5?GC5:GC1;if(S.gold<cost){toast('G가 부족해요 ㅠㅠ 문제 풀고 모아오자!');sfx('miss');return}
  S.gold-=cost}const res=[];for(let i=0;i<n;i++){const x=gpick();if(n===5&&i===4&&res.every(r=>rarOf(r.x)===0)){let y;do{y=gpick()}while(rarOf(y)===0);res.push({x:y,neu:!S.own.includes(y.id)});if(res[i].neu)S.own.push(y.id);continue}
   const neu=!S.own.includes(x.id);if(neu)S.own.push(x.id);res.push({x,neu})}
+ for(const r of res){const q=rarOf(r.x);if(q>=2)ST().sr++;if(q===3)ST().ssr++}{}
  let back=0;res.forEach(r=>{if(!r.neu){r.back=Math.ceil(r.x.p/2);back+=r.back}});S.gold+=back;S.gcnt=(S.gcnt||0)+n;save();hud();
  GBUSY=true;sfx('spin');const m=document.getElementById('gm');m.classList.add('spin');const c=document.getElementById('gcap');c.innerHTML=spr('cap',RAR[Math.max(...res.map(r=>rarOf(r.x)))][1],7);c.classList.add('drop');
  setTimeout(()=>{GBUSY=false;GRES=res;GNEW=1;const top=Math.max(...res.map(r=>rarOf(r.x)));sfx(top>=2?'win':'lv');gacha(1);if(top>=2){const r=document.querySelector('.gres');for(let i=0;i<18;i++){const e=document.createElement('i');e.className='cf';e.style.left=(i*53%96)+'%';e.style.animationDelay=(i%6)*.15+'s';e.innerHTML=spr(['heart','star','flower'][i%3],'',3);r.appendChild(e)}}},1300)}
@@ -390,6 +400,30 @@ function attOpen(){const o=document.querySelector('.modal');o&&o.remove();const 
 function attClaim(){if(attDone())return;const a=attS(),d=attNext(),r=ATT[d-1];a.day=d;a.last=today();a.total=(a.total||0)+1;
  S.gold+=r.g||0;S.tix=(S.tix||0)+(r.t||0);S.tix5=(S.tix5||0)+(r.t5||0);save();hud();sfx(d===7?'win':'lv');toast('출석 '+d+'일차! '+rwTxt(r)+' GET ♡');
  const sc=scrollY;home();scrollTo(0,sc);attOpen();const st=document.querySelectorAll('.stp')[d-1];st&&st.classList.add('stamp')}
+const lvl=()=>Math.floor(S.exp/100)+1,starSum=()=>CH.reduce((a,c,i)=>a+(S.stars[i]||0),0),attT=()=>(S.att&&S.att.total)||0;
+const ACH=[
+['ok1','첫 정답','문제를 1개 맞히기',()=>ST().ok,1,{g:10}],['ok50','열공 새싹','누적 50문제 정답',()=>ST().ok,50,{g:30}],['ok200','암기 요정','누적 200문제 정답',()=>ST().ok,200,{g:60,t:1}],['ok500','한국사 박사','누적 500문제 정답',()=>ST().ok,500,{g:120,t:1}],['ok1000','걸어다니는 노트','누적 1000문제 정답',()=>ST().ok,1000,{g:200,t5:1}],
+['c5','콤보 시작','한 전투에서 5 콤보',()=>ST().maxc,5,{g:15}],['c10','콤보 장인','한 전투에서 10 콤보',()=>ST().maxc,10,{g:40}],['c20','멈출 수 없어','한 전투에서 20 콤보',()=>ST().maxc,20,{g:80,t:1}],
+['w1','첫 승리','전투 1번 이기기',()=>ST().win,1,{g:15}],['w10','몬스터 사냥꾼','전투 10번 이기기',()=>ST().win,10,{g:50}],['w30','전설의 용사','전투 30번 이기기',()=>ST().win,30,{g:100,t:1}],
+['pf1','노 데미지','하트를 하나도 안 잃고 이기기',()=>ST().perf,1,{g:20}],['pf10','완벽주의자','노 데미지 승리 10번',()=>ST().perf,10,{g:80,t:1}],
+['boss','보스 격파','랜덤 보스전 이기기',()=>ST().w_boss||0,1,{g:50}],['deep','심화 정복','심화 보스전 이기기',()=>ST().w_deep||0,1,{g:80,t:1}],['chh5','심화 탐험가','스테이지 심화 전투 5번 이기기',()=>ST().w_chh||0,5,{g:60}],['wrong','오답 청소부','오답 던전 이기기',()=>ST().w_wrong||0,1,{g:40}],
+['s10','별 수집가','별 10개 모으기',starSum,10,{g:30}],['s25','별빛 가득','별 25개 모으기',starSum,25,{g:70}],['s42','올스타','모든 스테이지 별 3개 (42개)',starSum,42,{g:200,t5:1}],
+['lv3','레벨 3','레벨 3 달성',lvl,3,{g:20}],['lv5','레벨 5','레벨 5 달성',lvl,5,{g:50}],['lv10','레벨 10','레벨 10 달성',lvl,10,{g:120,t:1}],
+['it10','멋쟁이','아이템 10개 모으기',()=>S.own.length,10,{g:20}],['it30','패셔니스타','아이템 30개 모으기',()=>S.own.length,30,{g:60}],['itall','옷장 완성','아이템 전부 모으기',()=>S.own.length,SHOP.length,{g:300}],
+['g10','가챠 입문','가챠 10번 뽑기',()=>S.gcnt||0,10,{g:30}],['g50','가챠 중독','가챠 50번 뽑기',()=>S.gcnt||0,50,{g:80,t:1}],['sr','반짝 SR','SR 이상 아이템 뽑기',()=>ST().sr,1,{g:30}],['ssr','전설의 SSR','SSR 아이템 뽑기',()=>ST().ssr,1,{g:100}],
+['a3','성실한 학생','출석 3일',attT,3,{g:20}],['a7','개근상','출석 7일',attT,7,{t:1}],['a30','한 달 개근','출석 30일',attT,30,{g:300,t5:1}]];
+var ACHQ=false,ACHOK=true;
+function achk(){if(ACHQ)return;S.ach=S.ach||{};const nw=ACH.filter(a=>!S.ach[a[0]]&&a[3]()>=a[4]);if(!nw.length)return;nw.forEach(a=>S.ach[a[0]]='u');ACHQ=true;save();ACHQ=false;
+ if(nw.length>2)setTimeout(()=>{toast('🏆 업적 '+nw.length+'개 달성! 업적 도감에서 보상 받기');sfx('lv')},700);else nw.forEach((a,i)=>setTimeout(()=>{toast('🏆 업적 달성! '+a[1]);sfx('lv')},700+i*1900));const hb=document.getElementById('achn');if(hb)hb.textContent=achN()}
+const achReady=()=>ACH.filter(a=>(S.ach||{})[a[0]]==='u').length;
+const achN=()=>achReady()?`업적 · 보상 ${achReady()}개!`:`업적 ${ACH.filter(a=>(S.ach||{})[a[0]]).length}/${ACH.length}`;
+function achClaim(id){const a=ACH.find(x=>x[0]===id);if(!a||S.ach[id]!=='u')return;const r=a[5];S.ach[id]='c';S.gold+=r.g||0;S.tix=(S.tix||0)+(r.t||0);S.tix5=(S.tix5||0)+(r.t5||0);save();hud();sfx('win');toast(a[1]+' 보상 '+rwTxt(r)+' GET ♡');achv(1)}
+function achv(keep){const y=scrollY;B=null;music('map');S.ach=S.ach||{};const done=ACH.filter(a=>S.ach[a[0]]).length;
+ const ord=[...ACH].sort((p,q)=>{const o=a=>S.ach[a[0]]==='u'?0:S.ach[a[0]]?2:1;return o(p)-o(q)});
+ app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">ACHIEVEMENTS</span><button class="btn sm" data-act="home">◀ 지도</button></div>${deco()}
+ <div class="wb"><div class="ahead"><div>${spr('trophy','',8)}</div><div><h2 style="font-size:32px">업적 도감</h2><p class="pxf" style="color:var(--pk);font-size:14px;margin:8px 0">${done} / ${ACH.length}</p><div class="bar ab"><i style="width:${done/ACH.length*100}%"></i></div><p class="note" style="margin:6px 0 0">공부하고, 꾸미고, 뽑고, 출석하면 업적이 열려요. 달성한 업적은 보상을 꼭 받아가세요!</p>${achReady()>1?`<button class="btn pink" data-act="achall" style="margin-top:10px">보상 한 번에 받기 (${achReady()}개)</button>`:''}</div></div>
+ <div class="achs">${ord.map(([id,n,d,f,goal,r])=>{const st=S.ach[id],v=Math.min(f(),goal);return `<div class="ach px ${st==='u'?'rdy':st?'clr':'lk'}"><div class="ai">${spr(st?'trophy':'trophy','',5)}</div><div class="ab2"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="bar"><i style="width:${v/goal*100}%"></i></div><span class="pxf">${v}/${goal}</span></div><div class="ar">${st==='u'?`<button class="btn sm pink" data-act="achc" data-id="${id}">받기<br>${rwTxt(r)}</button>`:st?'<span class="tag">완료 ♡</span>':`<span class="rw">${rwTxt(r)}</span>`}</div></div>`}).join('')}</div></div></div></section>`;
+ keep?scrollTo(0,y):scrollTo(0,0)}
 function hud(){const lv=Math.floor(S.exp/100)+1,r=S.exp%100;document.getElementById('lv').textContent='LV '+lv;document.getElementById('xpb').style.width=r+'%';document.getElementById('xpt').textContent=r+'/100';document.getElementById('gd').textContent='G '+S.gold}
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 function gain(e,g){const b=Math.floor(S.exp/100);S.exp+=e;S.gold+=g;if(Math.floor(S.exp/100)>b){toast('♡ LEVEL UP! 레벨 '+(Math.floor(S.exp/100)+1));setTimeout(()=>sfx('lv'),300)}save();hud()}
@@ -412,7 +446,7 @@ function home(){
  <i class="tw" style="right:8%;top:18%">${spr('heart','',4)}</i><i class="tw" style="right:22%;top:34%;animation-delay:.5s">${spr('star','',4)}</i><i class="tw" style="left:46%;top:58%;animation-delay:.9s">${spr('heart','',4)}</i>
  <div class="actors"><div class="bob" style="position:relative"><span class="bub">오늘도 열공 ♡</span>${heroSvg(9)}</div>${petSvg(5)}<div class="bob2">${spr('ghost','#ffb8f5',9)}</div></div></div>${deco('b')}</div></section>
  <section class="band" style="padding-top:0"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">STAGE SELECT</span></div><div class="wb">
- <div class="modes"><button class="btn" data-act="shop" style="background:var(--pk3)">꾸미기 상점 ♡ · G ${S.gold}</button><button class="btn gold" data-act="gacha">★ 가챠 뽑기</button><button class="btn${attDone()?'':' pink nudge'}" data-act="att">출석 체크 ${attDone()?'✓ 완료':'· 오늘 보상 받기!'}</button><button class="btn pink" data-act="boss">랜덤 보스전 · 전 범위 20문제</button><button class="btn gold" data-act="deep">심화 보스전 · ${HARD.length}문제 중 15</button><button class="btn" data-act="wrong" ${S.wrong.length?'':'disabled'}>오답 던전 · ${S.wrong.length}문제</button></div>
+ <div class="modes"><button class="btn" data-act="shop" style="background:var(--pk3)">꾸미기 상점 ♡ · G ${S.gold}</button><button class="btn gold" data-act="gacha">★ 가챠 뽑기</button><button class="btn${achReady()?' pink nudge':''}" data-act="achv" id="achn">🏆 ${achN()}</button><button class="btn${attDone()?'':' pink nudge'}" data-act="att">출석 체크 ${attDone()?'✓ 완료':'· 오늘 보상 받기!'}</button><button class="btn pink" data-act="boss">랜덤 보스전 · 전 범위 20문제</button><button class="btn gold" data-act="deep">심화 보스전 · ${HARD.length}문제 중 15</button><button class="btn" data-act="wrong" ${S.wrong.length?'':'disabled'}>오답 던전 · ${S.wrong.length}문제</button></div>
  <p class="prog">별 ${tot} / ${CH.length*3} · 기본 ${BASIC.length} + 심화 ${HARD.length}문제 · 진행 상황은 이 브라우저에 저장돼요</p>
  <ol class="map">${CH.map((c,i)=>`<li><button class="node px" data-act="stage" data-i="${i}">${spr(c.m,c.c,5)}<div><div class="pxf">STAGE ${String(i+1).padStart(2,'0')}</div><h3>${esc(c.t)}</h3><div class="stars">${stars(S.stars[i]||0)}</div></div></button></li>`).join('')}</ol>
  <p class="note">노트 Ⅱ-1강의 ‘냉전 체제의 형성’ 부분은 노트에서 X 표시돼 있어 뺐어요.</p></div></div></section>`;
@@ -469,7 +503,7 @@ function bview(){
 function fx(id,txt,cls){const e=document.getElementById(id);if(!e)return;e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);const d=document.createElement('span');d.className='dmg';d.textContent=txt;e.appendChild(d);setTimeout(()=>d.remove(),900)}
 const nz=s=>s.toLowerCase().replace(/[\s·.,()\-~'"‘’「」:]/g,'');
 function check(u,a){u=nz(u);a=nz(a);return !!u&&(u===a||(a.includes(u)&&u.length>=a.length*.6)||(u.includes(a)&&a.length>=u.length*.6))}
-function hit(it){B.hp--;B.combo++;const g=10+Math.min(B.combo,5)*2;B.exp+=g;gain(g,1);S.wrong=S.wrong.filter(x=>x!==it.id);save();fx('hr','','atk');setTimeout(()=>fx('mn','-1','hit'),150);document.getElementById('hpb').style.width=(B.hp/B.max*100)+'%';document.getElementById("hpt").textContent="MONSTER "+B.hp+"/"+B.max;document.getElementById('cb').textContent=B.combo>1?B.combo+' COMBO!':'';return g}
+function hit(it){B.hp--;B.combo++;{const t=ST();t.ok++;t.maxc=Math.max(t.maxc,B.combo)}const g=10+Math.min(B.combo,5)*2;B.exp+=g;gain(g,1);S.wrong=S.wrong.filter(x=>x!==it.id);save();fx('hr','','atk');setTimeout(()=>fx('mn','-1','hit'),150);document.getElementById('hpb').style.width=(B.hp/B.max*100)+'%';document.getElementById("hpt").textContent="MONSTER "+B.hp+"/"+B.max;document.getElementById('cb').textContent=B.combo>1?B.combo+' COMBO!':'';return g}
 function answer(ok,k){
  if(B.done)return;B.done=true;const it=B.items[B.i],fb=document.getElementById('fb');
  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(it.o[j]===it.a)b.classList.add('ok');else if(j===k)b.classList.add('no')});
@@ -489,7 +523,7 @@ function next(){B.i++;if(B.hp<=0||B.hearts<=0||B.i>=B.items.length)result();else
 function result(){
  const win=B.hp<=0,lost=B.maxH-B.hearts,st=win?(lost===0?3:lost===1?2:1):0;
  sfx(win?'win':'lose');setTimeout(()=>{if(!B)music('map')},2200);
- if(win){gain(30,10);if(B.kind==='ch'&&st>(S.stars[cur]||0)){S.stars[cur]=st;save()}}
+ if(win){const t=ST();t.win++;t['w_'+B.kind]=(t['w_'+B.kind]||0)+1;if(lost===0)t.perf++;gain(30,10);if(B.kind==='ch'&&st>(S.stars[cur]||0)){S.stars[cur]=st;save()}}
  pane.innerHTML=`<div class="res win">${win?heroSvg(10):spr(B.mon,B.col,10)}
  <h2>${win?'STAGE CLEAR!':'GAME OVER'}</h2>${win?`<div class="stars">${stars(st)}</div>`:''}
  <p>${win?`몬스터가 스르륵 녹았어요! 경험치 ${B.exp+30} EXP · 보너스 10G`:'하트가 다 떨어졌어요 ㅠㅠ 마법서 한 번 더 보고 다시 도전!'}</p>
@@ -502,6 +536,9 @@ app.addEventListener('click',e=>{
  if(a==='home')home();
  else if(a==='shop')shop();
  else if(a==='gacha'){GRES=null;gacha()}
+ else if(a==='achv')achv();
+ else if(a==='achc')achClaim(b.dataset.id);
+ else if(a==='achall'){ACH.filter(x=>S.ach[x[0]]==='u').forEach(x=>{const r=x[5];S.ach[x[0]]='c';S.gold+=r.g||0;S.tix=(S.tix||0)+(r.t||0);S.tix5=(S.tix5||0)+(r.t5||0)});save();hud();sfx('win');toast('업적 보상을 모두 받았어요 ♡');achv(1)}
  else if(a==='pull')gpull(+b.dataset.n,!!b.dataset.t);
  else if(a==='att')attOpen();
  else if(a==='attc')attClaim();
@@ -524,7 +561,7 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('submit',e=>{e.preventDefault();if(!B||B.done)return;const v=document.getElementById('ai').value;if(!v.trim())return;answer(check(v,B.items[B.i].a),-1)});
 document.addEventListener('keydown',e=>{if(!B||B.done||(S.mode!=='c'&&B.items[B.i].t!=='h'))return;const k=+e.key;if(k>=1&&k<=4){const o=document.querySelectorAll('.opt')[k-1];if(o)o.click()}});
-sndBtn();hud();home();if(!attDone())setTimeout(attOpen,700);
+sndBtn();hud();achk();home();if(!attDone())setTimeout(attOpen,700);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.modal');m&&m.remove()}});
 app.addEventListener('click',e=>{if(e.target.classList.contains('modal'))e.target.remove()});
 }
