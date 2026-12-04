@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>한국사 퀘스트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 말랑한 파스텔 픽셀 게임기, 귀엽지만 공부는 진지하게
    IDEA: 노트 한 강 = 스테이지, 빨간펜 단어 = 분홍 블록으로 가린 주문
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--pk2);background-image:radial-gradient(var(--pk) 1.5px,transparent 1.6px);background-size:28px 28px;color:var(--ink);font:16px/1.6 'Gowun Dodum',sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
-h1,h2,h3{font-family:'Do Hyeon',sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:'Jua',sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
 .pxf{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6}
 .px{border:4px solid var(--ln);background:var(--wh);box-shadow:4px 4px 0 var(--ln)}
 .band{padding:clamp(14px,3vw,36px) max(4vw,12px);max-width:1180px;margin:0 auto}
@@ -25,9 +25,9 @@ h1,h2,h3{font-family:'Do Hyeon',sans-serif;font-weight:400;line-height:1.1;margi
 .tb{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:5px solid var(--ln);background:var(--wh);flex-wrap:wrap}
 .dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border:3px solid var(--ln);background:linear-gradient(135deg,var(--pk2) 45%,var(--pk) 46%)}
 .ttl{color:var(--bl2);font-size:13px;flex:1 1 auto}
-.ham{width:22px;height:16px;background:linear-gradient(var(--ln) 0 4px,transparent 4px 6px,var(--ln) 6px 10px,transparent 10px 12px,var(--ln) 12px 16px)}
+.ham{flex:none;width:22px;height:16px;background:linear-gradient(var(--ln) 0 4px,transparent 4px 6px,var(--ln) 6px 10px,transparent 10px 12px,var(--ln) 12px 16px)}
 .wb{padding:clamp(12px,2.5vw,24px);background:var(--pk3)}
-.btn{min-height:44px;padding:6px 18px;border:4px solid var(--ln);background:var(--wh);cursor:pointer;box-shadow:inset -4px -4px 0 var(--pk2),4px 4px 0 var(--ln);font-family:'Do Hyeon',sans-serif;font-size:18px;color:var(--ink)}
+.btn{min-height:44px;padding:6px 18px;border:4px solid var(--ln);background:var(--wh);cursor:pointer;box-shadow:inset -4px -4px 0 var(--pk2),4px 4px 0 var(--ln);font-family:'Jua',sans-serif;font-size:18px;color:var(--ink)}
 .btn:hover{background:var(--pk3)}.btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 var(--pk2),1px 1px 0 var(--ln)}
 .btn.gold{background:var(--bl);box-shadow:inset -4px -4px 0 var(--bl2),4px 4px 0 var(--ln)}
 .btn.pink{background:var(--pk);color:#fff;box-shadow:inset -4px -4px 0 #d12d8e,inset 4px 4px 0 #ff8fd0,4px 4px 0 var(--ln);text-shadow:2px 2px 0 #b8126f}
@@ -98,10 +98,20 @@ h1,h2,h3{font-family:'Do Hyeon',sans-serif;font-weight:400;line-height:1.1;margi
 .res h2{font-family:'Press Start 2P';font-size:clamp(22px,5vw,40px);color:#fff;text-shadow:3px 0 0 var(--pk),-3px 0 0 var(--pk),0 3px 0 var(--pk),0 -3px 0 var(--pk),5px 5px 0 var(--ln);margin:14px 0;line-height:1.4}
 .res .stars{font-size:38px}.res .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .start{padding:20px;display:grid;gap:14px}.start .row{display:flex;gap:12px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;padding:12px 18px;background:var(--pk);color:#fff;border:4px solid var(--ln);font-family:'Do Hyeon';font-size:20px;box-shadow:4px 4px 0 var(--ln)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;padding:12px 18px;background:var(--pk);color:#fff;border:4px solid var(--ln);font-family:'Jua';font-size:20px;box-shadow:4px 4px 0 var(--ln)}
 .note{color:var(--bl2);font-size:14px}
 @media(max-width:600px){.scene{height:380px}.title{max-width:none;right:12px}.actors{bottom:56px}.actors svg{width:84px;height:auto}#hud .in{gap:8px}.ttl{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.deco{display:flex;justify-content:space-around;gap:6px;padding:8px 6px;background:var(--pk3);border-bottom:5px solid var(--ln);overflow:hidden}
+.deco.b{border-bottom:0;border-top:5px solid var(--ln)}.deco svg{flex:none;width:22px;height:22px}
+.bub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:10px;white-space:nowrap;background:#fff;border:4px solid var(--ln);padding:4px 10px;font-family:'Jua';color:var(--pk);font-size:15px;box-shadow:3px 3px 0 var(--ln)}
+.bub::after{content:"";position:absolute;top:100%;left:50%;width:10px;height:10px;background:#fff;border:4px solid var(--ln);border-top:0;border-left:0;transform:translate(-50%,-6px) rotate(45deg)}
+.tw{position:absolute;animation:tw 1.6s steps(2) infinite}.tw svg{width:26px;height:26px}@keyframes tw{50%{transform:scale(.6);opacity:.5}}
+.node{position:relative}.node::after{content:"♡";position:absolute;right:12px;top:8px;color:var(--pk2);font-size:20px}.node:hover::after{content:"♥";color:var(--pk)}
+.cf{position:absolute;top:-20px;animation:fall 2.4s linear forwards}.cf svg{width:20px;height:20px}@keyframes fall{to{transform:translateY(420px) rotate(180deg);opacity:0}}
+.res{position:relative;overflow:hidden}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff8fd0' d='M8 10h4v2h-4zM14 10h4v2h-4zM6 12h14v4H6zM8 16h10v2H8zM10 18h6v2h-6zM12 20h2v2h-2z'/%3E%3Cpath fill='%23fff' d='M34 34h2v6h-2zM32 36h6v2h-6z'/%3E%3C/svg%3E");background-size:48px 48px}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
 </style>
 
 </head>
@@ -156,10 +166,13 @@ q:[["제1·2차 경제 개발 계획의 중심 산업은?","경공업","t",["중
 ];
 const PEOPLE=["김구","이승만","여운형","김규식","김원봉","안재홍","조소앙","지청천","김두봉","박헌영","김일성","조만식","송진우","김성수","이시영","조봉암","이기붕","김주열","허정","윤보선","장면","박정희","김대중","장준하","김영삼","김재규","최규하","전두환","노태우","박종철","이한열","함석헌"];
 const SPR={
-hero:["..KKKKKKKK..",".KLLLLLLLLK.",".KLBBBBBBLK.","KKKKKKKKKKKK",".KSSSSSSSSK.","PKSESSSSESKP","PKSRSSSSRSKP",".KSSSKKSSSK.","..KKLBBLKK..",".KSKBBBBKSK.","..KBBLLBBK..","..KBBBBBBK..","...KPK.KPK..","...KK..KK..."],
-slime:["............","....KKKK....","..KKMMMMKK..",".KMMLMMMMMK.",".KMLMMMMMMK.","KMMMEMMEMMMK","KMMMEMMEMMMK","KMMMMMMMMMMK","KMMMMDDMMMMK",".KMMMMMMMMK.","..KKKKKKKK.."],
-ghost:["...KKKKKK...","..KMMMMMMK..",".KMLMMMMMMK.",".KMEEMMEEMK.",".KMEEMMEEMK.",".KMMMMMMMMK.",".KMMMDDMMMK.",".KMMMMMMMMK.",".KMMMMMMMMK.",".KMKMMKMMKK.",".KK.KK.KK..."],
-demon:["K..........K","KK..KKKK..KK",".KKKMMMMKKK.","..KMMMMMMK..",".KMYKMMKYMK.",".KMMMMMMMMK.",".KMKWKWKWMK.","..KMMMMMMK..",".KMMKMMKMMK.","KMMK.KK.KMMK","KK........KK"]};
+hero:["...KK....KK...","..KLPK..KPLK..","..KLPK..KPLK..","..KLLKKKKLLK..",".KLLLLLLLLLLK.","KLLKKKKKKKKLLK","KLKSSSSSSSSKLK","KLKSESSSSESKLK","KLKRSSKKSSRKLK",".KKSSSSSSSSKK.","..KKBBBBBBKK..",".KSKBBLLBBKSK.","..KBBBBBBBBK..","...KKK..KKK..."],
+slime:[".KK........KK.","KMMK......KMMK","KMMMKKKKKKMMMK","KMMMMMMMMMMMMK","KMLMMMMMMMMMMK","KMMMEMMMMEMMMK","KMMMEMMMMEMMMK","KMRMMMKKMMMRMK","KMMMMMMMMMMMMK",".KMMMMMMMMMMK.","..KKKKKKKKKK.."],
+ghost:["....KKKKKK....","..KKMMMMMMKK..",".KMMLMMMMMMMK.",".KMLMMMMMMMMK.","KMMMEMMMMEMMMK","KMMMEMMMMEMMMK","KMMRMMKKMMRMMK","KMMMMMMMMMMMMK","KMMMMMMMMMMMMK","KMMMMMMMMMMMMK","KMKMMKMMKMMKMK",".K.KK.KK.KK.K."],
+demon:[".K..........K.","KPK........KPK","KPPKKKKKKKKPPK",".KMMMMMMMMMMK.","KMLMMMMMMMMMMK","KMMMEMMMMEMMMK","KMMEEMMMMEEMMK","KMRMMMKKMMMRMK","KMMMMMMMMMMMMK",".KMMMMMMMMMMK.","..KKMKKKKMKK..","...KK....KK..."],
+heart:[".KK.KK.","KPPKPPK","KPLPPPK","KPPPPPK",".KPPPK.","..KPK..","...K..."],
+star:["...K...","..KYK..","KKKYKKK",".KYYYK.","..KYK..",".KYKYK.",".K...K."],
+flower:[".K.K.",'KPKPK',".KYK.",'KPKPK',".K.K."]};
 const PAL={K:"#2a1f9e",H:"#a3cfff",Y:"#ffd23f",S:"#ffe6ea",E:"#2a1f9e",B:"#a3cfff",W:"#ffffff",L:"#ffffff",D:"#2a1f9e",P:"#ff4fb4",R:"#ff9fd2"};
 CH.forEach((c,i)=>c.c=["#a3cfff","#ffb8f5","#ff7cc8","#9aa6ff","#ffffff"][i%5]);
 const app=document.getElementById('app');
@@ -172,7 +185,8 @@ const save=()=>{try{localStorage.setItem('ksq1',JSON.stringify(S))}catch(e){}};
 const ITEMS=[];CH.forEach((c,ci)=>c.q.forEach((q,qi)=>ITEMS.push({q:q[0],a:q[1],t:q[2],x:q[3],ci,id:ci+'-'+qi})));
 function hud(){const lv=Math.floor(S.exp/100)+1,r=S.exp%100;document.getElementById('lv').textContent='LV '+lv;document.getElementById('xpb').style.width=r+'%';document.getElementById('xpt').textContent=r+'/100';document.getElementById('gd').textContent='G '+S.gold}
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
-function gain(e,g){const b=Math.floor(S.exp/100);S.exp+=e;S.gold+=g;if(Math.floor(S.exp/100)>b)toast('LEVEL UP! 레벨 '+(Math.floor(S.exp/100)+1));save();hud()}
+function gain(e,g){const b=Math.floor(S.exp/100);S.exp+=e;S.gold+=g;if(Math.floor(S.exp/100)>b)toast('♡ LEVEL UP! 레벨 '+(Math.floor(S.exp/100)+1));save();hud()}
+const deco=c=>`<div class="deco ${c||''}" aria-hidden="true">${Array.from({length:16},(_,i)=>spr(['heart','star','flower'][i%3],'',3)).join('')}</div>`;
 const stars=n=>'★'.repeat(n)+`<span class="off">${'★'.repeat(3-n)}</span>`;
 function opts(it){
  if(it.x)return shuf([it.a,...it.x]);
@@ -185,10 +199,11 @@ function home(){
  B=null;
  const tot=CH.reduce((s,c,i)=>s+(S.stars[i]||0),0);
  const st=Array.from({length:24},(_,i)=>`<i class="sp" style="left:${(i*37+11)%97}%;top:${(i*53+7)%42}%"></i>`).join('')+Array.from({length:14},(_,i)=>`<i class="rain" style="left:${(i*29+5)%98}%;top:${(i*41+3)%45}%;animation-delay:${(i%7)*.2}s"></i>`).join('');
- app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">HISTORY QUEST · 광복~산업화</span><span class="ham" aria-hidden="true"></span></div>
+ app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">HISTORY QUEST · 광복~산업화</span><span class="ham" aria-hidden="true"></span></div>${deco()}
  <div class="scene">${st}<div class="hill"></div><div class="road"><i class="pud" style="left:8%;width:18%"></i><i class="pud" style="left:58%;width:22%;bottom:34px"></i><i class="pud" style="left:36%;width:10%;bottom:10px"></i></div>
  <div class="title"><h1>한국사 퀘스트</h1><p>임시정부부터 6월 항쟁·산업화까지, 노트 그대로 14개 스테이지. 마법서로 외우고 몬스터를 쓰러뜨려 확인하자.</p></div>
- <div class="actors"><div class="bob">${spr('hero','',9)}</div><div class="bob2">${spr('ghost','#ffb8f5',9)}</div></div></div></div></section>
+ <i class="tw" style="right:8%;top:18%">${spr('heart','',4)}</i><i class="tw" style="right:22%;top:34%;animation-delay:.5s">${spr('star','',4)}</i><i class="tw" style="left:46%;top:58%;animation-delay:.9s">${spr('heart','',4)}</i>
+ <div class="actors"><div class="bob" style="position:relative"><span class="bub">오늘도 열공 ♡</span>${spr('hero','',9)}</div><div class="bob2">${spr('ghost','#ffb8f5',9)}</div><div class="bob">${spr('slime','#a3cfff',7)}</div></div></div>${deco('b')}</div></section>
  <section class="band" style="padding-top:0"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">STAGE SELECT</span></div><div class="wb">
  <div class="modes"><button class="btn pink" data-act="boss">랜덤 보스전 · 전 범위 20문제</button><button class="btn" data-act="wrong" ${S.wrong.length?'':'disabled'}>오답 던전 · ${S.wrong.length}문제</button></div>
  <p class="prog">별 ${tot} / ${CH.length*3} · 문제 ${ITEMS.length}개 · 진행 상황은 이 브라우저에 저장돼요</p>
@@ -211,14 +226,14 @@ function notes(){
  if(open)h+='</ul>';
  pane.innerHTML=`<div class="ctl"><button class="btn sm" data-act="hide">${S.hide?'빨간펜 보이기':'빨간펜 가리기'}</button><button class="btn sm" data-act="reveal">가린 것 다시 덮기</button><small>가린 칸을 누르면 하나씩 열려요</small></div>
  <div class="book px ${S.hide?'hide':''}" id="book">${h}</div>
- <div class="ctl" style="margin-top:16px"><button class="btn gold" data-act="tab" data-t="b">다 외웠다 → 전투 시작 ▶</button></div>`;
+ <div class="ctl" style="margin-top:16px"><button class="btn gold" data-act="tab" data-t="b">다 외웠어! 전투하러 가기 ♡</button></div>`;
 }
 const pane={set innerHTML(v){document.getElementById('pane').innerHTML=v}};
 function bstart(){
  pane.innerHTML=`<div class="start px"><h3 style="font-size:24px">전투 방식</h3>
  <div class="row"><button class="btn ${S.mode==='c'?'gold':''}" data-act="mode" data-m="c">4지선다</button><button class="btn ${S.mode==='t'?'gold':''}" data-act="mode" data-m="t">직접 입력 (주관식)</button></div>
  <p class="note" style="margin:0">맞히면 몬스터 HP −1, 틀리면 하트 −1. 틀린 문제는 뒤에 다시 나오고 오답 던전에 쌓여요. 키보드 1~4로 고를 수 있어요.</p>
- <div><button class="btn pink" data-act="go">전투 시작 ▶</button></div></div>`;
+ <div><button class="btn pink" data-act="go">뿅! 전투 시작 ▶</button></div></div>`;
 }
 function battle(items,kind,mon,col,hearts){
  B={items:items.map(it=>({...it,o:opts(it)})),i:0,hp:items.length,max:items.length,hearts,maxH:hearts,combo:0,kind,mon,col,done:false,exp:0};
@@ -237,7 +252,7 @@ function bview(){
  <div class="combo pxf" id="cb">${B.combo>1?B.combo+' COMBO!':''}</div>
  <div class="fight"><div class="f" id="hr">${spr('hero','',8)}</div><div class="vs">VS</div><div class="f" id="mn">${spr(B.mon,B.col,8)}</div></div></div>
  </div><div class="dlg"><p class="qn">Q ${B.i+1}${B.kind!=='ch'?' · '+esc(CH[it.ci].t):''}</p><p class="qq">${esc(it.q)}</p>
- ${S.mode==='c'?`<div class="opts">${it.o.map((o,k)=>`<button class="opt" data-act="ans" data-k="${k}"><b>${k+1}</b><span>${esc(o)}</span></button>`).join('')}</div>`:`<form id="af" class="inp"><input id="ai" autocomplete="off" placeholder="정답을 입력하고 공격!" aria-label="정답"><button class="btn gold">공격!</button></form>`}
+ ${S.mode==='c'?`<div class="opts">${it.o.map((o,k)=>`<button class="opt" data-act="ans" data-k="${k}"><b>${k+1}</b><span>${esc(o)}</span></button>`).join('')}</div>`:`<form id="af" class="inp"><input id="ai" autocomplete="off" placeholder="정답 쓰고 냥 펀치!" aria-label="정답"><button class="btn gold">냥 펀치!</button></form>`}
  <div class="fb" id="fb" aria-live="polite"></div></div></div>`;
  B.done=false;
  const ai=document.getElementById('ai');if(ai)ai.focus();
@@ -251,23 +266,24 @@ function answer(ok,k){
  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(it.o[j]===it.a)b.classList.add('ok');else if(j===k)b.classList.add('no')});
  const f=document.getElementById('af');if(f)f.querySelectorAll('input,button').forEach(x=>x.disabled=true);
  let h;
- if(ok){const g=hit(it);h=`<p class="good">명중! 정답: <b>${esc(it.a)}</b> · +${g} EXP</p>`}
+ if(ok){const g=hit(it);h=`<p class="good">뿅! 명중 ✧ 정답: <b>${esc(it.a)}</b> · +${g} EXP</p>`}
  else{B.hearts--;B.combo=0;if(!S.wrong.includes(it.id))S.wrong.push(it.id);save();B.items.push({...it,o:opts(it)});fx('hr','-♥','hit');document.querySelector('.hearts').innerHTML='♥'.repeat(B.hearts)+`<span style="opacity:.25">${'♥'.repeat(B.maxH-B.hearts)}</span>`;document.getElementById('cb').textContent='';
-  h=`<p class="bad">반격당했다! 정답: <b>${esc(it.a)}</b> · 이 문제는 뒤에 다시 나와요</p>${S.mode==='t'&&B.hearts>0?'<button class="btn sm" data-act="accept">내 답도 맞아요 (정답 인정)</button>':''}`}
+  h=`<p class="bad">아야~ 정답은 <b>${esc(it.a)}</b> · 이 문제는 뒤에 또 나와요 ♡</p>${S.mode==='t'&&B.hearts>0?'<button class="btn sm" data-act="accept">내 답도 맞아요 (정답 인정)</button>':''}`}
  const end=B.hp<=0||B.hearts<=0;
  fb.innerHTML=h+`<button class="btn gold" data-act="next" id="nx">${end?'결과 보기 ▶':'다음 ▶'}</button>`;
  if(end&&B.hp<=0)document.getElementById('mn').classList.add('die');
  document.getElementById('nx').focus();
 }
-function accept(){const it=B.items.pop();B.hearts++;const g=hit(it);document.querySelector('.hearts').innerHTML='♥'.repeat(B.hearts)+`<span style="opacity:.25">${'♥'.repeat(B.maxH-B.hearts)}</span>`;const a=document.querySelector('[data-act=accept]');a.outerHTML=`<p class="good" style="flex:1 1 100%">정답으로 인정! +${g} EXP</p>`;const end=B.hp<=0;document.getElementById('nx').textContent=end?'결과 보기 ▶':'다음 ▶';if(end)document.getElementById('mn').classList.add('die')}
+function accept(){const it=B.items.pop();B.hearts++;const g=hit(it);document.querySelector('.hearts').innerHTML='♥'.repeat(B.hearts)+`<span style="opacity:.25">${'♥'.repeat(B.maxH-B.hearts)}</span>`;const a=document.querySelector('[data-act=accept]');a.outerHTML=`<p class="good" style="flex:1 1 100%">인정 완료 ♡ +${g} EXP</p>`;const end=B.hp<=0;document.getElementById('nx').textContent=end?'결과 보기 ▶':'다음 ▶';if(end)document.getElementById('mn').classList.add('die')}
 function next(){B.i++;if(B.hp<=0||B.hearts<=0||B.i>=B.items.length)result();else bview()}
 function result(){
  const win=B.hp<=0,lost=B.maxH-B.hearts,st=win?(lost===0?3:lost===1?2:1):0;
  if(win){gain(30,10);if(B.kind==='ch'&&st>(S.stars[cur]||0)){S.stars[cur]=st;save()}}
  pane.innerHTML=`<div class="res win">${win?spr('hero','',10):spr(B.mon,B.col,10)}
  <h2>${win?'STAGE CLEAR!':'GAME OVER'}</h2>${win?`<div class="stars">${stars(st)}</div>`:''}
- <p>${win?`몬스터 처치! 얻은 경험치 ${B.exp+30} EXP · 보너스 10G`:'하트가 다 떨어졌어요. 마법서를 한 번 더 보고 재도전!'}</p>
+ <p>${win?`몬스터가 스르륵 녹았어요! 경험치 ${B.exp+30} EXP · 보너스 10G`:'하트가 다 떨어졌어요 ㅠㅠ 마법서 한 번 더 보고 다시 도전!'}</p>
  <div class="row">${B.kind==='ch'?`<button class="btn" data-act="tab" data-t="n">마법서 복습</button><button class="btn pink" data-act="go">다시 도전</button>${cur<CH.length-1?`<button class="btn gold" data-act="stage" data-i="${cur+1}">다음 스테이지 ▶</button>`:''}`:`<button class="btn pink" data-act="${B.kind}">다시 도전</button>`}<button class="btn" data-act="home">지도로</button></div></div>`;
+ if(win){const r=document.querySelector('.res');for(let i=0;i<18;i++){const c=document.createElement('i');c.className='cf';c.style.left=(i*53%96)+'%';c.style.animationDelay=(i%6)*.15+'s';c.innerHTML=spr(['heart','star','flower'][i%3],'',3);r.appendChild(c)}}
  B=null;
 }
 app.addEventListener('click',e=>{
