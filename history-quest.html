@@ -360,12 +360,42 @@ const HEADS={'h-sprout':["......G.G.....","......GGG.....",".......G......","..K
 const HANDS={'i-carrot':[4,["G.G",".G.",".O.",".O.",".O."]],'i-donut':[6,["PPP","P.P","PPP"]],'i-tea':[5,[".K.","KWK","KNK","KNK","KEK","KKK"]],'i-scroll':[5,["NNN","WWW","WKW","WWW","NNN"]],'i-fan':[3,["RRP","RWH","PHH",".K.",".K.",".K."]],'i-umbrella':[1,["PPP","PWP","PPP",".K.",".K.",".K.",".K.","KK."]],'i-pencil':[5,[".K.","KYK","KYK","KYK","KYK","KRK",".K."]],'i-heart':[4,["P.P","PPP",".P.",".Y.",".Y.",".Y.",".Y."]],'i-star':[4,[".Y.","YYY",".Y.",".K.",".K.",".K.",".K."]],'i-balloon':[1,["P.P","PPP",".P.",".K.",".K.","K..","K..","K..","K.."]],'i-book':[6,["KKK","KVK","KWK","KVK","KKK"]],'i-lolli':[4,[".P.","PWP",".P.",".K.",".K.",".K.",".K."]],'i-ice':[5,[".P.","PPP","WPW","KOK",".O.",".K."]],'i-flower':[4,["P.P",".Y.","P.P",".G.","GG.",".G.",".G."]],'i-mic':[6,[".K.","KEK","KEK",".K.",".K.",".K."]]};
 const G3=(y,xs,c)=>xs.map(x=>[y,x,c]);
 const FACES={'f-blush':[[8,2,'R'],[8,3,'P'],[8,10,'P'],[8,11,'R']],'f-tear':[[8,4,'H'],[9,4,'H']],'f-wink':[[7,8,'K'],[7,9,'K'],[7,10,'K']],'f-mask':[...G3(8,[4,5,6,7,8,9],'W'),...G3(9,[4,5,6,7,8,9],'W')],'f-heye':[[6,3,'P'],[6,5,'P'],...G3(7,[3,4,5],'P'),[6,8,'P'],[6,10,'P'],...G3(7,[8,9,10],'P')],'f-heart':[[8,3,'P'],[8,10,'P']],'f-star':[[8,10,'Y']],'f-band':[[6,8,'W'],[6,9,'W']],'f-glass':[...G3(7,[3,5,6,7,8,10],'P')],'f-sun':[...G3(7,[3,4,5,8,9,10],'E'),...G3(7,[6,7],'K'),[6,4,'W'],[6,9,'W']]};
+const COLS=[['딸기','#ff7c9c'],['복숭아','#ffc2a8'],['레몬','#ffe066'],['멜론','#9ff0a0'],['민트','#8ff0d8'],['소다','#8fd3ff'],['블루베리','#8fa0ff'],['라벤더','#c9b8ff'],['포도','#a77bff'],['체리','#ff4f7a'],['초코','#b07a52'],['솜사탕','#ffc8f0'],['귤','#ffa64d'],['밤하늘','#3b3192'],['하늘','#bfe6ff'],['구름','#f4f4ff']];
+(()=>{const add=(o)=>{if(!SHOP.some(x=>x.id===o.id))SHOP.push(o)};
+ COLS.forEach(([n,c],i)=>{const dk=i===13;
+  add({id:'o-s'+i,s:'outfit',n:n+' 줄무늬 티',p:dk?55:30,c,c2:dk?'#fff08a':'#ffffff',pt:'s'});
+  add({id:'o-c'+i,s:'outfit',n:n+' 체크 셔츠',p:dk?55:35,c,c2:dk?'#9a7bff':'#ffffff',pt:'c'});
+  add({id:'o-d'+i,s:'outfit',n:n+' 땡땡이 원피스',p:dk?60:35,c,c2:dk?'#fff08a':'#ffffff',pt:'d'});
+  add({id:'o-m'+i,s:'outfit',n:n+' 투톤 니트',p:40,c,c2:COLS[(i+5)%16][1],pt:'s'})});
+ [0,2,3,5,6,8,9,12,13,14].forEach(i=>{const [n,c]=COLS[i];add({id:'h-rb'+i,s:'head',n:n+' 왕리본',p:45,base:'h-ribbon',rc:{P:c}})});
+ [1,3,5,7,10,13].forEach(i=>{const [n,c]=COLS[i];add({id:'h-be'+i,s:'head',n:n+' 베레모',p:45,base:'h-beret',rc:{P:c}})});
+ [0,3,4,7,9,11].forEach(i=>{const [n,c]=COLS[i];add({id:'h-bw'+i,s:'head',n:n+' 리본 머리띠',p:35,base:'h-bow',rc:{H:c}})});
+ [2,4,6,8,12].forEach(i=>{const [n,c]=COLS[i];add({id:'h-pt'+i,s:'head',n:n+' 파티 고깔',p:30,base:'h-party',rc:{P:c}})});
+ [5,7,9,13].forEach(i=>{const [n,c]=COLS[i];add({id:'h-ti'+i,s:'head',n:n+' 보석 티아라',p:95,base:'h-tiara',rc:{P:c}})});
+ [3,6,10].forEach(i=>{const [n,c]=COLS[i];add({id:'h-ph'+i,s:'head',n:n+' 헤드폰',p:60,base:'h-phones',rc:{P:c}})});
+ [2,3,4,5,6,7,9,12].forEach(i=>{const [n,c]=COLS[i];add({id:'i-bl'+i,s:'hand',n:n+' 풍선',p:55,base:'i-balloon',rc:{P:c}})});
+ [3,5,7,12,2].forEach(i=>{const [n,c]=COLS[i];add({id:'i-lo'+i,s:'hand',n:n+' 롤리팝',p:30,base:'i-lolli',rc:{P:c}})});
+ [5,6,7,3,10].forEach(i=>{const [n,c]=COLS[i];add({id:'i-um'+i,s:'hand',n:n+' 우산',p:60,base:'i-umbrella',rc:{P:c}})});
+ [3,4,10,2,8].forEach(i=>{const [n,c]=COLS[i];add({id:'i-ic'+i,s:'hand',n:n+' 아이스크림',p:35,base:'i-ice',rc:{P:c}})});
+ [3,5,8,2].forEach(i=>{const [n,c]=COLS[i];add({id:'i-wd'+i,s:'hand',n:n+' 하트 요술봉',p:40,base:'i-heart',rc:{P:c}})});
+ [2,3,5,7,8,10,12,13].forEach(i=>{const [n,c]=COLS[i];add({id:'p-sl'+i,s:'pet',n:n+' 젤리냥',p:i===13?95:60,m:'slime',c})});
+ [0,3,5,7,12,13].forEach(i=>{const [n,c]=COLS[i];add({id:'p-gh'+i,s:'pet',n:n+' 유령',p:i===13?95:60,m:'ghost',c})});
+ [5,8,9,13].forEach(i=>{const [n,c]=COLS[i];add({id:'p-dv'+i,s:'pet',n:n+' 뿔뿔이',p:i===13?110:80,m:'demon',c})});
+ [5,6,8,9,10,3].forEach(i=>{const [n,c]=COLS[i];add({id:'f-gl'+i,s:'face',n:n+' 동그란 안경',p:30,base:'f-glass',rc:{P:c}})});
+ [6,8,12].forEach(i=>{const [n,c]=COLS[i];add({id:'f-hc'+i,s:'face',n:n+' 볼터치',p:20,base:'f-heart',rc:{P:c}})});
+ [3,4,6,8].forEach(i=>{const [n,c]=COLS[i];add({id:'f-he'+i,s:'face',n:n+' 하트 눈',p:40,base:'f-heye',rc:{P:c}})});
+ const BGS=[['체리 숲','#ffd1dc','#ff9fb0','#ff7c9c','#2a1f9e',55],['멜론 소다','#d8ffe8','#8fd3ff','#7ee081','#2a1f9e',55],['복숭아 해변','#ffe0cc','#ffc2a8','#ffe7a3','#2a1f9e',55],['블루베리 밤','#1f2a6b','#4a5bd6','#8fa0ff','#ffffff',65],['초코 쿠키','#f5d7b8','#e4b48a','#b07a52','#2a1f9e',55],['포도 밭','#e6d4ff','#b39cff','#a77bff','#2a1f9e',55],['귤 노을','#ffcf8a','#ff9a6a','#ff7c4d','#2a1f9e',60],['한밤 도서관','#2a1f4a','#5a3f8c','#8f6b4a','#ffe3f8',70],['별사탕 꿈','#fff0fb','#e3f0ff','#ffd23f','#2a1f9e',75],['비 오는 교실','#9aa6c8','#c8d0e8','#6b7ab0','#2a1f9e',65],['체육대회 날','#bfe6ff','#ffffff','#7ee081','#2a1f9e',60],['시험 끝난 날','#ffe3f8','#fff4a8','#ff9fd2','#2a1f9e',100],['경복궁 밤','#0f1a4a','#3b3192','#b4334a','#ffe3f8',110],['한옥 마을','#ffe9c4','#fff8e8','#6b4a3a','#2a1f9e',95],['바다 노을','#ffb38a','#6bb8ff','#3a7ad8','#ffffff',80],['딸기 우유 하늘','#ffd6ec','#ffffff','#ff9fd2','#2a1f9e',50]];
+ let css='';BGS.forEach(([n,a,b,h,tx,p],i)=>{add({id:'b-x'+i,s:'bg',n,p});css+=`.bg-b-x${i}{--sky:linear-gradient(${a},${b});--hill:${h};--grid:${b};--skytx:${tx}}`});
+ document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>')})();
 const EQ0={face:'f-none',head:'h-bunny',outfit:'o-sky',hand:'i-none',pet:'p-none',bg:'b-night'};
 S.own=S.own||SHOP.filter(x=>!x.p).map(x=>x.id);S.eq=Object.assign({},EQ0,S.eq);
 if(!S.gift){S.gift=1;S.gold+=50;save();setTimeout(()=>toast('상점 오픈 기념 50G 선물 ♡'),600)}
 function ocol(o,x,y){return o.pt==='r'?o.cs[y%o.cs.length]:o.c2&&(o.pt==='s'?y%2:o.pt==='d'?x%2&&y%2:(x+y)%2)?o.c2:o.c}
-function heroSvg(px,eq){eq=eq||S.eq;const rows=SPR.hero.map((r,i)=>(i<4?HEADS[eq.head][i]:r).padEnd(17,'.').split(''));(FACES[eq.face]||[]).forEach(([y,x,c])=>rows[y][x]=c);const h=HANDS[eq.hand];if(h)h[1].forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.')rows[h[0]+j][14+k]=c}));
- const ot=SHOP.find(x=>x.id===eq.outfit)||{c:'#a3cfff'},oc=ot.c;let s='';rows.forEach((r,y)=>r.forEach((c,x)=>{if(c==='.')return;s+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${c==='B'?ocol(ot,x,y):PAL[c]}"/>`}));
+function heroSvg(px,eq){eq=eq||S.eq;const it=id=>SHOP.find(x=>x.id===id)||{},hd=it(eq.head),fc=it(eq.face),hn=it(eq.hand),ov=SPR.hero.map(()=>[]);
+ const hr=HEADS[hd.base||eq.head]||HEADS['h-bunny'];const rows=SPR.hero.map((r,i)=>(i<4?hr[i]:r).padEnd(17,'.').split(''));if(hd.rc)rows.slice(0,4).forEach((r,y)=>r.forEach((c,x)=>{if(hd.rc[c])ov[y][x]=hd.rc[c]}));
+ (FACES[fc.base||eq.face]||[]).forEach(([y,x,c])=>{rows[y][x]=c;if(fc.rc&&fc.rc[c])ov[y][x]=fc.rc[c]});
+ const h=HANDS[hn.base||eq.hand];if(h)h[1].forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.'){rows[h[0]+j][14+k]=c;ov[h[0]+j][14+k]=hn.rc&&hn.rc[c]||undefined}}));
+ const ot=SHOP.find(x=>x.id===eq.outfit)||{c:'#a3cfff'};let s='';rows.forEach((r,y)=>r.forEach((c,x)=>{if(c==='.')return;s+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${ov[y][x]||(c==='B'?ocol(ot,x,y):PAL[c])}"/>`}));
  return `<svg viewBox="0 0 17 14" width="${17*px}" height="${14*px}" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`}
 function petSvg(px){const p=SHOP.find(x=>x.id===S.eq.pet);return p&&p.m?`<div class="pet bob2">${spr(p.m,p.c,px)}</div>`:''}
 const SLOTS=[['head','머리'],['face','얼굴'],['outfit','옷'],['hand','손'],['pet','펫'],['bg','배경']];let shopTab='head';
@@ -378,7 +408,7 @@ function shop(keep){const y=scrollY;B=null;music('map');
  <div class="wb"><div class="shop"><div class="scene sbox bg-${S.eq.bg}"><div class="hill"></div><div class="road"></div><div class="actors"><div class="bob" style="position:relative"><span class="bub">어때? 귀엽지 ♡</span>${heroSvg(8)}</div>${petSvg(5)}</div></div>
  <div><h2 style="font-size:32px">꾸미기 상점</h2><p class="pxf" style="color:var(--pk);font-size:16px;margin:8px 0">G ${S.gold}</p><button class="btn gold" data-act="gacha" style="margin:4px 0 12px">★ 가챠 뽑기 하러 가기</button><p class="note" style="margin:0 0 4px">맞히면 1G · 스테이지 클리어 10G. 산 아이템은 언제든 바꿔 입을 수 있어요.</p>
  <div class="tabs">${SLOTS.map(([k,l])=>`<button class="btn sm" data-act="stab" data-s="${k}" aria-pressed="${k===shopTab}">${l}</button>`).join('')}</div>
- <p class="cnt">이 칸에서 모은 아이템 ${SHOP.filter(x=>x.s===shopTab&&S.own.includes(x.id)).length} / ${SHOP.filter(x=>x.s===shopTab).length} · 전체 ${S.own.length} / ${SHOP.length}</p><div class="goods">${SHOP.filter(x=>x.s===shopTab).map(card).join('')}</div></div></div></div></div></section>`;
+ <button class="btn sm" data-act="hown" aria-pressed="${!!S.hown}" style="margin:0 0 8px">${S.hown?'✓ ':''}가진 아이템 숨기기</button><p class="cnt">이 칸에서 모은 아이템 ${SHOP.filter(x=>x.s===shopTab&&S.own.includes(x.id)).length} / ${SHOP.filter(x=>x.s===shopTab).length} · 전체 ${S.own.length} / ${SHOP.length}</p><div class="goods">${SHOP.filter(x=>x.s===shopTab&&!(S.hown&&S.own.includes(x.id)&&S.eq[x.s]!==x.id)).map(card).join('')}</div></div></div></div></div></section>`;
  keep?scrollTo(0,y):scrollTo(0,0)}
 const RAR=[['N','#a3cfff',56],['R','#7ee081',30],['SR','#c9b8ff',11],['SSR','#ffd23f',3]];
 const rarOf=x=>x.p<=30?0:x.p<=55?1:x.p<=90?2:3;
@@ -428,7 +458,7 @@ const ACH=[
 ['boss','보스 격파','랜덤 보스전 이기기',()=>ST().w_boss||0,1,{g:50}],['deep','심화 정복','심화 보스전 이기기',()=>ST().w_deep||0,1,{g:80,t:1}],['chh5','심화 탐험가','스테이지 심화 전투 5번 이기기',()=>ST().w_chh||0,5,{g:60}],['wrong','오답 청소부','오답 던전 이기기',()=>ST().w_wrong||0,1,{g:40}],
 ['s10','별 수집가','별 10개 모으기',starSum,10,{g:30}],['s25','별빛 가득','별 25개 모으기',starSum,25,{g:70}],['s42','올스타','모든 스테이지 별 3개 (42개)',starSum,42,{g:200,t5:1}],
 ['lv3','레벨 3','레벨 3 달성',lvl,3,{g:20}],['lv5','레벨 5','레벨 5 달성',lvl,5,{g:50}],['lv10','레벨 10','레벨 10 달성',lvl,10,{g:120,t:1}],
-['it10','멋쟁이','아이템 10개 모으기',()=>S.own.length,10,{g:20}],['it30','패셔니스타','아이템 30개 모으기',()=>S.own.length,30,{g:60}],['itall','옷장 완성','아이템 전부 모으기',()=>S.own.length,SHOP.length,{g:300}],
+['it10','멋쟁이','아이템 10개 모으기',()=>S.own.length,10,{g:20}],['it30','패셔니스타','아이템 30개 모으기',()=>S.own.length,30,{g:60}],['it60','수집왕','아이템 60개 모으기',()=>S.own.length,60,{g:100}],['it120','옷장 부자','아이템 120개 모으기',()=>S.own.length,120,{g:150,t:1}],['it200','전설의 컬렉터','아이템 200개 모으기',()=>S.own.length,200,{g:250,t5:1}],['itall','옷장 완성','아이템 전부 모으기',()=>S.own.length,SHOP.length,{g:300}],
 ['g10','가챠 입문','가챠 10번 뽑기',()=>S.gcnt||0,10,{g:30}],['g50','가챠 중독','가챠 50번 뽑기',()=>S.gcnt||0,50,{g:80,t:1}],['sr','반짝 SR','SR 이상 아이템 뽑기',()=>ST().sr,1,{g:30}],['ssr','전설의 SSR','SSR 아이템 뽑기',()=>ST().ssr,1,{g:100}],
 ['a3','성실한 학생','출석 3일',attT,3,{g:20}],['a7','개근상','출석 7일',attT,7,{t:1}],['a30','한 달 개근','출석 30일',attT,30,{g:300,t5:1}]];
 var ACHQ=false,ACHOK=true;
@@ -556,6 +586,7 @@ app.addEventListener('click',e=>{
  else if(a==='shop')shop();
  else if(a==='gacha'){GRES=null;gacha()}
  else if(a==='achv')achv();
+ else if(a==='hown'){S.hown=!S.hown;save();shop(1)}
  else if(a==='achc')achClaim(b.dataset.id);
  else if(a==='achall'){ACH.filter(x=>S.ach[x[0]]==='u').forEach(x=>{const r=x[5];S.ach[x[0]]='c';S.gold+=r.g||0;S.tix=(S.tix||0)+(r.t||0);S.tix5=(S.tix5||0)+(r.t5||0)});save();hud();sfx('win');toast('업적 보상을 모두 받았어요 ♡');achv(1)}
  else if(a==='pull')gpull(+b.dataset.n,!!b.dataset.t);
