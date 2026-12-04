@@ -569,7 +569,7 @@ let theme='pink';
 function applyTheme(k,el=document.documentElement){const t=THEMES[k];for(const p of ['main','deep','pale','shadow','ray'])el.style.setProperty('--'+p,t[p])}
 const GEM_ORDER=['pink','ruby','peach','lemon','mint','aqua','lavender'];
 $('compact').insertAdjacentHTML('beforeend',GEM_ORDER.map((k,i)=>`<button class="gem" data-k="${k}" aria-label="${THEMES[k].label}" aria-pressed="${k===theme}" style="--a:${i*360/7}deg;--c:${THEMES[k].main};--c2:${THEMES[k].deep}"></button>`).join(''));
-function chooseTheme(k,el){theme=k;applyTheme(k);$('cname').textContent=`✧ ${THEMES[k].label} ✧`;
+function chooseTheme(k,el){theme=k;applyTheme(k);preloadArt(k);$('cname').textContent=`✧ ${THEMES[k].label} ✧`;
   document.querySelectorAll('.gem').forEach(g=>g.setAttribute('aria-pressed',g.dataset.k===k));
   const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,18,3.5);bell(note(8+GEM_ORDER.indexOf(k)),0,.8,.14);buzz(20)}
 $('compact').addEventListener('click',e=>{const g=e.target.closest('.gem');if(g)chooseTheme(g.dataset.k,g)});
@@ -734,9 +734,12 @@ function broochSVG(k,tk,attrs=''){const B=BROOCH[k]||BROOCH.heart,T=THEMES[tk]||
     `</defs>${B.d(c)}</svg>`}
 const ART={twin:{label:'트윈테일',files:['twin1.jpg','twin2.jpg','twin4.jpg','twin6.jpg','twin7.jpg'],port:'twin7.jpg',
   cuts:[['twin_c_glove.jpg','50% 50%','✧ 장갑 ✧'],['twin_c_boot.jpg','50% 60%','✧ 부츠 ✧'],['twin_c_skirt.jpg','50% 40%','✧ 드레스 ✧'],['twin_c_eye.jpg','50% 52%','']]}};
-const ARTSRC=f=>'magical-girl/'+f;
-Object.values(ART).forEach(a=>[...a.files,...a.cuts.map(c=>c[0])].forEach(f=>{const i=new Image();i.src=ARTSRC(f)}));
-const portImg=(k,tk,ch)=>ART[ch]?`<img src="${ARTSRC(ART[ch].port)}" alt="">`:broochSVG(k,tk);
+// 그림은 핑크 원본 + 콤팩트 컬러별 버전(머리·옷만 색을 바꾸고 피부는 그대로)
+const ARTSRC=(f,tk=theme)=>'magical-girl/'+(tk&&tk!=='pink'&&THEMES[tk]?f.replace('.jpg',`_${tk}.jpg`):f);
+const preloaded=new Set();
+function preloadArt(tk){if(preloaded.has(tk))return;preloaded.add(tk);Object.values(ART).forEach(a=>[...a.files,...a.cuts.map(c=>c[0])].forEach(f=>{const i=new Image();i.src=ARTSRC(f,tk)}))}
+preloadArt(theme);
+const portImg=(k,tk,ch)=>ART[ch]?`<img src="${ARTSRC(ART[ch].port,tk)}" alt="">`:broochSVG(k,tk);
 let look='heart';
 // 마법진
 (function(){const R=(r,cl='d c',w=1.4)=>`<circle r="${r}" class="${cl}" pathLength="1" stroke-width="${w}"/>`;
@@ -880,7 +883,7 @@ async function cardImage(c){
   g.font='36px Jua';g.fillStyle='#ffc21a';g.fillText((c.rank===6?'✦✦✦✦✦✦':'★'.repeat(c.rank)+'☆'.repeat(Math.max(0,5-c.rank)))+'  '+c.rankName,360,y+118);
   // 엠블럼
   const ex=360,ey=y+200;
-  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=ART[c.char]?ARTSRC(ART[c.char].port):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(broochSVG(c.look,c.theme,'width="400" height="400"'))});
+  const pimg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=ART[c.char]?ARTSRC(ART[c.char].port,c.theme):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(broochSVG(c.look,c.theme,'width="400" height="400"'))});
   if(pimg){g.save();g.beginPath();g.arc(ex,ey+4,84,0,6.28);const pg=g.createRadialGradient(ex,ey-20,10,ex,ey+4,90);pg.addColorStop(0,'#fff');pg.addColorStop(1,T.pale);g.fillStyle=pg;g.fill();g.clip();
     g.shadowColor=`rgba(${T.ray},1)`;g.shadowBlur=14;if(ART[c.char]){g.shadowBlur=0;const sw=pimg.width;g.drawImage(pimg,0,Math.round(pimg.height*.04),sw,sw,ex-84,ey-80,168,168)}else g.drawImage(pimg,ex-74,ey-70,148,148);g.restore();
     g.lineWidth=6;g.strokeStyle='#fff';g.beginPath();g.arc(ex,ey+4,84,0,6.28);g.stroke();g.lineWidth=4;g.strokeStyle=T.main;g.beginPath();g.arc(ex,ey+4,89,0,6.28);g.stroke()}
