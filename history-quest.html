@@ -112,6 +112,21 @@ h1,h2,h3{font-family:'Jua',sans-serif;font-weight:400;line-height:1.1;margin:0;t
 .res{position:relative;overflow:hidden}
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff8fd0' d='M8 10h4v2h-4zM14 10h4v2h-4zM6 12h14v4H6zM8 16h10v2H8zM10 18h6v2h-6zM12 20h2v2h-2z'/%3E%3Cpath fill='%23fff' d='M34 34h2v6h-2zM32 36h6v2h-6z'/%3E%3C/svg%3E");background-size:48px 48px}
 @media(prefers-reduced-motion:reduce){.cf{display:none}}
+.bg-b-night{--sky:#23207a;--hill:#7f8cff;--grid:#4636e6;--skytx:#ffe3f8}
+.bg-b-sakura{--sky:linear-gradient(#ffd6ec,#ffeaf6);--hill:#ff9fd2;--grid:#ffb8f5;--skytx:#2a1f9e}
+.bg-b-sunset{--sky:linear-gradient(#ff8fb1,#ffcf8a);--hill:#c77dff;--grid:#ff9fb0;--skytx:#2a1f9e}
+.bg-b-mint{--sky:linear-gradient(#bff6ff,#8fe3e0);--hill:#5fc9c0;--grid:#a3e9ff;--skytx:#2a1f9e}
+.scene,.arena{background:var(--sky,#23207a)!important}.scene::before{background:repeating-linear-gradient(90deg,var(--grid,#4636e6) 0 4px,transparent 4px 12px),repeating-linear-gradient(0deg,var(--grid,#4636e6) 0 4px,transparent 4px 12px)!important}
+.hill{background:var(--hill,#7f8cff)!important}.title p,.bars{color:var(--skytx,#ffe3f8)!important}
+.pet{align-self:flex-end}.pet svg{width:auto!important;height:auto}
+.shop{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
+.sbox{height:340px!important;overflow:visible!important;border:5px solid var(--ln);position:sticky;top:90px}
+.goods{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gd{padding:10px;text-align:center;display:grid;gap:8px;justify-items:center}.gd.on{background:var(--pk3);border-color:var(--pk)}
+.gd h3{font-size:18px}.pv{height:90px;display:grid;place-items:center;width:100%}.pv svg{max-height:86px;width:auto}
+.sw{position:relative;width:100%;height:86px;overflow:hidden;border:3px solid var(--ln);background:var(--sky)}.sw .road{height:22px;border-top-width:6px}.sw .hill{bottom:22px;height:26px}
+.none{color:var(--bl2);font-family:'Jua'}.tag{font-family:'Jua';color:var(--pk);min-height:40px;display:grid;place-items:center}
+@media(max-width:760px){.shop{grid-template-columns:1fr}.sbox{position:relative;top:0;height:260px!important}}
 </style>
 
 </head>
@@ -259,6 +274,33 @@ function sfx(k){if(!S.snd||!AU.ctx)return;const t=AU.ctx.currentTime;({hit:[[79,
 function sndBtn(){const b=document.getElementById('snd');b.textContent=S.snd?'♪ 소리 켬':'♪ 소리 끔';b.setAttribute('aria-pressed',!!S.snd)}
 document.getElementById('snd').addEventListener('click',()=>{S.snd=!S.snd;save();sndBtn();if(S.snd){ensure();AU.track=null;music(AU.want)}else stopMusic()});
 document.addEventListener('pointerdown',()=>{if(S.snd&&!AU.ctx){ensure();music(AU.want)}},{once:false});
+
+const SHOP=[
+{id:'h-bunny',s:'head',n:'토끼 후드',p:0},{id:'h-cat',s:'head',n:'고양이 귀',p:30},{id:'h-bear',s:'head',n:'곰돌이 귀',p:30},{id:'h-ribbon',s:'head',n:'왕리본',p:50},{id:'h-crown',s:'head',n:'반짝 왕관',p:120},
+{id:'o-sky',s:'outfit',n:'하늘색 옷',p:0,c:'#a3cfff'},{id:'o-pink',s:'outfit',n:'딸기우유 옷',p:20,c:'#ff9fd2'},{id:'o-mint',s:'outfit',n:'민트 옷',p:20,c:'#9ff0d0'},{id:'o-lav',s:'outfit',n:'라벤더 옷',p:20,c:'#c9b8ff'},{id:'o-lemon',s:'outfit',n:'레몬 옷',p:20,c:'#fff08a'},
+{id:'i-none',s:'hand',n:'빈손',p:0},{id:'i-pencil',s:'hand',n:'열공 연필',p:25},{id:'i-heart',s:'hand',n:'하트 요술봉',p:40},{id:'i-star',s:'hand',n:'별 요술봉',p:40},{id:'i-balloon',s:'hand',n:'하트 풍선',p:60},
+{id:'p-none',s:'pet',n:'펫 없음',p:0},{id:'p-slime',s:'pet',n:'아기 젤리냥',p:60,m:'slime',c:'#a3cfff'},{id:'p-ghost',s:'pet',n:'아기 유령',p:60,m:'ghost',c:'#ffffff'},{id:'p-devil',s:'pet',n:'아기 뿔뿔이',p:80,m:'demon',c:'#ff9fd2'},
+{id:'b-night',s:'bg',n:'비 오는 별밤',p:0},{id:'b-sakura',s:'bg',n:'벚꽃 낮',p:50},{id:'b-sunset',s:'bg',n:'노을 언덕',p:50},{id:'b-mint',s:'bg',n:'민트 바다',p:50}];
+const HEADS={'h-bunny':SPR.hero.slice(0,4),'h-cat':["..............","..K........K..","..KPK....KPK..",".KLLLKKKKLLLK."],'h-bear':["..............","..............",".KKK......KKK.",".KPLKKKKKKLPK."],'h-ribbon':["..............","...KK....KK...","..KPPKKKKPPK..","..KPPKPPKPPK.."],'h-crown':["...K..KK..K...","..KYKKYYKKYK..","..KYYYYYYYYK..",".KKKKKKKKKKKK."]};
+const HANDS={'i-pencil':[5,[".K.","KYK","KYK","KYK","KYK","KRK",".K."]],'i-heart':[4,["P.P","PPP",".P.",".Y.",".Y.",".Y.",".Y."]],'i-star':[4,[".Y.","YYY",".Y.",".K.",".K.",".K.",".K."]],'i-balloon':[1,["P.P","PPP",".P.",".K.",".K.","K..","K..","K..","K.."]]};
+const EQ0={head:'h-bunny',outfit:'o-sky',hand:'i-none',pet:'p-none',bg:'b-night'};
+S.own=S.own||SHOP.filter(x=>!x.p).map(x=>x.id);S.eq=Object.assign({},EQ0,S.eq);
+if(!S.gift){S.gift=1;S.gold+=50;save();setTimeout(()=>toast('상점 오픈 기념 50G 선물 ♡'),600)}
+function heroSvg(px,eq){eq=eq||S.eq;const rows=SPR.hero.map((r,i)=>(i<4?HEADS[eq.head][i]:r).padEnd(17,'.').split(''));const h=HANDS[eq.hand];if(h)h[1].forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.')rows[h[0]+j][14+k]=c}));
+ const oc=(SHOP.find(x=>x.id===eq.outfit)||{}).c||'#a3cfff';let s='';rows.forEach((r,y)=>r.forEach((c,x)=>{if(c==='.')return;s+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${c==='B'?oc:PAL[c]}"/>`}));
+ return `<svg viewBox="0 0 17 14" width="${17*px}" height="${14*px}" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`}
+function petSvg(px){const p=SHOP.find(x=>x.id===S.eq.pet);return p&&p.m?`<div class="pet bob2">${spr(p.m,p.c,px)}</div>`:''}
+const SLOTS=[['head','머리'],['outfit','옷'],['hand','손'],['pet','펫'],['bg','배경']];let shopTab='head';
+function card(x){const own=S.own.includes(x.id),on=S.eq[x.s]===x.id;
+ const pv=x.s==='bg'?`<div class="sw bg-${x.id}"><div class="hill"></div><div class="road"></div></div>`:x.s==='pet'?(x.m?spr(x.m,x.c,5):'<span class="none">없음</span>'):heroSvg(4,{...S.eq,[x.s]:x.id});
+ return `<div class="gd px${on?' on':''}"><div class="pv">${pv}</div><h3>${esc(x.n)}</h3>${on?'<span class="tag">장착 중 ♡</span>':own?`<button class="btn sm" data-act="equip" data-id="${x.id}">입기</button>`:`<button class="btn sm pink" data-act="buy" data-id="${x.id}" ${S.gold<x.p?'disabled':''}>G ${x.p} 사기</button>`}</div>`}
+function shop(keep){const y=scrollY;B=null;music('map');
+ app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">DRESS UP SHOP</span><button class="btn sm" data-act="home">◀ 지도</button></div>${deco()}
+ <div class="wb"><div class="shop"><div class="scene sbox bg-${S.eq.bg}"><div class="hill"></div><div class="road"></div><div class="actors"><div class="bob" style="position:relative"><span class="bub">어때? 귀엽지 ♡</span>${heroSvg(8)}</div>${petSvg(5)}</div></div>
+ <div><h2 style="font-size:32px">꾸미기 상점</h2><p class="pxf" style="color:var(--pk);font-size:16px;margin:8px 0">G ${S.gold}</p><p class="note" style="margin:0 0 4px">맞히면 1G · 스테이지 클리어 10G. 산 아이템은 언제든 바꿔 입을 수 있어요.</p>
+ <div class="tabs">${SLOTS.map(([k,l])=>`<button class="btn sm" data-act="stab" data-s="${k}" aria-pressed="${k===shopTab}">${l}</button>`).join('')}</div>
+ <div class="goods">${SHOP.filter(x=>x.s===shopTab).map(card).join('')}</div></div></div></div></div></section>`;
+ keep?scrollTo(0,y):scrollTo(0,0)}
 function hud(){const lv=Math.floor(S.exp/100)+1,r=S.exp%100;document.getElementById('lv').textContent='LV '+lv;document.getElementById('xpb').style.width=r+'%';document.getElementById('xpt').textContent=r+'/100';document.getElementById('gd').textContent='G '+S.gold}
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 function gain(e,g){const b=Math.floor(S.exp/100);S.exp+=e;S.gold+=g;if(Math.floor(S.exp/100)>b){toast('♡ LEVEL UP! 레벨 '+(Math.floor(S.exp/100)+1));setTimeout(()=>sfx('lv'),300)}save();hud()}
@@ -276,12 +318,12 @@ function home(){
  const tot=CH.reduce((s,c,i)=>s+(S.stars[i]||0),0);
  const st=Array.from({length:24},(_,i)=>`<i class="sp" style="left:${(i*37+11)%97}%;top:${(i*53+7)%42}%"></i>`).join('')+Array.from({length:14},(_,i)=>`<i class="rain" style="left:${(i*29+5)%98}%;top:${(i*41+3)%45}%;animation-delay:${(i%7)*.2}s"></i>`).join('');
  app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">HISTORY QUEST · 광복~산업화</span><span class="ham" aria-hidden="true"></span></div>${deco()}
- <div class="scene">${st}<div class="hill"></div><div class="road"><i class="pud" style="left:8%;width:18%"></i><i class="pud" style="left:58%;width:22%;bottom:34px"></i><i class="pud" style="left:36%;width:10%;bottom:10px"></i></div>
+ <div class="scene bg-${S.eq.bg}">${st}<div class="hill"></div><div class="road"><i class="pud" style="left:8%;width:18%"></i><i class="pud" style="left:58%;width:22%;bottom:34px"></i><i class="pud" style="left:36%;width:10%;bottom:10px"></i></div>
  <div class="title"><h1>한국사 퀘스트</h1><p>임시정부부터 6월 항쟁·산업화까지, 노트 그대로 14개 스테이지. 마법서로 외우고 몬스터를 쓰러뜨려 확인하자.</p></div>
  <i class="tw" style="right:8%;top:18%">${spr('heart','',4)}</i><i class="tw" style="right:22%;top:34%;animation-delay:.5s">${spr('star','',4)}</i><i class="tw" style="left:46%;top:58%;animation-delay:.9s">${spr('heart','',4)}</i>
- <div class="actors"><div class="bob" style="position:relative"><span class="bub">오늘도 열공 ♡</span>${spr('hero','',9)}</div><div class="bob2">${spr('ghost','#ffb8f5',9)}</div><div class="bob">${spr('slime','#a3cfff',7)}</div></div></div>${deco('b')}</div></section>
+ <div class="actors"><div class="bob" style="position:relative"><span class="bub">오늘도 열공 ♡</span>${heroSvg(9)}</div>${petSvg(5)}<div class="bob2">${spr('ghost','#ffb8f5',9)}</div></div></div>${deco('b')}</div></section>
  <section class="band" style="padding-top:0"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">STAGE SELECT</span></div><div class="wb">
- <div class="modes"><button class="btn pink" data-act="boss">랜덤 보스전 · 전 범위 20문제</button><button class="btn gold" data-act="deep">심화 보스전 · ${HARD.length}문제 중 15</button><button class="btn" data-act="wrong" ${S.wrong.length?'':'disabled'}>오답 던전 · ${S.wrong.length}문제</button></div>
+ <div class="modes"><button class="btn" data-act="shop" style="background:var(--pk3)">꾸미기 상점 ♡ · G ${S.gold}</button><button class="btn pink" data-act="boss">랜덤 보스전 · 전 범위 20문제</button><button class="btn gold" data-act="deep">심화 보스전 · ${HARD.length}문제 중 15</button><button class="btn" data-act="wrong" ${S.wrong.length?'':'disabled'}>오답 던전 · ${S.wrong.length}문제</button></div>
  <p class="prog">별 ${tot} / ${CH.length*3} · 기본 ${BASIC.length} + 심화 ${HARD.length}문제 · 진행 상황은 이 브라우저에 저장돼요</p>
  <ol class="map">${CH.map((c,i)=>`<li><button class="node px" data-act="stage" data-i="${i}">${spr(c.m,c.c,5)}<div><div class="pxf">STAGE ${String(i+1).padStart(2,'0')}</div><h3>${esc(c.t)}</h3><div class="stars">${stars(S.stars[i]||0)}</div></div></button></li>`).join('')}</ol>
  <p class="note">노트 Ⅱ-1강의 ‘냉전 체제의 형성’ 부분은 노트에서 X 표시돼 있어 뺐어요.</p></div></div></section>`;
@@ -325,10 +367,10 @@ function bstartFor(kind){
 }
 function bview(){
  const it=B.items[B.i];
- pane.innerHTML=`<div class="win" style="margin:0"><div class="arena"><div class="hill"></div><div class="road"></div><div class="bars"><div><div class="pxf">HERO</div><div class="hearts" aria-label="하트 ${B.hearts}개">${'♥'.repeat(B.hearts)}<span style="opacity:.25">${'♥'.repeat(B.maxH-B.hearts)}</span></div></div>
+ pane.innerHTML=`<div class="win" style="margin:0"><div class="arena bg-${S.eq.bg}"><div class="hill"></div><div class="road"></div><div class="bars"><div><div class="pxf">HERO</div><div class="hearts" aria-label="하트 ${B.hearts}개">${'♥'.repeat(B.hearts)}<span style="opacity:.25">${'♥'.repeat(B.maxH-B.hearts)}</span></div></div>
  <div style="text-align:right"><div class="pxf" id="hpt">MONSTER ${B.hp}/${B.max}</div><div class="bar hp"><i id="hpb" style="width:${B.hp/B.max*100}%"></i></div></div></div>
  <div class="combo pxf" id="cb">${B.combo>1?B.combo+' COMBO!':''}</div>
- <div class="fight"><div class="f" id="hr">${spr('hero','',8)}</div><div class="vs">VS</div><div class="f" id="mn">${spr(B.mon,B.col,8)}</div></div></div>
+ <div class="fight">${petSvg(4)}<div class="f" id="hr">${heroSvg(8)}</div><div class="vs">VS</div><div class="f" id="mn">${spr(B.mon,B.col,8)}</div></div></div>
  </div><div class="dlg"><p class="qn">Q ${B.i+1}${B.kind!=='ch'&&B.kind!=='chh'?' · '+esc(CH[it.ci].t):''}${it.t==='h'?' · 심화':''}</p><p class="qq">${esc(it.q)}</p>
  ${S.mode==='c'||it.t==='h'?`<div class="opts">${it.o.map((o,k)=>`<button class="opt" data-act="ans" data-k="${k}"><b>${k+1}</b><span>${esc(o)}</span></button>`).join('')}</div>`:`<form id="af" class="inp"><input id="ai" autocomplete="off" placeholder="정답 쓰고 냥 펀치!" aria-label="정답"><button class="btn gold">냥 펀치!</button></form>`}
  <div class="fb" id="fb" aria-live="polite"></div></div></div>`;
@@ -359,7 +401,7 @@ function result(){
  const win=B.hp<=0,lost=B.maxH-B.hearts,st=win?(lost===0?3:lost===1?2:1):0;
  sfx(win?'win':'lose');setTimeout(()=>{if(!B)music('map')},2200);
  if(win){gain(30,10);if(B.kind==='ch'&&st>(S.stars[cur]||0)){S.stars[cur]=st;save()}}
- pane.innerHTML=`<div class="res win">${win?spr('hero','',10):spr(B.mon,B.col,10)}
+ pane.innerHTML=`<div class="res win">${win?heroSvg(10):spr(B.mon,B.col,10)}
  <h2>${win?'STAGE CLEAR!':'GAME OVER'}</h2>${win?`<div class="stars">${stars(st)}</div>`:''}
  <p>${win?`몬스터가 스르륵 녹았어요! 경험치 ${B.exp+30} EXP · 보너스 10G`:'하트가 다 떨어졌어요 ㅠㅠ 마법서 한 번 더 보고 다시 도전!'}</p>
  <div class="row">${B.kind==='ch'||B.kind==='chh'?`<button class="btn" data-act="tab" data-t="n">마법서 복습</button><button class="btn pink" data-act="go" ${B.kind==='chh'?'data-h="1"':''}>다시 도전</button>${cur<CH.length-1?`<button class="btn gold" data-act="stage" data-i="${cur+1}">다음 스테이지 ▶</button>`:''}`:`<button class="btn pink" data-act="${B.kind}">다시 도전</button>`}<button class="btn" data-act="home">지도로</button></div></div>`;
@@ -369,6 +411,10 @@ function result(){
 app.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='home')home();
+ else if(a==='shop')shop();
+ else if(a==='stab'){shopTab=b.dataset.s;shop(1)}
+ else if(a==='buy'){const x=SHOP.find(o=>o.id===b.dataset.id);if(x&&S.gold>=x.p&&!S.own.includes(x.id)){S.gold-=x.p;S.own.push(x.id);S.eq[x.s]=x.id;save();hud();sfx('lv');toast('새 아이템 GET! ♡ '+x.n);shop(1)}}
+ else if(a==='equip'){const x=SHOP.find(o=>o.id===b.dataset.id);if(x){S.eq[x.s]=x.id;save();sfx('hit');shop(1)}}
  else if(a==='stage')stage(+b.dataset.i,'n');
  else if(a==='tab'){document.querySelectorAll('.tabs .btn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===b.dataset.t));b.dataset.t==='n'?notes():bstart(b.dataset.t==='h')}
  else if(a==='k')b.classList.toggle('on');
