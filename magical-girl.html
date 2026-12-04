@@ -375,6 +375,104 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
 .empty{text-align:center;opacity:.8;margin-top:40px;line-height:1.7}
 .clear{display:block;margin:22px auto 0;font-size:14px;opacity:.7;text-decoration:underline}
 
+/* ── 오늘의 운세 */
+.fortune-btn{position:relative;margin-top:12px;padding:9px 18px;border-radius:999px;font-family:var(--font-display);font-size:17px;color:#fff;
+  background:linear-gradient(135deg,rgba(150,110,255,.55),rgba(255,130,200,.45));border:2px solid rgba(255,255,255,.6);box-shadow:0 0 16px rgba(190,150,255,.7)}
+.fortune-btn .dot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:blink 1s infinite}
+.fortune-btn .dot[hidden]{display:none}
+.fortune{text-align:center}
+.fortune .date{font-size:14px;opacity:.85;margin:-6px 0 10px}
+.ball{display:block;position:relative;width:200px;height:200px;margin:8px auto 4px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 6%,rgba(255,255,255,.6) 12%,rgba(205,170,255,.55) 30%,rgba(110,60,220,.75) 62%,#2a1470 100%);
+  box-shadow:0 0 40px rgba(190,150,255,.9),inset -14px -20px 40px rgba(20,0,80,.6);animation:bobY 3s ease-in-out infinite}
+.ball::before{content:"";position:absolute;inset:18%;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,170,230,.6),transparent,rgba(140,220,255,.6),transparent);
+  filter:blur(10px);animation:spin 4s linear infinite}
+.ball::after{content:"";position:absolute;left:50%;bottom:-26px;width:130px;height:34px;transform:translateX(-50%);border-radius:50% 50% 14px 14px;
+  background:linear-gradient(#ffe680,#c98b00);box-shadow:0 4px 0 #8a5a00}
+.ball b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:400;font-size:17px;color:#fff;text-shadow:0 0 10px #fff,1px 1px 0 #5532b0}
+.ball.open{animation:ballPop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ballPop{40%{transform:scale(1.15);filter:brightness(1.8)}}
+.fortune .tap-hint{font-size:14px;opacity:.85;margin-top:34px}
+.fbody{display:none;margin-top:30px;gap:8px}
+.fbody.on{display:grid;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.fbody .row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.92);color:var(--ink);text-align:left}
+.fbody .row b{flex:none;width:74px;font-family:var(--font-display);font-weight:400;font-size:16px;color:#7a52e0}
+.fbody .row span{flex:1;font-size:15px}
+.fbody .sw{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.08),0 0 10px var(--c)}
+.fbody .pic{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c,#b79bff)}
+.fbody .it{flex:none;width:44px;height:44px}.fbody .it svg{width:100%;height:100%}
+.fbody .stars{color:#e0a800;letter-spacing:2px;font-size:18px}
+.fbody .spell{font-family:var(--font-display);font-size:17px;color:#d6285a;white-space:pre-line}
+.fbody .msg{padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,216,77,.3),rgba(255,143,200,.3));border:2px solid rgba(255,216,77,.7);font-size:15px;line-height:1.5}
+.fbody .note{font-size:13px;opacity:.85;line-height:1.5}
+.fbody .btn{justify-self:center;margin-top:6px}
+
+/* ── 주문 그리기 */
+.spellbtn{margin-top:14px;padding:10px 18px;border-radius:999px;font-family:var(--font-display);font-size:16px;color:var(--deep);background:#fff;
+  box-shadow:0 4px 0 var(--pale),0 0 0 2px var(--main) inset,0 0 18px rgba(var(--ray),.8)}
+.drawpad{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;
+  background:radial-gradient(circle at 50% 45%,#46238f,#140a38);transition:opacity .35s;text-align:center}
+.dp-title{font-family:var(--font-display);font-size:22px;color:#fff;text-shadow:2px 2px 0 var(--deep),0 0 12px rgba(var(--ray),1)}
+.dp-area{position:relative;width:min(88vw,62vh,440px);aspect-ratio:1;touch-action:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--ray),.18),transparent 70%);box-shadow:0 0 0 2px rgba(255,255,255,.25),0 0 40px rgba(var(--ray),.35)}
+.dp-area svg,.dp-area canvas{position:absolute;inset:0;width:100%;height:100%}
+.dp-area svg path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3;stroke-dasharray:3 7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(var(--ray),1))}
+.dp-area svg circle{fill:var(--gold);filter:drop-shadow(0 0 6px #fff);animation:blink .8s infinite}
+.dp-msg{min-height:48px;font-size:16px;color:var(--pale);line-height:1.5;text-shadow:0 1px 6px rgba(60,30,120,.6)}
+.dp-msg b{font-family:var(--font-display);font-weight:400;font-size:24px;color:var(--gold);display:block}
+.dp-score{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-display);font-size:64px;color:#fff;opacity:0;pointer-events:none;
+  text-shadow:3px 3px 0 var(--deep),0 0 24px #fff}
+.dp-score.go{animation:scorePop 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes scorePop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+body.fx-top canvas#fx{z-index:24}
+
+/* ── 필살기 */
+.btn.special{display:block;width:100%;margin:0 0 10px;font-size:21px;color:#5a2a00;background:linear-gradient(180deg,#fff6b0,#ffd84d 45%,#f0a818);
+  box-shadow:0 4px 0 #b06d06,0 0 22px rgba(255,216,77,.9);position:relative;z-index:1;animation:gemPulse 1.6s ease-in-out infinite}
+.finisher{position:fixed;inset:0;z-index:22;overflow:hidden;background:radial-gradient(circle at 70% 30%,#3b1d82,#1a0d48 55%,#0b0624);transition:opacity .4s}
+.finisher.shake{animation:shake .5s}
+.fn-rays{position:absolute;left:44%;top:62%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;opacity:.35;
+  background:repeating-conic-gradient(from 0deg,rgba(var(--ray),.55) 0 4deg,transparent 4deg 14deg);animation:spin 14s linear infinite}
+.fn-circle{position:absolute;left:44%;top:64%;width:min(100vw,60vh);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.75;overflow:visible}
+.fn-circle *{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.fn-circle .c{stroke:rgba(var(--ray),1)}
+.fn-circle g{transform-box:fill-box;transform-origin:center}
+.fn-circle .s1{animation:spin 6s linear infinite}.fn-circle .s2{animation:spin 4s linear infinite reverse}.fn-circle .s3{animation:spin 3s linear infinite}
+.fn-girl{position:absolute;left:44%;bottom:-2%;height:min(62%,150vw);aspect-ratio:3/4;margin-left:calc(min(62vh,150vw) * -.375);opacity:0;z-index:1;filter:drop-shadow(0 0 22px rgba(var(--ray),1))}
+.fn-girl img,.fn-girl svg{width:100%;height:100%;object-fit:cover;object-position:50% 20%;
+  -webkit-mask-image:radial-gradient(ellipse 50% 54% at 50% 44%,#000 48%,transparent 80%);mask-image:radial-gradient(ellipse 50% 54% at 50% 44%,#000 48%,transparent 80%)}
+.fn-girl svg{-webkit-mask-image:none;mask-image:none}
+.finisher.go .fn-girl{animation:girlIn .7s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes girlIn{from{opacity:0;transform:translateX(-30%) scale(1.1)}to{opacity:1;transform:none}}
+.fn-foe{position:absolute;right:5%;top:calc(64px + env(safe-area-inset-top));width:min(44vw,27vh);aspect-ratio:1;opacity:0;z-index:2}
+.fn-foe svg{width:100%;height:100%;overflow:visible}
+.finisher.go .fn-foe{animation:foeIn .8s .2s ease-out forwards,foeBob 2.4s 1s ease-in-out infinite}
+@keyframes foeIn{from{opacity:0;transform:scale(.4) translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes foeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(-3deg)}}
+.fn-foe .good{opacity:0;transition:opacity .4s}
+.fn-foe.hit{animation:hit .5s steps(2) 3!important;opacity:1}
+@keyframes hit{0%{filter:brightness(3) saturate(0)}50%{filter:none;transform:translateX(8px)}100%{filter:brightness(3);transform:translateX(-8px)}}
+.fn-foe.pure{opacity:1;animation:pureUp 2.6s .3s ease-in forwards!important}
+.fn-foe.pure .bad{opacity:0;transition:opacity .3s}.fn-foe.pure .good{opacity:1}
+@keyframes pureUp{0%{transform:scale(1)}30%{transform:scale(1.1)}100%{transform:translateY(-40vh) scale(.6);opacity:0}}
+.fn-beam{position:absolute;z-index:3;height:min(14vw,80px);transform-origin:0 50%;opacity:0;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(var(--ray),.9) 22%,#fff 42%,#fff 58%,rgba(var(--ray),.9) 78%,transparent);
+  box-shadow:0 0 40px rgba(var(--ray),1),0 0 90px rgba(255,255,255,.7)}
+.fn-beam.go{animation:beamGo 1.2s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes beamGo{0%{opacity:1;transform:rotate(var(--a)) scaleX(0) scaleY(.4)}25%{opacity:1;transform:rotate(var(--a)) scaleX(1) scaleY(1.2)}70%{opacity:1;transform:rotate(var(--a)) scaleX(1) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) scaleX(1) scaleY(.2)}}
+.fn-name{position:absolute;z-index:4;left:0;right:0;top:40%;padding:0 14px;text-align:center;font-family:var(--font-display);font-size:clamp(32px,10vw,60px);line-height:1.15;
+  color:#fff;text-shadow:4px 4px 0 var(--deep),0 0 24px #fff;pointer-events:none}
+.fn-name span{display:inline-block;opacity:0}
+.fn-name.go span{animation:letter .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.fn-name.out{animation:fadeOut .4s forwards}
+.fn-name small{display:block;font-size:.4em;letter-spacing:.15em;color:var(--gold);opacity:0}
+.fn-name.go small{animation:fadeIn .3s forwards}
+.fn-done{position:absolute;z-index:4;left:0;right:0;bottom:15%;text-align:center;font-family:var(--font-display);font-size:clamp(34px,10vw,54px);opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,#fff,#ffe680,var(--pale),#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(3px 3px 0 var(--deep)) drop-shadow(0 0 14px rgba(255,255,255,.8));animation:holo 1.6s linear infinite}
+.fn-done small{display:block;margin-top:6px;font-size:15px;color:#fff;-webkit-text-fill-color:#fff;filter:none;opacity:.85}
+.fn-done.go{animation:holo 1.6s linear infinite,bannerIn .6s cubic-bezier(.2,1.4,.4,1) forwards}
+.finisher .cutin{z-index:3}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -396,6 +494,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   <p class="pick-sub">브로치·장신구·속성은 변신할 때 랜덤으로 정해져요</p>
   <div class="looks" id="looks" aria-label="브로치 도감"></div>
   <p class="found" id="found"></p>
+  <button class="fortune-btn" id="fortuneBtn">🔮 오늘의 마법 운세<i class="dot" id="fortuneDot"></i></button>
   <button class="btn next" id="toColor">✧ 컬러 고르기 ›</button>
 </section>
 
@@ -479,6 +578,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   </div>
   <div class="charge" id="charge"><span></span><span></span><span></span></div>
   <p class="hint" id="hint">요술봉을 세 번 톡톡 눌러 주세요</p>
+  <button class="spellbtn" id="spellBtn">✍ 주문을 그려서 변신하기</button>
   <button class="back" id="backBtn">← 컬러 다시 고르기</button>
 </section>
 
@@ -527,6 +627,7 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
       <h2 id="title">마법소녀</h2>
       <p class="sub" id="motto"></p>
       <div class="stats" id="stats"></div>
+      <button class="btn special" id="finBtn">⚡ 필살기 발사!</button>
       <div class="actions">
         <button class="btn ghost" id="saveBtn">💾 카드 저장</button>
         <button class="btn" id="again">🌟 한 번 더 변신</button>
@@ -546,6 +647,47 @@ input{width:min(80vw,300px);margin-top:16px;padding:12px 16px;border-radius:999p
   <header><h3>💾 내 카드</h3><button id="saveClose" aria-label="닫기">✕</button></header>
   <img id="saveImg" alt="변신 카드 이미지">
   <p class="savehint">이미지를 <b>길게 누르거나</b>(휴대폰) <b>오른쪽 클릭</b>(컴퓨터)해서 저장하세요 ✧</p>
+</section>
+<!-- 주문 그리기 -->
+<section class="drawpad hidden" id="drawPad" aria-label="주문 그리기">
+  <p class="dp-title" id="dpTitle"></p>
+  <div class="dp-area" id="dpArea"><svg viewBox="0 0 200 200" aria-hidden="true"><path id="dpGuide"/><circle id="dpStart" r="5"/></svg><canvas id="dpCv"></canvas><div class="dp-score" id="dpScore"></div></div>
+  <p class="dp-msg" id="dpMsg"></p>
+  <button class="back" id="dpClose">← 요술봉으로 돌아가기</button>
+</section>
+
+<!-- 필살기 -->
+<section class="finisher hidden" id="finisher" aria-live="polite">
+  <div class="fn-rays"></div>
+  <svg class="fn-circle" id="fnCircle" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <div class="fn-foe" id="fnFoe"><svg viewBox="0 0 200 200" aria-hidden="true">
+    <g class="bad"><path d="M40 150 C10 150 8 110 34 102 C26 70 60 52 82 66 C92 34 140 34 150 66 C176 58 196 86 182 108 C204 118 194 152 168 150 Z" fill="#3a2366" stroke="#160a33" stroke-width="5"/>
+      <path d="M62 72 L52 44 L80 64 M138 64 L150 40 L156 70" fill="#3a2366" stroke="#160a33" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M64 100 L92 110 M136 100 L108 110" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="116" r="9" fill="#ffd84d"/><circle cx="120" cy="116" r="9" fill="#ffd84d"/><circle cx="82" cy="118" r="4" fill="#160a33"/><circle cx="118" cy="118" r="4" fill="#160a33"/>
+      <path d="M84 138 Q100 128 116 138" stroke="#160a33" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="30" cy="80" r="8" fill="#3a2366" opacity=".7"/><circle cx="180" cy="80" r="6" fill="#3a2366" opacity=".7"/></g>
+    <g class="good"><path d="M40 150 C10 150 8 110 34 102 C26 70 60 52 82 66 C92 34 140 34 150 66 C176 58 196 86 182 108 C204 118 194 152 168 150 Z" fill="#fff" stroke="#ffb3da" stroke-width="5"/>
+      <path d="M72 112 Q80 102 88 112 M112 112 Q120 102 128 112" stroke="#5a1f48" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M88 128 Q100 140 112 128" stroke="#5a1f48" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="64" cy="128" rx="10" ry="6" fill="#ff8fc8" opacity=".7"/><ellipse cx="136" cy="128" rx="10" ry="6" fill="#ff8fc8" opacity=".7"/>
+      <path d="M100 30 C92 22 82 26 84 34 C86 42 100 48 100 48 C100 48 114 42 116 34 C118 26 108 22 100 30Z" fill="#ff8fc8"/></g>
+  </svg></div>
+  <div class="fn-girl" id="fnGirl"></div>
+  <div class="cutin" id="fnCut"><div class="cb"><img alt=""></div></div>
+  <div class="fn-beam" id="fnBeam"></div>
+  <div class="fn-name" id="fnName"></div>
+  <p class="fn-done" id="fnDone">✧ 정화 완료! ✧<small>화면을 누르면 카드로 돌아가요</small></p>
+  <div class="flash" id="fnFlash"></div>
+</section>
+
+<!-- 오늘의 운세 -->
+<section class="sheet hidden fortune" id="fortune" aria-label="오늘의 마법 운세">
+  <header><h3>🔮 오늘의 마법 운세</h3><button id="fortuneClose" aria-label="닫기">✕</button></header>
+  <p class="date" id="fortuneDate"></p>
+  <button class="ball" id="ball" aria-label="수정 구슬 누르기"><b id="ballText">톡!</b></button>
+  <p class="tap-hint" id="tapHint">수정 구슬을 톡 눌러 오늘의 운세를 확인하세요</p>
+  <div class="fbody" id="fbody"></div>
 </section>
 <div class="toast" id="toast"></div>
 <div class="grain"></div>
@@ -755,7 +897,7 @@ function renderLooks(){const b=loadBook(),keys=Object.keys(BROOCH).filter(k=>!BR
     return `<div class="look${has?'':' unk'}"><div class="bz">${broochSVG(k,has?first[k]:'lavender')}</div><b>${has?B.label:'???'}</b><small>${has?B.desc:'아직 못 만났어요'}</small></div>`}).join('')
    +`<div class="look sec">${sec?`<div class="bz">${broochSVG('prism',sec.theme)}</div>`:'<div class="q">?</div>'}<b>${sec?'프리즘 스타':'???'}</b><small>${sec?'시크릿 레어 ✦':'2% 확률의 초희귀'}</small></div>`;
   $('found').textContent=`브로치 도감 ${keys.filter(k=>k in first).length} / ${keys.length}`+(sec?' · 시크릿 ✦':'')+` · 헤어 ${Object.keys(HAIR).filter(k=>b.some(c=>c.char===k)).length} / 7`+` · 칭호 ${badgeOn(b).filter(Boolean).length} / ${BADGES.length}`}
-let pendingEl=null,power=0;
+let pendingEl=null,power=0,bonus=0,bonusWhy='',lastSpell=0,luckyColor=false;
 // 마력 모으기
 function addPower(e){const t=$('transform');if(!t.classList.contains('tapping')||e.target.closest('.skip'))return;
   power=Math.min(30,power+1);$('powerFill').style.width=(power/30*100)+'%';$('powerNum').textContent=power;
@@ -765,13 +907,17 @@ $('transform').addEventListener('pointerdown',addPower);
 function transform(){
   const rib=$('ribbons');rib.innerHTML='';
   for(let i=0;i<10;i++){const d=document.createElement('div');d.className='ribbon';d.style.setProperty('--r',i*36+'deg');d.style.animationDelay=(1.2+i*.07)+'s';rib.appendChild(d)}
-  const words='별가루 하트 파워,\n트윙클 체인지!';let k=0;
+  const words=fortune().spell;let k=0;
   $('chant').innerHTML=[...words].map(ch=>ch==='\n'?'<br>':`<span style="animation-delay:${(k++)*.07+.3}s">${ch===' '?'&nbsp;':ch}</span>`).join('');
   const acc=pick(Object.keys(ITEMS));lastItems=[acc];
   const secret=location.hash==='#secret'||Math.random()<.02;rolled=secret?RANKS[0]:null;
   look=secret?'prism':pick(Object.keys(BROOCH).filter(k=>!BROOCH[k].secret));
   pendingEl=pick(ELEMENTS);const nm=$('name').value.trim()||'별님';
-  power=0;$('powerFill').style.width='0';$('powerNum').textContent='0';const pw=$('power');pw.className='power';pw.querySelector('p').textContent='✧ 화면을 톡톡! 마력을 모아요 ✧';
+  const F=fortune(),why=[];bonus=0;if(theme===F.color){bonus+=5;why.push('행운 컬러')}if(hair===F.hair){bonus+=5;why.push('행운 헤어')}
+  if(spellScore){bonus+=Math.round(spellScore/10);why.push(`주문 ${spellScore}%`)}bonusWhy=why.join(' · ');lastSpell=spellScore;spellScore=0;luckyColor=theme===F.color;
+  power=Math.min(30,bonus);$('powerFill').style.width=(power/30*100)+'%';$('powerNum').textContent=power;const pw=$('power');pw.className='power';
+  pw.querySelector('p').textContent=bonus?`🍀 보너스 마력 +${bonus}!`:'✧ 화면을 톡톡! 마력을 모아요 ✧';
+  if(bonus)setTimeout(()=>{if(!pw.classList.contains('max'))pw.querySelector('p').textContent='✧ 화면을 톡톡! 마력을 모아요 ✧'},2600);
   const mc=$('mcircle'),orb=$('orb'),pil=$('pillar'),bb=$('broochBig'),rv=$('reveal'),sp=$('speed');
   mc.classList.remove('fast','boom');orb.className='orb';pil.className='pillar';bb.className='brooch-big';bb.innerHTML=broochSVG(look,theme);rv.className='reveal';
   if(!ART[hair])hair=pick(Object.keys(HAIR));const st=hair;
@@ -838,8 +984,9 @@ function makeCard(){
       ['헤어',ART[hair].label],
       ['마력',`${'✦'.repeat(Math.max(1,Math.ceil(power/6)))} ${power}`],
       ['파트너',pick(['말하는 흰 고양이','날개 달린 토끼','별 모양 햄스터','구름 강아지','왕관 쓴 펭귄'])],
-      ['약점',pick(['아침잠','당근','무서운 영화','숙제','매운 떡볶이','줄 서기'])]],
-    look,power,char:hair,date:Date.now()};
+      ['약점',pick(['아침잠','당근','무서운 영화','숙제','매운 떡볶이','줄 서기'])],
+      ...(bonus?[['보너스',`🍀 ${bonusWhy} +${bonus}`]]:[])],
+    look,power,char:hair,spell:lastSpell,lucky:luckyColor,date:Date.now()};
   renderCard();saveToBook(current);
 }
 function renderCard(){const c=current,card=$('card');applyTheme(c.theme,card);
@@ -925,11 +1072,14 @@ const BADGES=[
   ['⚡','마력 MAX','마력 30 모으기',b=>b.some(c=>c.power>=30)],
   ['🌈','일곱 빛깔','7가지 컬러로 변신',b=>new Set(b.map(c=>c.theme)).size>=7],
   ['🍀','럭키 걸','레어 이상 5번',b=>b.filter(c=>c.rank>=3).length>=5],
-  ['💇','헤어 컬렉터','헤어 7종 전부',b=>Object.keys(HAIR).every(k=>b.some(c=>c.char===k))]];
+  ['💇','헤어 컬렉터','헤어 7종 전부',b=>Object.keys(HAIR).every(k=>b.some(c=>c.char===k))],
+  ['🔮','행운의 마법소녀','행운 컬러로 변신',b=>b.some(c=>c.lucky)],
+  ['✍','주문 마스터','주문 정확도 90% 이상',b=>b.some(c=>c.spell>=90)],
+  ['⚔','정화 마스터','필살기로 10번 정화',()=>(+store.get('mg-purify')||0)>=10]];
 const badgeOn=b=>BADGES.map(x=>x[3](b));
 function saveToBook(c){const before=badgeOn(loadBook()),b=loadBook();b.unshift(c);store.set(KEY,JSON.stringify(b.slice(0,60)));updateCount();
-  const after=badgeOn(b),got=BADGES.filter((x,i)=>after[i]&&!before[i]);
-  got.forEach((x,i)=>setTimeout(()=>{toast(`🏅 칭호 획득! ${x[0]} ${x[1]}`);bell(1568,0,1,.14);bell(2093,.12,1.2,.12)},1600+i*2000));renderLooks()}
+  announceBadges(before,badgeOn(b),1600);renderLooks()}
+function announceBadges(before,after,delay){BADGES.filter((x,i)=>after[i]&&!before[i]).forEach((x,i)=>setTimeout(()=>{toast(`🏅 칭호 획득! ${x[0]} ${x[1]}`);bell(1568,0,1,.14);bell(2093,.12,1.2,.12)},delay+i*2000))}
 function updateCount(){$('count').textContent=loadBook().length}
 function openBook(){const b=loadBook(),on=badgeOn(b);
   $('badges').innerHTML=BADGES.map((x,i)=>`<div class="badge${on[i]?' on':''}"><i>${on[i]?x[0]:'🔒'}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');$('badgeTitle').textContent=`🏅 칭호 ${on.filter(Boolean).length} / ${BADGES.length}`;
@@ -942,6 +1092,111 @@ $('grid').addEventListener('click',e=>{const m=e.target.closest('.mini');if(!m)r
   $('book').classList.add('hidden');busy=true;rain=true;renderCard();show('result')});
 $('clearBook').onclick=()=>{const b=$('clearBook');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 비울까요? 한 번 더 누르면 비워져요';setTimeout(()=>{delete b.dataset.sure;b.textContent='도감 비우기'},3000);return}
   delete b.dataset.sure;b.textContent='도감 비우기';store.del(KEY);updateCount();openBook()};
+// ── 오늘의 마법 운세 (날짜마다 같은 결과)
+const SPELLS=['별가루 하트 파워,\n트윙클 체인지!','문라이트 리본,\n드림 메이크업!','반짝반짝 크리스탈,\n러블리 체인지!','무지개 사탕 파워,\n스위트 업!',
+  '꽃잎 바람이여,\n블로썸 드레스업!','별빛 날개여,\n스타라이트 체인지!','눈꽃 프리즘,\n크리스탈 메이크업!','하트 비트 하모니,\n미라클 체인지!'];
+const LUCK_MSGS=['오늘은 작은 친절이 큰 마법이 되는 날!','생각지도 못한 반가운 소식이 찾아올지도?','맛있는 간식이 마력을 가득 채워 줄 거예요','용기를 내면 반짝임이 두 배!',
+  '오랜 친구에게 먼저 연락해 보세요 ✧','조금 쉬어 가도 괜찮아요. 별님이 지켜 줄게요','새로운 걸 시작하기 딱 좋은 날!','거울 속 내가 오늘따라 더 반짝여 보여요','하늘을 한 번 올려다보세요. 행운이 떠 있을지도!'];
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function seeded(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
+  return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;h=Math.imul(h,1597334677)+1013904223|0;return (h>>>0)/4294967296}}
+function fortune(){const r=seeded('mg-luck-'+todayKey()),P=a=>a[Math.floor(r()*a.length)];
+  return{color:P(GEM_ORDER),hair:P(Object.keys(HAIR)),item:P(Object.keys(ITEMS)),spell:P(SPELLS),msg:P(LUCK_MSGS),stars:3+Math.floor(r()*3)}}
+const syncFortuneDot=()=>{$('fortuneDot').hidden=store.get('mg-fortune')===todayKey()};
+function renderFortune(){const F=fortune(),T=THEMES[F.color];
+  $('fbody').innerHTML=`<div class="row"><b>행운 지수</b><span class="stars">${'★'.repeat(F.stars)}<span style="opacity:.3">${'★'.repeat(5-F.stars)}</span></span></div>
+    <div class="row"><b>행운 컬러</b><span>${T.label}</span><i class="sw" style="background:${T.main};--c:${T.main}"></i></div>
+    <div class="row"><b>행운 헤어</b><span>${HAIR[F.hair]}</span><img class="pic" style="--c:${T.main}" src="${ARTSRC(ART[F.hair].port,F.color)}" alt=""></div>
+    <div class="row"><b>행운 아이템</b><span>${F.item}</span><i class="it">${ITEMS[F.item]}</i></div>
+    <div class="row"><b>오늘의 주문</b><span class="spell">${F.spell}</span></div>
+    <p class="msg">✧ ${F.msg}</p>
+    <p class="note">🍀 행운 컬러로 변신하면 <b>마력 +5</b>, 행운 헤어까지 나오면 <b>+5 더!</b><br>오늘의 주문은 변신할 때 외쳐 줄게요.</p>
+    <button class="btn" id="luckGo" style="--main:${T.main};--deep:${T.deep};--shadow:${T.shadow};--ray:${T.ray}">✧ ${T.label}로 변신하러 가기 ›</button>`;
+  $('luckGo').onclick=()=>{$('fortune').classList.add('hidden');show('colorScreen');const g=document.querySelector(`.gem[data-k="${F.color}"]`);setTimeout(()=>chooseTheme(F.color,g),350)}}
+function openFortune(){const seen=store.get('mg-fortune')===todayKey(),d=new Date();
+  $('fortuneDate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일의 마법 운세`;
+  $('ball').classList.remove('open');$('ballText').textContent=seen?'✧':'톡!';$('tapHint').style.display=seen?'none':'';
+  $('fbody').classList.toggle('on',seen);if(seen)renderFortune();$('fortune').classList.remove('hidden');bell(1318.5,0,.9,.12)}
+$('fortuneBtn').onclick=openFortune;$('fortuneClose').onclick=()=>$('fortune').classList.add('hidden');
+$('ball').onclick=()=>{const b=$('ball');b.classList.remove('open');void b.offsetWidth;b.classList.add('open');
+  const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40,7);arpeggio(0,10,.05);chord(.4);buzz([40,30,80]);
+  if(!$('fbody').classList.contains('on')){store.set('mg-fortune',todayKey());syncFortuneDot();$('ballText').textContent='✧';$('tapHint').style.display='none';
+    setTimeout(()=>{renderFortune();$('fbody').classList.add('on');$('fortune').scrollTo({top:260,behavior:'smooth'})},450)}};
+syncFortuneDot();
+
+// ── 주문 그리기: 점선을 따라 그리면 정확도만큼 마력 보너스
+let spellScore=0;
+const SHAPES={
+  heart:{label:'하트',d:'M100 172 C62 144 24 116 26 72 C28 40 70 28 100 64 C130 28 172 40 174 72 C176 116 138 144 100 172Z'},
+  star:{label:'별',d:(()=>{let d='';for(let i=0;i<10;i++){const r=i%2?36:86,t=i*Math.PI/5-Math.PI/2;d+=(i?'L':'M')+(100+Math.cos(t)*r).toFixed(1)+' '+(108+Math.sin(t)*r).toFixed(1)}return d+'Z'})()}};
+let dpPts=[],dpTpl=[],dpDrawing=false,dpLock=false;
+const dpCv=$('dpCv'),dpG=dpCv.getContext('2d');
+function openDraw(){if(busy)return;const S=SHAPES[wandType]||SHAPES.star;
+  $('dpGuide').setAttribute('d',S.d);const g=$('dpGuide'),L=g.getTotalLength();
+  dpTpl=[...Array(160)].map((_,i)=>{const p=g.getPointAtLength(L*i/160);return[p.x,p.y]});
+  const p0=g.getPointAtLength(0);$('dpStart').setAttribute('cx',p0.x);$('dpStart').setAttribute('cy',p0.y);
+  $('dpTitle').textContent=`✧ 점선을 따라 ${S.label}를 그려요 ✧`;$('dpMsg').innerHTML='노란 점에서 시작해 한 번에 쭉 이어서 그려 주세요';
+  $('drawPad').classList.remove('hidden');document.body.classList.add('fx-top');dpLock=false;
+  requestAnimationFrame(()=>{const r=$('dpArea').getBoundingClientRect();dpCv.width=r.width*DPR;dpCv.height=r.height*DPR;dpG.setTransform(DPR,0,0,DPR,0,0);dpG.clearRect(0,0,r.width,r.height)});
+  bell(1046.5,0,.8,.12)}
+function closeDraw(){$('drawPad').classList.add('hidden');document.body.classList.remove('fx-top')}
+$('spellBtn').onclick=openDraw;$('dpClose').onclick=closeDraw;
+const dpXY=e=>{const r=$('dpArea').getBoundingClientRect();return[(e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*200,e.clientX-r.left,e.clientY-r.top]};
+$('dpArea').addEventListener('pointerdown',e=>{if(dpLock)return;e.preventDefault();$('dpArea').setPointerCapture(e.pointerId);dpDrawing=true;dpPts=[dpXY(e)];
+  const r=$('dpArea').getBoundingClientRect();dpG.clearRect(0,0,r.width,r.height);$('dpMsg').innerHTML='그렇지, 계속 쭉~ ✧'});
+$('dpArea').addEventListener('pointermove',e=>{if(!dpDrawing)return;const p=dpXY(e),q=dpPts[dpPts.length-1];if(Math.hypot(p[2]-q[2],p[3]-q[3])<3)return;dpPts.push(p);
+  const col=getComputedStyle(document.documentElement).getPropertyValue('--main').trim();
+  dpG.lineCap='round';dpG.lineJoin='round';dpG.strokeStyle=col;dpG.lineWidth=14;dpG.shadowColor=col;dpG.shadowBlur=18;dpG.globalAlpha=.6;
+  dpG.beginPath();dpG.moveTo(q[2],q[3]);dpG.lineTo(p[2],p[3]);dpG.stroke();dpG.strokeStyle='#fff';dpG.lineWidth=5;dpG.shadowBlur=8;dpG.globalAlpha=1;dpG.stroke();
+  if(dpPts.length%4===0){burst(e.clientX,e.clientY,4,2);if(dpPts.length%12===0)bell(note(4+Math.min(14,dpPts.length/12|0)),0,.4,.06)}});
+function scoreSpell(pts){if(pts.length<12)return -1;
+  const near=(a,B)=>B.reduce((m,b)=>Math.min(m,Math.hypot(a[0]-b[0],a[1]-b[1])),1e9);
+  const d1=pts.reduce((s,p)=>s+near(p,dpTpl),0)/pts.length;
+  const tp=dpTpl.filter((_,i)=>i%2===0),d2=tp.reduce((s,p)=>s+near(p,pts),0)/tp.length;
+  return Math.max(0,Math.min(100,Math.round(100-(Math.max(d1,d2*.85)-4)*4.2)))}
+$('dpArea').addEventListener('pointerup',()=>{if(!dpDrawing)return;dpDrawing=false;const sc=scoreSpell(dpPts),r=$('dpArea').getBoundingClientRect(),el=$('dpScore');
+  if(sc<0){$('dpMsg').innerHTML='조금 더 길게 그려 주세요!';return}
+  el.textContent=sc+'%';el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+  if(sc>=50){dpLock=true;spellScore=sc;const bonus=Math.round(sc/10);
+    $('dpMsg').innerHTML=`<b>${sc>=90?'완벽한 주문!':sc>=75?'주문 성공!':'주문 성공 ✧'}</b>정확도 ${sc}% · 마력 +${bonus}`;
+    dpTpl.forEach((p,i)=>{if(i%8===0)setTimeout(()=>burst(r.left+p[0]/200*r.width,r.top+p[1]/200*r.height,10,4),i*4)});
+    arpeggio(0,12,.04);chord(.5);buzz([40,30,40,30,120]);
+    setTimeout(()=>{closeDraw();busy=true;taps=3;wand.classList.add('lv2');[...$('charge').children].forEach(s=>s.classList.add('on'));$('hint').textContent='변신 시작!';setTimeout(transform,350)},1500)}
+  else{$('dpMsg').innerHTML=`앗, 조금 삐뚤어졌어요 (${sc}%)<br>점선을 따라 다시 그려 볼까요?`;bell(392,0,.5,.1);bell(330,.15,.6,.1);buzz(60)}});
+$('dpArea').addEventListener('pointercancel',()=>{dpDrawing=false});
+
+// ── 필살기: 어둠 구름 정화하기
+$('fnCircle').innerHTML=$('mcircle').innerHTML;
+let finOpen=false,finCanClose=false,finTimers=[];
+function finisher(){const c=current;if(!c||finOpen)return;finOpen=true;finCanClose=false;
+  const f=$('finisher'),girl=$('fnGirl'),foe=$('fnFoe'),beam=$('fnBeam'),nm=$('fnName'),done=$('fnDone'),ci=$('fnCut');
+  applyTheme(c.theme,f);fxPal=c.rank===6?['#fff','#ffd84d','#ff7ac8','#7ad9ff','#b48cff','#7affc4']:[ '#fff','#ffd84d',THEMES[c.theme].main,THEMES[c.theme].pale];
+  const art=ART[c.char];girl.innerHTML=art?`<img src="${ARTSRC(art.files[4],c.theme)}" alt="">`:broochSVG(c.look,c.theme);
+  foe.className='fn-foe';beam.className='fn-beam';nm.className='fn-name';done.className='fn-done';ci.className='cutin';
+  const atk=c.stats[1][1];let k=0;
+  nm.innerHTML=`<small>✦ ${esc(c.title)} ✦</small>`+[...atk].map(ch=>`<span style="animation-delay:${(k++)*.06}s">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');
+  f.classList.remove('hidden','go','shake');void f.offsetWidth;f.classList.add('go');document.body.classList.add('fx-top');
+  const T=(ms,fn)=>finTimers.push(setTimeout(fn,ms));whoosh(0,1,.14);bell(note(9),.1,1,.16);
+  if(art)T(700,()=>{const [src,op]=art.cuts[3];ci.querySelector('img').src=ARTSRC(src,c.theme);ci.style.setProperty('--op',op);ci.style.setProperty('--y','40%');ci.style.setProperty('--r','-6deg');
+    ci.classList.add('go');whoosh(0,.4,.1);bell(3136,.3,.8,.12);buzz(25)});
+  T(1600,()=>{nm.classList.add('go');arpeggio(0,Math.min(16,atk.length+4),.05);buzz(30)});
+  T(2900,()=>{nm.classList.add('out');
+    const g=girl.getBoundingClientRect(),o=foe.getBoundingClientRect(),x0=g.left+g.width*.5,y0=g.top+g.height*.4,x1=o.left+o.width/2,y1=o.top+o.height/2;
+    beam.style.left=x0+'px';beam.style.top=y0+'px';beam.style.marginTop=-beam.offsetHeight/2+'px';beam.style.width=Math.hypot(x1-x0,y1-y0)*1.15+'px';
+    beam.style.setProperty('--a',Math.atan2(y1-y0,x1-x0)+'rad');beam.classList.add('go');
+    whoosh(0,1.2,.25);chord(0);buzz([80,40,120]);burst(x0,y0,40,8);
+    for(let i=1;i<=6;i++)setTimeout(()=>burst(x0+(x1-x0)*i/6,y0+(y1-y0)*i/6,14,5),i*40)});
+  T(3200,()=>{foe.classList.add('hit');f.classList.add('shake');const o=foe.getBoundingClientRect();burst(o.left+o.width/2,o.top+o.height/2,80,12);bell(196,0,.6,.2);bell(note(14),.1,1,.18)});
+  T(4300,()=>{const fl=$('fnFlash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');foe.classList.remove('hit');foe.classList.add('pure');
+    const o=foe.getBoundingClientRect();for(let i=0;i<4;i++)setTimeout(()=>burst(o.left+o.width/2,o.top+o.height/2,50,9),i*200);
+    chord(0);arpeggio(.3,12,.05);buzz([60,40,60,40,150]);
+    const before=badgeOn(loadBook());store.set('mg-purify',String((+store.get('mg-purify')||0)+1));announceBadges(before,badgeOn(loadBook()),2200)});
+  T(4800,()=>done.classList.add('go'));
+  T(5400,()=>finCanClose=true)}
+function closeFinisher(){finTimers.forEach(clearTimeout);finTimers=[];finOpen=false;$('finisher').classList.add('hidden');document.body.classList.remove('fx-top');
+  fxPal=current&&current.rank===6?['#fff','#ffd84d','#ff7ac8','#7ad9ff','#b48cff','#7affc4']:null}
+$('finisher').addEventListener('click',()=>{if(finCanClose)closeFinisher()});
+$('finBtn').addEventListener('click',finisher);
 updateCount();renderLooks();
 </script>
 </body>
