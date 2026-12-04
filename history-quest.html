@@ -127,6 +127,12 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .sw{position:relative;width:100%;height:86px;overflow:hidden;border:3px solid var(--ln);background:var(--sky)}.sw .road{height:22px;border-top-width:6px}.sw .hill{bottom:22px;height:26px}
 .none{color:var(--bl2);font-family:'Jua'}.tag{font-family:'Jua';color:var(--pk);min-height:40px;display:grid;place-items:center}
 @media(max-width:760px){.shop{grid-template-columns:1fr}.sbox{position:relative;top:0;height:260px!important}}
+.bg-b-space{--sky:linear-gradient(#120b3d,#3a1f7a);--hill:#6b4bd6;--grid:#2a1f9e;--skytx:#ffe3f8}
+.bg-b-snow{--sky:linear-gradient(#2e3a8c,#7f8cff);--hill:#ffffff;--grid:#9aa6ff;--skytx:#ffffff}
+.bg-b-lemon{--sky:linear-gradient(#fff8b0,#ffe3f8);--hill:#9ff0a0;--grid:#fff08a;--skytx:#2a1f9e}
+.bg-b-lav{--sky:linear-gradient(#e2d4ff,#ffd6ec);--hill:#c9b8ff;--grid:#f0e6ff;--skytx:#2a1f9e}
+.bg-b-rainbow{--sky:linear-gradient(#ffb3c7,#ffe08a,#b8f5c0,#a3cfff,#d2b8ff);--hill:#ff9fd2;--grid:transparent;--skytx:#2a1f9e}
+.cnt{color:var(--bl2);font-size:14px;margin:0 0 10px}
 </style>
 
 </head>
@@ -246,8 +252,12 @@ ghost:["....KKKKKK....","..KKMMMMMMKK..",".KMMLMMMMMMMK.",".KMLMMMMMMMMK.","KMMM
 demon:[".K..........K.","KPK........KPK","KPPKKKKKKKKPPK",".KMMMMMMMMMMK.","KMLMMMMMMMMMMK","KMMMEMMMMEMMMK","KMMEEMMMMEEMMK","KMRMMMKKMMMRMK","KMMMMMMMMMMMMK",".KMMMMMMMMMMK.","..KKMKKKKMKK..","...KK....KK..."],
 heart:[".KK.KK.","KPPKPPK","KPLPPPK","KPPPPPK",".KPPPK.","..KPK..","...K..."],
 star:["...K...","..KYK..","KKKYKKK",".KYYYK.","..KYK..",".KYKYK.",".K...K."],
-flower:[".K.K.",'KPKPK',".KYK.",'KPKPK',".K.K."]};
-const PAL={K:"#2a1f9e",H:"#a3cfff",Y:"#ffd23f",S:"#ffe6ea",E:"#2a1f9e",B:"#a3cfff",W:"#ffffff",L:"#ffffff",D:"#2a1f9e",P:"#ff4fb4",R:"#ff9fd2"};
+flower:[".K.K.",'KPKPK',".KYK.",'KPKPK',".K.K."],
+chick:["..KKKK..",".KYYYYK.","KYEYYEYK","KYYOOYYK","KYRYYRYK",".KYYYYK.","..KKKK.."],
+bunny:["..K...K..",".KWK.KWK.",".KPK.KPK.","..KWWWK..",".KWWWWWK.","KWEWWWEWK","KWRWKWRWK",".KWWWWWK.","..KKKKK.."],
+puppy:[".KK...KK.","KNNKKKNNK","KNWWWWWNK",".KWEWEWK.",".KWWKWWK.",".KWRWRWK.","..KWWWK..","...KKK..."],
+frog:[".KK..KK.","KWEKKWEK","KGGGGGGK","KGRGGRGK","KGGKKGGK",".KGGGGK.","..KKKK.."]};
+const PAL={K:"#2a1f9e",H:"#a3cfff",Y:"#ffd23f",S:"#ffe6ea",E:"#2a1f9e",B:"#a3cfff",W:"#ffffff",L:"#ffffff",D:"#2a1f9e",P:"#ff4fb4",R:"#ff9fd2",G:"#7ee081",N:"#c98a5a",O:"#ffb35c",V:"#9a7bff"};
 CH.forEach((c,i)=>c.c=["#a3cfff","#ffb8f5","#ff7cc8","#9aa6ff","#ffffff"][i%5]);
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -280,17 +290,26 @@ const SHOP=[
 {id:'o-sky',s:'outfit',n:'하늘색 옷',p:0,c:'#a3cfff'},{id:'o-pink',s:'outfit',n:'딸기우유 옷',p:20,c:'#ff9fd2'},{id:'o-mint',s:'outfit',n:'민트 옷',p:20,c:'#9ff0d0'},{id:'o-lav',s:'outfit',n:'라벤더 옷',p:20,c:'#c9b8ff'},{id:'o-lemon',s:'outfit',n:'레몬 옷',p:20,c:'#fff08a'},
 {id:'i-none',s:'hand',n:'빈손',p:0},{id:'i-pencil',s:'hand',n:'열공 연필',p:25},{id:'i-heart',s:'hand',n:'하트 요술봉',p:40},{id:'i-star',s:'hand',n:'별 요술봉',p:40},{id:'i-balloon',s:'hand',n:'하트 풍선',p:60},
 {id:'p-none',s:'pet',n:'펫 없음',p:0},{id:'p-slime',s:'pet',n:'아기 젤리냥',p:60,m:'slime',c:'#a3cfff'},{id:'p-ghost',s:'pet',n:'아기 유령',p:60,m:'ghost',c:'#ffffff'},{id:'p-devil',s:'pet',n:'아기 뿔뿔이',p:80,m:'demon',c:'#ff9fd2'},
-{id:'b-night',s:'bg',n:'비 오는 별밤',p:0},{id:'b-sakura',s:'bg',n:'벚꽃 낮',p:50},{id:'b-sunset',s:'bg',n:'노을 언덕',p:50},{id:'b-mint',s:'bg',n:'민트 바다',p:50}];
-const HEADS={'h-bunny':SPR.hero.slice(0,4),'h-cat':["..............","..K........K..","..KPK....KPK..",".KLLLKKKKLLLK."],'h-bear':["..............","..............",".KKK......KKK.",".KPLKKKKKKLPK."],'h-ribbon':["..............","...KK....KK...","..KPPKKKKPPK..","..KPPKPPKPPK.."],'h-crown':["...K..KK..K...","..KYKKYYKKYK..","..KYYYYYYYYK..",".KKKKKKKKKKKK."]};
-const HANDS={'i-pencil':[5,[".K.","KYK","KYK","KYK","KYK","KRK",".K."]],'i-heart':[4,["P.P","PPP",".P.",".Y.",".Y.",".Y.",".Y."]],'i-star':[4,[".Y.","YYY",".Y.",".K.",".K.",".K.",".K."]],'i-balloon':[1,["P.P","PPP",".P.",".K.",".K.","K..","K..","K..","K.."]]};
-const EQ0={head:'h-bunny',outfit:'o-sky',hand:'i-none',pet:'p-none',bg:'b-night'};
+{id:'b-night',s:'bg',n:'비 오는 별밤',p:0},{id:'b-sakura',s:'bg',n:'벚꽃 낮',p:50},{id:'b-sunset',s:'bg',n:'노을 언덕',p:50},{id:'b-mint',s:'bg',n:'민트 바다',p:50},
+{id:'h-frog',s:'head',n:'개구리 모자',p:40},{id:'h-berry',s:'head',n:'딸기 모자',p:45},{id:'h-chick',s:'head',n:'머리 위 병아리',p:55},{id:'h-flower',s:'head',n:'꽃 머리띠',p:35},{id:'h-phones',s:'head',n:'핑크 헤드폰',p:60},{id:'h-party',s:'head',n:'파티 고깔',p:30},{id:'h-witch',s:'head',n:'마녀 모자',p:80},{id:'h-grad',s:'head',n:'합격 학사모',p:150},
+{id:'f-none',s:'face',n:'맨얼굴',p:0},{id:'f-heart',s:'face',n:'하트 볼터치',p:20},{id:'f-star',s:'face',n:'별 스티커',p:20},{id:'f-band',s:'face',n:'반창고',p:15},{id:'f-glass',s:'face',n:'동그란 안경',p:30},{id:'f-sun',s:'face',n:'선글라스',p:45},
+{id:'o-coral',s:'outfit',n:'코랄 옷',p:20,c:'#ffb3a3'},{id:'o-choco',s:'outfit',n:'초코 옷',p:25,c:'#c98a5a'},{id:'o-blue',s:'outfit',n:'블루베리 옷',p:25,c:'#8fa0ff'},{id:'o-stripe',s:'outfit',n:'줄무늬 티',p:40,c:'#ffffff',c2:'#ff9fd2',pt:'s'},{id:'o-check',s:'outfit',n:'하늘 체크',p:40,c:'#a3cfff',c2:'#ffffff',pt:'c'},{id:'o-starry',s:'outfit',n:'별빛 체크',p:50,c:'#c9b8ff',c2:'#fff08a',pt:'c'},{id:'o-mintst',s:'outfit',n:'민트 줄무늬',p:40,c:'#9ff0d0',c2:'#ffffff',pt:'s'},
+{id:'i-book',s:'hand',n:'한국사 교과서',p:30},{id:'i-lolli',s:'hand',n:'롤리팝',p:30},{id:'i-ice',s:'hand',n:'딸기 아이스크림',p:35},{id:'i-flower',s:'hand',n:'꽃 한 송이',p:35},{id:'i-mic',s:'hand',n:'노래방 마이크',p:45},
+{id:'p-chick',s:'pet',n:'삐약 병아리',p:50,m:'chick'},{id:'p-bunny',s:'pet',n:'솜사탕 토끼',p:70,m:'bunny'},{id:'p-puppy',s:'pet',n:'초코 강아지',p:70,m:'puppy'},{id:'p-frog',s:'pet',n:'개굴 개구리',p:60,m:'frog'},{id:'p-star',s:'pet',n:'반짝 별똥별',p:90,m:'star'},
+{id:'b-space',s:'bg',n:'보라 우주',p:60},{id:'b-snow',s:'bg',n:'눈 오는 밤',p:60},{id:'b-lemon',s:'bg',n:'레몬 들판',p:50},{id:'b-lav',s:'bg',n:'라벤더 꿈',p:50},{id:'b-rainbow',s:'bg',n:'무지개 하늘',p:100}];
+const HEADS={'h-bunny':SPR.hero.slice(0,4),'h-cat':["..............","..K........K..","..KPK....KPK..",".KLLLKKKKLLLK."],'h-bear':["..............","..............",".KKK......KKK.",".KPLKKKKKKLPK."],'h-ribbon':["..............","...KK....KK...","..KPPKKKKPPK..","..KPPKPPKPPK.."],'h-crown':["...K..KK..K...","..KYKKYYKKYK..","..KYYYYYYYYK..",".KKKKKKKKKKKK."],
+'h-frog':["..............",".KKKK....KKKK.","KGWEGK..KGWEGK","KGGGGKKKKGGGGK"],'h-berry':["......GG......",".....GGGG.....","..KPPYPPPPYPK.",".KPPPPPPYPPPPK"],'h-chick':[".....KKKK.....","....KYYEYKO...","....KYYYYK....","..KKKKKKKKKK.."],'h-flower':["..............","..............","..PYP.PYP.PYP.",".KKPKKKPKKKPKK"],'h-phones':["...KKKKKKKK...","..KPPPPPPPPK..",".KPK......KPK.",".KPKKKKKKKKPK."],'h-party':[".......Y......","......KPK.....",".....KPYPK....","....KPPPPPK..."],'h-witch':["......KK......",".....KVVK.....","....KVVVVK....","KKKKKKYYKKKKKK"],'h-grad':[".KKKKKKKKKKKK.","KEEEEEEEEEEEEK",".KKKEEEEEEKKKY","...KEEEEEEK..Y"]};
+const HANDS={'i-pencil':[5,[".K.","KYK","KYK","KYK","KYK","KRK",".K."]],'i-heart':[4,["P.P","PPP",".P.",".Y.",".Y.",".Y.",".Y."]],'i-star':[4,[".Y.","YYY",".Y.",".K.",".K.",".K.",".K."]],'i-balloon':[1,["P.P","PPP",".P.",".K.",".K.","K..","K..","K..","K.."]],'i-book':[6,["KKK","KVK","KWK","KVK","KKK"]],'i-lolli':[4,[".P.","PWP",".P.",".K.",".K.",".K.",".K."]],'i-ice':[5,[".P.","PPP","WPW","KOK",".O.",".K."]],'i-flower':[4,["P.P",".Y.","P.P",".G.","GG.",".G.",".G."]],'i-mic':[6,[".K.","KEK","KEK",".K.",".K.",".K."]]};
+const G3=(y,xs,c)=>xs.map(x=>[y,x,c]);
+const FACES={'f-heart':[[8,3,'P'],[8,10,'P']],'f-star':[[8,10,'Y']],'f-band':[[6,8,'W'],[6,9,'W']],'f-glass':[...G3(7,[3,5,6,7,8,10],'P')],'f-sun':[...G3(7,[3,4,5,8,9,10],'E'),...G3(7,[6,7],'K'),[6,4,'W'],[6,9,'W']]};
+const EQ0={face:'f-none',head:'h-bunny',outfit:'o-sky',hand:'i-none',pet:'p-none',bg:'b-night'};
 S.own=S.own||SHOP.filter(x=>!x.p).map(x=>x.id);S.eq=Object.assign({},EQ0,S.eq);
 if(!S.gift){S.gift=1;S.gold+=50;save();setTimeout(()=>toast('상점 오픈 기념 50G 선물 ♡'),600)}
-function heroSvg(px,eq){eq=eq||S.eq;const rows=SPR.hero.map((r,i)=>(i<4?HEADS[eq.head][i]:r).padEnd(17,'.').split(''));const h=HANDS[eq.hand];if(h)h[1].forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.')rows[h[0]+j][14+k]=c}));
- const oc=(SHOP.find(x=>x.id===eq.outfit)||{}).c||'#a3cfff';let s='';rows.forEach((r,y)=>r.forEach((c,x)=>{if(c==='.')return;s+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${c==='B'?oc:PAL[c]}"/>`}));
+function heroSvg(px,eq){eq=eq||S.eq;const rows=SPR.hero.map((r,i)=>(i<4?HEADS[eq.head][i]:r).padEnd(17,'.').split(''));(FACES[eq.face]||[]).forEach(([y,x,c])=>rows[y][x]=c);const h=HANDS[eq.hand];if(h)h[1].forEach((r,j)=>[...r].forEach((c,k)=>{if(c!=='.')rows[h[0]+j][14+k]=c}));
+ const ot=SHOP.find(x=>x.id===eq.outfit)||{c:'#a3cfff'},oc=ot.c;let s='';rows.forEach((r,y)=>r.forEach((c,x)=>{if(c==='.')return;s+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${c==='B'?(ot.c2&&(ot.pt==='s'?y%2:(x+y)%2)?ot.c2:oc):PAL[c]}"/>`}));
  return `<svg viewBox="0 0 17 14" width="${17*px}" height="${14*px}" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`}
 function petSvg(px){const p=SHOP.find(x=>x.id===S.eq.pet);return p&&p.m?`<div class="pet bob2">${spr(p.m,p.c,px)}</div>`:''}
-const SLOTS=[['head','머리'],['outfit','옷'],['hand','손'],['pet','펫'],['bg','배경']];let shopTab='head';
+const SLOTS=[['head','머리'],['face','얼굴'],['outfit','옷'],['hand','손'],['pet','펫'],['bg','배경']];let shopTab='head';
 function card(x){const own=S.own.includes(x.id),on=S.eq[x.s]===x.id;
  const pv=x.s==='bg'?`<div class="sw bg-${x.id}"><div class="hill"></div><div class="road"></div></div>`:x.s==='pet'?(x.m?spr(x.m,x.c,5):'<span class="none">없음</span>'):heroSvg(4,{...S.eq,[x.s]:x.id});
  return `<div class="gd px${on?' on':''}"><div class="pv">${pv}</div><h3>${esc(x.n)}</h3>${on?'<span class="tag">장착 중 ♡</span>':own?`<button class="btn sm" data-act="equip" data-id="${x.id}">입기</button>`:`<button class="btn sm pink" data-act="buy" data-id="${x.id}" ${S.gold<x.p?'disabled':''}>G ${x.p} 사기</button>`}</div>`}
@@ -299,7 +318,7 @@ function shop(keep){const y=scrollY;B=null;music('map');
  <div class="wb"><div class="shop"><div class="scene sbox bg-${S.eq.bg}"><div class="hill"></div><div class="road"></div><div class="actors"><div class="bob" style="position:relative"><span class="bub">어때? 귀엽지 ♡</span>${heroSvg(8)}</div>${petSvg(5)}</div></div>
  <div><h2 style="font-size:32px">꾸미기 상점</h2><p class="pxf" style="color:var(--pk);font-size:16px;margin:8px 0">G ${S.gold}</p><p class="note" style="margin:0 0 4px">맞히면 1G · 스테이지 클리어 10G. 산 아이템은 언제든 바꿔 입을 수 있어요.</p>
  <div class="tabs">${SLOTS.map(([k,l])=>`<button class="btn sm" data-act="stab" data-s="${k}" aria-pressed="${k===shopTab}">${l}</button>`).join('')}</div>
- <div class="goods">${SHOP.filter(x=>x.s===shopTab).map(card).join('')}</div></div></div></div></div></section>`;
+ <p class="cnt">이 칸에서 모은 아이템 ${SHOP.filter(x=>x.s===shopTab&&S.own.includes(x.id)).length} / ${SHOP.filter(x=>x.s===shopTab).length} · 전체 ${S.own.length} / ${SHOP.length}</p><div class="goods">${SHOP.filter(x=>x.s===shopTab).map(card).join('')}</div></div></div></div></div></section>`;
  keep?scrollTo(0,y):scrollTo(0,0)}
 function hud(){const lv=Math.floor(S.exp/100)+1,r=S.exp%100;document.getElementById('lv').textContent='LV '+lv;document.getElementById('xpb').style.width=r+'%';document.getElementById('xpt').textContent=r+'/100';document.getElementById('gd').textContent='G '+S.gold}
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
