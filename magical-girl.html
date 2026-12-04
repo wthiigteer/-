@@ -886,7 +886,7 @@ const HAIR={twin:'트윈테일',pony:'포니테일',braid:'양갈래 땋은 머�
 const ART=Object.fromEntries(Object.entries(HAIR).map(([k,label])=>[k,{label,files:[1,2,4,6,7].map(n=>`${k}${n}.jpg`),port:`${k}7.jpg`,
   cuts:[[`${k}_c_glove.jpg`,'50% 50%'],[`${k}_c_boot.jpg`,'50% 62%'],[`${k}_c_skirt.jpg`,'50% 40%'],[`${k}_c_eye.jpg`,'50% 45%']]}]));
 let hair=null;
-const ARTSRC=(f,tk=theme)=>'magical-girl/'+(tk&&tk!=='pink'&&THEMES[tk]?f.replace('.jpg',`_${tk}.jpg`):f);
+const ARTSRC=(f,tk=theme)=>'magical-girl/'+(tk&&tk!=='pink'&&THEMES[tk]?f.replace('.jpg',`_${tk}.jpg`)+'?v=2':f);
 const preloaded=new Set();
 function preloadArt(tk,st){const key=tk+st;if(!ART[st]||preloaded.has(key))return;preloaded.add(key);const a=ART[st];[...a.files,...a.cuts.map(c=>c[0])].forEach(f=>{const i=new Image();i.src=ARTSRC(f,tk)})}
 const portImg=(k,tk,ch)=>ART[ch]?`<img src="${ARTSRC(ART[ch].port,tk)}" alt="">`:broochSVG(k,tk);
