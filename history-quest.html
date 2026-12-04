@@ -7,86 +7,106 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 밤새 붙잡고 하는 레트로 RPG, 그러나 공부가 주인공
-   IDEA: 노트 한 강 = 스테이지 하나, 빨간펜 단어 = 몬스터를 쓰러뜨릴 주문
-   PICTURE: 픽셀 용사 vs 몬스터 전투 장면, 지도 위 스테이지 카드
-   COLOUR/TYPE: 깊은 청록 밤 + 골드 경험치 + 핑크 타격, Press Start 2P 숫자 + 도현 제목
-   LAYOUT: 상단 HUD, 장면 배너, 스테이지 지도 그리드, 스테이지 안에 마법서/전투 탭 */
-:root{color-scheme:dark;--bg:#0f2a2e;--bg2:#0a1f22;--pn:#173f44;--pn2:#21555b;--ink:#eafff6;--mut:#9cc9bf;--gold:#ffd23f;--hit:#ff4f8b;--ok:#5ee08a;--line:#05161a;--red:#ff6b6b}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: 말랑한 파스텔 픽셀 게임기, 귀엽지만 공부는 진지하게
+   IDEA: 노트 한 강 = 스테이지, 빨간펜 단어 = 분홍 블록으로 가린 주문
+   PICTURE: 비 오는 별밤 정류장 같은 픽셀 장면 + 창(window) 테두리 UI
+   COLOUR/TYPE: 인디고 외곽선, 핫핑크, 연분홍 바닥, 하늘색 게이지 / Press Start 2P + 도현
+   LAYOUT: 창 제목줄 HUD, 장면 배너, 스테이지 카드 그리드, 스테이지 안 노트/전투 탭 */
+:root{color-scheme:light;--ln:#4636e6;--ink:#2a1f9e;--pk:#ff4fb4;--pk2:#ffb8f5;--pk3:#ffe3f8;--bl:#a3cfff;--bl2:#7f8cff;--nt:#23207a;--wh:#fff;--gold:#ffd23f;--ok:#2fbf71}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) repeating-linear-gradient(0deg,transparent 0 31px,rgba(0,0,0,.12) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.12) 31px 32px);color:var(--ink);font:16px/1.6 'Gowun Dodum',sans-serif;overflow-x:clip}
+body{margin:0;background:var(--pk2);background-image:radial-gradient(var(--pk) 1.5px,transparent 1.6px);background-size:28px 28px;color:var(--ink);font:16px/1.6 'Gowun Dodum',sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 h1,h2,h3{font-family:'Do Hyeon',sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-.pxf{font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:0;line-height:1.6}
-.px{border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.08),4px 4px 0 var(--line);background:var(--pn)}
-.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1240px;margin:0 auto}
-.btn{min-height:44px;padding:8px 16px;border:4px solid var(--line);background:var(--pn2);cursor:pointer;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),3px 3px 0 var(--line);font-family:'Do Hyeon',sans-serif;font-size:18px}
-.btn:hover{filter:brightness(1.15)}.btn:active{transform:translate(2px,2px);box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),1px 1px 0 var(--line)}
-.btn.gold{background:var(--gold);color:#2a1a00}.btn.pink{background:var(--hit);color:#fff}.btn.sm{font-size:15px;min-height:40px;padding:6px 12px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#hud{position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:4px solid var(--line)}
-#hud .in{max-width:1240px;margin:0 auto;padding:8px max(4vw,14px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.lvl{color:var(--gold)}.xp{flex:1 1 140px;height:16px;border:3px solid var(--line);background:#0006;position:relative}.xp i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,#e6b800 8px 10px)}
-.coin{color:var(--gold)}
-.scene{position:relative;height:clamp(250px,36vw,360px);background:linear-gradient(#0b3b52,#14606a 70%,#14606a);overflow:hidden;border-bottom:4px solid var(--line)}
-.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:repeating-linear-gradient(90deg,#3a8f3e 0 16px,#2f7a33 16px 32px);border-top:6px solid #6bd16f;box-shadow:0 22px 0 #6b4423 inset}
-.moon{position:absolute;right:12%;top:26px;width:56px;height:56px;background:#fff6c4;box-shadow:8px 0 0 #fff6c4,-8px 0 0 #fff6c4,0 8px 0 #fff6c4,0 -8px 0 #fff6c4}
-.star{position:absolute;width:4px;height:4px;background:#fff}
-.title{position:absolute;left:max(4vw,14px);top:clamp(18px,4vw,44px);z-index:2;max-width:min(560px,60vw)}
-.title h1{font-size:clamp(34px,6vw,58px);color:var(--gold);text-shadow:4px 4px 0 var(--line)}
-.title p{margin:6px 0 0;text-shadow:2px 2px 0 var(--line)}
-.actors{position:absolute;bottom:50px;left:0;right:0;display:flex;justify-content:center;gap:clamp(30px,12vw,160px);align-items:flex-end;z-index:1}
+.pxf{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6}
+.px{border:4px solid var(--ln);background:var(--wh);box-shadow:4px 4px 0 var(--ln)}
+.band{padding:clamp(14px,3vw,36px) max(4vw,12px);max-width:1180px;margin:0 auto}
+.win{border:5px solid var(--ln);background:var(--wh);box-shadow:6px 6px 0 var(--ln);margin-bottom:22px}
+.tb{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:5px solid var(--ln);background:var(--wh);flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border:3px solid var(--ln);background:linear-gradient(135deg,var(--pk2) 45%,var(--pk) 46%)}
+.ttl{color:var(--bl2);font-size:13px;flex:1 1 auto}
+.ham{width:22px;height:16px;background:linear-gradient(var(--ln) 0 4px,transparent 4px 6px,var(--ln) 6px 10px,transparent 10px 12px,var(--ln) 12px 16px)}
+.wb{padding:clamp(12px,2.5vw,24px);background:var(--pk3)}
+.btn{min-height:44px;padding:6px 18px;border:4px solid var(--ln);background:var(--wh);cursor:pointer;box-shadow:inset -4px -4px 0 var(--pk2),4px 4px 0 var(--ln);font-family:'Do Hyeon',sans-serif;font-size:18px;color:var(--ink)}
+.btn:hover{background:var(--pk3)}.btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 var(--pk2),1px 1px 0 var(--ln)}
+.btn.gold{background:var(--bl);box-shadow:inset -4px -4px 0 var(--bl2),4px 4px 0 var(--ln)}
+.btn.pink{background:var(--pk);color:#fff;box-shadow:inset -4px -4px 0 #d12d8e,inset 4px 4px 0 #ff8fd0,4px 4px 0 var(--ln);text-shadow:2px 2px 0 #b8126f}
+.btn.sm{font-size:15px;min-height:40px;padding:4px 12px}.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:4px dashed var(--pk);outline-offset:3px}
+#hud{position:sticky;top:0;z-index:5;background:var(--wh);border-bottom:5px solid var(--ln)}
+#hud .in{max-width:1180px;margin:0 auto;padding:8px max(4vw,12px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lvl{color:var(--pk)}.coin{color:var(--ink)}
+.bar{height:20px;border:4px solid var(--ln);background:var(--wh);position:relative;border-radius:0}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--bl);transition:width .3s steps(5)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 14px,var(--ln) 14px 17px);clip-path:inset(0 0 55% 0)}
+.xp{flex:1 1 120px}
+.scene{position:relative;height:clamp(300px,40vw,400px);background:var(--nt);overflow:hidden}
+.scene::before{content:"";position:absolute;inset:40% 0 0;background:repeating-linear-gradient(90deg,var(--ln) 0 4px,transparent 4px 12px),repeating-linear-gradient(0deg,var(--ln) 0 4px,transparent 4px 12px);opacity:.45}
+.hill{position:absolute;left:0;right:0;bottom:84px;height:70px;background:var(--bl2);clip-path:polygon(0 30%,6% 10%,12% 30%,20% 0,28% 25%,36% 12%,44% 30%,52% 5%,60% 28%,70% 8%,78% 26%,88% 4%,95% 22%,100% 10%,100% 100%,0 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--pk2);border-top:12px solid var(--pk);box-shadow:inset 0 4px 0 var(--nt)}
+.pud{position:absolute;height:14px;background:var(--bl);border:3px solid var(--ln);bottom:22px}
+.sp{position:absolute;width:12px;height:12px;background:linear-gradient(#fff,#fff) center/4px 12px no-repeat,linear-gradient(#fff,#fff) center/12px 4px no-repeat}
+.rain{position:absolute;width:4px;height:26px;background:var(--bl);animation:rain 1.4s steps(6) infinite}
+@keyframes rain{to{transform:translateY(60px);opacity:0}}
+.title{position:absolute;left:max(3vw,12px);top:clamp(14px,3vw,30px);z-index:2;max-width:min(560px,62vw)}
+.title h1{font-size:clamp(36px,6.4vw,62px);color:#fff;text-shadow:4px 0 0 var(--pk),-4px 0 0 var(--pk),0 4px 0 var(--pk),0 -4px 0 var(--pk),6px 6px 0 var(--ln)}
+.title p{margin:10px 0 0;color:var(--pk3);font-size:15px}
+.actors{position:absolute;bottom:58px;left:0;right:0;display:flex;justify-content:center;gap:clamp(30px,12vw,170px);align-items:flex-end;z-index:1}
 .bob{animation:bob 1.2s steps(2) infinite}.bob2{animation:bob 1s steps(2) infinite .3s}
 @keyframes bob{50%{transform:translateY(-6px)}}
-.modes{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 22px}
-.prog{color:var(--mut);margin:0 0 14px}
-.map{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.node{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:12px;cursor:pointer;min-height:96px}
-.node:hover{background:var(--pn2)}.node .pxf{color:var(--mut);font-size:9px}.node h3{font-size:21px;margin:4px 0}
-.stars{color:var(--gold);letter-spacing:2px}.stars .off{color:#ffffff30}
-.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.sth{display:flex;gap:14px;align-items:center}.sth h2{font-size:clamp(26px,4vw,40px)}.sth p{margin:2px 0 0;color:var(--mut)}
-.tabs{display:flex;gap:10px;margin:18px 0 14px;flex-wrap:wrap}.tabs .btn[aria-pressed=true]{background:var(--gold);color:#2a1a00}
-.book{padding:clamp(14px,3vw,28px);background:#f4ecd8;color:#1d2420;border-color:var(--line)}
-.book h3{font-size:22px;margin:18px 0 6px;color:#0f3b40}.book h3:first-of-type{margin-top:0}
-.book ul{margin:0;padding-left:20px}.book li{margin:4px 0;max-width:72ch}
-.k{color:#d32f2f;font-weight:700;border-radius:2px;padding:0 2px;cursor:pointer}
-.hide .k:not(.on){color:transparent;background:#d32f2f;text-shadow:none;user-select:none}
-.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.ctl small{color:var(--mut)}
-.arena{position:relative;padding:14px;background:linear-gradient(#0b3b52,#14606a);overflow:hidden;min-height:250px}
-.arena::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#3a8f3e 0 16px,#2f7a33 16px 32px);border-top:5px solid #6bd16f}
-.bars{display:flex;justify-content:space-between;gap:12px;position:relative;z-index:2;flex-wrap:wrap}
-.hearts{color:var(--hit);font-size:20px;letter-spacing:2px}.hp{width:min(220px,42vw);height:16px;border:3px solid var(--line);background:#0007;position:relative}.hp i{position:absolute;inset:0 auto 0 0;background:var(--hit);transition:width .3s steps(4)}
-.fight{display:flex;justify-content:space-around;align-items:flex-end;position:relative;z-index:1;margin-top:10px;min-height:150px}
-.f{position:relative}.f svg{display:block;width:clamp(72px,16vw,108px);height:auto}
-.vs{font-family:'Press Start 2P';color:var(--gold);font-size:14px;align-self:center}
-.combo{position:absolute;left:50%;top:44px;transform:translateX(-50%);color:var(--gold);z-index:2;text-shadow:2px 2px 0 var(--line)}
-.dmg{position:absolute;left:50%;top:-10px;font-family:'Press Start 2P';font-size:14px;color:#fff;text-shadow:2px 2px 0 var(--line);animation:up .8s steps(6) forwards;pointer-events:none}
+.modes{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.prog{margin:0 0 14px;color:var(--bl2)}
+.map{list-style:none;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.node{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:12px;cursor:pointer;min-height:96px;color:var(--ink)}
+.node:hover{background:var(--pk3);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ln)}
+.node .pxf{color:var(--bl2);font-size:9px}.node h3{font-size:21px;margin:4px 0}
+.stars{color:var(--pk);letter-spacing:2px;font-size:18px}.stars .off{color:var(--pk2)}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sth{display:flex;gap:14px;align-items:center;margin-top:12px}.sth h2{font-size:clamp(26px,4vw,40px)}.sth p{margin:2px 0 0;color:var(--bl2)}
+.tabs{display:flex;gap:12px;margin:18px 0 16px;flex-wrap:wrap}.tabs .btn[aria-pressed=true]{background:var(--pk);color:#fff;text-shadow:2px 2px 0 #b8126f}
+.book{padding:clamp(14px,3vw,28px);background:var(--wh) repeating-linear-gradient(transparent 0 31px,#dbe8ff 31px 33px);color:var(--ink)}
+.book h3{font-size:22px;margin:20px 0 6px;color:var(--pk);display:inline-block;background:var(--pk3);padding:2px 10px;border:3px solid var(--ln)}
+.book h3:first-of-type{margin-top:0}
+.book ul{margin:0;padding-left:20px;list-style:square}.book li{margin:4px 0;max-width:72ch}.book li::marker{color:var(--pk)}
+.k{color:#e0218a;font-weight:700;padding:0 2px;cursor:pointer}
+.hide .k:not(.on){color:transparent;background:var(--pk);box-shadow:inset 0 -4px 0 #d12d8e;user-select:none}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.ctl small{color:var(--bl2)}
+.arena{position:relative;padding:14px;background:var(--nt);overflow:hidden;min-height:260px}
+.arena .road{height:46px;border-top-width:10px}.arena .hill{bottom:46px;height:50px}
+.bars{display:flex;justify-content:space-between;gap:12px;position:relative;z-index:2;flex-wrap:wrap;color:#fff}
+.hearts{color:var(--pk);font-size:22px;letter-spacing:2px;text-shadow:2px 2px 0 #fff}
+.hp{width:min(220px,42vw)}.hp i{background:var(--pk)}
+.fight{display:flex;justify-content:space-around;align-items:flex-end;position:relative;z-index:1;margin-top:14px;min-height:160px}
+.f{position:relative}.f svg{display:block;width:clamp(76px,16vw,112px);height:auto}
+.vs{font-family:'Press Start 2P';color:#fff;font-size:14px;align-self:center;text-shadow:3px 3px 0 var(--pk)}
+.combo{position:absolute;left:50%;top:50px;transform:translateX(-50%);color:#fff;z-index:2;text-shadow:3px 3px 0 var(--pk)}
+.dmg{position:absolute;left:50%;top:-10px;font-family:'Press Start 2P';font-size:14px;color:#fff;text-shadow:3px 3px 0 var(--pk);animation:up .8s steps(6) forwards;pointer-events:none}
 @keyframes up{to{transform:translateY(-40px);opacity:0}}
-.hit{animation:shake .4s steps(4)}@keyframes shake{25%{transform:translateX(-6px);filter:brightness(3)}75%{transform:translateX(6px)}}
+.hit{animation:shake .4s steps(4)}@keyframes shake{25%{transform:translateX(-6px);filter:brightness(1.8)}75%{transform:translateX(6px)}}
 .atk{animation:lunge .35s steps(3)}@keyframes lunge{50%{transform:translateX(40px)}}
 .die{animation:die .8s steps(5) forwards}@keyframes die{to{opacity:0;transform:translateY(20px) scale(.6)}}
-.dlg{margin-top:14px;padding:16px;background:#0b2326}
-.qn{margin:0;color:var(--mut)}.qq{font-size:clamp(19px,2.6vw,23px);margin:6px 0 14px;font-weight:700}
-.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.opt{text-align:left;min-height:52px;padding:8px 12px;border:4px solid var(--line);background:var(--pn2);cursor:pointer;display:flex;gap:10px;align-items:center;box-shadow:3px 3px 0 var(--line)}
-.opt b{font-family:'Press Start 2P';font-size:10px;color:var(--gold)}.opt:hover:not(:disabled){filter:brightness(1.2)}
-.opt.ok{background:#1f7a46}.opt.no{background:#8a1f3c}.opt:disabled{cursor:default}
-.inp{display:flex;gap:10px;flex-wrap:wrap}.inp input{flex:1 1 200px;min-height:48px;font-size:17px;padding:8px 12px;border:4px solid var(--line);background:#f4ecd8;color:#1d2420}
-.fb{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.fb p{margin:0;flex:1 1 100%}
-.good{color:var(--ok)}.bad{color:#ff9db8}.bad b{color:#fff}
-.res{text-align:center;padding:28px 16px}.res h2{font-size:clamp(34px,6vw,52px);color:var(--gold);text-shadow:4px 4px 0 var(--line)}.res .stars{font-size:38px}
-.res .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.start{padding:20px;display:grid;gap:14px}.start .row{display:flex;gap:10px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;padding:12px 18px;background:var(--gold);color:#2a1a00;border:4px solid var(--line);font-family:'Do Hyeon';font-size:20px;box-shadow:4px 4px 0 var(--line)}
-.note{color:var(--mut);font-size:14px}
-@media(max-width:600px){.scene{height:360px}.title{max-width:none;right:14px}.moon{display:none}.actors{bottom:48px}.actors svg{width:80px;height:auto}#hud .in{gap:8px}}
+.dlg{padding:16px;border-top:5px solid var(--ln);background:var(--wh)}
+.qn{margin:0;color:var(--bl2)}.qq{font-size:clamp(19px,2.6vw,23px);margin:6px 0 14px;font-weight:700}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.opt{text-align:left;min-height:52px;padding:8px 12px;border:4px solid var(--ln);background:var(--pk3);cursor:pointer;display:flex;gap:10px;align-items:center;box-shadow:4px 4px 0 var(--ln);color:var(--ink)}
+.opt b{font-family:'Press Start 2P';font-size:10px;color:#fff;background:var(--pk);padding:4px 6px;border:2px solid var(--ln)}.opt:hover:not(:disabled){background:var(--pk2)}
+.opt.ok{background:var(--bl)}.opt.no{background:var(--pk);color:#fff}.opt:disabled{cursor:default}
+.inp{display:flex;gap:10px;flex-wrap:wrap}.inp input{flex:1 1 200px;min-height:48px;font-size:17px;padding:8px 12px;border:4px solid var(--ln);background:var(--pk3);color:var(--ink)}
+.fb{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.fb p{margin:0;flex:1 1 100%}
+.good{color:#1b8a52;font-weight:700}.bad{color:#d12d8e;font-weight:700}.bad b{color:var(--ink)}
+.res{text-align:center;padding:28px 16px;background:var(--pk3)}
+.res h2{font-family:'Press Start 2P';font-size:clamp(22px,5vw,40px);color:#fff;text-shadow:3px 0 0 var(--pk),-3px 0 0 var(--pk),0 3px 0 var(--pk),0 -3px 0 var(--pk),5px 5px 0 var(--ln);margin:14px 0;line-height:1.4}
+.res .stars{font-size:38px}.res .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.start{padding:20px;display:grid;gap:14px}.start .row{display:flex;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;padding:12px 18px;background:var(--pk);color:#fff;border:4px solid var(--ln);font-family:'Do Hyeon';font-size:20px;box-shadow:4px 4px 0 var(--ln)}
+.note{color:var(--bl2);font-size:14px}
+@media(max-width:600px){.scene{height:380px}.title{max-width:none;right:12px}.actors{bottom:56px}.actors svg{width:84px;height:auto}#hud .in{gap:8px}.ttl{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
 </head>
 <body>
-<div id="hud"><div class="in"><span class="pxf lvl" id="lv">LV 1</span><div class="xp" aria-label="경험치"><i id="xpb" style="width:0"></i></div><span class="pxf" id="xpt">0/100</span><span class="pxf coin" id="gd">G 0</span></div></div>
+<div id="hud"><div class="in"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl">HISTORY QUEST</span><span class="pxf lvl" id="lv">LV 1</span><div class="bar xp" aria-label="경험치"><i id="xpb" style="width:0"></i></div><span class="pxf" id="xpt">0/100</span><span class="pxf coin" id="gd">G 0</span></div></div>
 <main id="app"><p class="band">불러오는 중…</p></main>
 <script>
 {
@@ -136,11 +156,12 @@ q:[["제1·2차 경제 개발 계획의 중심 산업은?","경공업","t",["중
 ];
 const PEOPLE=["김구","이승만","여운형","김규식","김원봉","안재홍","조소앙","지청천","김두봉","박헌영","김일성","조만식","송진우","김성수","이시영","조봉암","이기붕","김주열","허정","윤보선","장면","박정희","김대중","장준하","김영삼","김재규","최규하","전두환","노태우","박종철","이한열","함석헌"];
 const SPR={
-hero:["...KKKKKK...","..KHHHHHHK..","..KHYHHYHK..","..KSSSSSSK..","..KSESSESK..","..KSSSSSSK..","...KKSSKK..W","..KBBBBBBK.W",".KBBYBBYBBKW",".KSKBBBBKSKY","..KKBBBBKK.Y","...KBKKBK...","...KBK.KBK..","...KK...KK.."],
+hero:["..KKKKKKKK..",".KLLLLLLLLK.",".KLBBBBBBLK.","KKKKKKKKKKKK",".KSSSSSSSSK.","PKSESSSSESKP","PKSRSSSSRSKP",".KSSSKKSSSK.","..KKLBBLKK..",".KSKBBBBKSK.","..KBBLLBBK..","..KBBBBBBK..","...KPK.KPK..","...KK..KK..."],
 slime:["............","....KKKK....","..KKMMMMKK..",".KMMLMMMMMK.",".KMLMMMMMMK.","KMMMEMMEMMMK","KMMMEMMEMMMK","KMMMMMMMMMMK","KMMMMDDMMMMK",".KMMMMMMMMK.","..KKKKKKKK.."],
 ghost:["...KKKKKK...","..KMMMMMMK..",".KMLMMMMMMK.",".KMEEMMEEMK.",".KMEEMMEEMK.",".KMMMMMMMMK.",".KMMMDDMMMK.",".KMMMMMMMMK.",".KMMMMMMMMK.",".KMKMMKMMKK.",".KK.KK.KK..."],
 demon:["K..........K","KK..KKKK..KK",".KKKMMMMKKK.","..KMMMMMMK..",".KMYKMMKYMK.",".KMMMMMMMMK.",".KMKWKWKWMK.","..KMMMMMMK..",".KMMKMMKMMK.","KMMK.KK.KMMK","KK........KK"]};
-const PAL={K:"#05161a",H:"#b8c4d6",Y:"#ffd23f",S:"#ffcf9e",E:"#05161a",B:"#3d7bff",W:"#f4f7ff",L:"#ffffff",D:"#05161a"};
+const PAL={K:"#2a1f9e",H:"#a3cfff",Y:"#ffd23f",S:"#ffe6ea",E:"#2a1f9e",B:"#a3cfff",W:"#ffffff",L:"#ffffff",D:"#2a1f9e",P:"#ff4fb4",R:"#ff9fd2"};
+CH.forEach((c,i)=>c.c=["#a3cfff","#ffb8f5","#ff7cc8","#9aa6ff","#ffffff"][i%5]);
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -163,24 +184,25 @@ function opts(it){
 function home(){
  B=null;
  const tot=CH.reduce((s,c,i)=>s+(S.stars[i]||0),0);
- const st=Array.from({length:22},(_,i)=>`<i class="star" style="left:${(i*37+11)%97}%;top:${(i*53+7)%55}%"></i>`).join('');
- app.innerHTML=`<header class="scene">${st}<div class="moon"></div>
+ const st=Array.from({length:24},(_,i)=>`<i class="sp" style="left:${(i*37+11)%97}%;top:${(i*53+7)%42}%"></i>`).join('')+Array.from({length:14},(_,i)=>`<i class="rain" style="left:${(i*29+5)%98}%;top:${(i*41+3)%45}%;animation-delay:${(i%7)*.2}s"></i>`).join('');
+ app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">HISTORY QUEST · 광복~산업화</span><span class="ham" aria-hidden="true"></span></div>
+ <div class="scene">${st}<div class="hill"></div><div class="road"><i class="pud" style="left:8%;width:18%"></i><i class="pud" style="left:58%;width:22%;bottom:34px"></i><i class="pud" style="left:36%;width:10%;bottom:10px"></i></div>
  <div class="title"><h1>한국사 퀘스트</h1><p>임시정부부터 6월 항쟁·산업화까지, 노트 그대로 14개 스테이지. 마법서로 외우고 몬스터를 쓰러뜨려 확인하자.</p></div>
- <div class="actors"><div class="bob">${spr('hero','',9)}</div><div class="bob2">${spr('demon','#ff5c7a',9)}</div></div></header>
- <section class="band">
+ <div class="actors"><div class="bob">${spr('hero','',9)}</div><div class="bob2">${spr('ghost','#ffb8f5',9)}</div></div></div></div></section>
+ <section class="band" style="padding-top:0"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">STAGE SELECT</span></div><div class="wb">
  <div class="modes"><button class="btn pink" data-act="boss">랜덤 보스전 · 전 범위 20문제</button><button class="btn" data-act="wrong" ${S.wrong.length?'':'disabled'}>오답 던전 · ${S.wrong.length}문제</button></div>
  <p class="prog">별 ${tot} / ${CH.length*3} · 문제 ${ITEMS.length}개 · 진행 상황은 이 브라우저에 저장돼요</p>
  <ol class="map">${CH.map((c,i)=>`<li><button class="node px" data-act="stage" data-i="${i}">${spr(c.m,c.c,5)}<div><div class="pxf">STAGE ${String(i+1).padStart(2,'0')}</div><h3>${esc(c.t)}</h3><div class="stars">${stars(S.stars[i]||0)}</div></div></button></li>`).join('')}</ol>
- <p class="note">노트 Ⅱ-1강의 ‘냉전 체제의 형성’ 부분은 노트에서 X 표시돼 있어 뺐어요.</p></section>`;
+ <p class="note">노트 Ⅱ-1강의 ‘냉전 체제의 형성’ 부분은 노트에서 X 표시돼 있어 뺐어요.</p></div></div></section>`;
  scrollTo(0,0);
 }
 let cur=0,B=null;
 function stage(i,tab){
  cur=i;B=null;const c=CH[i];
- app.innerHTML=`<section class="band"><div class="top"><button class="btn sm" data-act="home">◀ 지도</button></div>
- <div class="sth">${spr(c.m,c.c,6)}<div><div class="pxf" style="color:var(--mut)">STAGE ${String(i+1).padStart(2,'0')}</div><h2>${esc(c.t)}</h2><p>${esc(c.s)}</p></div></div>
+ app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">STAGE ${String(i+1).padStart(2,'0')}</span><button class="btn sm" data-act="home">◀ 지도</button></div><div class="wb">
+ <div class="sth">${spr(c.m,c.c,6)}<div><div class="pxf" style="color:var(--bl2)">STAGE ${String(i+1).padStart(2,'0')}</div><h2>${esc(c.t)}</h2><p>${esc(c.s)}</p></div></div>
  <div class="tabs"><button class="btn" data-act="tab" data-t="n" aria-pressed="${tab!=='b'}">마법서 (노트)</button><button class="btn" data-act="tab" data-t="b" aria-pressed="${tab==='b'}">몬스터 전투 · ${c.q.length}문제</button></div>
- <div id="pane"></div></section>`;
+ <div id="pane"></div></div></div></section>`;
  tab==='b'?bstart():notes();scrollTo(0,0);
 }
 function notes(){
@@ -204,26 +226,26 @@ function battle(items,kind,mon,col,hearts){
 }
 function bstartFor(kind){
  const list=kind==='boss'?shuf(ITEMS).slice(0,20):shuf(ITEMS.filter(o=>S.wrong.includes(o.id)));
- app.innerHTML=`<section class="band"><div class="top"><button class="btn sm" data-act="home">◀ 지도</button><h2 style="font-size:30px">${kind==='boss'?'랜덤 보스전':'오답 던전'}</h2></div><div id="pane"></div></section>`;
+ app.innerHTML=`<section class="band"><div class="win"><div class="tb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pxf ttl" style="display:block">${kind==='boss'?'BOSS RUSH':'WRONG DUNGEON'}</span><button class="btn sm" data-act="home">◀ 지도</button></div><div class="wb"><h2 style="font-size:30px;margin-bottom:12px">${kind==='boss'?'랜덤 보스전':'오답 던전'}</h2><div id="pane"></div></div></div></section>`;
  scrollTo(0,0);
  battle(list,kind,'demon',kind==='boss'?'#ff5c7a':'#8a6bff',kind==='boss'?5:Math.max(3,Math.ceil(list.length/4)));
 }
 function bview(){
  const it=B.items[B.i];
- pane.innerHTML=`<div class="arena px"><div class="bars"><div><div class="pxf">HERO</div><div class="hearts" aria-label="하트 ${B.hearts}개">${'♥'.repeat(B.hearts)}<span style="opacity:.25">${'♥'.repeat(B.maxH-B.hearts)}</span></div></div>
- <div style="text-align:right"><div class="pxf">MONSTER ${B.hp}/${B.max}</div><div class="hp"><i id="hpb" style="width:${B.hp/B.max*100}%"></i></div></div></div>
+ pane.innerHTML=`<div class="win" style="margin:0"><div class="arena"><div class="hill"></div><div class="road"></div><div class="bars"><div><div class="pxf">HERO</div><div class="hearts" aria-label="하트 ${B.hearts}개">${'♥'.repeat(B.hearts)}<span style="opacity:.25">${'♥'.repeat(B.maxH-B.hearts)}</span></div></div>
+ <div style="text-align:right"><div class="pxf" id="hpt">MONSTER ${B.hp}/${B.max}</div><div class="bar hp"><i id="hpb" style="width:${B.hp/B.max*100}%"></i></div></div></div>
  <div class="combo pxf" id="cb">${B.combo>1?B.combo+' COMBO!':''}</div>
  <div class="fight"><div class="f" id="hr">${spr('hero','',8)}</div><div class="vs">VS</div><div class="f" id="mn">${spr(B.mon,B.col,8)}</div></div></div>
- <div class="dlg px"><p class="qn">Q ${B.i+1}${B.kind!=='ch'?' · '+esc(CH[it.ci].t):''}</p><p class="qq">${esc(it.q)}</p>
+ </div><div class="dlg"><p class="qn">Q ${B.i+1}${B.kind!=='ch'?' · '+esc(CH[it.ci].t):''}</p><p class="qq">${esc(it.q)}</p>
  ${S.mode==='c'?`<div class="opts">${it.o.map((o,k)=>`<button class="opt" data-act="ans" data-k="${k}"><b>${k+1}</b><span>${esc(o)}</span></button>`).join('')}</div>`:`<form id="af" class="inp"><input id="ai" autocomplete="off" placeholder="정답을 입력하고 공격!" aria-label="정답"><button class="btn gold">공격!</button></form>`}
- <div class="fb" id="fb" aria-live="polite"></div></div>`;
+ <div class="fb" id="fb" aria-live="polite"></div></div></div>`;
  B.done=false;
  const ai=document.getElementById('ai');if(ai)ai.focus();
 }
 function fx(id,txt,cls){const e=document.getElementById(id);if(!e)return;e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);const d=document.createElement('span');d.className='dmg';d.textContent=txt;e.appendChild(d);setTimeout(()=>d.remove(),900)}
 const nz=s=>s.toLowerCase().replace(/[\s·.,()\-~'"‘’「」:]/g,'');
 function check(u,a){u=nz(u);a=nz(a);return !!u&&(u===a||(a.includes(u)&&u.length>=a.length*.6)||(u.includes(a)&&a.length>=u.length*.6))}
-function hit(it){B.hp--;B.combo++;const g=10+Math.min(B.combo,5)*2;B.exp+=g;gain(g,1);S.wrong=S.wrong.filter(x=>x!==it.id);save();fx('hr','','atk');setTimeout(()=>fx('mn','-1','hit'),150);document.getElementById('hpb').style.width=(B.hp/B.max*100)+'%';document.getElementById('cb').textContent=B.combo>1?B.combo+' COMBO!':'';return g}
+function hit(it){B.hp--;B.combo++;const g=10+Math.min(B.combo,5)*2;B.exp+=g;gain(g,1);S.wrong=S.wrong.filter(x=>x!==it.id);save();fx('hr','','atk');setTimeout(()=>fx('mn','-1','hit'),150);document.getElementById('hpb').style.width=(B.hp/B.max*100)+'%';document.getElementById("hpt").textContent="MONSTER "+B.hp+"/"+B.max;document.getElementById('cb').textContent=B.combo>1?B.combo+' COMBO!':'';return g}
 function answer(ok,k){
  if(B.done)return;B.done=true;const it=B.items[B.i],fb=document.getElementById('fb');
  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(it.o[j]===it.a)b.classList.add('ok');else if(j===k)b.classList.add('no')});
@@ -242,7 +264,7 @@ function next(){B.i++;if(B.hp<=0||B.hearts<=0||B.i>=B.items.length)result();else
 function result(){
  const win=B.hp<=0,lost=B.maxH-B.hearts,st=win?(lost===0?3:lost===1?2:1):0;
  if(win){gain(30,10);if(B.kind==='ch'&&st>(S.stars[cur]||0)){S.stars[cur]=st;save()}}
- pane.innerHTML=`<div class="res px">${win?spr('hero','',10):spr(B.mon,B.col,10)}
+ pane.innerHTML=`<div class="res win">${win?spr('hero','',10):spr(B.mon,B.col,10)}
  <h2>${win?'STAGE CLEAR!':'GAME OVER'}</h2>${win?`<div class="stars">${stars(st)}</div>`:''}
  <p>${win?`몬스터 처치! 얻은 경험치 ${B.exp+30} EXP · 보너스 10G`:'하트가 다 떨어졌어요. 마법서를 한 번 더 보고 재도전!'}</p>
  <div class="row">${B.kind==='ch'?`<button class="btn" data-act="tab" data-t="n">마법서 복습</button><button class="btn pink" data-act="go">다시 도전</button>${cur<CH.length-1?`<button class="btn gold" data-act="stage" data-i="${cur+1}">다음 스테이지 ▶</button>`:''}`:`<button class="btn pink" data-act="${B.kind}">다시 도전</button>`}<button class="btn" data-act="home">지도로</button></div></div>`;
