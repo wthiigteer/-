@@ -569,7 +569,7 @@ let theme='pink';
 function applyTheme(k,el=document.documentElement){const t=THEMES[k];for(const p of ['main','deep','pale','shadow','ray'])el.style.setProperty('--'+p,t[p])}
 const GEM_ORDER=['pink','ruby','peach','lemon','mint','aqua','lavender'];
 $('compact').insertAdjacentHTML('beforeend',GEM_ORDER.map((k,i)=>`<button class="gem" data-k="${k}" aria-label="${THEMES[k].label}" aria-pressed="${k===theme}" style="--a:${i*360/7}deg;--c:${THEMES[k].main};--c2:${THEMES[k].deep}"></button>`).join(''));
-function chooseTheme(k,el){theme=k;applyTheme(k);preloadArt(k);$('cname').textContent=`✧ ${THEMES[k].label} ✧`;
+function chooseTheme(k,el){theme=k;applyTheme(k);$('cname').textContent=`✧ ${THEMES[k].label} ✧`;
   document.querySelectorAll('.gem').forEach(g=>g.setAttribute('aria-pressed',g.dataset.k===k));
   const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,18,3.5);bell(note(8+GEM_ORDER.indexOf(k)),0,.8,.14);buzz(20)}
 $('compact').addEventListener('click',e=>{const g=e.target.closest('.gem');if(g)chooseTheme(g.dataset.k,g)});
@@ -674,7 +674,7 @@ document.querySelector('.wand-tabs').addEventListener('click',e=>{const b=e.targ
 // 요술봉 주변에 깜빡이는 반짝이
 for(let i=0;i<12;i++){const t=document.createElement('i');t.className='tw';const a=Math.random()*6.28,d=.28+Math.random()*.22;
   t.style.cssText=`left:${50+Math.cos(a)*d*100}%;top:${30+Math.sin(a)*d*80}%;--s:${8+Math.random()*16}px;--d:${1+Math.random()*1.4}s;animation-delay:${-Math.random()*2}s`;wand.appendChild(t)}
-$('toWand').addEventListener('click',()=>{show('wandScreen');bell(1046.5,0,.8,.12);bell(1568,.1,.8,.1)});
+$('toWand').addEventListener('click',()=>{hair=pick(Object.keys(HAIR));preloadArt(theme,hair);show('wandScreen');bell(1046.5,0,.8,.12);bell(1568,.1,.8,.1)});
 $('backBtn').addEventListener('click',()=>{if(!busy)show('colorScreen')});
 $('toColor').addEventListener('click',()=>{show('colorScreen');bell(1318.5,0,.8,.12)});
 $('backIntro').addEventListener('click',()=>show('intro'));
@@ -732,13 +732,14 @@ function broochSVG(k,tk,attrs=''){const B=BROOCH[k]||BROOCH.heart,T=THEMES[tk]||
     `<linearGradient id="${u}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c8"/><stop offset=".45" stop-color="#ffd84d"/><stop offset="1" stop-color="#d99a10"/></linearGradient>`+
     `<linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1">${['#ff7ac8','#ffd84d','#7affc4','#7ad9ff','#b48cff'].map((x,i)=>`<stop offset="${i/4}" stop-color="${x}"/>`).join('')}</linearGradient>`+
     `</defs>${B.d(c)}</svg>`}
-const ART={twin:{label:'트윈테일',files:['twin1.jpg','twin2.jpg','twin4.jpg','twin6.jpg','twin7.jpg'],port:'twin7.jpg',
-  cuts:[['twin_c_glove.jpg','50% 50%','✧ 장갑 ✧'],['twin_c_boot.jpg','50% 60%','✧ 부츠 ✧'],['twin_c_skirt.jpg','50% 40%','✧ 드레스 ✧'],['twin_c_eye.jpg','50% 52%','']]}};
-// 그림은 핑크 원본 + 콤팩트 컬러별 버전(머리·옷만 색을 바꾸고 피부는 그대로)
+// 헤어 스타일 7종 (사용자가 뽑은 그림): 1 옆모습 · 2 가슴의 빛 · 4 회전 · 6 빛나는 몸 · 7 완성 + 클로즈업 컷인
+const HAIR={twin:'트윈테일',pony:'포니테일',braid:'양갈래 땋은 머리',htwin:'하트 트윈테일',pig:'숏 양갈래',half:'롱 하프업',bun:'올림머리'};
+const ART=Object.fromEntries(Object.entries(HAIR).map(([k,label])=>[k,{label,files:[1,2,4,6,7].map(n=>`${k}${n}.jpg`),port:`${k}7.jpg`,
+  cuts:[[`${k}_c_glove.jpg`,'50% 50%'],[`${k}_c_boot.jpg`,'50% 62%'],[`${k}_c_skirt.jpg`,'50% 40%'],[`${k}_c_eye.jpg`,'50% 45%']]}]));
+let hair=null;
 const ARTSRC=(f,tk=theme)=>'magical-girl/'+(tk&&tk!=='pink'&&THEMES[tk]?f.replace('.jpg',`_${tk}.jpg`):f);
 const preloaded=new Set();
-function preloadArt(tk){if(preloaded.has(tk))return;preloaded.add(tk);Object.values(ART).forEach(a=>[...a.files,...a.cuts.map(c=>c[0])].forEach(f=>{const i=new Image();i.src=ARTSRC(f,tk)}))}
-preloadArt(theme);
+function preloadArt(tk,st){const key=tk+st;if(!ART[st]||preloaded.has(key))return;preloaded.add(key);const a=ART[st];[...a.files,...a.cuts.map(c=>c[0])].forEach(f=>{const i=new Image();i.src=ARTSRC(f,tk)})}
 const portImg=(k,tk,ch)=>ART[ch]?`<img src="${ARTSRC(ART[ch].port,tk)}" alt="">`:broochSVG(k,tk);
 let look='heart';
 // 마법진
@@ -753,7 +754,7 @@ function renderLooks(){const b=loadBook(),keys=Object.keys(BROOCH).filter(k=>!BR
   $('looks').innerHTML=keys.map(k=>{const B=BROOCH[k],has=k in first;
     return `<div class="look${has?'':' unk'}"><div class="bz">${broochSVG(k,has?first[k]:'lavender')}</div><b>${has?B.label:'???'}</b><small>${has?B.desc:'아직 못 만났어요'}</small></div>`}).join('')
    +`<div class="look sec">${sec?`<div class="bz">${broochSVG('prism',sec.theme)}</div>`:'<div class="q">?</div>'}<b>${sec?'프리즘 스타':'???'}</b><small>${sec?'시크릿 레어 ✦':'2% 확률의 초희귀'}</small></div>`;
-  $('found').textContent=`브로치 도감 ${keys.filter(k=>k in first).length} / ${keys.length}`+(sec?' · 시크릿 ✦':'')+` · 칭호 ${badgeOn(b).filter(Boolean).length} / ${BADGES.length}`}
+  $('found').textContent=`브로치 도감 ${keys.filter(k=>k in first).length} / ${keys.length}`+(sec?' · 시크릿 ✦':'')+` · 헤어 ${Object.keys(HAIR).filter(k=>b.some(c=>c.char===k)).length} / 7`+` · 칭호 ${badgeOn(b).filter(Boolean).length} / ${BADGES.length}`}
 let pendingEl=null,power=0;
 // 마력 모으기
 function addPower(e){const t=$('transform');if(!t.classList.contains('tapping')||e.target.closest('.skip'))return;
@@ -773,7 +774,8 @@ function transform(){
   power=0;$('powerFill').style.width='0';$('powerNum').textContent='0';const pw=$('power');pw.className='power';pw.querySelector('p').textContent='✧ 화면을 톡톡! 마력을 모아요 ✧';
   const mc=$('mcircle'),orb=$('orb'),pil=$('pillar'),bb=$('broochBig'),rv=$('reveal'),sp=$('speed');
   mc.classList.remove('fast','boom');orb.className='orb';pil.className='pillar';bb.className='brooch-big';bb.innerHTML=broochSVG(look,theme);rv.className='reveal';
-  const seq=$('seq');seq.innerHTML=ART.twin.files.map(f=>`<img src="${ARTSRC(f)}" alt="">`).join('');const imgs=[...seq.children];
+  if(!ART[hair])hair=pick(Object.keys(HAIR));const st=hair;
+  const seq=$('seq');seq.innerHTML=ART[st].files.map(f=>`<img src="${ARTSRC(f)}" alt="">`).join('');const imgs=[...seq.children];
   const shot=(n,mode='')=>imgs.forEach((im,k)=>{im.className='';if(k===n){void im.offsetWidth;im.className='on '+mode}});
   $('revealName').textContent=`마법소녀 ${pendingEl[2]} ${nm}`;
   show('transform');const t=$('transform');t.classList.remove('playing','ph2','ph3','ph4');void t.offsetWidth;t.classList.add('playing','tapping','has-art');
@@ -788,7 +790,7 @@ function transform(){
   const label=(html,name,i)=>{const p=$('itemPop');p.innerHTML=html+`<p>✧ ${name} ✧</p>`;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     bell(note(10+i*2),0,1.4,.2);bell(note(12+i*2),.1,1.2,.12);buzz(40)};
   const ci=$('cutin'),ciImg=ci.querySelector('img');ci.className='cutin';
-  const cutIn=(i,y,r)=>{const [f,op]=ART.twin.cuts[i];ciImg.src=ARTSRC(f);ci.style.setProperty('--op',op);ci.style.setProperty('--y',y);ci.style.setProperty('--r',r);
+  const cutIn=(i,y,r)=>{const [f,op]=ART[st].cuts[i];ciImg.src=ARTSRC(f);ci.style.setProperty('--op',op);ci.style.setProperty('--y',y);ci.style.setProperty('--r',r);
     ci.classList.remove('go');void ci.offsetWidth;ci.classList.add('go');cut();whoosh(0,.4,.1);bell(note(12+i*2),.12,.9,.16);bell(note(14+i*2),.2,.8,.1);buzz(25);burst(W/2,H*parseFloat(y)/100,30,8)};
   let end=11000;
   // 마법진 → 빛 구슬 → 옆모습 실루엣 → 가슴의 빛 → 회전 + 빛기둥 → 브로치 → 빛나는 몸 → 완성
@@ -833,10 +835,11 @@ function makeCard(){
       ['필살기',pick(['샤이닝','러블리','스위트','미라클','드림','스타라이트','슈가'])+' '+pick(['하트 샤워','리본 스톰','스타 플래시','문 퍼레이드','버블 키스','크리스탈 윙크','캔디 레인'])+'!'],
       ['아이템',`${wandType==='heart'?'하트 요술봉':'별 요술봉'} · ${lastItems[0]||pick(Object.keys(ITEMS))}`],
       ['브로치',BROOCH[look].label],
+      ['헤어',ART[hair].label],
       ['마력',`${'✦'.repeat(Math.max(1,Math.ceil(power/6)))} ${power}`],
       ['파트너',pick(['말하는 흰 고양이','날개 달린 토끼','별 모양 햄스터','구름 강아지','왕관 쓴 펭귄'])],
       ['약점',pick(['아침잠','당근','무서운 영화','숙제','매운 떡볶이','줄 서기'])]],
-    look,power,char:'twin',date:Date.now()};
+    look,power,char:hair,date:Date.now()};
   renderCard();saveToBook(current);
 }
 function renderCard(){const c=current,card=$('card');applyTheme(c.theme,card);
@@ -921,7 +924,8 @@ const BADGES=[
   ['✦','시크릿 레어','2%를 뚫었다!',b=>b.some(c=>c.rank===6)],
   ['⚡','마력 MAX','마력 30 모으기',b=>b.some(c=>c.power>=30)],
   ['🌈','일곱 빛깔','7가지 컬러로 변신',b=>new Set(b.map(c=>c.theme)).size>=7],
-  ['🍀','럭키 걸','레어 이상 5번',b=>b.filter(c=>c.rank>=3).length>=5]];
+  ['🍀','럭키 걸','레어 이상 5번',b=>b.filter(c=>c.rank>=3).length>=5],
+  ['💇','헤어 컬렉터','헤어 7종 전부',b=>Object.keys(HAIR).every(k=>b.some(c=>c.char===k))]];
 const badgeOn=b=>BADGES.map(x=>x[3](b));
 function saveToBook(c){const before=badgeOn(loadBook()),b=loadBook();b.unshift(c);store.set(KEY,JSON.stringify(b.slice(0,60)));updateCount();
   const after=badgeOn(b),got=BADGES.filter((x,i)=>after[i]&&!before[i]);
