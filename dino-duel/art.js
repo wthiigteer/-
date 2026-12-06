@@ -206,6 +206,8 @@ function accDraw(g,acc){if(!acc||acc==='none'||g.ex==null)return;g.oy=0;const ex
    case'halo':R(hx-3,hy-6,7,1,'#ffe066');R(hx-3,hy-4,7,1,'#ffe066');P(hx-4,hy-5,'#ffe066');P(hx+4,hy-5,'#ffe066');P(hx,hy-5,'#fff8c0');break
    case'cap':R(hx-3,hy-3,7,3,'#ff4d4d');R(hx+3,hy-1,4,1,'#c02a2a');P(hx,hy-4,'#ffffff');R(hx-2,hy-2,2,1,'#ffffff');break
    case'bunny':R(hx-3,hy-9,2,9,'#ffffff');R(hx+1,hy-10,2,10,'#ffffff');R(hx-3,hy-7,1,5,'#ffb3c7');R(hx+1,hy-8,1,6,'#ffb3c7');break
+   case'dragon':g.tri(hx-4,hy,hx-2,hy,hx-7,hy-8,'#e85d3a',0);g.tri(hx+2,hy,hx+4,hy,hx+7,hy-8,'#e85d3a',0);R(hx-4,hy-2,9,2,'#7a3ab8');P(hx,hy-3,'#7df9ff');P(hx,hy-2,'#3ab8d8');P(hx-6,hy-7,'#ffd23f');P(hx+6,hy-7,'#ffd23f');break
+   case'galaxy':R(hx-4,hy-2,9,2,'#3a1a6a');[[-4,-4],[-4,-3],[0,-5],[0,-4],[0,-3],[4,-4],[4,-3]].forEach(([a,b])=>P(hx+a,hy+b,'#3a1a6a'));P(hx-4,hy-5,'#ffe066');P(hx,hy-6,'#7df9ff');P(hx+4,hy-5,'#ff5fd2');P(hx-2,hy-1,'#ffffff');P(hx+2,hy-2,'#ffe066');break
    case'chef':R(hx-3,hy-2,7,2,'#ffffff');g.ell(hx,hy-5,4,3,'#ffffff',0);P(hx-2,hy-6,'#e8e8f0');P(hx+2,hy-5,'#e8e8f0');break}}
 function neckDraw(g,cos){if(!cos||cos==='none'||g.ex==null)return;g.oy=0;const nx=g.ex-3,ny=g.ey+SOY+5;
   const P=(x,y,c)=>g.p(x,y,c,0),R=(x,y,w,h,c)=>g.rect(x,y,w,h,c,0);
@@ -215,16 +217,22 @@ function neckDraw(g,cos){if(!cos||cos==='none'||g.ex==null)return;g.oy=0;const n
    case'cape':g.tri(nx,ny,nx-13,ny+13,nx-3,ny+15,'#d62828',0);g.tri(nx-1,ny+1,nx-9,ny+11,nx-3,ny+13,'#ff5a4a',0);R(nx-2,ny,5,1,'#ffd23f');break
    case'bell':R(nx-3,ny,7,1,'#ff4d6d');R(nx-1,ny+1,3,3,'#ffd23f');P(nx,ny+3,'#8a6a00');P(nx-1,ny+1,'#fff8c0');break
    case'medal':R(nx-2,ny,1,3,'#4fb3ff');R(nx+2,ny,1,3,'#4fb3ff');R(nx-1,ny+3,3,3,'#ffd23f');P(nx,ny+4,'#fff8c0');break
+   case'aurora':g.tri(nx,ny,nx-14,ny+14,nx-3,ny+16,'#5cc8f0',0);g.tri(nx-1,ny+2,nx-11,ny+12,nx-4,ny+13,'#9dff7a',0);g.tri(nx-2,ny+5,nx-8,ny+11,nx-4,ny+11,'#b79cff',0);R(nx-2,ny,5,1,'#ffffff');P(nx,ny,'#7df9ff');break
+   case'friend':R(nx-3,ny,8,1,'#ff5f5f');R(nx-3,ny+1,8,1,'#ffd23f');R(nx-4,ny+2,2,2,'#5cc8f0');R(nx-4,ny+4,2,2,'#9be15d');P(nx+1,ny,'#ffffff');P(nx-4,ny+5,'#b79cff');break
    case'lei':for(let i=-4;i<=4;i++)P(nx+i,ny+(i%2?1:0),['#ff5f8f','#ffd166','#ffffff','#9dff7a'][(i+4)%4]);break}}
 // 장식에 테두리 둘러주기 (밝은 색이 몸에 묻히지 않게)
 function decorate(g,fn){const before=g.d.slice();fn();const w=g.w,h=g.h,add=[];
   for(let i=0;i<g.d.length;i++){if(g.d[i]===before[i])continue;const x=i%w,y=(i/w)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)return;const j=Y*w+X;if(!g.d[j])add.push(j)})}
   add.forEach(j=>{if(!g.d[j]){g.d[j]=OUT;g.t[j]=0}})}
 function sprite(look,evo){look=lk(look);const d=DINO[look.base],col=look.col||d.col;
-  const k=look.base+(evo?'E':'B')+col.c+col.b+col.a+(look.acc||'')+(look.cos||'');if(SPR[k])return SPR[k];
+  const st=look.st|0,k=look.base+(evo?'E':'B')+col.c+col.b+col.a+(look.acc||'')+(look.cos||'')+st;if(SPR[k])return SPR[k];
   const g=new G(44,44,SOY);g.o=d.opt||{};const ft=FEAT[look.base]||{};if(ft.pre)ft.pre(g,col.c,col.b,col.a,evo);
-  DRAW[d.shape||look.base](g,col.c,col.b,col.a,evo);if(ft.post)ft.post(g,col.c,col.b,col.a,evo);const ex=g.ex,ey=g.ey;decorate(g,()=>{neckDraw(g,look.cos);g.ex=ex;g.ey=ey;accDraw(g,look.acc)});
+  DRAW[d.shape||look.base](g,col.c,col.b,col.a,evo);if(ft.post)ft.post(g,col.c,col.b,col.a,evo);if(st)stageMark(g,col,st);const ex=g.ex,ey=g.ey;decorate(g,()=>{neckDraw(g,look.cos);g.ex=ex;g.ey=ey;accDraw(g,look.acc)});
   const img=g.canvas();return SPR[k]={img,white:whiteOf(img)}}
+// 진화 단계: Lv.10 줄무늬 · Lv.20 금빛 테두리와 반짝이 무늬
+function stageMark(g,col,st){const w=g.w,body=new Set([col.c,sh(col.c,.7),sh(col.c,1.3),sh(col.c,.85)]),dk=st>1?'#ffcf3f':sh(col.a,.8),ed=st>1?'#d89a1a':sh(col.a,.6);
+  for(let i=0;i<g.d.length;i++){const v=g.d[i];if(!v)continue;const x=i%w,y=(i/w)|0,k=(x+y*2)%9;
+    if(body.has(v)&&k<3)g.d[i]=k===2?ed:dk;else if(st>1&&v===OUT)g.d[i]='#9a6a00'}}
 const TINT={};
 function tint(look,evo,col){look=lk(look);const s=sprite(look,evo).img,k=s.__id||(s.__id=Math.random().toString(36))+col;if(TINT[k])return TINT[k];const c=document.createElement('canvas');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return TINT[k]=c}
 // 합체 공룡: 번개발 몸 + 푸딩 날개

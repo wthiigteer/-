@@ -275,6 +275,8 @@ const RAR={n:{n:'일반',c:'#9ad07a',p:80},r:{n:'희귀',c:'#5fb8ff',p:160},l:{n
 const COS={wizard:{n:'마법사 모자',s:'head',r:'r'},pirate:{n:'해적 모자',s:'head',r:'r'},shades:{n:'선글라스',s:'head',r:'n'},phones:{n:'헤드폰',s:'head',r:'n'},
  halo:{n:'천사 고리',s:'head',r:'l'},cap:{n:'야구 모자',s:'head',r:'n'},bunny:{n:'토끼 귀',s:'head',r:'r'},chef:{n:'요리사 모자',s:'head',r:'n'},
  scarf:{n:'목도리',s:'neck',r:'n'},bowtie:{n:'나비넥타이',s:'neck',r:'n'},cape:{n:'영웅 망토',s:'neck',r:'l'},bell:{n:'방울',s:'neck',r:'n'},medal:{n:'금메달',s:'neck',r:'r'},lei:{n:'꽃목걸이',s:'neck',r:'r'}};
+// 특별 코스튬: 상점·뽑기에는 없고 도감 · 보스 · 친밀도 보상으로만
+Object.assign(COS,{dragon:{n:'드래곤 투구',s:'head',r:'l',sp:1},galaxy:{n:'은하 왕관',s:'head',r:'l',sp:1},aurora:{n:'오로라 망토',s:'neck',r:'l',sp:1},friend:{n:'우정 스카프',s:'neck',r:'l',sp:1}});
 Object.entries(ACC).forEach(([k,n])=>{if(k!=='none')COS[k]={n,s:'head',r:'n',free:1}});
 // 특별 아이템: 상점·뽑기에서만, 대결 준비 때 쓰면 사라져요
 const PITEMS=[
