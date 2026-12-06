@@ -29,19 +29,19 @@ const NPCS=[
 const BOSS='달의 여왕 셀레나',BOSS2='별의 왕 노바',BOSSES=[[BOSS,'달빛 아래 공룡들을 다스리는 여왕',{k:'p',i:10}],[BOSS2,'별바다를 다스리는 여왕의 짝, 숨은 최종 보스',{k:'p',i:11}]];
 const NPCLOOK=Object.fromEntries([...NPCS,...BOSSES].map(x=>[x[0],x[2]]));
 // 트레이너 대사: [시작, 파이널, 이김, 짐]
-const LINES={'꼬마 대장 루루':['내가 이 동네 대장이야! 덤벼!','이걸로 끝이다!!','역시 내가 대장이지!','으앙… 다음엔 안 져!'],
- '보랏빛 리나':['…그림자가 너를 보고 있어.','어둠 속으로… 사라져.','…예상대로야.','…조금, 분하네.'],
- '탐험가 하늘':['새로운 모험의 시작이야!','지도에 없는 길로 간다!','모험은 이겨야 제맛!','길을 잃었나 봐…'],
- '아이돌 별님':['오늘의 주인공은 나야☆','피날레다☆ 받아라!','앙코르~! 고마워☆','무대가… 끝났어…'],
- '그림자 닌자 카게':['…간다.','비기, 그림자 베기.','…수련의 성과다.','…아직 수련이 부족하군.'],
- '바다소녀 미오':['파도처럼 밀어붙일게!','큰 파도가 온다~!','바다가 날 도와줬어!','썰물이네… 아쉽다.'],
- '공룡박사 모모':['데이터 분석은 이미 끝났어!','계산 끝! 이게 정답이야!','이론대로야! 후훗.','이럴 리가… 다시 연구해야겠다.'],
- '번개 소녀 빵빵':['번쩍! 빠르게 끝내자!','번개처럼 한 방!!','찌릿찌릿~ 내가 이겼다!','으… 너무 빨리 끝났어…'],
- '화석 사냥꾼 도치':['협곡에서 단련된 힘을 보여주지!','화석도 깨부수는 한 방!','하하! 단단함이 최고야!','내가… 화석이 되겠군.'],
- '벚꽃 소녀 하루':['꽃잎처럼 살랑살랑~','벚꽃 폭풍이야!','헤헤, 꽃이 활짝 피었네!','꽃잎이… 다 떨어졌어.'],
- [BOSS]:['달빛이 너를 시험할 거란다.','차오르는 달이여, 모든 걸 비춰라!','후후, 아직 달빛을 넘기엔 이르구나.','이것이… 너와 공룡의 유대의 빛이구나.'],
- [BOSS2]:['여왕을 이겼다고? …재미있군.','별들이여, 내게 힘을!!','별은 언제나 제자리에 있지.','훌륭하다… 너희가 새로운 별이다!']};
-const PLINES=[['가자! 우리가 이길 거야!','최선을 다하자!','준비됐지? 간다!','오늘도 잘 부탁해!'],['지금이야! 마지막 한 방!!','믿어! 파이널이야!','전부 쏟아붓자!!'],['해냈다! 최고야!','우리가 이겼어!','잘했어, 짝꿍!'],['으… 다음엔 꼭 이길 거야!','괜찮아, 잘 싸웠어!','더 강해져서 올게!']];
+const LINES={'꼬마 대장 루루':['좋아, 한판 붙자!','이걸로 끝낼게!','내가 이겼다!','아, 졌다… 다음엔 안 져!'],
+ '보랏빛 리나':['…시작할게.','이걸로 끝이야.','…내가 이겼네.','…졌네. 다음엔 잘할게.'],
+ '탐험가 하늘':['재밌겠다. 가 보자!','여기서 결판내자!','좋았어, 이겼다!','길을 잘못 들었나 봐.'],
+ '아이돌 별님':['잘 부탁해! 재밌게 하자.','이번 한 방, 잘 봐!','이겼다! 고마워.','아쉽다… 다음엔 꼭!'],
+ '그림자 닌자 카게':['…간다.','…끝내겠다.','…내가 이겼군.','…더 수련해야겠군.'],
+ '바다소녀 미오':['파도처럼 밀고 갈게!','지금이야!','이겼다!','아쉽다… 다시 하자!'],
+ '공룡박사 모모':['상성은 다 알아 뒀어.','계산대로면 이걸로 끝!','예상대로야.','이상하네… 다시 연구해야지.'],
+ '번개 소녀 빵빵':['빨리 끝내자!','한 방에 간다!','내가 더 빨랐지!','너무 빨리 끝났어…'],
+ '화석 사냥꾼 도치':['버티기라면 자신 있어.','이걸로 끝내 주지!','버티면 이기는 거야.','내가 밀렸군.'],
+ '벚꽃 소녀 하루':['살살 해 줘~','이번엔 진심이야!','헤헤, 이겼다!','아, 졌다…'],
+ [BOSS]:['여기까지 왔구나. 시작하자.','이걸로 정리할게.','아직은 내가 한 수 위야.','잘 싸웠어. 인정할게.'],
+ [BOSS2]:['여왕을 이겼다고? 상대해 주지.','이걸로 끝이다.','아직 멀었다.','강하군. 내가 졌다.']};
+const PLINES=[['가자!','잘 부탁해!','이번엔 이긴다!'],['지금이야!','이걸로 끝내자!'],['이겼다!','잘했어!'],['아깝다… 다음엔 이길게.','괜찮아, 다시 하자.']];
 const lineOf=(n,i)=>(LINES[n]&&LINES[n][i])||pick(PLINES[i]);
 const NPCN=NPCS.map(x=>x[0]);
 const VPRE=['얼룩','반짝','몽글','털복','꼬마','별빛','바람','솜사탕','방울','콩떡','보들','말랑'];
@@ -128,7 +128,12 @@ function mkF(p,ch,name,prep,cpu,lvO){const d=DINO[ch.base],m=d.pas.m||{},gm=GRAD
 const POS={1:[[140],[340]],2:[[180,92],[300,388]]};
 // 컴퓨터 공룡은 내 공룡 레벨에 맞춰 조금 따라와요 (스토리는 정해진 레벨)
 const lvAssist=(n,ch)=>{if(GM.ctl[n]!=='c'||ch.temp)return 0;const hl=Math.max(1,...GM.team.flat().filter(x=>GM.ctl[x]==='h'&&GM.ch[x]).map(x=>clv(GM.ch[x])));return Math.max(clv(ch),hl-2)};
-function makeFighters(){F=[];GM.team.forEach((tm,p)=>tm.forEach((n,slot)=>{const f=mkF(p,GM.ch[n],n,GM.prep[n],GM.ctl[n]==='c',lvAssist(n,GM.ch[n]));f.slot=slot;f.x=POS[GM.size][p][slot];F.push(f)}));F.forEach((f,k)=>f.k=k);return F}
+function makeFighters(){F=[];GM.team.forEach((tm,p)=>tm.forEach((n,slot)=>{const f=mkF(p,GM.ch[n],n,GM.prep[n],GM.ctl[n]==='c',lvAssist(n,GM.ch[n]));f.slot=slot;f.x=POS[GM.size][p][slot];F.push(f)}));F.forEach((f,k)=>f.k=k);F.forEach(underdogF);return F}
+// 도전자 보너스: 등급·레벨이 낮은 공룡은 능력치를 보정받고, 위기 때 '역전 찬스'가 와요
+const GSTEP={C:0,B:1,A:2,S:3},powOf=f=>GRADE[f.grade].m*(1+(f.lv-1)*.012);
+function underdogF(f){const fo=F.filter(x=>x.p!==f.p);if(!fo.length||f.under!=null)return;const top=Math.max(...fo.map(powOf)),r=top/powOf(f),gap=Math.max(...fo.map(x=>GSTEP[x.grade]))-GSTEP[f.grade];f.under=0;
+  if(r<1.03&&gap<=0)return;const k=1+Math.max(0,r-1)*.7+Math.max(0,gap)*.04;f.atk*=k;f.def*=k;f.maxHp=Math.round(f.maxHp*(1+Math.max(0,r-1)*.5));f.hp=f.maxHp;
+  f.en=Math.min(100,f.en+10*Math.max(1,gap));f.crit+=.03*Math.max(1,gap);f.under=Math.max(1,gap)}
 const foes=f=>F.filter(x=>x.p!==f.p&&x.hp>0);
 const teamR=p=>{const t=F.filter(x=>x.p===p);return t.reduce((a,x)=>a+Math.max(0,x.hp),0)/t.reduce((a,x)=>a+x.maxHp,0)};
 const ultCost=f=>f.m.ult||100;
@@ -228,7 +233,7 @@ function buildHud(){document.querySelectorAll('#hud .hb').forEach(e=>e.remove())
     e.innerHTML='<div class="nm"></div><div class="bar hp"><em></em><i></i><span></span></div><div class="bar en"><i></i><span></span></div><div class="pips"></div><div class="sts"></div>';$('#hud').insertBefore(e,lg)})}
 const hiTurn=f=>F.forEach(x=>{const e=$('#hb'+x.k);if(e){e.classList.toggle('turn',x===f);e.classList.toggle('down',x.hp<=0)}});
 function hud(){F.forEach(f=>{const el=$('#hb'+f.k);if(!el)return;const hp=Math.max(0,f.hp);
-  el.querySelector('.nm').innerHTML=`${grB(f.grade)}<span class="chip" style="--c:${ELEM[f.d.el].c}">${ELEM[f.d.el].n}</span>${advB(f.adv)}<b>${esc(f.cn)}</b><em class="lvb">Lv.${f.lv}</em><i>${esc(f.name)} <span class="hrt">${hearts(f.bond)}</span></i>`;
+  el.querySelector('.nm').innerHTML=`${grB(f.grade)}<span class="chip" style="--c:${ELEM[f.d.el].c}">${ELEM[f.d.el].n}</span>${advB(f.adv)}<b>${esc(f.cn)}</b><em class="lvb">Lv.${f.lv}</em>${f.under?'<em class="und" title="등급·레벨이 낮아서 능력치 보정 + 위기 때 역전 찬스">도전자</em>':''}<i>${esc(f.name)} <span class="hrt">${hearts(f.bond)}</span></i>`;
   el.querySelector('.hp i').style.width=(hp/f.maxHp*100)+'%';el.querySelector('.hp em').style.width=(hp/f.maxHp*100)+'%';el.querySelector('.hp i').className=hp/f.maxHp<.3?'low':'';
   el.querySelector('.hp span').textContent=`${Math.ceil(hp)} / ${f.maxHp}`;
   el.querySelector('.en i').style.width=Math.min(100,f.en/ultCost(f)*100)+'%';el.querySelector('.en').classList.toggle('full',f.en>=ultCost(f));
@@ -246,7 +251,7 @@ async function cutin(f,sk){const ci=$('#cutin');const pc=ci.querySelector('canva
   ci.style.setProperty('--c',f.grade==='S'?'#ff5fd2':ELEM[f.d.el].c);ci.querySelector('small').textContent=`${f.name} · ${f.cn}의 궁극기 · 유대 ${bondName(f.bond)} ${hearts(f.bond)}`;ci.querySelector('b').textContent=sk.n;
   ci.className='';void ci.offsetWidth;ci.className='show '+(f.p?'r':'l');SFX.ult();shake(6);await sleep(1500);ci.className=''}
 async function finalShout(f){if(f.own)await talk(f,1,1200);await camTo(1.35,f.x,cy(f)-10,.25);SFX.final();flash(.6,'255,240,160');shake(14);
-  txt(f.x,cy(f)-56,f.bond>=80?`${f.cn}, 믿어!!`:'파이널 어빌리티!!','#ffe066',18,1.4);await banner(`<small>${esc(f.name)}의 외침 · 마지막 스킬!</small>FINAL ABILITY!!`,'final',1500);await camTo(1,240,135,.25)}
+await banner(`<small>${esc(f.name)}의 외침 · 마지막 스킬!</small>FINAL ABILITY!!`,'final',1500);await camTo(1,240,135,.25)}
 
 // ---------- 날씨: 맵마다 랜덤으로 비 · 눈 · 폭염 · 강풍 · 별빛 ----------
 const WEATHER={clear:{n:'맑음',ic:'☀',up:[],down:[]},
@@ -271,10 +276,14 @@ async function talk(f,i,ms=1500){if(!f||!f.own)return;const t=$('#talk');if(!t)r
   t.querySelector('img').src=src;t.querySelector('img').className=f.own.k==='p'?'':'px';t.querySelector('small').textContent=f.name;t.querySelector('b').textContent=line;
   t.style.setProperty('--pc',PC[f.p]);t.className='';void t.offsetWidth;t.className='show '+(f.p?'r':'l');SFX.sel();await sleep(ms);t.className='';f.say={t:line,life:1.8}}
 function sayAll(fs,i){fs.forEach(f=>{if(f.own)f.say={t:lineOf(f.name,i),life:3.2}})}
-function drawSay(c){c.font='9px '+FONT;c.textBaseline='middle';F.forEach(f=>{if(!f.say||f.say.life<=0||!f.own)return;const s=f.slot||0,x0=f.p?W-28-s*36:28+s*36;
-  const tw=Math.min(150,c.measureText(f.say.t).width),w=tw+10,h=15,x=Math.max(3,Math.min(W-w-3,x0-w/2)),y=FEET-104-s*18;c.globalAlpha=Math.min(1,f.say.life*2);
-  c.fillStyle='#fff';c.fillRect(x,y,w,h);c.fillStyle=OUT;c.fillRect(x,y-1,w,1);c.fillRect(x,y+h,w,1);c.fillRect(x-1,y,1,h);c.fillRect(x+w,y,1,h);
-  c.fillStyle='#fff';c.fillRect(x0-2,y+h,5,3);c.fillStyle=OUT;c.fillText(f.say.t,x+5,y+h/2+1,tw);c.globalAlpha=1})}
+// 말풍선: 글자는 항상 풍선 안에서 줄바꿈돼요
+function wrapT(c,t,mw){const out=[];let cur='';const put=w=>{for(const ch of [...w]){if(cur&&c.measureText(cur+ch).width>mw){out.push(cur);cur=ch===' '?'':ch}else cur+=ch}};
+  String(t).split(' ').forEach((w,i)=>{const nx=cur?cur+' '+w:w;if(c.measureText(nx).width<=mw)cur=nx;else{if(cur)out.push(cur);cur='';put(w)}});if(cur)out.push(cur);return out}
+function drawSay(c){if(SC.cam.z>1.05)return;c.save();c.font='9px '+FONT;c.textBaseline='middle';c.textAlign='left';F.forEach(f=>{if(!f.say||f.say.life<=0||!f.own)return;const s=f.slot||0,x0=f.trip?f.x-38:f.p?W-28-s*36:28+s*36;
+  const L=wrapT(c,f.say.t,100),tw=Math.max(...L.map(l=>c.measureText(l).width)),w=Math.ceil(tw)+10,h=L.length*11+5,x=Math.round(Math.max(3,Math.min(W-w-3,x0-w/2))),y=Math.round(Math.max(3,FEET-90-s*14-h));
+  c.globalAlpha=Math.min(1,f.say.life*2);c.fillStyle='#fff';c.fillRect(x,y,w,h);c.fillStyle=OUT;c.fillRect(x,y-1,w,1);c.fillRect(x,y+h,w,1);c.fillRect(x-1,y,1,h);c.fillRect(x+w,y,1,h);
+  const tx=Math.max(x+3,Math.min(x+w-8,x0-2));c.fillStyle='#fff';c.fillRect(tx,y+h,5,3);c.fillStyle=OUT;c.fillRect(tx-1,y+h,1,3);c.fillRect(tx+5,y+h,1,3);c.fillRect(tx,y+h+3,5,1);
+  c.fillStyle=OUT;L.forEach((l,i)=>c.fillText(l,x+5,y+3+i*11+5));c.globalAlpha=1});c.restore()}
 
 // ---------- 2:2 합동기 · 1:1 교체 ----------
 const COMBO={'fire+wind':'불꽃 회오리','fire+grass':'들불 폭풍','water+elec':'감전 해일','water+ice':'빙하 쓰나미','fire+rock':'용암 대분화','light+shadow':'일식 대폭발',
@@ -294,10 +303,10 @@ async function doCombo(a){const m=mateOf(a),nm=comboName(a.d.el,m.d.el);GM.combo
 const fromRef=r=>r.temp?r.temp:r.fusion?fusionOf(r.owner):db.chars[r.id];
 const swapOK=f=>GM.size===1&&GM.bench&&(GM.bench[f.name]||[]).some(r=>fromRef(r))&&!(GM.swapped||{})[f.name];
 async function doSwap(f,j){const ref=(GM.bench[f.name]||[])[j],ch=ref&&fromRef(ref);if(!ch)return;(GM.swapped=GM.swapped||{})[f.name]=1;GM.ch[f.name]=ch;
-  txt(f.x,cy(f)-60,`돌아와, ${f.cn}!`,'#ffffff',13,1.4);SFX.morph();await tween(f,'ox',-260*f.face,.45);
+  f.say={t:`돌아와, ${f.cn}.`,life:1.2};SFX.morph();await tween(f,'ox',-260*f.face,.45);
   const nf=mkF(f.p,ch,f.name,null,f.cpu,lvAssist(f.name,ch));Object.assign(nf,{k:f.k,slot:f.slot,x:f.x,used:f.used.slice(),en:Math.round(f.en/2),tgt:f.tgt,ox:-260*f.face,cheer:1.5,say:null});
   F[f.k]=nf;hud();buildHud();hud();await tween(nf,'ox',0,.45);nf.evo=true;boom(nf.x,cy(nf),ELEM[nf.d.el].c,1.4);nf.flash=.3;
-  txt(nf.x,cy(nf)-64,`가라, ${nf.cn}!`,ELEM[nf.d.el].c,16,1.6);log(`${f.name}: ${f.cn} 대신 ${nf.cn} 등장! (교체는 한 번만)`);await sleep(600);hud()}
+  nf.say={t:`부탁해, ${nf.cn}!`,life:1.8};underdogF(nf);hud();log(`${f.name}: ${f.cn} 대신 ${nf.cn} 등장! (교체는 한 번만)`);await sleep(600);hud()}
 
 // ---------- 8비트 배경 음악 ----------
 const BGM={id:null,timer:null};const SONGS={};
@@ -330,7 +339,7 @@ function dmgCalc(a,d,pow,sk,mul){const low=a.m.low&&a.hp<=a.maxHp*.3?1+a.m.low:1
   if(d.st.guard)v*=.5;v*=d.m.taken||1;return{v:Math.max(1,Math.round(v)),crit,tm}}
 function healF(f,amt,col='#7dff8a'){amt=Math.round(Math.min(amt,f.maxHp-f.hp));if(amt<=0)return;f.hp+=amt;txt(f.x,cy(f)-44,'+'+amt,col,14);SFX.heal()}
 function hurt(d,v,{silent}={}){if(d.st.shield>0&&!silent){const ab=Math.min(d.st.shield,v);d.st.shield-=ab;v-=ab;if(ab)txt(d.x+18,cy(d)-30,'보호막 -'+Math.round(ab),'#bfe3ff',11);if(d.st.shield<=0){d.st.shield=0;burst(d.x,cy(d),'#bfe3ff',16,90)}}
-  if(d.hp-v<=0&&d.endure&&!d.endured&&d.hp>1){d.endured=true;v=d.hp-1;d.hp=1;setTimeout(()=>{txt(d.x,cy(d)-80,'유대의 힘! 버텼다!','#ff9ad9',14,1.8);SFX.love();for(let i=0;i<16;i++)part({x:d.x+rnd(-30,30),y:cy(d),vy:-rnd(30,70),life:1.2,col:'#ff8fab',shape:'star',sz:2})},200);return v}
+  if(d.hp-v<=0&&d.endure&&!d.endured&&d.hp>1){d.endured=true;v=d.hp-1;d.hp=1;setTimeout(()=>{txt(d.x,cy(d)-80,'버텼다!','#ff9ad9',14,1.8);SFX.love();for(let i=0;i<16;i++)part({x:d.x+rnd(-30,30),y:cy(d),vy:-rnd(30,70),life:1.2,col:'#ff8fab',shape:'star',sz:2})},200);return v}
   d.hp=Math.max(0,d.hp-v);return v}
 function hitApply(a,d,sk,mul,ctx,basicHit){
   if(ctx.miss){if(!ctx.shownMiss){ctx.shownMiss=1;txt(d.x,cy(d)-40,'빗나감!','#cfcfe8',16);SFX.miss();tween(d,'ox',-20*d.face,.1).then(()=>tween(d,'ox',0,.2))}return}
@@ -380,7 +389,7 @@ async function doAct(a,d,act){a.ox=0;a.cheer=1.2;
   if(a.m.skHeal&&a.hp>0)healF(a,a.maxHp*a.m.skHeal,'#ffd08a');
   hud();await sleep(350);return fin?'end':undefined}
 
-async function turnStart(f){f.st.guard=0;['atkUp','defUp','atkDown','defDown'].forEach(k=>{if(f.st[k]){f.st[k]--;if(!f.st[k])delete f.st[k]}});if(f.ccImm)f.ccImm--;
+async function turnStart(f){if(f.under&&!f.rally&&f.hp>0&&f.hp<f.maxHp*.35){f.rally=1;f.en=Math.min(100,f.en+40);f.st.atkUp=3;txt(f.x,cy(f)-70,'역전 찬스! 에너지 +40 · 공격 UP','#ffe066',13,1.8);SFX.final();f.flash=.2;hud();await sleep(600)}f.st.guard=0;['atkUp','defUp','atkDown','defDown'].forEach(k=>{if(f.st[k]){f.st[k]--;if(!f.st[k])delete f.st[k]}});if(f.ccImm)f.ccImm--;
   if(f.regen&&f.hp<f.maxHp)healF(f,f.maxHp*f.regen);const dx=f.m.dotX||1;
   if(f.st.burn){const v=Math.round(f.maxHp*.05*dx);hurt(f,v,{silent:1});f.flash=.1;txt(f.x,cy(f)-30,'화상 -'+v,'#ff6a1f',14);burst(f.x,cy(f),['#ff6a1f','#ffb02e'],12,60);if(!--f.st.burn)delete f.st.burn;await sleep(450)}
   if(f.st.poison){const v=Math.round(f.maxHp*.06*dx);hurt(f,v,{silent:1});f.flash=.1;txt(f.x,cy(f)-30,'중독 -'+v,'#c05cff',14);burst(f.x,cy(f),['#c05cff','#80ed99'],12,60);if(!--f.st.poison)delete f.st.poison;await sleep(450)}
@@ -401,8 +410,8 @@ function playerAct(f){return new Promise(res=>{const fs=()=>foes(f);if(!fs().som
     ct.innerHTML=`<div class="who"><b style="color:${PC[f.p]}">${esc(f.name)}</b> 차례 — ${esc(f.cn)}에게 낼 카드를 고르세요<span>스킬 ${f.used.length}/${MAXSK} · ${ln?'<em class="warn">다음 스킬이 마지막! 쓰면 게임이 끝나요</em>':'3장째나 파이널 선언 스킬을 쓰면 게임 끝'}</span>${fs().length>1?`<span class="tgt">대상 ${fs().map(x=>`<button class="${x.k===f.tgt?'on':''}" data-k="t${x.k}" style="--c:${PC[x.p]}">${esc(x.cn)}</button>`).join('')}</span>`:''}<button class="btn sm quit" data-k="quit">저장하고 나가기</button></div>
      <div class="acts"><button class="scard act plain" data-k="basic" style="${cardSty(bsk,f.d.el)}"><kbd>1</kbd>${cardBody(bsk,f.d.el,'언제나')}</button>
      <button class="scard act plain" data-k="guard" style="${cardSty(gsk,f.d.el)}"><kbd>2</kbd>${cardBody(gsk,f.d.el,'언제나')}</button>${sks}
-     ${GM.size>1?`<button class="act combo ${comboOK(f)?'':'off'}" data-k="combo" ${comboOK(f)?'':'disabled'}><kbd>C</kbd><b>합동기 · ${esc(mateOf(f)?comboName(f.d.el,mateOf(f).d.el):'동료 없음')}</b><small>${GM.combo&&GM.combo[f.p]?'이번 대결에서 이미 썼어요':`둘 다 에너지 ${COMBOEN} 이상이면 상대 전원 공격 · 팀당 한 번`}</small></button>`:''}
-     ${GM.size===1&&(GM.bench[f.name]||[]).length?`<button class="act swap" data-k="swap" ${swapOK(f)?'':'disabled'}><kbd>S</kbd><b>공룡 교체</b><small>${swapOK(f)?'대기 공룡과 바꿔요 · 한 번만 · 스킬 사용 수는 이어져요':'이미 교체했어요'}</small></button>`:''}
+     ${comboOK(f)?`<button class="act combo" data-k="combo"><kbd>C</kbd><b>합동기 · ${esc(mateOf(f)?comboName(f.d.el,mateOf(f).d.el):'동료 없음')}</b><small>상대 전원 공격 · 팀당 한 번 · 둘 다 에너지 −${COMBOEN}</small></button>`:''}
+     ${swapOK(f)?`<button class="act swap" data-k="swap"><kbd>S</kbd><b>공룡 교체</b><small>한 번만 · 턴을 써요</small></button>`:''}
      <button class="act final ${f.armed?'on':''}" data-k="final" ${canArm||f.armed?'':'disabled'}><kbd>F</kbd><b>파이널 어빌리티 ${f.armed?'취소':'선언'}</b><small>${f.used.length>=MAXSK-1?'이미 다음 스킬이 마지막이에요':`다음 스킬이 마지막! 위력 ×${f.finMul}, 쓰고 나면 게임 끝`}</small><em>${f.armed?'선언 중!':'외치기'}</em></button></div>`;
     ct.querySelectorAll('button').forEach(b=>b.onclick=()=>choose(b.dataset.k))};
   const benchUI=()=>{const l=GM.bench[f.name]||[];ct.querySelector('.acts').innerHTML=l.map((r,j)=>{const c=fromRef(r);return c?`<button class="act swc2" data-k="w${j}">${spr(clook(c))}<b>${esc(cname(c))}</b><small>${grB(cgrade(c))} Lv.${clv(c)} · ${ELEM[DINO[c.base].el].n}</small></button>`:''}).join('')+`<button class="act" data-k="back"><b>취소</b></button>`;
@@ -438,15 +447,14 @@ async function battle(){MAPNOW=MAP[GM.map];GM.swapped={};GM.combo=[0,0];GM.bench
   await Promise.all(F.map((f,j)=>sleep(j*120).then(()=>tween(f,'ox',0,.7))));
   if(GM.story)await banner(`<small>${esc(GM.story.title)}</small>${esc(GM.story.boss?'최종 보스전!':'관장 도전!')}`,'final',1400);
   else if(GM.size>1)await banner(`<small>${GM.team.map(t=>t.map(esc).join(' & ')).join('  VS  ')}</small>2 : 2 팀 대결!`,'',1300);
-  for(const p of [0,1]){const f=F.find(x=>x.p===p&&x.own);if(f)await talk(f,0,1300)}
-  if(GM.weather!=='clear')await banner(`<small>${wxDesc(GM.weather)}</small>${WEATHER[GM.weather].ic} 날씨: ${WEATHER[GM.weather].n}`,'',1200);
+  {const me=F.find(x=>x.p===0&&x.own),op=F.find(x=>x.p===1&&x.own);if(op&&op.cpu)await talk(op,0,1300);else if(op)op.say={t:lineOf(op.name,0),life:2.4};if(me)me.say={t:lineOf(me.name,0),life:2.4}}
   for(const f of F.filter(f=>f.ch.fusion)){const prt=f.ch.parts.map(clook);SFX.morph();await darkness(.6,'20,10,40');
     await fx(1.4,(c,k)=>{prt.forEach((lkk,j)=>{const an=k*k*14+j*Math.PI,rad=70*(1-k);c.save();c.translate(f.x+Math.cos(an)*rad,FEET-10+Math.sin(an)*rad*.3);c.scale(f.face,1);c.drawImage(sprite(lkk,false).img,-44,SY,88,88);c.restore()});
       if(Math.random()<.5)part({x:f.x+rnd(-40,40),y:FEET-rnd(0,60),vy:-rnd(20,60),life:.5,col:pick(['#fff27a','#9ff3ff','#ff5fd2']),sz:2})});
     flash(1);shake(14);f.alpha=1;boom(f.x,cy(f),'#fff27a',2);txt(f.x,cy(f)-70,'합체!! '+f.cn,'#ff5fd2',20,1.8);await sleep(900);await darkness(0)}
-  F.forEach(f=>{if(f.bond>=20){txt(f.x,FEET-110,`가자, ${f.cn}!`,'#ff9ad9',12,1.8);for(let i=0;i<8;i++)part({x:f.x+rnd(-20,20),y:FEET-60,vy:-rnd(20,50),life:1.2,col:'#ff8fab',shape:'star',sz:2})}});
-  F.forEach(f=>{if(f.adv)setTimeout(()=>txt(f.x,FEET-128,f.adv>0?'맵 유리!':'맵 불리…',f.adv>0?'#9dff7a':'#a0a0c0',13,1.6),400)});
-  await banner('<small>'+esc(MAPNOW.n)+'</small>준비!','',900);
+  F.forEach(f=>{if(f.under)setTimeout(()=>txt(f.x,FEET-128,'도전자 보너스!','#ffe066',13,1.8),600);if(f.bond>=20){for(let i=0;i<8;i++)part({x:f.x+rnd(-20,20),y:FEET-60,vy:-rnd(20,50),life:1.2,col:'#ff8fab',shape:'star',sz:2})}});
+  F.forEach(f=>{if(f.adv)setTimeout(()=>txt(f.x,FEET-112,f.adv>0?'맵 유리!':'맵 불리…',f.adv>0?'#9dff7a':'#a0a0c0',13,1.6),400)});
+  await banner(`<small>${esc(MAPNOW.n)} · 날씨 ${WEATHER[GM.weather].ic} ${WEATHER[GM.weather].n}${GM.weather!=='clear'?' ('+wxDesc(GM.weather)+')':''}</small>준비!`,'',1300);
   SFX.morph();await darkness(.55,'10,0,30');
   await Promise.all(F.map(async f=>{const its=f.items.map(id=>iconCanvas(ITEM[id]||PITEM[id],1));
     if(its.length){await fx(.9,(c,k)=>{its.forEach((ic,j)=>{const an=k*8+j*Math.PI*2/its.length;const r=50*(1-k*k);c.drawImage(ic,Math.round(f.x+Math.cos(an)*r-8),Math.round(cy(f)+Math.sin(an)*r*.5-8),16,16)})});
@@ -491,7 +499,7 @@ async function koSeq(w){$('#ctrl').innerHTML='';F.forEach(f=>{if(f.p===w)f.cheer
 const chRef=c=>c.temp?{temp:c}:c.fusion?{fusion:1,owner:c.parts[0].owner}:{id:c.id};
 const gmSave=()=>({mode:GM.mode,size:GM.size,team:GM.team,ctl:GM.ctl,map:GM.map,prep:GM.prep,order:GM.order,weather:GM.weather,story:GM.story,bench:GM.bench,swapped:GM.swapped,combo:GM.combo});
 function saveBattle(ptr){try{localStorage.setItem(BK,JSON.stringify({v:4,t:Date.now(),ptr,GM:gmSave(),ch:Object.fromEntries(Object.entries(GM.ch).map(([n,c])=>[n,chRef(c)])),
-  F:F.map(f=>({hp:f.hp,en:f.en,st:f.st,used:f.used,armed:f.armed,veil:f.veil,endured:f.endured,ccImm:f.ccImm,ko:f.ko,tgt:f.tgt}))}))}catch(e){}}
+  F:F.map(f=>({hp:f.hp,en:f.en,st:f.st,used:f.used,armed:f.armed,veil:f.veil,endured:f.endured,ccImm:f.ccImm,ko:f.ko,tgt:f.tgt,rally:f.rally}))}))}catch(e){}}
 function loadBattle(){try{return JSON.parse(localStorage.getItem(BK))}catch(e){return null}}
 function clearBattle(){try{localStorage.removeItem(BK)}catch(e){}}
 function battleOK(s){if(!s||s.v!==4||!s.ch||!s.GM||!MAP[s.GM.map])return false;return Object.entries(s.ch).every(([n,r])=>r.temp?true:r.fusion?!!fusionOf(r.owner)&&r.owner===n:db.chars[r.id]&&db.chars[r.id].owner===n)}

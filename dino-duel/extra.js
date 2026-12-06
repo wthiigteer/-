@@ -49,7 +49,7 @@ function storyStart(name,i){const bk=i-10,boss=i>=10,npc=boss?BOSSD[bk][0]:GYMS[
     story:{i,boss:boss?bk+1:0,title:gymName(i),wx:boss?'night':null},npcSel:''});db.last[0]=name;save();MAPNOW=MAP[GM.map];selectAll(0)}
 function storyResult(w,notes){const st=GM.story,me=GM.team[0][0],p=player(me),won=w===0,i=st.i,npc=GM.team[1][0];let msg='';
   if(won){const first=st.boss===2?!p.boss2:st.boss?!p.boss:i===(p.badge||0);const c=first?GYMCOIN(i):40;p.coin+=c;
-    if(first){if(st.boss===1){p.boss=true;if(!p.cos.includes('galaxy'))p.cos.push('galaxy');msg=`<b>최종 보스 ${esc(BOSS)}를 물리쳤어요!</b> 전설 코스튬 <b>은하 왕관</b>과 ${c} 코인!<br>이제 여왕을 내 캐릭터로 쓸 수 있어요.<br><b class="warn">…어디선가 별빛이 반짝여요. 숨은 보스가 나타났어요!</b>`}
+    if(first){if(st.boss===1){p.boss=true;if(!p.cos.includes('galaxy'))p.cos.push('galaxy');msg=`<b>최종 보스 ${esc(BOSS)}를 물리쳤어요!</b> 전설 코스튬 <b>은하 왕관</b>과 ${c} 코인!<br>이제 여왕을 내 캐릭터로 쓸 수 있어요.<br><b class="warn">숨은 보스가 나타났어요!</b>`}
       else if(st.boss===2){p.boss2=true;msg=`<b>숨은 보스 ${esc(BOSS2)}까지 물리쳤어요! 완전 정복!</b> +${c} 코인<br>이제 별의 왕을 내 캐릭터로 쓸 수 있어요.`}
       else{p.badge=i+1;msg=`<span class="badge on big" style="--bc:${GYMS[i][5]}">★</span><b>${esc(GYMS[i][4])}</b>을(를) 받았어요! +${c} 코인${p.badge>=10?'<br><b class="warn">배지 10개! 최종 보스가 나타났어요!</b>':''}`}}
     else msg=`다시 이겼어요! +${c} 코인`}
@@ -93,7 +93,7 @@ function afterBattle(w){const out=[];const lg=Math.max(...F.filter(f=>f.p!==w).m
 
 // ---------- 내 수첩: 미션 · 도감 보상 · 기록 · 랭킹 ----------
 function notebook(name,back,tab='mis'){const p=player(name);dexSync(name);misToday(p,name);save();
-  const TABS=[['mis','하루 미션'],['dex','도감 보상'],['rec','내 기록'],['rank','랭킹']];let body='';
+  const TABS=[['mis','하루 미션'],['al','트레이너 · 연맹'],['dex','도감 보상'],['rec','기록 · 랭킹']];if(tab==='al')return allies(name,()=>notebook(name,back,'mis'));let body='';
   if(tab==='mis')body=`<p class="hint">미션은 매일 바뀌어요. 오늘(${today()})의 미션 3개!</p><div class="mis">${p.mis.list.map((m,j)=>{const d=MIS[m.id],ok=m.got>=d.need;
     return`<div class="mi ${m.ok?'got':''}"><b>${esc(d.n)}</b><div class="bondbar"><i style="width:${m.got/d.need*100}%"></i></div><small>${m.got}/${d.need} · 보상 ${d.coin} 코인</small>
       <button class="btn sm ${ok&&!m.ok?'gold':''}" data-mc="${j}" ${ok&&!m.ok?'':'disabled'}>${m.ok?'받았어요':ok?'보상 받기':'진행 중'}</button></div>`}).join('')}</div>`;
@@ -106,8 +106,8 @@ function notebook(name,back,tab='mis'){const p=player(name);dexSync(name);misTod
       <div><b>${r.cur}</b><small>지금 연승</small></div><div><b>${r.best}</b><small>최고 연승</small></div><div><b>${p.badge||0}${p.boss?'+👑':''}</b><small>배지</small></div><div><b>${r.fin}</b><small>파이널 사용</small></div><div><b>${p.dexs.length}</b><small>도감</small></div></div>
       <div class="favs">${fav&&fav.battles?`<div class="cc">${spr(clook(fav),false,'lg')}<b>최애 공룡 · ${esc(cname(fav))}</b><small>${fav.battles}전 ${fav.wins||0}승</small></div>`:''}
       ${top?`<div class="cc">${spr(clook(top),true,'lg')}<b>최고 레벨 · ${esc(cname(top))}</b><small>Lv.${clv(top)} ${STN2[stageOf(clv(top))]}</small></div>`:''}</div>`}
-  if(tab==='rank'){const ps=Object.entries(db.players).filter(([n,q])=>!q.npc&&q.rec).map(([n,q])=>({n,q,t:q.rec.w+q.rec.l})).sort((a,b)=>b.q.rec.w-a.q.rec.w||(b.q.rec.w/(b.t||1))-(a.q.rec.w/(a.t||1)));
-    body=`<p class="hint">이 기기에서 플레이한 친구들의 순위예요. 승리 수가 같으면 승률로!</p><div class="rank">${ps.map((x,i)=>`<div class="rk ${x.n===name?'me':''}"><em>${i+1}</em>${ownImg(x.n,'xs')}<b>${esc(x.n)}</b><span>${x.q.rec.w}승 ${x.q.rec.l}패 · ${x.t?Math.round(x.q.rec.w/x.t*100):0}% · 최고 ${x.q.rec.best}연승 · 배지 ${x.q.badge||0}${x.q.boss?'👑':''}</span></div>`).join('')||'<p class="hint">아직 기록이 없어요.</p>'}</div>`}
+  if(tab==='rec'){const ps=Object.entries(db.players).filter(([n,q])=>!q.npc&&q.rec).map(([n,q])=>({n,q,t:q.rec.w+q.rec.l})).sort((a,b)=>b.q.rec.w-a.q.rec.w||(b.q.rec.w/(b.t||1))-(a.q.rec.w/(a.t||1)));
+    body+=`<h3>랭킹 <small>이 기기에서 플레이한 친구들</small></h3><div class="rank">${ps.map((x,i)=>`<div class="rk ${x.n===name?'me':''}"><em>${i+1}</em>${ownImg(x.n,'xs')}<b>${esc(x.n)}</b><span>${x.q.rec.w}승 ${x.q.rec.l}패 · ${x.t?Math.round(x.q.rec.w/x.t*100):0}% · 최고 ${x.q.rec.best}연승 · 배지 ${x.q.badge||0}${x.q.boss?'👑':''}</span></div>`).join('')||'<p class="hint">아직 기록이 없어요.</p>'}</div>`}
   M(`<div class="panel nb" style="--pc:#3fae5a"><h2><b>${esc(name)}</b>의 수첩 <span class="coin">${p.coin} 코인</span></h2>
    <div class="tabs">${TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}${k==='mis'&&misReady(name)?' <i class="dot"></i>':''}</button>`).join('')}</div>${body}
    <button class="big" id="bk">돌아가기</button></div>`);

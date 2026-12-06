@@ -22,7 +22,7 @@ const MODES=[['duel','친구와 대결'],['coop','친구와 한 팀'],['cpu','�
 const battling=()=>battleOK(loadBattle());
 function title(){INTRO=null;$('#intro').hidden=true;demo();showMenu(true);bgm('title');GM.story=null;const n=db.last||['',''];const sb=loadBattle(),ok0=battleOK(sb);
   const pbox=(i,lab)=>`<div class="pid"><button class="avb" data-av="${i}" id="av${i}" aria-label="내 캐릭터 꾸미기"><img alt=""><small>캐릭터</small></button><div><label for="n${i}">${lab}</label><input id="n${i}" maxlength="10" value="${esc(n[i]||('공룡친구'+(i+1)))}" autocomplete="off"></div></div><div class="own" id="own${i}"></div><div class="pst" id="pst${i}"></div>
-    <div class="row3"><button class="btn sm" data-room="${i}">내 공룡 방</button><button class="btn sm green" data-ex="${i}">탐험</button><button class="btn sm gold" data-shop="${i}">상점 · 뽑기</button><button class="btn sm" data-al="${i}">트레이너 · 연맹</button><button class="btn sm gold" data-st="${i}">도장 깨기</button><button class="btn sm" data-nb="${i}">수첩 · 미션<i class="dot" id="dot${i}" hidden></i></button></div>
+    <div class="row3"><button class="btn sm gold wide" data-st="${i}">도장 깨기</button><button class="btn sm" data-room="${i}">내 공룡 방</button><button class="btn sm green" data-ex="${i}">탐험</button><button class="btn sm" data-shop="${i}">상점 · 뽑기</button><button class="btn sm" data-nb="${i}">수첩<i class="dot" id="dot${i}" hidden></i></button></div>
     <div class="allyp" id="ap${i}"></div>`;
   M(`<div class="panel tp">
   <h1>공룡 대결<small>픽셀 공룡 배틀 · 공룡 ${DINOS.length}종 · 지역 ${MAPS.length}곳</small></h1>
@@ -36,21 +36,18 @@ function title(){INTRO=null;$('#intro').hidden=true;demo();showMenu(true);bgm('t
   <p class="hint ctr" id="sizeh"></p>
   <button class="big" id="go">대결 시작!</button>
   <div class="row"><button class="btn sm" id="dex">공룡 도감 · 주인 보기</button><button class="btn sm" id="svp">게임 저장 · 불러오기</button><button class="btn sm" id="replay">인트로 다시 보기</button></div>
-  <details><summary>게임 방법</summary><ol>
-   <li><b>시작 공룡 5마리</b>(A1·B2·C2)와 코인 100개. 모든 공룡은 딱 한 주인만 가질 수 있어요.</li>
-   <li><b>상대</b>: 친구와 대결 · 친구와 한 팀(둘이서 컴퓨터 둘과 2:2) · 컴퓨터와.</li>
-   <li><b>연맹과 2:2</b>: 탐험에서 만난 트레이너와 연맹을 맺으면 2:2 팀 대결을 할 수 있어요. 한 주인당 공룡 하나씩, 팀마다 두 마리가 싸워요. 규칙은 1:1과 똑같아요.</li>
-   <li><b>맵 상성</b>: 유리한 속성은 위력 +15% · 매 턴 에너지 +5, 불리한 속성은 위력 −12% · 방어 −10%.</li>
-   <li><b>스킬 카드는 싸우는 도중에</b> 최대 3장. 3장째나 "파이널 어빌리티"를 선언한 스킬을 쓰면 게임 끝, 남은 체력 비율로 판정!</li>
-   <li><b>승리금</b>: 이기면 코인을 받아요. 상대 등급이 높을수록 더 많이! 상대 공룡을 데려가지 않으면 승리금이 2배예요.</li>
-   <li><b>상점 · 뽑기</b>: 코인으로 코스튬(머리·목), 특별 아이템, 알, 간식을 사거나 뽑기를 돌려요.</li>
-   <li><b>도장 깨기</b>: 트레이너 10명을 차례로 이기면 배지! 배지 10개면 최종 보스가 나타나요.</li>
-   <li><b>레벨</b>: 대결하면 공룡이 경험치를 얻어요. Lv.10에 무늬가 바뀌고, Lv.20에 금빛 완전체로 진화해요.</li>
-   <li><b>날씨</b>: 비 · 눈 · 폭염 · 강풍 · 별빛 밤마다 강해지는 속성(+10%)과 약해지는 속성(−10%)이 있어요.</li>
-   <li><b>교체 · 합동기</b>: 1:1에서는 교체 공룡 2마리 중 한 번 바꿀 수 있고(S), 2:2에서는 둘 다 에너지 50이면 합동기(C)!</li>
-   <li><b>수첩</b>: 하루 미션 3개, 도감 보상(10·20·30종), 내 기록과 랭킹. 연맹 동료와 함께 이기면 친밀도가 올라 선물을 줘요.</li>
-   <li><b>탐험</b>: 깊이 들어갈수록, 탐험 레벨이 오를수록 높은 등급 공룡이 나타나요. 숨은 공룡 찾기도 있어요. 대결 중에는 탐험할 수 없어요.</li></ol>
-   <p>키보드: 1 기본 공격 · 2 방어 · 3~6 스킬 카드 · F 파이널 어빌리티 · T 대상 바꾸기(2:2) · C 합동기(2:2) · S 교체(1:1)</p></details>
+  <div class="rules"><b>규칙은 딱 3가지</b><ol>
+   <li>공룡을 골라 싸워요. 매 턴 <b>기본 공격 · 방어 · 스킬 카드</b> 중 하나!</li>
+   <li>스킬 카드는 한 판에 <b>3장까지</b>. 3장째(또는 파이널 선언 스킬)를 쓰면 바로 끝나고, <b>남은 체력이 많은 쪽</b>이 이겨요.</li>
+   <li>등급이나 레벨이 낮으면 <b>도전자 보너스</b>(능력치 보정 + 위기 때 역전 찬스)를 받아요. 약한 공룡으로도 이길 수 있어요!</li></ol></div>
+  <details><summary>더 알아보기</summary><ul>
+   <li><b>상성</b>: 맵과 날씨마다 강해지는 속성이 있어요. 칩에 "유리"라고 뜨면 위력이 올라가요.</li>
+   <li><b>2:2</b>: 탐험에서 만난 트레이너와 연맹을 맺으면 함께 싸워요. 둘 다 에너지 50이면 합동기(C)!</li>
+   <li><b>1:1 교체</b>: 대결 전에 교체 공룡을 골라 두면, 싸우는 중에 한 번 바꿀 수 있어요(S).</li>
+   <li><b>성장</b>: 대결하면 공룡 레벨이 올라요. Lv.10·20에 모습이 바뀌어요.</li>
+   <li><b>도장 깨기</b>: 트레이너 10명을 차례로 이기면 배지, 그다음 보스!</li>
+   <li><b>코인</b>: 승리금 · 하루 미션 · 탐험 보물로 모아서 상점에서 써요. 상대 공룡을 안 데려가면 승리금 2배.</li></ul>
+   <p>키보드: 1 기본 공격 · 2 방어 · 3~6 스킬 · F 파이널 · T 대상(2:2) · C 합동기 · S 교체</p></details>
   <button class="link" id="reset">모든 기록 지우기</button></div>`);
   const nm=i=>$('#n'+i).value.trim();
   const bad=n=>!n||n==='CPU'||NPCN.includes(n);
@@ -300,7 +297,7 @@ function wildFind(reg,depth,lv,boost=0){const fx=MAPFX[reg],dp=depth+boost;
 async function trip(name,reg,depth,again,home){const pl=player(name),lv=lvOf(pl);showMenu(false);MAPNOW=MAP[reg];GM.map=reg;bgm(reg);if(depth===1)mis(name,'explore');
   const lead=leadOf(name)||{base:'proto',col:null,acc:'none',nick:'',bond:0,pers:'none'};
   const f=mkF(0,lead,name,null,true);f.x=56;f.face=1;f.trip=true;F=[f];banner(`<small>${esc(MAP[reg].n)}</small>깊이 ${depth}/${DEPTH}`,'sk',900);
-  for(let i=0;i<4;i++){SFX.step();await tween(f,'x',f.x+55,.45,e=>e);if(i<3)txt(f.x,FEET-96,pick(['총총','두리번','킁킁','…','어디 보자','깊이깊이']),'#ffffff',11,.9)}
+  for(let i=0;i<4;i++){SFX.step();await tween(f,'x',f.x+55,.45,e=>e);if(i===1)f.say={t:pick(['어디 보자…','이쪽인가?','조용하네.','뭐가 있을까?']),life:1.3}}
   pl.exp=(pl.exp||0)+1;save();
   const r=Math.random(),full=mine(name).length>=MAX_OWN;
   const ev=r<.42?'wild':r<.58?'trace':r<.72?'npc':r<.86?'gold':r<.91?'egg':'none';
