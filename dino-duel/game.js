@@ -135,7 +135,7 @@ function drawOwners(c){F.forEach(f=>{if(!f.own)return;const s=f.slot||0,x=f.trip
   let im=ownerPose(f.own,r,f.trip?(T*5|0):0);if(pic&&!(im.complete&&im.naturalWidth))im=ownerCanvas(f.own);
   const k=pic?76/150:1.5,w=pic?(im.naturalWidth||im.width)*k:48,h=pic?(im.naturalHeight||im.height)*k:66,fade=lost&&!TPOSE[(f.own.i|0)%TRN].down;
   c.globalAlpha=f.ko&&(fade||!pic)?.55:1;c.imageSmoothingEnabled=pic;
-  if(!pic||im.complete)c.drawImage(im,Math.round(x-w/2),Math.round(FEET+2-h-(r==='down'?0:hop)),Math.round(w),Math.round(h));c.imageSmoothingEnabled=false;c.globalAlpha=1})}
+  if(!pic||im.complete){const fl=f.p===0;c.save();c.translate(Math.round(x),0);if(fl)c.scale(-1,1);c.drawImage(im,-Math.round(w/2),Math.round(FEET+2-h-(r==='down'?0:hop)),Math.round(w),Math.round(h));c.restore()}c.imageSmoothingEnabled=false;c.globalAlpha=1})}
 function render(){const c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
   const z=SC.cam.z,sx=(Math.random()*2-1)*SC.shake,sy=(Math.random()*2-1)*SC.shake;
   c.setTransform(z,0,0,z,(1-z)*SC.cam.x+sx,(1-z)*SC.cam.y+sy);
