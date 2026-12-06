@@ -198,11 +198,32 @@ function accDraw(g,acc){if(!acc||acc==='none'||g.ex==null)return;g.oy=0;const ex
    case'party':g.tri(hx-3,hy,hx+3,hy,hx,hy-7,'#5cc8f0',0);R(hx-2,hy-2,5,1,'#ffd166');R(hx-1,hy-5,3,1,'#ff5f8f');R(hx-1,hy-9,2,2,'#ffffff');break;
    case'glasses':{const x=ex-1,y=ey-1;[[x,y,5,1],[x,y+4,5,1],[x,y,1,5],[x+4,y,1,5]].forEach(r=>R(...r,'#2b1d3a'));P(x+5,y+2,'#2b1d3a');P(x+6,y+2,'#2b1d3a');R(x+1,y+1,1,1,'#ffffff');break}
    case'star':R(hx+1,hy-2,3,1,'#ffe066');R(hx+2,hy-3,1,3,'#ffe066');P(hx+2,hy-2,'#fff8d6');break;
-   case'sprout':R(hx,hy-3,1,3,'#3f9a4a');R(hx-3,hy-5,3,2,'#7fd860');R(hx+1,hy-5,3,2,'#7fd860');P(hx-3,hy-5,'#a8ec7a');break}}
+   case'sprout':R(hx,hy-3,1,3,'#3f9a4a');R(hx-3,hy-5,3,2,'#7fd860');R(hx+1,hy-5,3,2,'#7fd860');P(hx-3,hy-5,'#a8ec7a');break
+   case'wizard':g.tri(hx-4,hy,hx+4,hy,hx+1,hy-11,'#6a4cc8',0);R(hx-5,hy-1,11,2,'#4a2c98');P(hx,hy-5,'#ffe066');P(hx+1,hy-8,'#ffe066');break
+   case'pirate':R(hx-5,hy-2,11,2,'#2b2b2b');R(hx-3,hy-5,7,3,'#2b2b2b');P(hx,hy-4,'#ffffff');P(hx-1,hy-3,'#ffffff');P(hx+1,hy-3,'#ffffff');R(hx-5,hy-1,11,1,'#c99a1a');break
+   case'shades':{const x=ex-1,y=ey;R(x-1,y,6,3,'#1a1a2a');R(x-4,y,3,1,'#1a1a2a');P(x,y,'#7fd0ff');P(x+1,y,'#7fd0ff');break}
+   case'phones':R(hx-4,hy-3,9,1,'#3a3a4a');R(hx-5,hy-2,1,2,'#3a3a4a');R(hx+5,hy-2,1,2,'#3a3a4a');R(hx-6,hy,3,4,'#ff5f8f');R(hx+4,hy,3,4,'#ff5f8f');break
+   case'halo':R(hx-3,hy-6,7,1,'#ffe066');R(hx-3,hy-4,7,1,'#ffe066');P(hx-4,hy-5,'#ffe066');P(hx+4,hy-5,'#ffe066');P(hx,hy-5,'#fff8c0');break
+   case'cap':R(hx-3,hy-3,7,3,'#ff4d4d');R(hx+3,hy-1,4,1,'#c02a2a');P(hx,hy-4,'#ffffff');R(hx-2,hy-2,2,1,'#ffffff');break
+   case'bunny':R(hx-3,hy-9,2,9,'#ffffff');R(hx+1,hy-10,2,10,'#ffffff');R(hx-3,hy-7,1,5,'#ffb3c7');R(hx+1,hy-8,1,6,'#ffb3c7');break
+   case'chef':R(hx-3,hy-2,7,2,'#ffffff');g.ell(hx,hy-5,4,3,'#ffffff',0);P(hx-2,hy-6,'#e8e8f0');P(hx+2,hy-5,'#e8e8f0');break}}
+function neckDraw(g,cos){if(!cos||cos==='none'||g.ex==null)return;g.oy=0;const nx=g.ex-3,ny=g.ey+SOY+5;
+  const P=(x,y,c)=>g.p(x,y,c,0),R=(x,y,w,h,c)=>g.rect(x,y,w,h,c,0);
+  switch(cos){
+   case'scarf':R(nx-3,ny,8,2,'#ff5f5f');R(nx-4,ny+2,2,4,'#ff5f5f');[nx-2,nx+1,nx+4].forEach(x=>P(x,ny,'#ffffff'));P(nx-4,ny+4,'#ffffff');break
+   case'bowtie':R(nx-3,ny,3,3,'#ff4d6d');R(nx+1,ny,3,3,'#ff4d6d');P(nx,ny+1,'#b0203d');break
+   case'cape':g.tri(nx,ny,nx-13,ny+13,nx-3,ny+15,'#d62828',0);g.tri(nx-1,ny+1,nx-9,ny+11,nx-3,ny+13,'#ff5a4a',0);R(nx-2,ny,5,1,'#ffd23f');break
+   case'bell':R(nx-3,ny,7,1,'#ff4d6d');R(nx-1,ny+1,3,3,'#ffd23f');P(nx,ny+3,'#8a6a00');P(nx-1,ny+1,'#fff8c0');break
+   case'medal':R(nx-2,ny,1,3,'#4fb3ff');R(nx+2,ny,1,3,'#4fb3ff');R(nx-1,ny+3,3,3,'#ffd23f');P(nx,ny+4,'#fff8c0');break
+   case'lei':for(let i=-4;i<=4;i++)P(nx+i,ny+(i%2?1:0),['#ff5f8f','#ffd166','#ffffff','#9dff7a'][(i+4)%4]);break}}
+// 장식에 테두리 둘러주기 (밝은 색이 몸에 묻히지 않게)
+function decorate(g,fn){const before=g.d.slice();fn();const w=g.w,h=g.h,add=[];
+  for(let i=0;i<g.d.length;i++){if(g.d[i]===before[i])continue;const x=i%w,y=(i/w)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)return;const j=Y*w+X;if(!g.d[j])add.push(j)})}
+  add.forEach(j=>{if(!g.d[j]){g.d[j]=OUT;g.t[j]=0}})}
 function sprite(look,evo){look=lk(look);const d=DINO[look.base],col=look.col||d.col;
-  const k=look.base+(evo?'E':'B')+col.c+col.b+col.a+(look.acc||'');if(SPR[k])return SPR[k];
+  const k=look.base+(evo?'E':'B')+col.c+col.b+col.a+(look.acc||'')+(look.cos||'');if(SPR[k])return SPR[k];
   const g=new G(44,44,SOY);g.o=d.opt||{};const ft=FEAT[look.base]||{};if(ft.pre)ft.pre(g,col.c,col.b,col.a,evo);
-  DRAW[d.shape||look.base](g,col.c,col.b,col.a,evo);if(ft.post)ft.post(g,col.c,col.b,col.a,evo);accDraw(g,look.acc);
+  DRAW[d.shape||look.base](g,col.c,col.b,col.a,evo);if(ft.post)ft.post(g,col.c,col.b,col.a,evo);const ex=g.ex,ey=g.ey;decorate(g,()=>{neckDraw(g,look.cos);g.ex=ex;g.ey=ey;accDraw(g,look.acc)});
   const img=g.canvas();return SPR[k]={img,white:whiteOf(img)}}
 const TINT={};
 function tint(look,evo,col){look=lk(look);const s=sprite(look,evo).img,k=s.__id||(s.__id=Math.random().toString(36))+col;if(TINT[k])return TINT[k];const c=document.createElement('canvas');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return TINT[k]=c}
@@ -349,6 +370,52 @@ const MAPS=[
   anim(x,t){[[60,'255,122,217',1],[240,'255,209,102',-1.3],[420,'125,249,255',.8]].forEach(([px,c,s])=>{const a=Math.sin(t*s)*60;x.fillStyle=`rgba(${c},.13)`;x.beginPath();x.moveTo(px,0);x.lineTo(px+a-40,GY+30);x.lineTo(px+a+40,GY+30);x.closePath();x.fill()})},
   amb(dt){if(Math.random()<dt*3)part({x:rnd(20,W-20),y:GY,vx:rnd(-10,10),vy:-rnd(14,26),life:5,sz:1,col:pick(['#ff7ad9','#ffd166','#7df9ff']),shape:'note',layer:0})}},
 ];
+
+// ===== 4판: 새 지역 6곳 (탐험 · 대결 모두) =====
+MAPS.push(
+ {id:'fossil',n:'화석 발굴지',el:'rock',
+  draw(x){bands(x,['#f6c98a','#f8d7a0','#fae4b8','#fcefd0'],0,GY);disc(x,80,46,16,'#fff6dc');
+   [[0,70,150],[330,60,150]].forEach(([px,py,w])=>{x.fillStyle='#c99a5a';x.fillRect(px,py,w,GY-py);x.fillStyle='#b0824a';for(let y=py+10;y<GY;y+=12)x.fillRect(px,y,w,3);x.fillStyle='#e0b878';x.fillRect(px,py,w,4)});
+   x.fillStyle='#f6ecd8';[[30,110,40,4],[44,104,4,16],[60,104,4,16],[360,96,50,4],[372,90,4,14],[390,90,4,14],[404,90,4,14],[420,130,14,10]].forEach(r=>x.fillRect(...r));disc(x,96,112,7,'#f6ecd8');disc(x,98,110,2,'#b0824a');
+   ground(x,GY,'#e8c48a','#d6a868','#b88a50',31);x.strokeStyle='#8a5a32';x.lineWidth=1;[[150,214,180,36]].forEach(([a,b,c,d])=>x.strokeRect(a,b,c,d));x.fillStyle='#8a5a32';[150,210,270,330].forEach(px=>x.fillRect(px-1,212,3,4))},
+  anim(x,t){x.fillStyle='rgba(255,240,200,.25)';const o=(t*12)%W;x.fillRect(o,GY-30,60,2)},
+  amb(dt){if(Math.random()<dt*8)part({x:-4,y:rnd(GY-30,H),vx:rnd(30,60),vy:rnd(-3,3),life:8,sz:1,col:'#fff0c8',layer:0})}},
+ {id:'mushroom',n:'버섯 숲',el:'poison',
+  draw(x){bands(x,['#0f2a2a','#143636','#1a4440','#22524a'],0,GY);
+   [[60,GY,110,40,'#ff5f8f'],[175,GY,60,24,'#ffd166'],[305,GY,130,50,'#b46cff'],[430,GY,80,32,'#ff7a59']].forEach(([px,py,h,r,c])=>{x.fillStyle='#e8e0c8';x.fillRect(px-6,py-h,12,h);
+    x.fillStyle=c;for(let y=-r;y<=0;y++){const w=Math.floor(Math.sqrt(r*r-y*y));x.fillRect(px-w,py-h+y,w*2,1)}x.fillStyle='#ffffff';[[-r/2,-r/2],[r/3,-r/1.6],[0,-r/4]].forEach(([dx,dy])=>disc(x,px+dx,py-h+dy,2,'#ffffff'))});
+   ground(x,GY,'#3a6a4a','#2a4a3a','#1f3a2c',23)},
+  anim(x,t){[[60,GY-80],[300,GY-95],[180,GY-50],[420,GY-60]].forEach(([px,py],i)=>{x.fillStyle=`rgba(255,255,200,${.08+.08*Math.sin(t*2+i)})`;x.fillRect(px-30,py-30,60,40)})},
+  amb(dt){if(Math.random()<dt*10)part({x:rnd(0,W),y:rnd(60,GY),vx:rnd(-4,4),vy:-rnd(4,10),life:4,sz:1,col:pick(['#d8ff6a','#ffb3e0','#b4f0ff']),shape:'glow',layer:0})}},
+ {id:'falls',n:'무지개 폭포',el:'water',
+  draw(x){bands(x,['#8fe0ff','#b0ecff','#d0f6ff','#eafcff'],0,GY);cloud(x,60,24,.8,'#ffffff');
+   x.fillStyle='#4a8a3a';x.fillRect(0,60,190,GY-60);x.fillRect(290,60,190,GY-60);x.fillStyle='#6ab04c';x.fillRect(0,60,190,8);x.fillRect(290,60,190,8);
+   x.fillStyle='#3a7a2e';const r=rng(8);for(let i=0;i<60;i++){const px=r()*W|0;if(px>180&&px<300)continue;x.fillRect(px,70+r()*120|0,6,3)}
+   x.fillStyle='#bff0ff';x.fillRect(190,64,100,GY-64);x.fillStyle='#e6fbff';x.fillRect(196,64,8,GY-64);
+   x.globalAlpha=.75;[['#ff5f5f',60],['#ffb347',56],['#ffe066',52],['#7dd87d',48],['#5fb8ff',44],['#a58bff',40]].forEach(([c,rr])=>{x.fillStyle=c;for(let a=0;a<Math.PI;a+=.008)x.fillRect(Math.round(240+Math.cos(a)*rr*2.6),Math.round(132-Math.sin(a)*rr*1.5),3,3)});x.globalAlpha=1;
+   ground(x,GY,'#7ad860','#5cb84a','#4a9a3a',41);x.fillStyle='#8fdcff';x.fillRect(160,GY,160,14)},
+  anim(x,t){x.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<14;i++){const y=44+((t*90+i*37)%(GY-44));x.fillRect(186+(i*29)%108,y,4,10)}x.fillStyle='rgba(255,255,255,.5)';x.fillRect(170,GY-6,140,4)},
+  amb(dt){if(Math.random()<dt*14)part({x:rnd(180,300),y:GY,vx:rnd(-30,30),vy:-rnd(10,40),life:1.5,sz:2,col:'#ffffff',layer:1})}},
+ {id:'desert',n:'사막 오아시스',el:'fire',
+  draw(x){bands(x,['#ffb347','#ffc766','#ffd98a','#ffe8b0'],0,GY);disc(x,380,50,26,'#fff3a0');
+   [[0,GY,'#e8a85a',70],[160,GY,'#f0b86a',50],[320,GY,'#e8a85a',80]].forEach(([px,py,c,h])=>poly(x,[px-40,py,px+90,py-h,px+220,py],c));
+   ground(x,GY,'#f6d08a','#ebbd70','#d8a458',51);x.fillStyle='#4fb3ff';x.fillRect(190,GY+18,110,12);x.fillStyle='#8fdcff';x.fillRect(196,GY+18,98,3);
+   palm(x,170,GY+20,70,'#8a5a32','#3f9a4a');palm(x,310,GY+22,56,'#8a5a32','#3f9a4a')},
+  anim(x,t){x.fillStyle=`rgba(255,255,255,${.08+.05*Math.sin(t*4)})`;for(let y=GY-40;y<GY;y+=6)x.fillRect(Math.sin(t*3+y)*4,y,W,2)},
+  amb(dt){if(Math.random()<dt*14)part({x:-4,y:rnd(GY-10,H),vx:rnd(50,90),vy:rnd(-4,2),life:6,sz:1,col:'#ffe0a0',layer:0})}},
+ {id:'flower',n:'꽃밭 언덕',el:'grass',
+  draw(x){bands(x,['#9fe0ff','#bdeaff','#dcf6ff','#f2fff0'],0,GY);cloud(x,90,40,1,'#ffffff');cloud(x,350,30,1.2,'#ffffff');
+   ridge(x,'#8ad86a',GY-10,50,4,4,.7);ground(x,GY,'#9be15d','#7ac84a','#5ea83a',61);
+   const r=rng(5);for(let i=0;i<120;i++){const px=r()*W|0,py=(GY-30+r()*(H-GY+30))|0;x.fillStyle=pick(['#ff5f8f','#ffd166','#ffffff','#b79cff','#ff9f68']);x.fillRect(px,py,3,3);x.fillStyle='#fff6a0';x.fillRect(px+1,py+1,1,1)}},
+  anim(x,t){},
+  amb(dt){if(Math.random()<dt*4)part({x:rnd(0,W),y:rnd(GY-60,GY+20),vx:rnd(-20,20),vy:rnd(-10,5),life:4,sz:2,col:pick(['#ffb3c7','#fff3a0','#ffffff']),shape:'leaf',layer:1})}},
+ {id:'firefly',n:'반딧불 숲',el:'shadow',
+  draw(x){bands(x,['#06101e','#0a1a2a','#0e2436','#132e40'],0,GY);disc(x,400,46,14,'#f6f0c8');
+   [[20,90],[90,70],[160,100],[320,80],[390,95],[455,75]].forEach(([px,h])=>{x.fillStyle='#071612';x.fillRect(px,GY-h-40,10,h+40);poly(x,[px-26,GY-h,px+36,GY-h,px+5,GY-h-70],'#0a201a')});
+   ground(x,GY,'#1f3a2a','#142a1e','#0c1e14',71)},
+  anim(x,t){},
+  amb(dt){if(Math.random()<dt*12)part({x:rnd(0,W),y:rnd(40,GY+20),vx:rnd(-8,8),vy:rnd(-8,8),life:3,sz:2,col:pick(['#e8ff6a','#b8ff7a','#fff6a0']),shape:'glow',layer:0})}},
+);
 const MAP=Object.fromEntries(MAPS.map(m=>[m.id,m]));
 const BGC={};
 function mapBg(m){if(BGC[m.id])return BGC[m.id];const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;m.draw(x);return BGC[m.id]=c}

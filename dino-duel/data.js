@@ -260,6 +260,31 @@ const MAX_OWN=12;
 const MAPFX={volcano:{g:['fire','rock'],b:['ice','grass']},jungle:{g:['grass','poison'],b:['ice','cosmic']},glacier:{g:['ice','wind'],b:['fire','grass']},
  beach:{g:['water','light'],b:['elec','fire']},canyon:{g:['rock','fire'],b:['water','grass']},sky:{g:['wind','elec'],b:['rock','poison'],note:'하늘을 나는 공룡은 회피 +10%'},
  storm:{g:['elec','wind'],b:['water','light']},swamp:{g:['poison','shadow'],b:['light','sound']},cave:{g:['light','rock'],b:['wind','shadow']},
+ fossil:{g:['rock','shadow'],b:['water','elec']},mushroom:{g:['poison','grass'],b:['fire','wind']},falls:{g:['water','light'],b:['fire','rock']},
+ desert:{g:['fire','wind'],b:['water','ice']},flower:{g:['grass','sound'],b:['poison','ice']},firefly:{g:['shadow','light'],b:['sound','elec']},
  moon:{g:['cosmic','light'],b:['water','grass']},temple:{g:['shadow','sound'],b:['light','cosmic']},stage:{g:['sound','light'],b:['shadow','poison']}};
 const mapAdv=(mid,el)=>!mid||!MAPFX[mid]?0:MAPFX[mid].g.includes(el)?1:MAPFX[mid].b.includes(el)?-1:0;
 const STARTER=['A','B','B','C','C'];
+
+// ===== 4판: 코인 · 코스튬 · 특별 아이템 · 상점 · 뽑기 =====
+const COIN={win:60,lose:15,grade:{C:1,B:1.3,A:1.7,S:2.5}};
+// 머리(head) · 목(neck) 두 칸. ACC에 있던 8가지는 처음부터 무료
+const RAR={n:{n:'일반',c:'#9ad07a',p:80},r:{n:'희귀',c:'#5fb8ff',p:160},l:{n:'전설',c:'#ffb020',p:320}};
+const COS={wizard:{n:'마법사 모자',s:'head',r:'r'},pirate:{n:'해적 모자',s:'head',r:'r'},shades:{n:'선글라스',s:'head',r:'n'},phones:{n:'헤드폰',s:'head',r:'n'},
+ halo:{n:'천사 고리',s:'head',r:'l'},cap:{n:'야구 모자',s:'head',r:'n'},bunny:{n:'토끼 귀',s:'head',r:'r'},chef:{n:'요리사 모자',s:'head',r:'n'},
+ scarf:{n:'목도리',s:'neck',r:'n'},bowtie:{n:'나비넥타이',s:'neck',r:'n'},cape:{n:'영웅 망토',s:'neck',r:'l'},bell:{n:'방울',s:'neck',r:'n'},medal:{n:'금메달',s:'neck',r:'r'},lei:{n:'꽃목걸이',s:'neck',r:'r'}};
+Object.entries(ACC).forEach(([k,n])=>{if(k!=='none')COS[k]={n,s:'head',r:'n',free:1}});
+// 특별 아이템: 상점·뽑기에서만, 대결 준비 때 쓰면 사라져요
+const PITEMS=[
+ {id:'heart',n:'용의 심장',d:'공격력 +25%',ap:f=>{f.atk*=1.25},
+  ic:['.rr..rr.','rRRrrRRr','rRrrrrrr','rrrrrrrr','.rrrrrr.','..rrrr..','...rr...','........'],p:{r:'#ff3d5a',R:'#ffb3c0'}},
+ {id:'rainbow',n:'무지개 비늘',d:'방어력 +25%',ap:f=>{f.def*=1.25},
+  ic:['..rrrr..','.ryyyyr.','ryggggyr','rygbbgyr','rygbbgyr','.ryggyr.','..ryyr..','...rr...'],p:{r:'#ff5f5f',y:'#ffd23f',g:'#5cc85c',b:'#4fb3ff'}},
+ {id:'hourglass',n:'모래시계',d:'궁극기 에너지 꽉 찬 채로 시작',ap:f=>{f.en=100},
+  ic:['wwwwwwww','.wyyyyw.','..wyyw..','...ww...','...ww...','..wyyw..','.wyyyyw.','wwwwwwww'],p:{w:'#c98a4a',y:'#ffe066'}},
+ {id:'phoenix',n:'불사조 깃털',d:'쓰러질 공격을 한 번 버팀',ap:f=>{f.endure=true},
+  ic:['......of','.....ofy','....ofy.','...ofy..','..ofy...','.ofy....','ofy.....','y.......'],p:{o:'#ff7b2e',f:'#ffb02e',y:'#ffe066'}},
+];
+const PITEM=Object.fromEntries(PITEMS.map(i=>[i.id,i]));
+const SHOP={egg:{n:'공룡 알',d:'내 공룡 방에서 부화시켜요',price:200},snack:{n:'공룡 간식',d:'공룡 하나에게 주면 유대 +5',price:25},pitem:120};
+const GACHA={one:100,ten:900};
