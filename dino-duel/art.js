@@ -281,7 +281,9 @@ const OHAIR={short:'짧은 머리',long:'긴 머리',spiky:'삐죽 머리',bun:'
 const OACC={none:'없음',glasses:'안경',goggles:'고글',scarf:'목도리',backpack:'배낭',bow:'리본',hat:'탐험 모자',crown:'왕관'};
 const SKINS=['#ffe0c4','#f6c9a0','#d9a06e','#a86e44','#6e4428'];
 const OWC={};
-function ownerCanvas(o){o=o||{};const k=JSON.stringify(o);if(OWC[k])return OWC[k];
+// 트레이너 캐릭터 그림 10명 (img/t0~t9.png)
+const TRN=10,TRIMG=Array.from({length:TRN},(_,i)=>{const im=new Image();im.src='img/t'+i+'.png';return im});
+function ownerCanvas(o){o=o||{};if(o.k==='p')return TRIMG[(o.i|0)%TRN];const k=JSON.stringify(o);if(OWC[k])return OWC[k];
   const g=new G(32,44,4),kind=o.k||'h',skin=o.skin||'#ffe0c4',top=o.top||'#3fae5a',bot=o.bot||'#4a6a8a',hair=o.hair||'#5a3a2a',sp=o.sp,acc=o.acc||'none';
   const fur=skin,lite=sh(fur,1.55),D='#1c1030';
   const legs=c=>{g.rect(12,31,3,6,c);g.rect(17,31,3,6,c)},shoes=c=>{g.rect(11,36,5,2,c);g.rect(16,36,5,2,c)};
@@ -345,7 +347,7 @@ function randOwner(seed){const r=rng(seed||((Math.random()*1e9)|0)+1),pk=a=>a[Ma
   if(kind==='a')Object.assign(o,{sp:pk(Object.keys(OSP)),skin:pk(['#d9a066','#8a6a5a','#ffffff','#ff9f40','#4a4a5e','#9be15d','#c8c8d6']),top:r()<.5?pk(SWATCH):''});
   if(kind==='x')Object.assign(o,{sp:pk(Object.keys(OEYE)),skin:pk(['#7ddf7a','#b79cff','#5cc8f0','#ff9fd0']),top:'#c8c8d6'});
   return o}
-const ownerKindName=o=>o.k==='a'?OSP[o.sp]||'동물':o.k==='x'?'외계인':'사람';
+const ownerKindName=o=>o.k==='p'?'트레이너':o.k==='a'?OSP[o.sp]||'동물':o.k==='x'?'외계인':'사람';
 
 // ===== 맵 =====
 function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}

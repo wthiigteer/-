@@ -4,9 +4,9 @@ const URLC={};
 function sprURL(look,evo){look=lk(look);const k=JSON.stringify(look)+evo;return URLC[k]||(URLC[k]=sprite(look,evo).img.toDataURL())}
 const spr=(look,evo=false,cls='')=>`<img class="spr ${cls}" src="${sprURL(look,evo)}" alt="">`;
 const iconURL=id=>URLC['i'+id]||(URLC['i'+id]=iconCanvas(ITEM[id]||PITEM[id],1).toDataURL());
-const lookURL=o=>{const k='o'+JSON.stringify(o);return URLC[k]||(URLC[k]=ownerCanvas(o).toDataURL())};
+const lookURL=o=>{if(o.k==='p')return'img/t'+((o.i|0)%TRN)+'.png';const k='o'+JSON.stringify(o);return URLC[k]||(URLC[k]=ownerCanvas(o).toDataURL())};
 const ownURL=n=>lookURL(ownerLook(n));
-const ownImg=(n,cls='')=>`<img class="ava ${cls}" src="${ownURL(n)}" alt="${esc(n)}">`;
+const ownImg=(n,cls='')=>`<img class="ava ${ownerLook(n).k==='p'?'pic':''} ${cls}" src="${ownURL(n)}" alt="${esc(n)}">`;
 const eggURL=()=>URLC.egg||(URLC.egg=eggCanvas().toDataURL());
 const mapURL=m=>URLC['m'+m.id]||(URLC['m'+m.id]=mapBg(m).toDataURL());
 function demo(){MAPNOW=pick(MAPS);GM.map=MAPNOW.id;const a=pick(DINOS),b=pick(DINOS);F=[mkF(0,db.chars[a.id],'',null,true),mkF(1,db.chars[b.id],'',null,true)];F.forEach(f=>f.evo=true)}
@@ -58,7 +58,7 @@ function title(){INTRO=null;$('#intro').hidden=true;demo();showMenu(true);const 
   const need2=i=>GM.size===2&&GM.mode!=='coop'&&(i===0||GM.mode==='duel');
   const upd=()=>{const two=GM.mode!=='cpu';$('#p2f').hidden=!two;$('#p2c').hidden=two;
     [0,1].forEach(i=>{const n=nm(i),o=$('#own'+i),p=db.players[n];const hide=bad(n);document.querySelectorAll(`[data-room="${i}"],[data-ex="${i}"],[data-shop="${i}"],[data-al="${i}"]`).forEach(b=>b.hidden=hide);
-      const av=$('#av'+i);if(av){av.style.visibility=hide?'hidden':'';if(!hide)av.querySelector('img').src=ownURL(n)}
+      const av=$('#av'+i);if(av){av.style.visibility=hide?'hidden':'';if(!hide){const im=av.querySelector('img');im.src=ownURL(n);im.style.imageRendering=ownerLook(n).k==='p'?'auto':'pixelated'}}
       o.innerHTML=hide?'':ownH(n);$('#pst'+i).innerHTML=p&&!hide?`<span class="coin">${p.coin} 코인</span> <span class="lv">탐험 Lv.${lvOf(p)}</span>${p.ally.length?` <span class="al">연맹 ${p.ally.map(esc).join(', ')}</span>`:''}`:'';
       const ap=$('#ap'+i);if(need2(i)&&!hide){const al=p?p.ally:[];if(!al.includes(GM.allySel&&GM.allySel[i]))(GM.allySel=GM.allySel||['',''])[i]=al[0]||'';
         ap.innerHTML=al.length?`<label>2:2 동료 <select data-ally="${i}">${al.map(a=>`<option ${GM.allySel[i]===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label>`:'<small class="warn">연맹 동료가 없어요. 탐험에서 트레이너를 만나 연맹을 맺어요!</small>'}else ap.innerHTML=''});
@@ -106,23 +106,24 @@ const BOTS=['#4a6a8a','#3a4a6a','#6a4a3a','#2e6b3c','#4a4a5e','#c9a26a','#ffffff
 function avatarMk(name,back){const pl=player(name);let st=Object.assign({},ownerLook(name));
   const sw=(key,arr,label)=>`<h3>${label}</h3><div class="sw">${arr.map(c=>`<button class="swc ${st[key]===c?'on':''}" data-k="${key}" data-v="${c}" style="background:${c}" aria-label="${label} ${c}"></button>`).join('')}</div>`;
   const op=(key,obj,label)=>`<h3>${label}</h3><div class="opts">${Object.entries(obj).map(([k,v])=>`<button class="opt ${st[key]===k?'on':''}" data-k="${key}" data-v="${k}">${v}</button>`).join('')}</div>`;
-  const kinds={h:'사람',a:'동물',x:'외계인'};
-  const draw=()=>{M(`<div class="panel mk" style="--pc:#3fae5a"><h2><b>${esc(name)}</b>의 캐릭터 꾸미기</h2><p class="hint">공룡의 주인이 되는 내 캐릭터예요. 사람, 동물, 외계인 중에서 골라요. 대결 때 무대 끝에서 내 공룡을 응원해요!</p>
-    <div class="mkw"><div class="pv"><img class="ava xl hop" src="${lookURL(st)}" alt="미리보기"><p>${esc(name)} · ${ownerKindName(st)}</p><button class="btn sm" id="rnd">랜덤으로!</button></div>
+  const kinds={p:'트레이너',h:'사람',a:'동물',x:'외계인'};
+  const draw=()=>{M(`<div class="panel mk" style="--pc:#3fae5a"><h2><b>${esc(name)}</b>의 캐릭터 꾸미기</h2><p class="hint">공룡의 주인이 되는 내 캐릭터예요. 트레이너 10명 중에서 고르거나, 사람·동물·외계인을 직접 꾸며요. 대결 때 무대 끝에서 내 공룡을 응원해요!</p>
+    <div class="mkw"><div class="pv"><img class="ava xl hop ${st.k==='p'?'pic':''}" src="${lookURL(st)}" alt="미리보기"><p>${esc(name)} · ${ownerKindName(st)}</p><button class="btn sm" id="rnd">랜덤으로!</button></div>
     <div>${op('k',kinds,'종류')}
+     ${st.k==='p'?`<h3>트레이너 고르기</h3><div class="tpick">${Array.from({length:TRN},(_,i)=>`<button class="tp1 ${st.i===i?'on':''}" data-k="i" data-v="${i}"><img src="img/t${i}.png" alt="트레이너 ${i+1}"></button>`).join('')}</div>`:''}
      ${st.k==='h'?op('hs',OHAIR,'머리 모양')+sw('hair',HAIRS,'머리 색')+sw('skin',SKINS,'피부 색'):''}
      ${st.k==='a'?op('sp',OSP,'동물')+sw('skin',FURS,'털 색'):''}
      ${st.k==='x'?op('sp',OEYE,'눈')+sw('skin',ALSK,'피부 색'):''}
-     ${sw('top',st.k==='a'?['',...SWATCH]:SWATCH,st.k==='a'?'옷 색 (첫 칸은 옷 없음)':'옷 색')}
+     ${st.k!=='p'?sw('top',st.k==='a'?['',...SWATCH]:SWATCH,st.k==='a'?'옷 색 (첫 칸은 옷 없음)':'옷 색'):''}
      ${st.k==='h'?sw('bot',BOTS,'바지 색'):''}
-     ${op('acc',OACC,'소품')}
+     ${st.k!=='p'?op('acc',OACC,'소품'):''}
      <div class="row"><button class="big" id="sv">저장</button><button class="btn" id="bk">취소</button></div></div></div></div>`);
    on('[data-k]',b=>{const k=b.dataset.k,v=b.dataset.v;
-     if(k==='k'&&v!==st.k){const r=randOwner();st=Object.assign(r,{k:v},v==='h'?{skin:SKINS[0],hair:HAIRS[1],hs:'short',bot:BOTS[0]}:v==='a'?{sp:'cat',skin:FURS[0]}:{sp:'two',skin:ALSK[0],top:'#c8c8d6'});st.k=v;
+     if(k==='i'){st.i=+v}else if(k==='k'&&v==='p'&&st.k!=='p'){st={k:'p',i:0}}else if(k==='k'&&v!==st.k){const r=randOwner();st=Object.assign(r,{k:v},v==='h'?{skin:SKINS[0],hair:HAIRS[1],hs:'short',bot:BOTS[0]}:v==='a'?{sp:'cat',skin:FURS[0]}:{sp:'two',skin:ALSK[0],top:'#c8c8d6'});st.k=v;
        if(v==='h'){st.top=st.top||SWATCH[5]}}
      else st[k]=v;SFX.sel();draw()});
    document.querySelectorAll('.swc[data-v=""]').forEach(b=>{b.style.background='repeating-linear-gradient(45deg,#fff 0 4px,#e0e0e0 4px 8px)'});
-   $('#rnd').onclick=()=>{st=randOwner();SFX.sel();draw()};
+   $('#rnd').onclick=()=>{st=Math.random()<.5?{k:'p',i:Math.random()*TRN|0}:randOwner();SFX.sel();draw()};
    $('#sv').onclick=()=>{pl.av=st;save();SFX.ok();back()};$('#bk').onclick=()=>{SFX.ok();back()}};draw()}
 function dex(){const fo=fusionOf(db.chars.raptor.owner)?db.chars.raptor.owner:null;
   const row=(d,c)=>`<div class="dx" style="--gc:${GRADE[d.grade].c}">${spr(clook(c))}<b>${grB(d.grade)} ${esc(cname(c))}</b><small>${esc(d.sp)} · ${ELEM[d.el].n}${d.id==='raptor'||d.id==='ptera'?' · 합체 재료':''}${d.explore?' · <em>탐험 전용</em>':''}</small><small class="pasx">${esc(d.pas.n)}: ${esc(d.pas.d)}</small><span class="${c.owner?'ow':'wild'}">${c.owner?(isNPC(c.owner)?'트레이너 ':'')+esc(c.owner):'야생'}</span></div>`;

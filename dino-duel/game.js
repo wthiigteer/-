@@ -15,20 +15,16 @@ const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // ---------- 저장: 한 캐릭터 = 한 주인 ----------
 const DBK='dinoDuel3',BK='dinoDuelBattle';
 const NPCS=[
- ['탐험가 하늘','지도 한 장 들고 온 세상을 누비는 탐험가',{k:'h',hs:'short',skin:'#f6c9a0',hair:'#5a3a2a',top:'#3fae5a',bot:'#c9a26a',acc:'hat'}],
- ['공룡박사 모모','공룡이라면 뭐든 아는 부엉이 박사',{k:'a',sp:'owl',skin:'#b07a4a',top:'#ffffff',acc:'glasses'}],
- ['꼬마 대장 루루','동네 공룡 대장! 지는 걸 제일 싫어해요',{k:'h',hs:'cap',skin:'#ffe0c4',hair:'#3a2a20',top:'#ff5f5f',bot:'#4a6a8a',acc:'none'}],
- ['화석 사냥꾼 도치','협곡에서 화석을 캐다 공룡 친구를 만난 고슴도치',{k:'a',sp:'hedgehog',skin:'#a07a5a',top:'',acc:'goggles'}],
- ['바다소녀 미오','파도랑 같이 자란 바닷가 소녀',{k:'h',hs:'long',skin:'#d9a06e',hair:'#2a4a8a',top:'#5cc8f0',bot:'#ffffff',acc:'bow'}],
- ['번개 형제 빵빵','번개처럼 빠른 걸 좋아하는 토끼 형제',{k:'a',sp:'rabbit',skin:'#fff3dc',top:'#ffd23f',acc:'goggles'}],
- ['그림자 닌자 카게','밤에만 나타나는 조용한 검은 고양이 닌자',{k:'a',sp:'cat',skin:'#3a3a4a',top:'#2a2040',acc:'scarf'}],
- ['아이돌 별님','별나라에서 온 외계인 아이돌',{k:'x',sp:'two',skin:'#b79cff',top:'#ff7ad9',acc:'bow'}],
- ['우주 탐사대 쿠루','공룡을 연구하러 지구에 온 외눈 외계인',{k:'x',sp:'one',skin:'#7ddf7a',top:'#c8c8d6',acc:'backpack'}],
- ['펭귄 선장 펭펭','얼음 바다를 누비는 꼬마 선장',{k:'a',sp:'penguin',skin:'#3a3a4a',top:'',acc:'scarf'}],
- ['여우 마법사 루나','꼬리 끝에 별빛이 반짝이는 여우',{k:'a',sp:'fox',skin:'#ff8a3a',top:'#8f7cf6',acc:'none'}],
- ['개구리 왕자 개굴','늪 나라의 왕자님. 공룡도 왕관도 좋아해요',{k:'a',sp:'frog',skin:'#7ddf7a',top:'#4361ee',acc:'crown'}],
- ['세 눈 박사 조조','눈이 셋이라 공룡 약점도 세 배로 잘 봐요',{k:'x',sp:'three',skin:'#5cc8f0',top:'#ffffff',acc:'none'}],
- ['곰 할아버지 곰돌','숲속 공룡 놀이터를 지키는 곰 할아버지',{k:'a',sp:'bear',skin:'#8a6a5a',top:'#5cc8a0',acc:'glasses'}]];
+ ['꼬마 대장 루루','동네 공룡 대장! 지는 걸 제일 싫어해요',{k:'p',i:0}],
+ ['보랏빛 리나','보라 리본을 단 조용한 소녀. 그림자 공룡을 아껴요',{k:'p',i:1}],
+ ['탐험가 하늘','지도 한 장 들고 온 세상을 누비는 탐험가',{k:'p',i:2}],
+ ['아이돌 별님','무대 위에서 공룡과 함께 노래해요',{k:'p',i:3}],
+ ['그림자 닌자 카게','밤에만 나타나는 조용한 트레이너',{k:'p',i:4}],
+ ['바다소녀 미오','파도랑 같이 자란 바닷가 소녀',{k:'p',i:5}],
+ ['공룡박사 모모','공룡이라면 뭐든 아는 꼬마 박사',{k:'p',i:6}],
+ ['번개 소녀 빵빵','번개처럼 빠른 걸 좋아하는 소녀',{k:'p',i:7}],
+ ['화석 사냥꾼 도치','협곡에서 화석을 캐다 공룡 친구를 만났대요',{k:'p',i:8}],
+ ['벚꽃 소녀 하루','꽃밭에서 공룡과 낮잠 자는 걸 좋아해요',{k:'p',i:9}]];
 const NPCLOOK=Object.fromEntries(NPCS.map(x=>[x[0],x[2]]));
 const NPCN=NPCS.map(x=>x[0]);
 const VPRE=['얼룩','반짝','몽글','털복','꼬마','별빛','바람','솜사탕','방울','콩떡','보들','말랑'];
@@ -44,11 +40,14 @@ const addVariant=(d,grade,owner,bond)=>{const c=makeVariant(grade,owner,bond);d.
 function giveStarter(d,n){const got=[];STARTER.forEach(gr=>{const has=id=>got.some(c=>c.base===id);
   const pool=freeBase(d).filter(x=>x.grade===gr&&!(x.id==='raptor'&&has('ptera'))&&!(x.id==='ptera'&&has('raptor')));
   let c;if(pool.length){c=d.chars[pick(pool).id];c.owner=n;c.bond=5}else c=addVariant(d,gr,n,5);got.push(c)});return got}
-function initNPC(d){NPCS.forEach(([n,desc])=>{if(d.players[n]){d.players[n].desc=desc;return}d.players[n]={npc:true,desc};
+function initNPC(d){Object.keys(d.players).forEach(n=>{const p=d.players[n];if(!p.npc||NPCS.some(x=>x[0]===n))return;
+  Object.values(d.chars).forEach(c=>{if(c.owner===n){if(c.variant)delete d.chars[c.id];else{c.owner=null;c.bond=0}}});delete d.players[n];
+  Object.values(d.players).forEach(q=>{if(q.met)q.met=q.met.filter(x=>x!==n);if(q.ally)q.ally=q.ally.filter(x=>x!==n)})});
+  NPCS.forEach(([n,desc])=>{if(d.players[n]){d.players[n].desc=desc;return}d.players[n]={npc:true,desc};
   const pool=freeBase(d).filter(x=>x.grade==='B'&&x.id!=='raptor'&&x.id!=='ptera');if(pool.length){const c=d.chars[pick(pool).id];c.owner=n;c.bond=20}
   addVariant(d,pick(['B','C']),n,20);addVariant(d,pick(['A','B','C']),n,20)});d.npcInit=true}
 const hashS=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483646,7)+1;
-const ownerLook=n=>!n?null:NPCLOOK[n]||(db.players[n]&&db.players[n].av)||randOwner(hashS(n));
+const ownerLook=n=>!n?null:NPCLOOK[n]||(db.players[n]&&db.players[n].av)||{k:'p',i:hashS(n)%10};
 function fixDB(d){d.chars=d.chars||{};d.players=d.players||{};d.last=d.last||['',''];d.v=3;ensureBase(d);
   Object.values(d.players).forEach(p=>{if(p.npc)return;p.met=p.met||[];p.ally=p.ally||[];p.coin=p.coin==null?100:p.coin;p.inv=p.inv||{};p.cos=p.cos||[];p.exp=p.exp||0;p.snack=p.snack||0;if(!p.av)p.av=null});initNPC(d);return d}
 function loadDB(){let d=null;try{d=JSON.parse(localStorage.getItem(DBK))}catch(e){}
@@ -132,7 +131,8 @@ function drawF(c,f){const s=sprite(f.look,f.evo),fly=f.d.fly?18+Math.sin(T*3+f.p
 // 소유자는 자기 공룡 뒤쪽, 무대 가장자리에 서서 응원해요
 function drawOwners(c){F.forEach(f=>{if(!f.own)return;const s=f.slot||0,x=f.trip?f.x-38:f.p?W-28-s*36:28+s*36,hop=f.trip?Math.abs(Math.sin(T*7))*3:f.cheer>0?Math.abs(Math.sin(T*14))*6:Math.sin(T*2+f.p+s)*1;
   c.globalAlpha=.3;c.fillStyle='#000';c.beginPath();c.ellipse(x,FEET+1,16,4,0,0,7);c.fill();c.globalAlpha=f.ko?.55:1;
-  c.drawImage(ownerCanvas(f.own),Math.round(x-24),Math.round(FEET-61-hop),48,66);c.globalAlpha=1})}
+  const im=ownerCanvas(f.own),pic=f.own.k==='p',h=pic?76:66,w=pic?(im.width||1)*h/(im.height||1):48;c.imageSmoothingEnabled=pic;
+  if(!pic||im.complete)c.drawImage(im,Math.round(x-w/2),Math.round(FEET-(pic?h-2:61)-hop),Math.round(w),h);c.imageSmoothingEnabled=false;c.globalAlpha=1})}
 function render(){const c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
   const z=SC.cam.z,sx=(Math.random()*2-1)*SC.shake,sy=(Math.random()*2-1)*SC.shake;
   c.setTransform(z,0,0,z,(1-z)*SC.cam.x+sx,(1-z)*SC.cam.y+sy);
