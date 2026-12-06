@@ -7,6 +7,7 @@ const iconURL=id=>URLC['i'+id]||(URLC['i'+id]=iconCanvas(ITEM[id]||PITEM[id],1).
 const lookURL=o=>{if(o.k==='p')return'img/t'+((o.i|0)%TRN)+'.png';const k='o'+JSON.stringify(o);return URLC[k]||(URLC[k]=ownerCanvas(o).toDataURL())};
 const ownURL=n=>lookURL(ownerLook(n));
 const ownImg=(n,cls='')=>`<img class="ava ${ownerLook(n).k==='p'?'pic':''} ${cls}" src="${ownURL(n)}" alt="${esc(n)}">`;
+const poseImg=(n,r,cls='')=>{const pp=posePath(ownerLook(n),r);return pp?`<img class="ava pic ${cls}" src="${pp}" alt="${esc(n)}">`:ownImg(n,cls)};
 const eggURL=()=>URLC.egg||(URLC.egg=eggCanvas().toDataURL());
 const mapURL=m=>URLC['m'+m.id]||(URLC['m'+m.id]=mapBg(m).toDataURL());
 function demo(){MAPNOW=pick(MAPS);GM.map=MAPNOW.id;const a=pick(DINOS),b=pick(DINOS);F=[mkF(0,db.chars[a.id],'',null,true),mkF(1,db.chars[b.id],'',null,true)];F.forEach(f=>f.evo=true)}
@@ -242,7 +243,7 @@ function result(w){showMenu(true);const W=F.filter(x=>x.p===w),L=F.filter(x=>x.p
   const bondMsg=[];F.forEach(f=>parts(f.ch).forEach(c=>{c.battles=(c.battles||0)+1;const won=f.p===w;if(won)c.wins=(c.wins||0)+1;const add=won?12:5;c.bond=Math.min(100,(c.bond||0)+add);if(!isNPC(f.name))bondMsg.push(`${esc(cname(c))} 유대 +${add} (${bondName(c.bond)})`)}));
   const gf=Math.max(...L.map(l=>COIN.grade[l.grade]||1)),prize=Math.round(COIN.win*gf*(GM.size>1?1.2:1));
   const notes=[];F.forEach(f=>{if(isNPC(f.name))return;const p=player(f.name);p.exp=(p.exp||0)+(f.p===w?2:1);if(f.p===w){p.coin+=prize;notes.push(`${esc(f.name)} 승리금 +${prize} 코인`)}else{p.coin+=COIN.lose;notes.push(`${esc(f.name)} 참가 보상 +${COIN.lose} 코인`)}});save();
-  const wn=GM.team[w].map(esc).join(' & '),head=`<div class="owns">${GM.team[w].map(n=>ownImg(n,'md hop')).join('')}<span>VS</span>${GM.team[1-w].map(n=>ownImg(n,'md sad2')).join('')}</div><h2><b>${wn}</b> 승리!</h2><div class="duo">${W.map(f=>spr(f.look,true,'lg hop')).join('')}<span>VS</span>${L.map(f=>spr(f.look,false,'lg sad')).join('')}</div>`;
+  const wn=GM.team[w].map(esc).join(' & '),head=`<div class="owns">${GM.team[w].map(n=>poseImg(n,'cheer','md hop')).join('')}<span>VS</span>${GM.team[1-w].map(n=>poseImg(n,'down','md sad2')).join('')}</div><h2><b>${wn}</b> 승리!</h2><div class="duo">${W.map(f=>spr(f.look,true,'lg hop')).join('')}<span>VS</span>${L.map(f=>spr(f.look,false,'lg sad')).join('')}</div>`;
   const msgs=[];
   const after=()=>{F.filter(f=>f.p!==w).forEach(l=>{if(isNPC(l.name)){if(!mine(l.name).length)addVariant(db,pick(['B','C']),l.name,20)}
     else{const pl=player(l.name);if(!mine(l.name).length&&!pl.eggs){pl.eggs=1;msgs.push(`${esc(l.name)}에게 새 알이 생겼어요! 내 공룡 방에서 부화시켜요.`)}}});save()};
@@ -313,10 +314,10 @@ async function trip(name,reg,depth,again,home){const pl=player(name),lv=lvOf(pl)
       P(`<h2>못 찾았어요… <b>${esc(cname(c))}</b>이(가) 숨어 버렸어요</h2><div class="encw">${spr(clook(c),false,'lg run')}<div><p>그래도 탐험은 계속할 수 있어요!</p></div></div>`,nav())};return}
   if(ev==='npc'){const nm=shuffle(NPCN.filter(x=>!pl.met.includes(x)))[0]||pick(NPCN),info=db.players[nm],first=!pl.met.includes(nm);if(first)pl.met.push(nm);save();
     if(!mine(nm).length){addVariant(db,pick(['B','C']),nm,20);save()}const ally=pl.ally.includes(nm);
-    P(`<h2>트레이너 <b>${esc(nm)}</b>을(를) 만났어요!</h2><div class="encw npc"><div class="nps">${ownImg(nm,'lg')}<span class="npd">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'sm')).join('')}</span></div><div><p class="say">"${esc(info.desc)}… ${ally?'연맹 친구! 같이 탐험하니 든든해!':first?'반가워! 언제든 대결하자! 아니면… 같은 편이 될래?':'또 만났네!'}"</p>
+    P(`<h2>트레이너 <b>${esc(nm)}</b>을(를) 만났어요!</h2><div class="encw npc"><div class="nps">${poseImg(nm,'act','lg')}<span class="npd">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'sm')).join('')}</span></div><div><p class="say">"${esc(info.desc)}… ${ally?'연맹 친구! 같이 탐험하니 든든해!':first?'반가워! 언제든 대결하자! 아니면… 같은 편이 될래?':'또 만났네!'}"</p>
       <p class="hint">${esc(nm)}의 공룡 ${mine(nm).length}마리 · 연맹을 맺으면 2:2 대결에서 내 편이 돼요.</p></div></div>`,
       `${ally?'':`<button class="big" id="fight">지금 대결!</button><button class="btn green" id="ally" ${pl.ally.length>=MAXALLY?'disabled':''}>연맹 맺기</button>`}${nav()}`);
-    if($('#ally'))$('#ally').onclick=()=>{pl.ally.push(nm);save();SFX.love();P(`<h2><b>${esc(nm)}</b>과(와) 연맹을 맺었어요!</h2><div class="encw npc"><div class="nps">${ownImg(nm,'lg hop')}<span class="npd">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'sm hop')).join('')}</span></div><div><p class="say">"좋아, 이제 우린 한 팀이야! 2:2 대결에서 같이 싸우자!"</p></div></div>`,nav())};
+    if($('#ally'))$('#ally').onclick=()=>{pl.ally.push(nm);save();SFX.love();P(`<h2><b>${esc(nm)}</b>과(와) 연맹을 맺었어요!</h2><div class="encw npc"><div class="nps">${poseImg(nm,'cheer','lg hop')}<span class="npd">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'sm hop')).join('')}</span></div><div><p class="say">"좋아, 이제 우린 한 팀이야! 2:2 대결에서 같이 싸우자!"</p></div></div>`,nav())};
     if($('#fight'))$('#fight').onclick=()=>{SFX.ok();au();Object.assign(GM,{mode:'cpu',size:1,team:[[name],[nm]],ctl:{[name]:'h',[nm]:'c'},ch:{},prep:{},map:reg,npcSel:nm});db.last[0]=name;save();mapSel()};return}
   if(ev==='gold'){const g=10*depth+(Math.random()*20|0);pl.coin+=g;save();SFX.pop();P(`<h2>반짝이는 <b>보물 상자</b>를 찾았어요!</h2><div class="encw"><div class="steps">💰</div><div><p><b>${g} 코인</b>을 얻었어요! (지금 ${pl.coin} 코인) 깊이 들어갈수록 보물이 커져요.</p></div></div>`,nav());return}
   if(ev==='egg'){pl.eggs=(pl.eggs||0)+1;save();SFX.pop();P(`<h2>풀숲에서 <b>알</b>을 발견했어요!</h2><div class="encw"><img class="spr lg egg shake" src="${eggURL()}" alt=""><div><p>내 공룡 방에서 부화시켜 나만의 공룡을 만들 수 있어요. (알 ${pl.eggs}개)</p></div></div>`,nav());return}

@@ -283,6 +283,11 @@ const SKINS=['#ffe0c4','#f6c9a0','#d9a06e','#a86e44','#6e4428'];
 const OWC={};
 // 트레이너 캐릭터 그림 10명 (img/t0~t9.png)
 const TRN=10,TRIMG=Array.from({length:TRN},(_,i)=>{const im=new Image();im.src='img/t'+i+'.png';return im});
+// 동작별 그림: walk(2장) · act(던지기) · cheer(응원) · down(쓰러짐, 없는 캐릭터도 있음)
+const TPOSE=Array.from({length:TRN},(_,i)=>{const o={},has=[5,9].includes(i)?['walk','act','cheer']:['walk','act','cheer','down'];
+  has.forEach(r=>o[r]=Array.from({length:r==='walk'?2:1},(_,j)=>{const im=new Image();im.src=`img/t${i}_${r}${j}.png`;return im}));return o});
+const posePath=(o,r)=>o&&o.k==='p'&&TPOSE[(o.i|0)%TRN][r]?`img/t${(o.i|0)%TRN}_${r}0.png`:null;
+function ownerPose(o,r,fr=0){if(!o||o.k!=='p'||!r||r==='idle')return ownerCanvas(o);const L=TPOSE[(o.i|0)%TRN][r];return L?L[fr%L.length]:TRIMG[(o.i|0)%TRN]}
 function ownerCanvas(o){o=o||{};if(o.k==='p')return TRIMG[(o.i|0)%TRN];const k=JSON.stringify(o);if(OWC[k])return OWC[k];
   const g=new G(32,44,4),kind=o.k||'h',skin=o.skin||'#ffe0c4',top=o.top||'#3fae5a',bot=o.bot||'#4a6a8a',hair=o.hair||'#5a3a2a',sp=o.sp,acc=o.acc||'none';
   const fur=skin,lite=sh(fur,1.55),D='#1c1030';

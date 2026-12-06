@@ -131,8 +131,11 @@ function drawF(c,f){const s=sprite(f.look,f.evo),fly=f.d.fly?18+Math.sin(T*3+f.p
 // 소유자는 자기 공룡 뒤쪽, 무대 가장자리에 서서 응원해요
 function drawOwners(c){F.forEach(f=>{if(!f.own)return;const s=f.slot||0,x=f.trip?f.x-38:f.p?W-28-s*36:28+s*36,hop=f.trip?Math.abs(Math.sin(T*7))*3:f.cheer>0?Math.abs(Math.sin(T*14))*6:Math.sin(T*2+f.p+s)*1;
   c.globalAlpha=.3;c.fillStyle='#000';c.beginPath();c.ellipse(x,FEET+1,16,4,0,0,7);c.fill();c.globalAlpha=f.ko?.55:1;
-  const im=ownerCanvas(f.own),pic=f.own.k==='p',h=pic?76:66,w=pic?(im.width||1)*h/(im.height||1):48;c.imageSmoothingEnabled=pic;
-  if(!pic||im.complete)c.drawImage(im,Math.round(x-w/2),Math.round(FEET-(pic?h-2:61)-hop),Math.round(w),h);c.imageSmoothingEnabled=false;c.globalAlpha=1})}
+  const pic=f.own.k==='p',lost=f.ko&&!F.some(o=>o.p===f.p&&!o.ko),r=f.trip?'walk':f.cheer>=50?'cheer':lost?'down':f.cheer>0?'act':'idle';
+  let im=ownerPose(f.own,r,f.trip?(T*5|0):0);if(pic&&!(im.complete&&im.naturalWidth))im=ownerCanvas(f.own);
+  const k=pic?76/150:1.5,w=pic?(im.naturalWidth||im.width)*k:48,h=pic?(im.naturalHeight||im.height)*k:66,fade=lost&&!TPOSE[(f.own.i|0)%TRN].down;
+  c.globalAlpha=f.ko&&(fade||!pic)?.55:1;c.imageSmoothingEnabled=pic;
+  if(!pic||im.complete)c.drawImage(im,Math.round(x-w/2),Math.round(FEET+2-h-(r==='down'?0:hop)),Math.round(w),Math.round(h));c.imageSmoothingEnabled=false;c.globalAlpha=1})}
 function render(){const c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
   const z=SC.cam.z,sx=(Math.random()*2-1)*SC.shake,sy=(Math.random()*2-1)*SC.shake;
   c.setTransform(z,0,0,z,(1-z)*SC.cam.x+sx,(1-z)*SC.cam.y+sy);
