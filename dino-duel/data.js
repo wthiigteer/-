@@ -108,3 +108,24 @@ const ITEMS=[
   ic:['...cc...','..cCcc..','.cCccCc.','cCcccccc','.cccCcc.','..cccc..','...cc...','........'],p:{c:'#b388ff',C:'#efe6ff'}},
 ];
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+
+// ===== 등급 · 합체 · 꾸미기 =====
+const GRADE={S:{n:'S',m:1.15,c:'#ff5fd2'},A:{n:'A',m:1.06,c:'#ffb020'},B:{n:'B',m:1,c:'#5fb8ff'},C:{n:'C',m:.94,c:'#9a9ab0'}};
+const BASE_GRADE={cosmo:'S',rex:'A',anky:'A',spino:'A',pachy:'A',brachio:'A',tri:'B',stego:'B',para:'B',dilo:'B',raptor:'B',ptera:'B'};
+DINOS.forEach(d=>d.grade=BASE_GRADE[d.id]);
+// 번개발 + 푸딩 = 합체할 때만 S급
+const FUSION={id:'storm',name:'라이토스',sp:'합체 · 번개발+푸딩',el:'elec',grade:'S',parts:['raptor','ptera'],fly:true,
+ col:{c:'#ffe066',b:'#fff8d6',a:'#4361ee'},hp:180,atk:16,def:12,spd:13,
+ pas:{id:'tempest',n:'뇌운의 날개',d:'치명타 확률 +20%, 모든 공격 15% 회피'},basic:'번개 깃털',
+ sk:[S('천둥 깃털 폭풍','번개 깃털로 3연타',{pow:32,hits:3,fx:'slash',col:'#fff27a'}),
+     S('낙뢰 급강하','하늘에서 번개처럼 내리꽂기! 30% 기절',{pow:36,fx:'dive',col:'#ffe94a',eff:{stun:.3,crit:.2}}),
+     S('폭풍의 눈','다음 공격 회피 + 공격력 상승 + 에너지 30',{self:true,fx:'charge',col:'#9ff3ff',eff:{dodge:1,atkUp:1,energy:30}}),
+     S('뇌신 강림','폭풍과 번개가 하나로! 하늘을 찢는 합체 궁극기',{pow:82,hits:3,acc:100,fx:'godstorm',col:'#fff27a',ult:true,eff:{stun:.5}})]};
+DINO.storm=FUSION;
+const PERS={none:{n:'평범',d:'특별한 점 없음',ap:f=>{}},brave:{n:'용감',d:'공격력 +5%',ap:f=>{f.atk*=1.05}},kind:{n:'다정',d:'체력 +12',ap:f=>{f.maxHp+=12;f.hp+=12}},
+ calm:{n:'신중',d:'방어력 +5%',ap:f=>{f.def*=1.05}},quick:{n:'재빠름',d:'속도 +2',ap:f=>{f.spd+=2}},lazy:{n:'느긋',d:'시작 에너지 +15',ap:f=>{f.en+=15}}};
+const ACC={none:'없음',ribbon:'리본',crown:'왕관',flower:'꽃',party:'고깔모자',glasses:'안경',star:'별핀',sprout:'새싹'};
+const SWATCH=['#ff8a5c','#ffb3c7','#ff5f8f','#ffd166','#fff3b0','#9be15d','#5cc8a0','#5cc8f0','#8ecae6','#4361ee','#b79cff','#8f7cf6','#d9a066','#8a6a5a','#e8e8f0','#4a4a5e'];
+const BOND_LV=[[0,'낯가림'],[20,'친구'],[50,'단짝'],[80,'영혼의 짝']];
+const bondName=b=>BOND_LV.filter(l=>b>=l[0]).pop()[1];
+const MAX_OWN=8;

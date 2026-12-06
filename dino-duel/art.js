@@ -1,13 +1,13 @@
 // ===== 공룡 대결: 픽셀 아트 생성기 =====
-const W=480,H=270,GY=200,FEET=230;
+const W=480,H=270,GY=200,FEET=230,SY=-84,SOY=6;
 const OUT='#2b1d3a';
 function hx(h){h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
 function sh(h,f){return'#'+hx(h).map(v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f))).toString(16).padStart(2,'0')).join('')}
 function rgba(h,a){const[r,g,b]=hx(h);return`rgba(${r},${g},${b},${a})`}
 
 class G{
-  constructor(w,h){this.w=w;this.h=h;this.d=new Array(w*h).fill(null);this.t=new Array(w*h).fill(0)}
-  p(x,y,c,t=1){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=this.w||y>=this.h)return;const i=y*this.w+x;this.d[i]=c;this.t[i]=t}
+  constructor(w,h,oy=0){this.oy=oy;this.w=w;this.h=h;this.d=new Array(w*h).fill(null);this.t=new Array(w*h).fill(0)}
+  p(x,y,c,t=1){x=Math.round(x);y=Math.round(y)+this.oy;if(x<0||y<0||x>=this.w||y>=this.h)return;const i=y*this.w+x;this.d[i]=c;this.t[i]=t}
   ell(cx,cy,rx,ry,c,t){for(let y=Math.floor(cy-ry-1);y<=cy+ry+1;y++)for(let x=Math.floor(cx-rx-1);x<=cx+rx+1;x++){const dx=(x-cx)/(rx+.5),dy=(y-cy)/(ry+.5);if(dx*dx+dy*dy<=1)this.p(x,y,c,t)}}
   rect(x,y,w,h,c,t){for(let j=0;j<h;j++)for(let i=0;i<w;i++)this.p(x+i,y+j,c,t)}
   tri(ax,ay,bx,by,cx,cy,c,t){const x0=Math.floor(Math.min(ax,bx,cx)),x1=Math.ceil(Math.max(ax,bx,cx)),y0=Math.floor(Math.min(ay,by,cy)),y1=Math.ceil(Math.max(ay,by,cy));
@@ -23,7 +23,7 @@ class G{
   canvas(){const c=document.createElement('canvas');c.width=this.w;c.height=this.h;const x=c.getContext('2d'),im=x.createImageData(this.w,this.h);
     this.d.forEach((v,i)=>{if(!v)return;const[r,g,b]=hx(v);im.data.set([r,g,b,255],i*4)});x.putImageData(im,0,0);return c}
 }
-const eye=(g,x,y)=>{g.rect(x,y,3,3,'#1c1030',0);g.p(x,y,'#ffffff',0);g.p(x+2,y+2,'#5d4a9a',0)};
+const eye=(g,x,y)=>{g.ex=x;g.ey=y;g.rect(x,y,3,3,'#1c1030',0);g.p(x,y,'#ffffff',0);g.p(x+2,y+2,'#5d4a9a',0)};
 const blush=(g,x,y)=>g.rect(x,y,2,1,'#ff8fab',0);
 
 // 공룡별 그리기 (44x38, 오른쪽을 봄, 발은 y=35)
@@ -138,16 +138,68 @@ const DRAW={
 };
 const SPR={};
 function whiteOf(cv){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.drawImage(cv,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return c}
-function sprite(id,evo){
-  const k=id+(evo?'E':'B');if(SPR[k])return SPR[k];
-  const d=DINO[id],g=new G(44,38),{c,b,a}=d.col;
-  g.ell=g.ell.bind(g);
-  // 오프셋 1px 위로(아웃라인 공간)
-  DRAW[id](g,c,b,a,evo);
-  const img=g.canvas();return SPR[k]={img,white:whiteOf(img)};
-}
+const lookOf=id=>({base:id,col:null,acc:'none'});
+const lk=l=>typeof l==='string'?lookOf(l):l;
+function accDraw(g,acc){if(!acc||acc==='none'||g.ex==null)return;g.oy=0;const ex=g.ex,ey=g.ey+SOY;let hx=ex+1,hy=ey;
+  for(let y=0;y<g.h;y++){if(g.d[y*g.w+hx]){hy=y;break}}
+  const P=(x,y,c)=>g.p(x,y,c,0),R=(x,y,w,h,c)=>g.rect(x,y,w,h,c,0);
+  switch(acc){
+   case'ribbon':R(hx-4,hy-3,3,3,'#ff5f8f');R(hx+2,hy-3,3,3,'#ff5f8f');R(hx-1,hy-2,3,2,'#ffb3c7');P(hx-4,hy-3,'#ffb3c7');break;
+   case'crown':R(hx-3,hy-2,7,2,'#ffcf3f');P(hx-3,hy-3,'#ffcf3f');P(hx,hy-4,'#ffcf3f');P(hx,hy-3,'#ffcf3f');P(hx+3,hy-3,'#ffcf3f');P(hx,hy-2,'#ff4d6d');R(hx-3,hy-1,7,1,'#c99a1a');break;
+   case'flower':R(hx-1,hy-4,3,1,'#ffffff');R(hx-1,hy-2,3,1,'#ffffff');P(hx-2,hy-3,'#ffffff');P(hx+2,hy-3,'#ffffff');P(hx,hy-3,'#ffd166');P(hx-1,hy-3,'#ffb3c7');P(hx+1,hy-3,'#ffb3c7');break;
+   case'party':g.tri(hx-3,hy,hx+3,hy,hx,hy-7,'#5cc8f0',0);R(hx-2,hy-2,5,1,'#ffd166');R(hx-1,hy-5,3,1,'#ff5f8f');R(hx-1,hy-9,2,2,'#ffffff');break;
+   case'glasses':{const x=ex-1,y=ey-1;[[x,y,5,1],[x,y+4,5,1],[x,y,1,5],[x+4,y,1,5]].forEach(r=>R(...r,'#2b1d3a'));P(x+5,y+2,'#2b1d3a');P(x+6,y+2,'#2b1d3a');R(x+1,y+1,1,1,'#ffffff');break}
+   case'star':R(hx+1,hy-2,3,1,'#ffe066');R(hx+2,hy-3,1,3,'#ffe066');P(hx+2,hy-2,'#fff8d6');break;
+   case'sprout':R(hx,hy-3,1,3,'#3f9a4a');R(hx-3,hy-5,3,2,'#7fd860');R(hx+1,hy-5,3,2,'#7fd860');P(hx-3,hy-5,'#a8ec7a');break}}
+function sprite(look,evo){look=lk(look);const d=DINO[look.base],col=look.col||d.col;
+  const k=look.base+(evo?'E':'B')+col.c+col.b+col.a+(look.acc||'');if(SPR[k])return SPR[k];
+  const g=new G(44,44,SOY);DRAW[look.base](g,col.c,col.b,col.a,evo);accDraw(g,look.acc);
+  const img=g.canvas();return SPR[k]={img,white:whiteOf(img)}}
 const TINT={};
-function tint(id,evo,col){const k=id+evo+col;if(TINT[k])return TINT[k];const s=sprite(id,evo).img,c=document.createElement('canvas');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return TINT[k]=c}
+function tint(look,evo,col){look=lk(look);const s=sprite(look,evo).img,k=s.__id||(s.__id=Math.random().toString(36))+col;if(TINT[k])return TINT[k];const c=document.createElement('canvas');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return TINT[k]=c}
+// 합체 공룡: 번개발 몸 + 푸딩 날개
+DRAW.storm=function(g,c,b,a,e){
+  g.tri(16,16,0,2,8,22,'#bde0fe');g.tri(22,16,42,0,32,22,'#e8fbff');g.tri(16,16,4,6,10,20,'#8ecae6');
+  g.line(14,21,1,14,c,1,2);g.rect(15,25,3,10,c);g.rect(21,25,3,10,c);
+  g.ell(18,22,7,5,c);g.ell(24,17,3,4,c);g.ell(29,12,5,4,c);g.tri(33,11,43,14,33,15,'#ffb703');
+  g.tri(26,9,14,2,26,13,'#4361ee');g.tri(24,10,27,9,21,3,a);g.rect(24,22,3,2,c);
+  if(e){g.tri(27,9,31,8,30,1,'#7df9ff')}
+  g.shade();g.outline();
+  [13,17,21].forEach(x=>g.rect(x,18,2,4,a,0));g.ell(19,24,3,2,b,0);
+  g.line(1,14,-1,10,'#7df9ff',0);g.line(-1,10,2,9,'#7df9ff',0);g.line(2,9,0,5,'#7df9ff',0);
+  g.line(6,6,10,12,'#ffffff',0);g.line(38,4,34,10,'#ffffff',0);
+  eye(g,29,10);blush(g,32,13);g.p(18,34,'#fff',0);g.p(24,34,'#fff',0)};
+// ===== 스킬 카드 아이콘 =====
+const ICON={
+ fire:['....#.....','...##.....','...###.#..','..####.##.','..#####o#.','.###oo###.','.##oooo##.','.##oooo##.','..##oo##..','...####...'],
+ claw:['......#..#','.....#..#.','....#..#..','...#..#..#','..#..#..#.','.#..#..#..','#..#..#...','..#..#....','.#..#.....','#..#......'],
+ dash:['.....#....','.....##...','##...###..','.....####.','###.######','.....####.','##...###..','.....##...','.....#....','..........'],
+ rock:['..........','...####...','..#o####..','.#o######.','.########.','.####d###.','..##dd##..','.#####....','#o#####d..','########d.'],
+ shield:['.########.','#oo######d','#o#######d','#########d','#########d','.#######d.','.#######d.','..#####d..','...###d...','....#d....'],
+ heal:['...####...','...#oo#...','...#o##...','####o#####','#oooo#####','##########','####d#####','...#d##...','...####...','..........'],
+ up:['....##....','...####...','..#o####..','.#o######.','###o####d#','...#o##...','...#o##...','...####...','...####...','...####...'],
+ beam:['..........','..........','##........','#o########','oooooooooo','oooooooooo','#o########','##........','..........','..........'],
+ drop:['....#.....','....##....','...###....','..#####...','..#o####..','.#o######.','.#o######.','.########.','..##dd##..','...####...'],
+ leaf:['.......###','.....#####','...###o###','..###o####','.###o####.','.##o####..','.#o####...','.o####....','o.##......','o.........'],
+ note:['...#######','...#oooo##','...#....##','...#....##','...#....##','.###..####','####.#####','####.#####','.##...###.','..........'],
+ star:['....##....','....##....','...#oo#...','##########','.###oo###.','..######..','..##..##..','.##....##.','.#......#.','..........'],
+ bolt:['.....####.','....####..','...####...','..####....','.#######..','...####...','..####....','.###......','.##.......','#.........'],
+ skull:['..######..','.########.','##########','#oo##oo###','#oo##oo###','##########','.###oo###.','..#.#.#.#.','..######..','..........'],
+ moon:['...####...','..##......','.##.......','##........','##........','##........','##.......#','.##.....##','..########','...####...'],
+ ice:['....#.....','.#..#..#..','..#.#.#...','...ooo....','####o####.','...ooo....','..#.#.#...','.#..#..#..','....#.....','..........'],
+ swirl:['..######..','.#......#.','#..####..#','#.#....#.#','#.#.##.#.#','#.#..#.#.#','#..##..#.#','.#....#..#','..####..#.','.......#..'],
+ fist:['..........','..######..','.#o#o#o##.','.########.','.#########','.########d','.#######d.','..#####d..','..........','..........'],
+ guard:['....##....','...#oo#...','..#o####..','.#o######.','.########.','.########.','..######..','...####...','....##....','..........']};
+const FXICON={flame:'fire',meteor:'fire',slash:'claw',storm:'claw',rush:'dash',dash:'dash',shadowrush:'dash',dive:'dash',thousand:'dash',
+ rocks:'rock',quake:'rock',stomp:'rock',gravity:'swirl',shield:'shield',bubble:'shield',heal:'heal',wish:'star',buff:'up',roar:'up',charge:'bolt',frill:'up',
+ beam:'beam',megabeam:'beam',water:'drop',wave:'drop',tsunami:'drop',vines:'leaf',forest:'leaf',pollen:'leaf',sonic:'note',notes:'note',concert:'note',
+ stars:'star',supernova:'star',lightning:'bolt',godstorm:'bolt',spit:'skull',swamp:'skull',curse:'moon',clones:'moon',spikes:'ice',blizzard:'ice',tornado:'swirl',basic:'fist',guard:'guard'};
+const ART={};
+function cardArt(fxid,col,bg){const k=fxid+col+bg;if(ART[k])return ART[k];const ic=ICON[FXICON[fxid]||'star'];
+  const g=new G(12,12);ic.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')g.p(x+1,y+1,ch==='o'?'#ffffff':ch==='d'?sh(col,.6):col,0)}));g.outline();
+  const c=document.createElement('canvas');c.width=48;c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  x.fillStyle=sh(bg,.55);x.fillRect(0,0,48,32);x.fillStyle=sh(bg,.68);for(let i=-32;i<48;i+=6){x.beginPath();x.moveTo(i,32);x.lineTo(i+32,0);x.lineTo(i+35,0);x.lineTo(i+3,32);x.fill()}
+  x.fillStyle=rgba('#ffffff',.25);disc(x,24,16,13,rgba('#ffffff',.18));x.drawImage(g.canvas(),12,4,24,24);return ART[k]=c.toDataURL()}
 function iconCanvas(it,s=1){const c=document.createElement('canvas');c.width=8*s;c.height=8*s;const x=c.getContext('2d');
   it.ic.forEach((row,y)=>[...row].forEach((ch,xx)=>{if(ch!=='.'){x.fillStyle=it.p[ch];x.fillRect(xx*s,y*s,s,s)}}));return c}
 

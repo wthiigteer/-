@@ -48,7 +48,7 @@ function speedLines(col='255,255,255',dur=.6){return fx(dur,(c,k)=>{c.fillStyle=
 async function lunge(f,dist=16,dur=.12){await tween(f,'ox',dist*f.face,dur);tween(f,'ox',0,.2)}
 async function dashTo(a,d,col,after=true){const tx=(d.x-a.x)-34*a.face;
   const tr=setInterval(()=>{if(after)afterimg(a,col)},30);await tween(a,'ox',tx,.16,e=>e*e);clearInterval(tr)}
-function afterimg(f,col){const s=sprite(f.d.id,f.evo),x=f.x+f.ox,y=FEET+f.oy-(f.d.fly?18:0);fx(.3,(c,k)=>{c.globalAlpha=.5*(1-k);c.translate(x,y);c.scale(f.face,1);c.drawImage(tint(f.d.id,f.evo,col),-44,-72,88,76)},0)}
+function afterimg(f,col){const s=sprite(f.look,f.evo),x=f.x+f.ox,y=FEET+f.oy-(f.d.fly?18:0);fx(.3,(c,k)=>{c.globalAlpha=.5*(1-k);c.translate(x,y);c.scale(f.face,1);c.drawImage(tint(f.look,f.evo,col),-44,SY,88,88)},0)}
 function groundCrack(x,col='#1a0f1a',w=80,dur=1.4){const segs=[];let px=x,py=FEET+4;for(let i=0;i<10;i++){const nx=px+rnd(-w/5,w/5),ny=py+rnd(-6,8);segs.push([px,py,nx,ny]);px=nx;py=Math.max(GY+4,Math.min(H-4,ny))}
   return fx(dur,(c,k)=>{c.globalAlpha=k>.8?(1-k)*5:1;c.strokeStyle=col;c.lineWidth=3;c.beginPath();segs.slice(0,Math.ceil(Math.min(1,k*4)*segs.length)).forEach(s=>{c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3])});c.stroke()},0)}
 function column(x,w,h,col,col2,dur=.9,layer=1){return fx(dur,(c,k)=>{const g=k<.25?k/.25:k>.75?(1-k)/.25:1;const hh=h*g;
@@ -108,7 +108,7 @@ const FXL={
  async wave(a,d,sk,hit){for(let i=0;i<sk.hits;i++){await fx(.45,(c,k)=>{const x=lerp(a.x,d.x+20*a.face,k);for(let j=0;j<6;j++){c.fillStyle=j%2?'#ffffff':sk.col;c.fillRect(x-j*6*a.face-6,FEET-34+j*5+Math.sin(k*10+j)*3,14,6)}c.fillStyle=sk.col;c.fillRect(Math.min(a.x,x),FEET-6,Math.abs(x-a.x),10)},0);
   hit(i);hitHere(d,sk.col,.8);burst(d.x,FEET-10,['#6fd3ff','#ffffff'],14,90,{g:300})}},
  async bubble(a,d,sk,hit){for(let i=0;i<24;i++)setTimeout(()=>part({x:a.x+rnd(-34,34),y:FEET-rnd(0,40),vy:-rnd(20,40),life:1.2,col:'#bff3ff',shape:'ring',sz:pick([2,3,5])}),i*25);return FXL.shield(a,d,sk,hit)},
- async clones(a,d,sk,hit){for(let i=0;i<6;i++){const ox=(i%2?1:-1)*(10+i*6);fx(.8,(c,k)=>{const s=sprite(a.d.id,a.evo);c.globalAlpha=.45*(1-k);c.translate(a.x+ox,FEET);c.scale(a.face,1);c.drawImage(s.img,-44,-72,88,76)},0);await sleep(60)}
+ async clones(a,d,sk,hit){for(let i=0;i<6;i++){const ox=(i%2?1:-1)*(10+i*6);fx(.8,(c,k)=>{const s=sprite(a.look,a.evo);c.globalAlpha=.45*(1-k);c.translate(a.x+ox,FEET);c.scale(a.face,1);c.drawImage(s.img,-44,SY,88,88)},0);await sleep(60)}
   burst(a.x,cy(a),['#9d86ff','#3d2a6a'],20,90);await sleep(300);hit(0);await sleep(200)},
  async curse(a,d,sk,hit){await darkness(.4,'30,0,60');fx(1.1,(c,k,t)=>{c.globalAlpha=k>.8?(1-k)*5:1;c.strokeStyle=sk.col;c.lineWidth=2;c.beginPath();c.ellipse(d.x,FEET+2,40*Math.min(1,k*3),9*Math.min(1,k*3),0,0,7);c.stroke();
   for(let i=0;i<5;i++){const an=i/5*Math.PI*2+t*2;c.fillStyle='#d6b8ff';c.fillRect(d.x+Math.cos(an)*34-2,FEET+2+Math.sin(an)*7-2,4,4)}},0);
@@ -171,13 +171,19 @@ const FXL={
   fx(.7,(c,k)=>{for(let i=0;i<3;i++){bolt(c,d.x+rnd(-20,20),-10,d.x,cy(d),'#ffffff',10-i*3,14);bolt(c,d.x+rnd(-20,20),-10,d.x,cy(d),'#fff27a',4,14)}});flash(1,'255,255,200');hit(0);boom(d.x,cy(d),'#fff27a',2.6);
   for(let i=0;i<12;i++)setTimeout(()=>fx(.12,(c)=>bolt(c,d.x,cy(d),d.x+rnd(-90,90),cy(d)+rnd(-60,40),'#7df9ff',2,6)),i*50);shake(24);await sleep(900);darkness(0)},
  async thousand(a,d,sk,hit){await darkness(.9,'20,0,40');a.alpha=0;for(let i=0;i<sk.hits;i++){const side=i%2?1:-1,yo=rnd(-50,30),x0=d.x+side*150,y0=cy(d)+yo;
-   await fx(.12,(c,k)=>{const s=sprite(a.d.id,a.evo);c.translate(lerp(x0,d.x,k),lerp(y0,cy(d),k)+38);c.scale(-side,1);c.globalAlpha=.9;c.drawImage(tint(a.d.id,a.evo,'#7a5cff'),-44,-72,88,76)});
+   await fx(.12,(c,k)=>{const s=sprite(a.look,a.evo);c.translate(lerp(x0,d.x,k),lerp(y0,cy(d),k)+38);c.scale(-side,1);c.globalAlpha=.9;c.drawImage(tint(a.look,a.evo,'#7a5cff'),-44,SY,88,88)});
    hit(i);hitHere(d,i%2?'#9d6cff':'#ffffff',1);shake(10);flash(.25,'180,120,255');await sleep(60)}
   for(let i=0;i<12;i++)afterimg(Object.assign({},a,{ox:rnd(-200,200)}),'#9d6cff');await sleep(200);boom(d.x,cy(d),'#9d6cff',2.4);a.alpha=1;await sleep(400);darkness(0)},
  async swamp(a,d,sk,hit){await darkness(.6,'40,0,60');const sw=fx(2.2,(c,k,t)=>{const g=Math.min(1,k*3),f=k>.85?(1-k)/.15:1;c.globalAlpha=f;c.fillStyle='#5a1f8a';c.fillRect(d.x-110*g,FEET-6,220*g,30);c.fillStyle='#b45cff';
    for(let i=0;i<14;i++){const x=d.x-100*g+i*16*g,h=10+Math.sin(t*6+i)*8;c.fillRect(x,FEET-6-h,10,h)}},0);
   for(let i=0;i<60;i++)setTimeout(()=>part({x:d.x+rnd(-100,100),y:FEET,vy:-rnd(40,120),life:1,col:pick(['#b45cff','#80ed99','#e8c8ff']),shape:pick(['ring','sq']),sz:pick([2,3,4])}),i*25);
   await sleep(700);await tween(d,'oy',14,.3);hit(0);hitHere(d,'#b45cff',2);flash(.5,'200,120,255');shake(14);await sleep(500);tween(d,'oy',0,.3);await sw;darkness(0)},
+ async godstorm(a,d,sk,hit){await darkness(.9,'10,10,40');const tr=fx(3.2,(c,k,t)=>{for(let j=0;j<26;j++){const yy=FEET-j*9,w=12+j*3;c.globalAlpha=.75;c.fillStyle=j%3?'#e6fbff':'#fff27a';c.fillRect(d.x+Math.sin(t*28+j*.7)*w-6,yy,12,4)}},0);
+  speedLines('255,250,180',3);await tween(a,'oy',-60,.35);
+  for(let i=0;i<sk.hits;i++){await sleep(420);for(let j=0;j<3;j++)fx(.25,(c)=>bolt(c,a.x+a.ox,FEET-130,d.x+rnd(-20,20),cy(d),j?'#7df9ff':'#ffffff',6-j*2,12));
+   flash(.6,'255,255,200');hit(i);hitHere(d,'#fff27a',1.4);shake(14)}
+  await tr;fx(.8,(c,k)=>{for(let i=0;i<4;i++)bolt(c,d.x+rnd(-30,30),-10,d.x,cy(d),i?'#fff27a':'#ffffff',12-i*3,14)});flash(1);boom(d.x,cy(d),'#fff27a',3);
+  for(let i=0;i<5;i++)ringFx(d.x,FEET,'#7df9ff',10,260,.6+i*.15,8);shake(26);await tween(a,'oy',0,.4);await sleep(600);darkness(0)},
  async supernova(a,d,sk,hit){await darkness(1,'0,0,8');const x=(a.x+d.x)/2,y=90;
   const st=fx(3,(c,k,t)=>{for(let i=0;i<80;i++){c.fillStyle=i%5?'#ffffff':'#9fb4ff';c.fillRect((i*71)%W,(i*43)%H,1,1)}},0);
   await fx(1,(c,k)=>{disc(c,x,y,Math.round(30-k*28),'#fff3a0');disc(c,x,y,Math.round(20-k*19),'#ffffff')});
