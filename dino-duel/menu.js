@@ -4,6 +4,9 @@ const URLC={};
 function sprURL(look,evo){look=lk(look);const k=JSON.stringify(look)+evo;return URLC[k]||(URLC[k]=sprite(look,evo).img.toDataURL())}
 const spr=(look,evo=false,cls='')=>`<img class="spr ${cls}" src="${sprURL(look,evo)}" alt="">`;
 const iconURL=id=>URLC['i'+id]||(URLC['i'+id]=iconCanvas(ITEM[id]||PITEM[id],1).toDataURL());
+const lookURL=o=>{const k='o'+JSON.stringify(o);return URLC[k]||(URLC[k]=ownerCanvas(o).toDataURL())};
+const ownURL=n=>lookURL(ownerLook(n));
+const ownImg=(n,cls='')=>`<img class="ava ${cls}" src="${ownURL(n)}" alt="${esc(n)}">`;
 const eggURL=()=>URLC.egg||(URLC.egg=eggCanvas().toDataURL());
 const mapURL=m=>URLC['m'+m.id]||(URLC['m'+m.id]=mapBg(m).toDataURL());
 function demo(){MAPNOW=pick(MAPS);GM.map=MAPNOW.id;const a=pick(DINOS),b=pick(DINOS);F=[mkF(0,db.chars[a.id],'',null,true),mkF(1,db.chars[b.id],'',null,true)];F.forEach(f=>f.evo=true)}
@@ -17,7 +20,7 @@ const leadOf=n=>{const m=mine(n);return m.slice().sort((a,b)=>GRADE[cgrade(b)].m
 const MODES=[['duel','친구와 대결'],['coop','친구와 한 팀'],['cpu','컴퓨터와']];
 const battling=()=>battleOK(loadBattle());
 function title(){INTRO=null;$('#intro').hidden=true;demo();showMenu(true);const n=db.last||['',''];const sb=loadBattle(),ok0=battleOK(sb);
-  const pbox=(i,lab)=>`<label for="n${i}">${lab}</label><input id="n${i}" maxlength="10" value="${esc(n[i]||('공룡친구'+(i+1)))}" autocomplete="off"><div class="own" id="own${i}"></div><div class="pst" id="pst${i}"></div>
+  const pbox=(i,lab)=>`<div class="pid"><button class="avb" data-av="${i}" id="av${i}" aria-label="내 캐릭터 꾸미기"><img alt=""><small>캐릭터</small></button><div><label for="n${i}">${lab}</label><input id="n${i}" maxlength="10" value="${esc(n[i]||('공룡친구'+(i+1)))}" autocomplete="off"></div></div><div class="own" id="own${i}"></div><div class="pst" id="pst${i}"></div>
     <div class="row3"><button class="btn sm" data-room="${i}">내 공룡 방</button><button class="btn sm green" data-ex="${i}">탐험</button><button class="btn sm gold" data-shop="${i}">상점 · 뽑기</button><button class="btn sm" data-al="${i}">트레이너 · 연맹</button></div>
     <div class="allyp" id="ap${i}"></div>`;
   M(`<div class="panel tp">
@@ -49,12 +52,13 @@ function title(){INTRO=null;$('#intro').hidden=true;demo();showMenu(true);const 
     const m=mine(n),eg=db.players[n].eggs||0;return m.slice(0,8).map(c=>spr(clook(c))).join('')+(eg?`<img class="spr egg" src="${eggURL()}" alt="알">`:'')+`<small>${m.length}마리${eg?` · 알 ${eg}개`:''}</small>`};
   const opp=()=>{const p=db.players[nm(0)],met=p&&p.met?p.met.filter(x=>isNPC(x)&&!(p.ally||[]).includes(x)):[];
     $('#opp').innerHTML=`<button class="ob ${!GM.npcSel?'on':''}" data-npc=""><b>랜덤 트레이너</b><small>아무나 만나요</small></button>`+
-     met.map(x=>{const l=leadOf(x);return`<button class="ob ${GM.npcSel===x?'on':''}" data-npc="${esc(x)}">${l?spr(clook(l)):''}<b>${esc(x)}</b><small>${mine(x).length}마리</small></button>`}).join('')+
+     met.map(x=>{const l=leadOf(x);return`<button class="ob ${GM.npcSel===x?'on':''}" data-npc="${esc(x)}">${ownImg(x)}<b>${esc(x)}</b><small>${ownerKindName(ownerLook(x))} · 공룡 ${mine(x).length}마리</small></button>`}).join('')+
      (met.length?'':'<small class="hint">아직 만난 트레이너가 없어요. 탐험을 떠나 보세요!</small>');
     on('[data-npc]',b=>{GM.npcSel=b.dataset.npc;SFX.sel();opp()})};
   const need2=i=>GM.size===2&&GM.mode!=='coop'&&(i===0||GM.mode==='duel');
   const upd=()=>{const two=GM.mode!=='cpu';$('#p2f').hidden=!two;$('#p2c').hidden=two;
     [0,1].forEach(i=>{const n=nm(i),o=$('#own'+i),p=db.players[n];const hide=bad(n);document.querySelectorAll(`[data-room="${i}"],[data-ex="${i}"],[data-shop="${i}"],[data-al="${i}"]`).forEach(b=>b.hidden=hide);
+      const av=$('#av'+i);if(av){av.style.visibility=hide?'hidden':'';if(!hide)av.querySelector('img').src=ownURL(n)}
       o.innerHTML=hide?'':ownH(n);$('#pst'+i).innerHTML=p&&!hide?`<span class="coin">${p.coin} 코인</span> <span class="lv">탐험 Lv.${lvOf(p)}</span>${p.ally.length?` <span class="al">연맹 ${p.ally.map(esc).join(', ')}</span>`:''}`:'';
       const ap=$('#ap'+i);if(need2(i)&&!hide){const al=p?p.ally:[];if(!al.includes(GM.allySel&&GM.allySel[i]))(GM.allySel=GM.allySel||['',''])[i]=al[0]||'';
         ap.innerHTML=al.length?`<label>2:2 동료 <select data-ally="${i}">${al.map(a=>`<option ${GM.allySel[i]===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label>`:'<small class="warn">연맹 동료가 없어요. 탐험에서 트레이너를 만나 연맹을 맺어요!</small>'}else ap.innerHTML=''});
@@ -69,7 +73,7 @@ function title(){INTRO=null;$('#intro').hidden=true;demo();showMenu(true);const 
   const check=i=>{const n=nm(i);if(bad(n)||(i===1&&n===nm(0))){$('#n'+i).classList.add('bad');$('#n'+i).focus();return null}return n};
   const remember=()=>{db.last=[nm(0),nm(1)||db.last[1]||'']};
   const open=(sel,fn)=>on(sel,b=>{const i=+Object.values(b.dataset)[0],n=check(i);if(!n)return;remember();player(n);save();SFX.ok();fn(n)});
-  open('[data-room]',n=>room(n,title));open('[data-ex]',n=>explore(n,title));open('[data-shop]',n=>shop(n,title));open('[data-al]',n=>allies(n,title));
+  open('[data-room]',n=>room(n,title));open('[data-ex]',n=>explore(n,title));open('[data-shop]',n=>shop(n,title));open('[data-al]',n=>allies(n,title));open('[data-av]',n=>avatarMk(n,title));
   $('#dex').onclick=()=>{SFX.ok();dex()};$('#replay').onclick=()=>intro();$('#svp').onclick=()=>{SFX.ok();savePanel()};
   if($('#resume'))$('#resume').onclick=()=>{SFX.ok();au();resumeBattle()};
   $('#reset').onclick=e=>{if(e.target.dataset.sure){try{['dinoDuel1','dinoDuel2',DBK,BK].forEach(k=>localStorage.removeItem(k))}catch(x){}db=fixDB(freshDB());save();title()}else{e.target.dataset.sure=1;e.target.textContent='정말 지울까요? 한 번 더 누르세요'}};
@@ -89,11 +93,37 @@ function title(){INTRO=null;$('#intro').hidden=true;demo();showMenu(true);const 
 const MAXALLY=3;
 function allies(name,back){const p=player(name),met=p.met.filter(isNPC);
   M(`<div class="panel al" style="--pc:#3fae5a"><h2><b>${esc(name)}</b>의 트레이너 수첩 · 연맹</h2><p class="hint">연맹 동료는 2:2 대결에서 내 편으로 함께 싸워요 (최대 ${MAXALLY}명). 연맹 동료와는 맞붙지 않아요.</p>
-   <div class="rgrid">${met.length?met.map(x=>{const al=p.ally.includes(x);return`<div class="rc trn ${al?'ally':''}"><div class="nps">${mine(x).slice(0,3).map(c=>spr(clook(c))).join('')}</div><b>${esc(x)}</b><small>${esc(db.players[x].desc)}</small><small>공룡 ${mine(x).length}마리</small>
+   <div class="rgrid">${met.length?met.map(x=>{const al=p.ally.includes(x);return`<div class="rc trn ${al?'ally':''}"><div class="nps">${ownImg(x,'md')}<span class="npd">${mine(x).slice(0,3).map(c=>spr(clook(c))).join('')}</span></div><b>${esc(x)}</b> <small class="kind">${ownerKindName(ownerLook(x))}</small><small>${esc(db.players[x].desc)}</small><small>공룡 ${mine(x).length}마리</small>
      <button class="btn sm ${al?'':'green'}" data-ally="${esc(x)}" ${!al&&p.ally.length>=MAXALLY?'disabled':''}>${al?'연맹 풀기':'연맹 맺기'}</button></div>`}).join(''):'<p class="hint">아직 만난 트레이너가 없어요. 탐험에서 만나 보세요!</p>'}</div>
    <button class="big" id="bk">돌아가기</button></div>`);
   on('[data-ally]',b=>{const x=b.dataset.ally;if(p.ally.includes(x))p.ally=p.ally.filter(y=>y!==x);else if(p.ally.length<MAXALLY){p.ally.push(x);SFX.love()}save();SFX.sel();allies(name,back)});
   $('#bk').onclick=()=>{SFX.ok();back()}}
+// ---------- 내 캐릭터(소유자) 꾸미기: 사람 · 동물 · 외계인 ----------
+const FURS=['#d9a066','#8a6a5a','#fff3dc','#ff8a3a','#3a3a4a','#9be15d','#c8c8d6','#ffb3c7','#5cc8f0'];
+const ALSK=['#7ddf7a','#b79cff','#5cc8f0','#ff9fd0','#ffd166','#c8c8d6'];
+const HAIRS=['#3a2a20','#6a4a2a','#d9a066','#ffd166','#ff8a5c','#ff5f8f','#4361ee','#5cc8a0','#e8e8f0','#2a2a3a'];
+const BOTS=['#4a6a8a','#3a4a6a','#6a4a3a','#2e6b3c','#4a4a5e','#c9a26a','#ffffff','#ff5f8f'];
+function avatarMk(name,back){const pl=player(name);let st=Object.assign({},ownerLook(name));
+  const sw=(key,arr,label)=>`<h3>${label}</h3><div class="sw">${arr.map(c=>`<button class="swc ${st[key]===c?'on':''}" data-k="${key}" data-v="${c}" style="background:${c}" aria-label="${label} ${c}"></button>`).join('')}</div>`;
+  const op=(key,obj,label)=>`<h3>${label}</h3><div class="opts">${Object.entries(obj).map(([k,v])=>`<button class="opt ${st[key]===k?'on':''}" data-k="${key}" data-v="${k}">${v}</button>`).join('')}</div>`;
+  const kinds={h:'사람',a:'동물',x:'외계인'};
+  const draw=()=>{M(`<div class="panel mk" style="--pc:#3fae5a"><h2><b>${esc(name)}</b>의 캐릭터 꾸미기</h2><p class="hint">공룡의 주인이 되는 내 캐릭터예요. 사람, 동물, 외계인 중에서 골라요. 대결 때 무대 끝에서 내 공룡을 응원해요!</p>
+    <div class="mkw"><div class="pv"><img class="ava xl hop" src="${lookURL(st)}" alt="미리보기"><p>${esc(name)} · ${ownerKindName(st)}</p><button class="btn sm" id="rnd">랜덤으로!</button></div>
+    <div>${op('k',kinds,'종류')}
+     ${st.k==='h'?op('hs',OHAIR,'머리 모양')+sw('hair',HAIRS,'머리 색')+sw('skin',SKINS,'피부 색'):''}
+     ${st.k==='a'?op('sp',OSP,'동물')+sw('skin',FURS,'털 색'):''}
+     ${st.k==='x'?op('sp',OEYE,'눈')+sw('skin',ALSK,'피부 색'):''}
+     ${sw('top',st.k==='a'?['',...SWATCH]:SWATCH,st.k==='a'?'옷 색 (첫 칸은 옷 없음)':'옷 색')}
+     ${st.k==='h'?sw('bot',BOTS,'바지 색'):''}
+     ${op('acc',OACC,'소품')}
+     <div class="row"><button class="big" id="sv">저장</button><button class="btn" id="bk">취소</button></div></div></div></div>`);
+   on('[data-k]',b=>{const k=b.dataset.k,v=b.dataset.v;
+     if(k==='k'&&v!==st.k){const r=randOwner();st=Object.assign(r,{k:v},v==='h'?{skin:SKINS[0],hair:HAIRS[1],hs:'short',bot:BOTS[0]}:v==='a'?{sp:'cat',skin:FURS[0]}:{sp:'two',skin:ALSK[0],top:'#c8c8d6'});st.k=v;
+       if(v==='h'){st.top=st.top||SWATCH[5]}}
+     else st[k]=v;SFX.sel();draw()});
+   document.querySelectorAll('.swc[data-v=""]').forEach(b=>{b.style.background='repeating-linear-gradient(45deg,#fff 0 4px,#e0e0e0 4px 8px)'});
+   $('#rnd').onclick=()=>{st=randOwner();SFX.sel();draw()};
+   $('#sv').onclick=()=>{pl.av=st;save();SFX.ok();back()};$('#bk').onclick=()=>{SFX.ok();back()}};draw()}
 function dex(){const fo=fusionOf(db.chars.raptor.owner)?db.chars.raptor.owner:null;
   const row=(d,c)=>`<div class="dx" style="--gc:${GRADE[d.grade].c}">${spr(clook(c))}<b>${grB(d.grade)} ${esc(cname(c))}</b><small>${esc(d.sp)} · ${ELEM[d.el].n}${d.id==='raptor'||d.id==='ptera'?' · 합체 재료':''}${d.explore?' · <em>탐험 전용</em>':''}</small><small class="pasx">${esc(d.pas.n)}: ${esc(d.pas.d)}</small><span class="${c.owner?'ow':'wild'}">${c.owner?(isNPC(c.owner)?'트레이너 ':'')+esc(c.owner):'야생'}</span></div>`;
   const others=Object.values(db.chars).filter(c=>c.custom&&c.owner);
@@ -156,9 +186,9 @@ function maker(name,ch,back){const isNew=!ch;const st=ch?{base:ch.base,nick:ch.n
 const humans=()=>GM.team.flat().filter(n=>GM.ctl[n]==='h');
 const sideOf=n=>GM.team[0].includes(n)?0:1;
 function curtain(name,next,what){if(humans().length<2)return next();const i=sideOf(name),others=humans().filter(x=>x!==name);
-  M(`<div class="panel curtain" style="--pc:${PC[i]}"><h2><b>${esc(name)}</b> 차례!</h2><p>${what}<br>${others.map(esc).join(', ')}은(는) 잠깐 화면을 보지 마세요.</p><button class="big" id="ok">준비됐어요</button></div>`);
+  M(`<div class="panel curtain" style="--pc:${PC[i]}">${ownImg(name,'lg hop')}<h2><b>${esc(name)}</b> 차례!</h2><p>${what}<br>${others.map(esc).join(', ')}은(는) 잠깐 화면을 보지 마세요.</p><button class="big" id="ok">준비됐어요</button></div>`);
   $('#ok').onclick=()=>{SFX.ok();next()};$('#ok').focus()}
-const vsLine=()=>`<p class="vs">${GM.team.map((t,p)=>`<b style="color:${PC[p]}">${t.map(n=>esc(n)+(GM.ctl[n]==='c'?' <small>(컴퓨터)</small>':'')).join(' & ')}</b>`).join(' <i>VS</i> ')}</p>`;
+const vsLine=()=>`<p class="vs">${GM.team.map((t,p)=>`<b style="color:${PC[p]}">${t.map(n=>ownImg(n,'xs')+esc(n)+(GM.ctl[n]==='c'?' <small>(컴퓨터)</small>':'')).join(' & ')}</b>`).join(' <i>VS</i> ')}</p>`;
 function mapSel(){let cur=GM.map||pick(MAPS).id;
   const draw=()=>{const fx=MAPFX[cur];M(`<div class="panel maps"><h2>싸울 장소를 먼저 골라요</h2>${vsLine()}<p class="hint">맵마다 유리한 속성은 스킬 위력 +15% · 매 턴 에너지 +5, 불리한 속성은 위력 −12% · 방어 −10%</p>
    <div class="mgrid">${MAPS.map(m=>`<button class="mcard ${m.id===cur?'on':''}" data-id="${m.id}"><img src="${mapURL(m)}" alt=""><b>${esc(m.n)}</b><span class="mfx"><i>유리</i>${elChips(MAPFX[m.id].g)}</span><span class="mfx b"><i>불리</i>${elChips(MAPFX[m.id].b)}</span></button>`).join('')}</div>
@@ -211,7 +241,7 @@ function result(w){showMenu(true);const W=F.filter(x=>x.p===w),L=F.filter(x=>x.p
   const bondMsg=[];F.forEach(f=>parts(f.ch).forEach(c=>{c.battles=(c.battles||0)+1;const won=f.p===w;if(won)c.wins=(c.wins||0)+1;const add=won?12:5;c.bond=Math.min(100,(c.bond||0)+add);if(!isNPC(f.name))bondMsg.push(`${esc(cname(c))} 유대 +${add} (${bondName(c.bond)})`)}));
   const gf=Math.max(...L.map(l=>COIN.grade[l.grade]||1)),prize=Math.round(COIN.win*gf*(GM.size>1?1.2:1));
   const notes=[];F.forEach(f=>{if(isNPC(f.name))return;const p=player(f.name);p.exp=(p.exp||0)+(f.p===w?2:1);if(f.p===w){p.coin+=prize;notes.push(`${esc(f.name)} 승리금 +${prize} 코인`)}else{p.coin+=COIN.lose;notes.push(`${esc(f.name)} 참가 보상 +${COIN.lose} 코인`)}});save();
-  const wn=GM.team[w].map(esc).join(' & '),head=`<h2><b>${wn}</b> 승리!</h2><div class="duo">${W.map(f=>spr(f.look,true,'lg hop')).join('')}<span>VS</span>${L.map(f=>spr(f.look,false,'lg sad')).join('')}</div>`;
+  const wn=GM.team[w].map(esc).join(' & '),head=`<div class="owns">${GM.team[w].map(n=>ownImg(n,'md hop')).join('')}<span>VS</span>${GM.team[1-w].map(n=>ownImg(n,'md sad2')).join('')}</div><h2><b>${wn}</b> 승리!</h2><div class="duo">${W.map(f=>spr(f.look,true,'lg hop')).join('')}<span>VS</span>${L.map(f=>spr(f.look,false,'lg sad')).join('')}</div>`;
   const msgs=[];
   const after=()=>{F.filter(f=>f.p!==w).forEach(l=>{if(isNPC(l.name)){if(!mine(l.name).length)addVariant(db,pick(['B','C']),l.name,20)}
     else{const pl=player(l.name);if(!mine(l.name).length&&!pl.eggs){pl.eggs=1;msgs.push(`${esc(l.name)}에게 새 알이 생겼어요! 내 공룡 방에서 부화시켜요.`)}}});save()};
@@ -255,7 +285,7 @@ function wildFind(reg,depth,lv,boost=0){const fx=MAPFX[reg],dp=depth+boost;
   return makeVariant(gr,null,0,pick(good.length&&Math.random()<.6?good:pool))}
 async function trip(name,reg,depth,again,home){const pl=player(name),lv=lvOf(pl);showMenu(false);MAPNOW=MAP[reg];GM.map=reg;
   const lead=leadOf(name)||{base:'proto',col:null,acc:'none',nick:'',bond:0,pers:'none'};
-  const f=mkF(0,lead,name,null,true);f.x=50;f.face=1;F=[f];banner(`<small>${esc(MAP[reg].n)}</small>깊이 ${depth}/${DEPTH}`,'sk',900);
+  const f=mkF(0,lead,name,null,true);f.x=56;f.face=1;f.trip=true;F=[f];banner(`<small>${esc(MAP[reg].n)}</small>깊이 ${depth}/${DEPTH}`,'sk',900);
   for(let i=0;i<4;i++){SFX.step();await tween(f,'x',f.x+55,.45,e=>e);if(i<3)txt(f.x,FEET-96,pick(['총총','두리번','킁킁','…','어디 보자','깊이깊이']),'#ffffff',11,.9)}
   pl.exp=(pl.exp||0)+1;save();
   const r=Math.random(),full=mine(name).length>=MAX_OWN;
@@ -269,11 +299,11 @@ async function trip(name,reg,depth,again,home){const pl=player(name),lv=lvOf(pl)
     P(`<h2>${how} <b>${esc(cname(c))}</b>을(를) 데려왔어요!</h2><div class="encw">${spr(clook(c),false,'lg pop')}<div><p>${esc(name)}의 새 친구가 됐어요. 유대 5에서 시작해요.</p><p class="hint">${mine(name).length}/${MAX_OWN}마리</p></div></div>`,nav())};
   const card=(c,extra='')=>{const d=DINO[c.base],g=cgrade(c);return`<div class="encw" style="--gc:${GRADE[g].c}">${spr(clook(c),false,'lg hop')}<div><h3>${grB(g)} ${esc(cname(c))} <small>${esc(d.sp)}${c.variant?' 변종':''}</small> <span class="chip" style="--c:${ELEM[d.el].c}">${ELEM[d.el].n}</span></h3>
       <p class="pas"><b>특성 · ${esc(d.pas.n)}</b> ${esc(d.pas.d)}</p>${d.explore?'<p class="rare">탐험에서만 만날 수 있는 희귀 공룡!</p>':''}${g==='A'||g==='S'?'<p class="rare">깊은 곳에서만 나타나는 높은 등급 공룡!</p>':''}${extra}${full?`<p class="warn">방이 꽉 찼어요 (최대 ${MAX_OWN}마리). 공룡 방에서 한 마리를 보내줘야 데려올 수 있어요.</p>`:''}</div></div>`};
-  if(ev==='wild'){const c=wildFind(reg,depth,lv),g=cgrade(c),gm=pick(['timing','mash','memory']);
+  if(ev==='wild'){const c=wildFind(reg,depth,lv),g=cgrade(c),gm=pick(['timing','mash','memory','net']);
     P(`<h2>야생의 <b>${esc(cname(c))}</b>이(가) 나타났다!</h2>${card(c,`<p>데려오려면 <b>${MG[gm][0]}</b> 미니게임에 성공해야 해요. (${g}급 난이도) 실패하면 길을 잃고 탐험이 끝나요.</p>`)}`,
       `<button class="big" id="try" ${full?'disabled':''}>잡기 도전!</button><button class="btn" id="let">그냥 보내주기</button>${nav()}`);
     $('#let').onclick=()=>{SFX.ok();depth<DEPTH?trip(name,reg,depth+1,again,home):again()};
-    $('#try').onclick=async()=>{SFX.ok();if(await MG[gm][1](g))return got(c,'성공!');SFX.miss();
+    $('#try').onclick=async()=>{SFX.ok();if(await MG[gm][1](g,clook(c)))return got(c,'성공!');SFX.miss();
       P(`<h2>앗, <b>${esc(cname(c))}</b>이(가) 도망갔어요…</h2><div class="encw">${spr(clook(c),false,'lg run')}<div><p>쫓아가다 길을 잃어서 이번 탐험은 여기까지! 다음엔 꼭 잡을 수 있을 거예요.</p></div></div>`,nav(false))};return}
   if(ev==='trace'){const c=wildFind(reg,depth,lv,1),g=cgrade(c);
     P(`<h2>수상한 <b>발자국</b>을 발견했어요!</h2><div class="encw"><div class="steps">🐾</div><div><p>근처 덤불 어딘가에 공룡이 숨어 있어요. <b>숨은 공룡 찾기</b>에 성공하면 바로 데려올 수 있어요! (조금 더 깊은 곳의 공룡이 숨어 있기도 해요)</p>${full?`<p class="warn">방이 꽉 찼어요.</p>`:''}</div></div>`,
@@ -282,49 +312,69 @@ async function trip(name,reg,depth,again,home){const pl=player(name),lv=lvOf(pl)
       P(`<h2>못 찾았어요… <b>${esc(cname(c))}</b>이(가) 숨어 버렸어요</h2><div class="encw">${spr(clook(c),false,'lg run')}<div><p>그래도 탐험은 계속할 수 있어요!</p></div></div>`,nav())};return}
   if(ev==='npc'){const nm=shuffle(NPCN.filter(x=>!pl.met.includes(x)))[0]||pick(NPCN),info=db.players[nm],first=!pl.met.includes(nm);if(first)pl.met.push(nm);save();
     if(!mine(nm).length){addVariant(db,pick(['B','C']),nm,20);save()}const ally=pl.ally.includes(nm);
-    P(`<h2>트레이너 <b>${esc(nm)}</b>을(를) 만났어요!</h2><div class="encw npc"><div class="nps">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'md')).join('')}</div><div><p class="say">"${esc(info.desc)}… ${ally?'연맹 친구! 같이 탐험하니 든든해!':first?'반가워! 언제든 대결하자! 아니면… 같은 편이 될래?':'또 만났네!'}"</p>
+    P(`<h2>트레이너 <b>${esc(nm)}</b>을(를) 만났어요!</h2><div class="encw npc"><div class="nps">${ownImg(nm,'lg')}<span class="npd">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'sm')).join('')}</span></div><div><p class="say">"${esc(info.desc)}… ${ally?'연맹 친구! 같이 탐험하니 든든해!':first?'반가워! 언제든 대결하자! 아니면… 같은 편이 될래?':'또 만났네!'}"</p>
       <p class="hint">${esc(nm)}의 공룡 ${mine(nm).length}마리 · 연맹을 맺으면 2:2 대결에서 내 편이 돼요.</p></div></div>`,
       `${ally?'':`<button class="big" id="fight">지금 대결!</button><button class="btn green" id="ally" ${pl.ally.length>=MAXALLY?'disabled':''}>연맹 맺기</button>`}${nav()}`);
-    if($('#ally'))$('#ally').onclick=()=>{pl.ally.push(nm);save();SFX.love();P(`<h2><b>${esc(nm)}</b>과(와) 연맹을 맺었어요!</h2><div class="encw npc"><div class="nps">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'md hop')).join('')}</div><div><p class="say">"좋아, 이제 우린 한 팀이야! 2:2 대결에서 같이 싸우자!"</p></div></div>`,nav())};
+    if($('#ally'))$('#ally').onclick=()=>{pl.ally.push(nm);save();SFX.love();P(`<h2><b>${esc(nm)}</b>과(와) 연맹을 맺었어요!</h2><div class="encw npc"><div class="nps">${ownImg(nm,'lg hop')}<span class="npd">${mine(nm).slice(0,3).map(c=>spr(clook(c),false,'sm hop')).join('')}</span></div><div><p class="say">"좋아, 이제 우린 한 팀이야! 2:2 대결에서 같이 싸우자!"</p></div></div>`,nav())};
     if($('#fight'))$('#fight').onclick=()=>{SFX.ok();au();Object.assign(GM,{mode:'cpu',size:1,team:[[name],[nm]],ctl:{[name]:'h',[nm]:'c'},ch:{},prep:{},map:reg,npcSel:nm});db.last[0]=name;save();mapSel()};return}
   if(ev==='gold'){const g=10*depth+(Math.random()*20|0);pl.coin+=g;save();SFX.pop();P(`<h2>반짝이는 <b>보물 상자</b>를 찾았어요!</h2><div class="encw"><div class="steps">💰</div><div><p><b>${g} 코인</b>을 얻었어요! (지금 ${pl.coin} 코인) 깊이 들어갈수록 보물이 커져요.</p></div></div>`,nav());return}
   if(ev==='egg'){pl.eggs=(pl.eggs||0)+1;save();SFX.pop();P(`<h2>풀숲에서 <b>알</b>을 발견했어요!</h2><div class="encw"><img class="spr lg egg shake" src="${eggURL()}" alt=""><div><p>내 공룡 방에서 부화시켜 나만의 공룡을 만들 수 있어요. (알 ${pl.eggs}개)</p></div></div>`,nav());return}
   P(`<h2>조용한 길이었어요…</h2><div class="encw">${spr(clook(lead),false,'lg')}<div><p>${esc(cname(lead))}와(과) 산책하며 유대가 조금 쌓였어요. (유대 +1)</p></div></div>`,nav());
   if(lead.id&&db.chars[lead.id]){lead.bond=Math.min(100,(lead.bond||0)+1);save()}}
 // 숨은 공룡 찾기: 덤불 중 하나에 숨어 있어요. 틀리면 근처일 때 '바스락!'
-function mgFind(g,look){return new Promise(res=>{const cols=g==='A'||g==='S'?4:3,rows=3,n=cols*rows,tries={C:4,B:3,A:3,S:2}[g],at=Math.random()*n|0;let left=tries,end=false;
-  M(`<div class="panel mg"><h2>숨은 공룡 찾기!</h2><p class="hint" id="mh">덤불을 눌러 숨은 공룡을 찾아요. 기회 ${tries}번 · 틀리면 근처 덤불이 바스락거릴 수도!</p>
+function mgFind(g,look){return new Promise(res=>{const cols=4,rows=g==='A'||g==='S'?4:3,n=cols*rows,tries={C:3,B:3,A:3,S:2}[g],move={C:0,B:.6,A:1,S:1}[g],show=g==='C'||g==='B';let at=Math.random()*n|0,left=tries,end=false;
+  M(`<div class="panel mg"><h2>숨은 공룡 찾기!</h2><p class="hint" id="mh">덤불을 눌러 숨은 공룡을 찾아요. 기회 ${tries}번${move?' · 조심! 틀리면 공룡이 옆 덤불로 몰래 옮겨 가요':''}</p>
    <div class="bushes" style="--cols:${cols}">${Array.from({length:n},(_,i)=>`<button class="bush" data-b="${i}" aria-label="덤불 ${i+1}"></button>`).join('')}</div><p class="score" id="sc">${'●'.repeat(left)}</p></div>`);
-  const near=i=>{const x=i%cols,y=i/cols|0,X=at%cols,Y=at/cols|0;return Math.abs(x-X)<=1&&Math.abs(y-Y)<=1};
+  const xy=i=>[i%cols,i/cols|0],near=i=>{const[x,y]=xy(i),[X,Y]=xy(at);return Math.abs(x-X)<=1&&Math.abs(y-Y)<=1};
+  const B=i=>document.querySelector(`[data-b="${i}"]`),reveal=i=>{const t=B(i);t.classList.add('found');t.innerHTML=`<img class="spr" src="${sprURL(look,false)}" alt="">`};
   on('.bush',b=>{if(end||b.disabled)return;const i=+b.dataset.b;b.disabled=true;
-    if(i===at){end=true;b.classList.add('found');b.innerHTML=`<img class="spr" src="${sprURL(look,false)}" alt="">`;SFX.pop();$('#mh').textContent='찾았다!';return setTimeout(()=>res(true),900)}
+    if(i===at){end=true;reveal(i);SFX.pop();$('#mh').textContent='찾았다!';return setTimeout(()=>res(true),900)}
     left--;b.classList.add('empty');SFX.miss();$('#sc').textContent='●'.repeat(left)+'○'.repeat(tries-left);
-    if(near(i)){const t=document.querySelector(`[data-b="${at}"]`);t.classList.remove('rustle');void t.offsetWidth;t.classList.add('rustle');$('#mh').textContent='근처에서 바스락! 바로 옆이에요!'}else $('#mh').textContent='조용해요… 여긴 멀어요.';
-    if(left<=0){end=true;const t=document.querySelector(`[data-b="${at}"]`);t.classList.add('found');t.innerHTML=`<img class="spr" src="${sprURL(look,false)}" alt="">`;setTimeout(()=>res(false),1100)}})})}
-function mgTiming(g){return new Promise(res=>{const zone={C:.26,B:.2,A:.15,S:.1}[g],spd={C:.8,B:1,A:1.25,S:1.5}[g];let tries=0,hits=0,pos=0,dir=1,zs=.2+Math.random()*.55,lock=false,end=false,lt=performance.now();
-  M(`<div class="panel mg"><h2>타이밍 맞추기!</h2><p class="hint">움직이는 막대가 초록 칸에 들어왔을 때 누르세요. 3번 중 2번 성공하면 잡아요! (스페이스 키도 돼요)</p>
+    const wasNear=near(i);
+    if(wasNear&&show){const t=B(at);t.classList.remove('rustle');void t.offsetWidth;t.classList.add('rustle')}
+    if(left>0&&Math.random()<move){const[X,Y]=xy(at),opts=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=X+dx,y=Y+dy,j=y*cols+x;if((dx||dy)&&x>=0&&y>=0&&x<cols&&y<rows&&!B(j).disabled)opts.push(j)}if(opts.length)at=pick(opts)}
+    $('#mh').textContent=wasNear?(show?'근처에서 바스락! 하지만 몰래 움직였을지도…':'가까웠어요! 그런데 발소리가 들려요…'):'조용해요… 여긴 멀어요.';
+    if(left<=0){end=true;reveal(at);setTimeout(()=>res(false),1100)}})})}
+function mgTiming(g){return new Promise(res=>{let zone={C:.16,B:.12,A:.09,S:.065}[g];const spd={C:1.1,B:1.35,A:1.65,S:2}[g],drift={C:0,B:0,A:.12,S:.2}[g];let tries=0,hits=0,pos=0,dir=1,zs=.2+Math.random()*.55,zd=1,lock=false,end=false,lt=performance.now();
+  M(`<div class="panel mg"><h2>타이밍 맞추기!</h2><p class="hint">움직이는 막대가 초록 칸에 들어왔을 때 누르세요. 3번 중 2번 성공하면 잡아요! 성공할수록 칸이 좁아져요${drift?' · 초록 칸도 움직여요!':''} (스페이스 키도 돼요)</p>
    <div class="tbar2"><i class="z" id="z" style="left:${zs*100}%;width:${zone*100}%"></i><b id="mk"></b></div><p class="score" id="sc">○ ○ ○</p><button class="big" id="hit">지금!</button></div>`);
-  const sc=[];const step=now=>{if(end)return;const dt=Math.min(.05,(now-lt)/1000);lt=now;if(!lock){pos+=dir*spd*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}const m=$('#mk');if(m)m.style.left=pos*100+'%'}requestAnimationFrame(step)};requestAnimationFrame(step);
-  const hit=()=>{if(lock||end)return;const ok=pos>=zs&&pos<=zs+zone;tries++;if(ok)hits++;ok?SFX.ok():SFX.miss();sc.push(ok?'●':'✕');$('#sc').textContent=sc.concat(Array(3-tries).fill('○')).join(' ');$('#mk').className=ok?'ok':'no';lock=true;
-   setTimeout(()=>{if(hits>=2||tries-hits>=2||tries>=3){end=true;document.removeEventListener('keydown',kd);return res(hits>=2)}lock=false;$('#mk').className='';zs=.1+Math.random()*.7;$('#z').style.left=zs*100+'%'},550)};
+  const sc=[];const step=now=>{if(end)return;const dt=Math.min(.05,(now-lt)/1000);lt=now;if(!lock){pos+=dir*spd*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}
+    if(drift){zs+=zd*drift*dt;if(zs>1-zone){zs=1-zone;zd=-1}if(zs<0){zs=0;zd=1}const z=$('#z');if(z)z.style.left=zs*100+'%'}const m=$('#mk');if(m)m.style.left=pos*100+'%'}requestAnimationFrame(step)};requestAnimationFrame(step);
+  const hit=()=>{if(lock||end)return;const ok=pos>=zs&&pos<=zs+zone;tries++;if(ok){hits++;zone*=.8}ok?SFX.ok():SFX.miss();sc.push(ok?'●':'✕');$('#sc').textContent=sc.concat(Array(3-tries).fill('○')).join(' ');$('#mk').className=ok?'ok':'no';lock=true;
+   setTimeout(()=>{if(hits>=2||tries-hits>=2||tries>=3){end=true;document.removeEventListener('keydown',kd);return res(hits>=2)}lock=false;$('#mk').className='';zs=.05+Math.random()*(.9-zone);const z=$('#z');z.style.left=zs*100+'%';z.style.width=zone*100+'%'},550)};
   const kd=e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();hit()}};document.addEventListener('keydown',kd);$('#hit').onclick=hit})}
-function mgMash(g){return new Promise(res=>{const need={C:18,B:24,A:30,S:36}[g],TL=6;let n=0,end=false;const t0=performance.now();
-  M(`<div class="panel mg"><h2>연타하기!</h2><p class="hint">${TL}초 안에 버튼을 ${need}번 눌러 게이지를 꽉 채우세요! (스페이스 키도 돼요)</p>
+function mgMash(g){return new Promise(res=>{const need={C:22,B:27,A:32,S:37}[g],TL=6,drain={C:1,B:1.5,A:2,S:2.5}[g];let n=0,end=false;const t0=performance.now();let lt=t0;
+  M(`<div class="panel mg"><h2>연타하기!</h2><p class="hint">${TL}초 안에 게이지를 꽉 채우세요 (${need}칸)! 멈추면 게이지가 줄어들어요. (스페이스 키도 돼요)</p>
    <div class="gauge"><i id="gg"></i></div><p class="score"><span id="tl">${TL.toFixed(1)}</span>초 · <span id="cnt">0</span>/${need}</p><button class="big mash" id="hit">꾹!</button></div>`);
   const fin=ok=>{if(end)return;end=true;clearInterval(iv);document.removeEventListener('keydown',kd);setTimeout(()=>res(ok),400)};
-  const iv=setInterval(()=>{const l=TL-(performance.now()-t0)/1000;const t=$('#tl');if(t)t.textContent=Math.max(0,l).toFixed(1);if(l<=0)fin(n>=need)},100);
-  const hit=()=>{if(end)return;n++;SFX.sel();$('#gg').style.width=Math.min(100,n/need*100)+'%';$('#cnt').textContent=n;if(n>=need){SFX.ok();fin(true)}};
+  const paint=()=>{$('#gg').style.width=Math.min(100,n/need*100)+'%';$('#cnt').textContent=Math.floor(n)};
+  const iv=setInterval(()=>{const now=performance.now(),l=TL-(now-t0)/1000;n=Math.max(0,n-drain*(now-lt)/1000);lt=now;const t=$('#tl');if(t){t.textContent=Math.max(0,l).toFixed(1);paint()}if(l<=0)fin(n>=need)},100);
+  const hit=()=>{if(end)return;n++;SFX.sel();paint();if(n>=need){SFX.ok();fin(true)}};
   const kd=e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if(!e.repeat)hit()}};document.addEventListener('keydown',kd);$('#hit').onclick=hit})}
-function mgMemory(g){return new Promise(async res=>{const len={C:3,B:4,A:5,S:6}[g],pads=[['◆','#ff7a59'],['●','#4fb3ff'],['▲','#5cc85c'],['★','#ffd23f']],seq=Array.from({length:len},()=>Math.random()*4|0);let k=0,ready=false,end=false;
-  M(`<div class="panel mg"><h2>순서 기억하기!</h2><p class="hint" id="mh">반짝이는 순서를 잘 보세요… (${len}개)</p>
-   <div class="pads">${pads.map(([s,c],i)=>`<button class="pad" data-p="${i}" style="--c:${c}" disabled>${s}</button>`).join('')}</div><p class="score" id="sc">${'○'.repeat(len)}</p></div>`);
+function mgMemory(g){return new Promise(async res=>{const len={C:4,B:5,A:6,S:7}[g],mix=g==='A'||g==='S',pads=[['◆','#ff7a59'],['●','#4fb3ff'],['▲','#5cc85c'],['★','#ffd23f']],seq=Array.from({length:len},()=>Math.random()*4|0);let k=0,ready=false,end=false;
+  M(`<div class="panel mg"><h2>순서 기억하기!</h2><p class="hint" id="mh">반짝이는 순서를 잘 보세요… (${len}개${mix?' · 다 보고 나면 자리가 섞여요! 모양으로 기억해요':''})</p>
+   <div class="pads" id="pads">${pads.map(([s,c],i)=>`<button class="pad" data-p="${i}" style="--c:${c}" disabled>${s}</button>`).join('')}</div><p class="score" id="sc">${'○'.repeat(len)}</p></div>`);
   const pb=i=>document.querySelector(`[data-p="${i}"]`);await sleep(700);
-  for(const i of seq){pb(i).classList.add('lit');SFX.pad(i);await sleep(480);pb(i).classList.remove('lit');await sleep(180)}
-  $('#mh').textContent='이제 같은 순서로 눌러요!';document.querySelectorAll('.pad').forEach(b=>b.disabled=false);ready=true;
+  for(const i of seq){pb(i).classList.add('lit');SFX.pad(i);await sleep(380);pb(i).classList.remove('lit');await sleep(140)}
+  if(mix){const box=$('#pads'),ch=[...box.children];let o;do o=shuffle(ch.slice());while(o.every((c,i)=>c===ch[i]));o.forEach(c=>box.appendChild(c));SFX.sel();$('#mh').textContent='자리가 섞였어요! 같은 모양 순서로 눌러요!'}
+  else $('#mh').textContent='이제 같은 순서로 눌러요!';
+  document.querySelectorAll('.pad').forEach(b=>b.disabled=false);ready=true;
   on('.pad',b=>{if(!ready||end)return;const i=+b.dataset.p;SFX.pad(i);b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),160);
     if(i!==seq[k]){end=true;SFX.miss();$('#mh').textContent='앗, 틀렸어요!';return setTimeout(()=>res(false),600)}
     k++;$('#sc').textContent='●'.repeat(k)+'○'.repeat(len-k);if(k>=len){end=true;SFX.ok();$('#mh').textContent='완벽해요!';setTimeout(()=>res(true),500)}})})}
-const MG={timing:['타이밍 맞추기',mgTiming],mash:['연타하기',mgMash],memory:['순서 기억하기',mgMemory]};
+// 그물 던지기: 이리저리 뛰는 공룡이 그물 칸에 들어왔을 때 던져요
+function mgNet(g,look){return new Promise(res=>{const zone={C:.2,B:.16,A:.13,S:.1}[g],sp={C:[.35,.7],B:[.45,.9],A:[.6,1.15],S:[.75,1.45]}[g],zs=.5-zone/2;
+  let pos=Math.random()<.5?.05:.95,v=(pos<.5?1:-1)*rnd(...sp),turn=rnd(.4,1),tries=0,hits=0,lock=false,end=false,lt=performance.now();
+  M(`<div class="panel mg"><h2>그물 던지기!</h2><p class="hint">공룡이 이리저리 뛰어다녀요. 가운데 그물 칸에 들어왔을 때 던지세요! 3번 중 2번 잡으면 성공 (스페이스 키도 돼요)</p>
+   <div class="track"><i class="z" style="left:${zs*100}%;width:${zone*100}%"></i><img id="rn" class="spr" src="${sprURL(look,false)}" alt=""></div><p class="score" id="sc">○ ○ ○</p><button class="big" id="hit">던지기!</button></div>`);
+  const sc=[];const step=now=>{if(end)return;const dt=Math.min(.05,(now-lt)/1000);lt=now;if(!lock){pos+=v*dt;turn-=dt;
+      if(pos>.97){pos=.97;v=-Math.abs(v)}if(pos<.03){pos=.03;v=Math.abs(v)}if(turn<=0){turn=rnd(.3,1);v=(Math.random()<.45?-Math.sign(v):Math.sign(v))*rnd(...sp)}
+      const r=$('#rn');if(r){r.style.left=pos*100+'%';r.style.transform=`translateX(-50%) scaleX(${v<0?-1:1})`}}requestAnimationFrame(step)};requestAnimationFrame(step);
+  const hit=()=>{if(lock||end)return;const ok=pos>=zs&&pos<=zs+zone;tries++;if(ok)hits++;ok?SFX.pop():SFX.miss();sc.push(ok?'●':'✕');$('#sc').textContent=sc.concat(Array(3-tries).fill('○')).join(' ');
+   const r=$('#rn');r.classList.toggle('caught',ok);lock=true;
+   setTimeout(()=>{r.classList.remove('caught');if(hits>=2||tries-hits>=2||tries>=3){end=true;document.removeEventListener('keydown',kd);return res(hits>=2)}lock=false;pos=Math.random()<.5?.05:.95;v=(pos<.5?1:-1)*rnd(...sp)},650)};
+  const kd=e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();hit()}};document.addEventListener('keydown',kd);$('#hit').onclick=hit})}
+const MG={timing:['타이밍 맞추기',mgTiming],mash:['연타하기',mgMash],memory:['순서 기억하기',mgMemory],net:['그물 던지기',mgNet]};
 
 // ---------- 게임 저장: 슬롯 3개 · 저장 코드 ----------
 const SLOTK=i=>'dinoDuelSlot'+i;

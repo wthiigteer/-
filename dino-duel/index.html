@@ -282,6 +282,24 @@ button.scard{cursor:pointer}button.scard.off{opacity:.55;filter:grayscale(.4)}bu
 .opt.lock{opacity:.5;cursor:not-allowed;background:#eee}
 .btn.sm.gold{margin-top:6px;width:100%}
 @media(max-width:640px){.gacha{grid-template-columns:1fr}.machine{max-width:180px;margin:auto}.bushes{grid-template-columns:repeat(var(--cols),minmax(56px,1fr))}.hb.sm{width:42cqw}}
+
+/* ---- 5판: 소유자 캐릭터 ---- */
+.ava{image-rendering:pixelated;display:inline-block;vertical-align:middle;aspect-ratio:32/44;width:44px}
+.ava.xs{width:22px;margin-right:3px}.ava.md{width:56px}.ava.lg{width:96px}.ava.xl{width:min(180px,50%);display:block;margin:10px auto}
+.pid{display:flex;gap:10px;align-items:flex-end}.pid>div{flex:1}
+.avb{display:flex;flex-direction:column;align-items:center;padding:2px 4px;min-width:64px;min-height:44px;background:#f2fbe9;border:3px solid var(--ink);cursor:pointer;font:inherit;color:var(--ink)}
+.avb img{width:44px;aspect-ratio:32/44;image-rendering:pixelated}.avb small{font-size:11px}.avb:hover{background:#fff8d0}
+.ob .ava{width:40px}
+.nps{display:flex;align-items:flex-end;gap:4px}.npd{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end}.npd .spr{width:44px}.npd .spr.sm{width:64px}
+.encw.npc{grid-template-columns:auto 1fr}
+.owns{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:6px}.owns span{color:#748c74}.sad2{filter:grayscale(.6);opacity:.75}
+.curtain .ava.lg{display:block;margin:0 auto 6px}
+.vs .ava.xs{vertical-align:-4px}
+.track{position:relative;height:110px;margin:20px auto;max-width:620px;background:linear-gradient(#d8f5c8 70%,#9be15d 70%);border:4px solid var(--ink);overflow:hidden}
+.track .z{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(255,210,63,.55) 0 6px,rgba(255,255,255,.4) 6px 12px);border-inline:3px dashed var(--ink)}
+.track .spr{position:absolute;bottom:8px;width:90px;transform:translateX(-50%)}.track .spr.caught{filter:drop-shadow(0 0 6px #ffd23f) brightness(1.2)}
+.trn small{display:block}.trn small.kind{display:inline;padding:0 4px;background:#e2f2d8;border:1px solid #9bc48a}
+@media(max-width:640px){.hb.sm .nm i{display:none}}
 </style>
 </head>
 <body>

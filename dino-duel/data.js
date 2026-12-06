@@ -262,7 +262,9 @@ const MAPFX={volcano:{g:['fire','rock'],b:['ice','grass']},jungle:{g:['grass','p
  storm:{g:['elec','wind'],b:['water','light']},swamp:{g:['poison','shadow'],b:['light','sound']},cave:{g:['light','rock'],b:['wind','shadow']},
  fossil:{g:['rock','shadow'],b:['water','elec']},mushroom:{g:['poison','grass'],b:['fire','wind']},falls:{g:['water','light'],b:['fire','rock']},
  desert:{g:['fire','wind'],b:['water','ice']},flower:{g:['grass','sound'],b:['poison','ice']},firefly:{g:['shadow','light'],b:['sound','elec']},
- moon:{g:['cosmic','light'],b:['water','grass']},temple:{g:['shadow','sound'],b:['light','cosmic']},stage:{g:['sound','light'],b:['shadow','poison']}};
+ moon:{g:['cosmic','light'],b:['water','grass']},temple:{g:['shadow','sound'],b:['light','cosmic']},stage:{g:['sound','light'],b:['shadow','poison']},
+ coral:{g:['water','ice'],b:['fire','elec']},sakura:{g:['wind','sound'],b:['fire','poison']},autumn:{g:['fire','grass'],b:['ice','water']},planet:{g:['cosmic','elec'],b:['grass','water']},
+ park:{g:['sound','light'],b:['shadow','ice']},bamboo:{g:['grass','wind'],b:['fire','elec']},savanna:{g:['rock','fire'],b:['ice','water']},snowtown:{g:['ice','light'],b:['fire','rock']}};
 const mapAdv=(mid,el)=>!mid||!MAPFX[mid]?0:MAPFX[mid].g.includes(el)?1:MAPFX[mid].b.includes(el)?-1:0;
 const STARTER=['A','B','B','C','C'];
 

@@ -14,9 +14,22 @@ const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 // ---------- 저장: 한 캐릭터 = 한 주인 ----------
 const DBK='dinoDuel3',BK='dinoDuelBattle';
-const NPCS=[['탐험가 하늘','지도 한 장 들고 온 세상을 누비는 탐험가'],['공룡박사 모모','공룡이라면 뭐든 아는 꼬마 박사'],['꼬마 대장 루루','동네 공룡 대장! 지는 걸 제일 싫어해요'],
- ['화석 사냥꾼 도치','협곡에서 화석을 캐다 공룡 친구를 만났대요'],['바다소녀 미오','파도랑 같이 자란 바닷가 소녀'],['번개 형제 빵빵','번개처럼 빠른 걸 좋아하는 쌍둥이'],
- ['그림자 닌자 카게','밤에만 나타나는 조용한 닌자'],['아이돌 별님','무대 위에서 공룡과 함께 노래해요']];
+const NPCS=[
+ ['탐험가 하늘','지도 한 장 들고 온 세상을 누비는 탐험가',{k:'h',hs:'short',skin:'#f6c9a0',hair:'#5a3a2a',top:'#3fae5a',bot:'#c9a26a',acc:'hat'}],
+ ['공룡박사 모모','공룡이라면 뭐든 아는 부엉이 박사',{k:'a',sp:'owl',skin:'#b07a4a',top:'#ffffff',acc:'glasses'}],
+ ['꼬마 대장 루루','동네 공룡 대장! 지는 걸 제일 싫어해요',{k:'h',hs:'cap',skin:'#ffe0c4',hair:'#3a2a20',top:'#ff5f5f',bot:'#4a6a8a',acc:'none'}],
+ ['화석 사냥꾼 도치','협곡에서 화석을 캐다 공룡 친구를 만난 고슴도치',{k:'a',sp:'hedgehog',skin:'#a07a5a',top:'',acc:'goggles'}],
+ ['바다소녀 미오','파도랑 같이 자란 바닷가 소녀',{k:'h',hs:'long',skin:'#d9a06e',hair:'#2a4a8a',top:'#5cc8f0',bot:'#ffffff',acc:'bow'}],
+ ['번개 형제 빵빵','번개처럼 빠른 걸 좋아하는 토끼 형제',{k:'a',sp:'rabbit',skin:'#fff3dc',top:'#ffd23f',acc:'goggles'}],
+ ['그림자 닌자 카게','밤에만 나타나는 조용한 검은 고양이 닌자',{k:'a',sp:'cat',skin:'#3a3a4a',top:'#2a2040',acc:'scarf'}],
+ ['아이돌 별님','별나라에서 온 외계인 아이돌',{k:'x',sp:'two',skin:'#b79cff',top:'#ff7ad9',acc:'bow'}],
+ ['우주 탐사대 쿠루','공룡을 연구하러 지구에 온 외눈 외계인',{k:'x',sp:'one',skin:'#7ddf7a',top:'#c8c8d6',acc:'backpack'}],
+ ['펭귄 선장 펭펭','얼음 바다를 누비는 꼬마 선장',{k:'a',sp:'penguin',skin:'#3a3a4a',top:'',acc:'scarf'}],
+ ['여우 마법사 루나','꼬리 끝에 별빛이 반짝이는 여우',{k:'a',sp:'fox',skin:'#ff8a3a',top:'#8f7cf6',acc:'none'}],
+ ['개구리 왕자 개굴','늪 나라의 왕자님. 공룡도 왕관도 좋아해요',{k:'a',sp:'frog',skin:'#7ddf7a',top:'#4361ee',acc:'crown'}],
+ ['세 눈 박사 조조','눈이 셋이라 공룡 약점도 세 배로 잘 봐요',{k:'x',sp:'three',skin:'#5cc8f0',top:'#ffffff',acc:'none'}],
+ ['곰 할아버지 곰돌','숲속 공룡 놀이터를 지키는 곰 할아버지',{k:'a',sp:'bear',skin:'#8a6a5a',top:'#5cc8a0',acc:'glasses'}]];
+const NPCLOOK=Object.fromEntries(NPCS.map(x=>[x[0],x[2]]));
 const NPCN=NPCS.map(x=>x[0]);
 const VPRE=['얼룩','반짝','몽글','털복','꼬마','별빛','바람','솜사탕','방울','콩떡','보들','말랑'];
 function ensureBase(d){DINOS.forEach(x=>{if(!d.chars[x.id])d.chars[x.id]={id:x.id,base:x.id,owner:null,nick:'',col:null,acc:'none',pers:'none',bond:0,custom:false,battles:0,wins:0}})}
@@ -31,11 +44,13 @@ const addVariant=(d,grade,owner,bond)=>{const c=makeVariant(grade,owner,bond);d.
 function giveStarter(d,n){const got=[];STARTER.forEach(gr=>{const has=id=>got.some(c=>c.base===id);
   const pool=freeBase(d).filter(x=>x.grade===gr&&!(x.id==='raptor'&&has('ptera'))&&!(x.id==='ptera'&&has('raptor')));
   let c;if(pool.length){c=d.chars[pick(pool).id];c.owner=n;c.bond=5}else c=addVariant(d,gr,n,5);got.push(c)});return got}
-function initNPC(d){if(d.npcInit)return;NPCS.forEach(([n,desc])=>{d.players[n]={npc:true,desc};
+function initNPC(d){NPCS.forEach(([n,desc])=>{if(d.players[n]){d.players[n].desc=desc;return}d.players[n]={npc:true,desc};
   const pool=freeBase(d).filter(x=>x.grade==='B'&&x.id!=='raptor'&&x.id!=='ptera');if(pool.length){const c=d.chars[pick(pool).id];c.owner=n;c.bond=20}
   addVariant(d,pick(['B','C']),n,20);addVariant(d,pick(['A','B','C']),n,20)});d.npcInit=true}
+const hashS=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483646,7)+1;
+const ownerLook=n=>!n?null:NPCLOOK[n]||(db.players[n]&&db.players[n].av)||randOwner(hashS(n));
 function fixDB(d){d.chars=d.chars||{};d.players=d.players||{};d.last=d.last||['',''];d.v=3;ensureBase(d);
-  Object.values(d.players).forEach(p=>{if(p.npc)return;p.met=p.met||[];p.ally=p.ally||[];p.coin=p.coin==null?100:p.coin;p.inv=p.inv||{};p.cos=p.cos||[];p.exp=p.exp||0;p.snack=p.snack||0});initNPC(d);return d}
+  Object.values(d.players).forEach(p=>{if(p.npc)return;p.met=p.met||[];p.ally=p.ally||[];p.coin=p.coin==null?100:p.coin;p.inv=p.inv||{};p.cos=p.cos||[];p.exp=p.exp||0;p.snack=p.snack||0;if(!p.av)p.av=null});initNPC(d);return d}
 function loadDB(){let d=null;try{d=JSON.parse(localStorage.getItem(DBK))}catch(e){}
   if(!d||!d.chars){let o=null;try{o=JSON.parse(localStorage.getItem('dinoDuel2'))}catch(e){}d=o&&o.chars?o:freshDB()}
   return fixDB(d)}
@@ -79,7 +94,7 @@ $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'소리 꺼짐
 // 특성(m)은 데이터로: hp atk def spd crit dodge regen en enTurn life thorn taken low veil basic ult skEn skHeal resist shield critX heal bpow dotX
 const MAXSK=3;
 function mkF(p,ch,name,prep,cpu){const d=DINO[ch.base],m=d.pas.m||{},gm=GRADE[cgrade(ch)].m,bond=ch.bond||0,adv=mapAdv(GM.map,d.el);
-  const f={p,d,m,ch,name,cpu,cn:cname(ch),grade:cgrade(ch),look:clook(ch),evo:false,x:p?340:140,face:p?-1:1,ox:0,oy:0,sc:1,size:d.size||1,rot:0,alpha:1,flash:0,
+  const f={p,d,m,ch,name,cpu,cn:cname(ch),grade:cgrade(ch),look:clook(ch),own:name?ownerLook(name):null,evo:false,x:p?340:140,face:p?-1:1,ox:0,oy:0,sc:1,size:d.size||1,rot:0,alpha:1,flash:0,
    maxHp:Math.round(d.hp*gm)+(m.hp||0),atk:d.atk*gm*(1+(m.atk||0)),def:d.def*gm*(1+(m.def||0))*(adv<0?.9:1),spd:d.spd+(m.spd||0),crit:.08+(m.crit||0),dodge:m.dodge||0,
    en:m.en||0,regen:m.regen||0,skMul:1,st:{},used:[],armed:false,items:(prep&&prep.items||[]).slice(),veil:!!m.veil,ccImm:0,ko:false,adv,
    bond,endure:bond>=50,endured:false,finMul:bond>=80?1.45:1.3};
@@ -97,7 +112,7 @@ const lastNext=f=>f.armed||f.used.length===MAXSK-1;
 
 // ---------- 메인 루프 ----------
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;F.forEach(f=>{if(f.cheer>0&&f.cheer<50)f.cheer-=dt});
   MAPNOW.amb(dt);updateFx(dt);for(const f of F){if(f.flash>0)f.flash-=dt;statusFx(f,dt)}render();requestAnimationFrame(loop)}
 function statusFx(f,dt){if(f.ko)return;const x=f.x+f.ox,y=cy(f);
   if(f.st.burn&&Math.random()<dt*14)part({x:x+rnd(-20,20),y:y+rnd(-10,30),vy:-rnd(20,50),life:.6,col:pick(['#ff6a1f','#ffb02e']),sz:2});
@@ -114,12 +129,16 @@ function drawF(c,f){const s=sprite(f.look,f.evo),fly=f.d.fly?18+Math.sin(T*3+f.p
   if(f.st.freeze){c.globalAlpha=.55;c.fillStyle='#bff0ff';c.fillRect(x-40,y-70,80,70);c.fillStyle='#ffffff';c.fillRect(x-36,y-66,4,50);c.globalAlpha=1}
   if(f.st.stun){for(let i=0;i<3;i++){const a=T*5+i*2.1;star(c,Math.round(x+Math.cos(a)*16),Math.round(y-74+Math.sin(a)*4),'#ffe066',2)}}
   if(f.st.shield>0){c.globalAlpha=.25+.1*Math.sin(T*5);c.strokeStyle='#bfe3ff';c.lineWidth=2;c.beginPath();c.ellipse(x,y-34,44,42,0,0,7);c.stroke();c.globalAlpha=1}}
+// 소유자는 자기 공룡 뒤쪽, 무대 가장자리에 서서 응원해요
+function drawOwners(c){F.forEach(f=>{if(!f.own)return;const s=f.slot||0,x=f.trip?f.x-38:f.p?W-28-s*36:28+s*36,hop=f.trip?Math.abs(Math.sin(T*7))*3:f.cheer>0?Math.abs(Math.sin(T*14))*6:Math.sin(T*2+f.p+s)*1;
+  c.globalAlpha=.3;c.fillStyle='#000';c.beginPath();c.ellipse(x,FEET+1,16,4,0,0,7);c.fill();c.globalAlpha=f.ko?.55:1;
+  c.drawImage(ownerCanvas(f.own),Math.round(x-24),Math.round(FEET-61-hop),48,66);c.globalAlpha=1})}
 function render(){const c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
   const z=SC.cam.z,sx=(Math.random()*2-1)*SC.shake,sy=(Math.random()*2-1)*SC.shake;
   c.setTransform(z,0,0,z,(1-z)*SC.cam.x+sx,(1-z)*SC.cam.y+sy);
   c.drawImage(mapBg(MAPNOW),0,0);MAPNOW.anim(c,T);drawParts(c,0);
   if(SC.dark>0){c.fillStyle=`rgba(${SC.darkCol},${SC.dark})`;c.fillRect(-60,-60,W+120,H+120)}
-  drawFxs(c,0);if(INTRO)drawIntro(c);F.forEach(f=>drawF(c,f));drawFxs(c,1);drawParts(c,1);drawTxt(c);
+  drawFxs(c,0);if(INTRO)drawIntro(c);drawOwners(c);F.forEach(f=>drawF(c,f));drawFxs(c,1);drawParts(c,1);drawTxt(c);
   c.setTransform(1,0,0,1,0,0);drawFxs(c,2);
   if(SC.flash>0){c.fillStyle=`rgba(${SC.flashCol},${Math.min(1,SC.flash)})`;c.fillRect(0,0,W,H)}}
 requestAnimationFrame(loop);
@@ -238,7 +257,7 @@ function selfEff(a,sk,mul){const e=sk.eff;
   if(e.energy){a.en=Math.min(100,a.en+e.energy);txt(a.x+20,cy(a)-20,'에너지 +'+e.energy,'#ffe066',12)}}
 
 // 스킬은 한 판에 최대 3장. 3장째 또는 '파이널 어빌리티'로 선언한 스킬을 쓰면 게임이 끝나요 → 'end'
-async function doAct(a,d,act){a.ox=0;
+async function doAct(a,d,act){a.ox=0;a.cheer=1.2;
   if(act.t==='guard'){a.st.guard=1;a.en=Math.min(100,a.en+35);log(`${a.cn}: 방어 자세!`);SFX.sel();await FXL.shield(a,d,{col:'#bfe3ff'},()=>{});txt(a.x,cy(a)-56,'방어!','#bfe3ff',16);hud();return}
   if(act.t==='basic'){log(`${a.cn}의 ${a.d.basic}!`);const ctx={total:0,miss:Math.random()>.95};
     await FXL.basic(a,d,{hits:1},()=>hitApply(a,d,null,1,ctx,true));a.en=Math.min(100,a.en+22);
@@ -345,12 +364,12 @@ async function judge(ender){$('#ctrl').innerHTML='';const r=[0,1].map(p=>Math.ro
   await banner(`<small>${ender?esc(ender.name)+'의 마지막 스킬! 게임 끝':'시간 끝'}</small>판정!`,'final',1600);
   [0,1].forEach(p=>{const t=F.filter(x=>x.p===p);txt(t.reduce((a,x)=>a+x.x,0)/t.length,FEET-130,r[p]+'%','#ffffff',22,2.2)});await sleep(1300);
   const w=r[0]>r[1]?0:r[1]>r[0]?1:ender?1-ender.p:0;
-  F.filter(x=>x.p!==w).forEach(l=>{l.ko=true;tween(l,'alpha',.6,.6);tween(l,'oy',4,.4)});SFX.win();
+  F.forEach(f=>{if(f.p===w)f.cheer=99});F.filter(x=>x.p!==w).forEach(l=>{l.ko=true;tween(l,'alpha',.6,.6);tween(l,'oy',4,.4)});SFX.win();
   await banner(`<small>남은 체력 ${r[w]}% vs ${r[1-w]}%${r[0]===r[1]?' · 동점이면 끝내지 않은 쪽 승리':''}</small>${GM.team[w].map(esc).join(' & ')} 판정승!`,'ko',1600);
   for(let i=0;i<3;i++){F.filter(x=>x.p===w&&x.hp>0).forEach(x=>tween(x,'oy',-26,.15).then(()=>tween(x,'oy',0,.15)));await sleep(320)}
   confetti(60);return w}
 function confetti(n){for(let i=0;i<n;i++)part({x:rnd(0,W),y:-5,vx:rnd(-20,20),vy:rnd(40,100),life:3,col:pick(['#3fae5a','#ffd23f','#ffffff','#9be15d','#ffe066']),sz:2,shape:'leaf',layer:1})}
-async function koSeq(w){$('#ctrl').innerHTML='';const ls=F.filter(x=>x.p!==w&&!x.ko),l=ls[0]||F.find(x=>x.p!==w);SFX.ko();await camTo(1.4,l.x,cy(l),.3);flash(1);shake(16);ls.forEach(x=>x.flash=.4);
+async function koSeq(w){$('#ctrl').innerHTML='';F.forEach(f=>{if(f.p===w)f.cheer=99});const ls=F.filter(x=>x.p!==w&&!x.ko),l=ls[0]||F.find(x=>x.p!==w);SFX.ko();await camTo(1.4,l.x,cy(l),.3);flash(1);shake(16);ls.forEach(x=>x.flash=.4);
   await banner('K.O.!','ko',1400);ls.forEach(x=>{x.ko=true;tween(x,'rot',-1.5*x.face,.6);tween(x,'oy',8,.6);tween(x,'alpha',.55,.8)});await sleep(800);await camTo(1,240,135,.4);
   SFX.win();for(let i=0;i<4;i++){F.filter(x=>x.p===w&&x.hp>0).forEach(x=>tween(x,'oy',-30,.15).then(()=>tween(x,'oy',0,.15)));await sleep(320)}confetti(80)}
 
