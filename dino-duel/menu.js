@@ -4,7 +4,7 @@ const URLC={};
 function sprURL(look,evo){look=lk(look);const k=JSON.stringify(look)+evo;return URLC[k]||(URLC[k]=sprite(look,evo).img.toDataURL())}
 const spr=(look,evo=false,cls='')=>`<img class="spr ${cls}" src="${sprURL(look,evo)}" alt="">`;
 const iconURL=id=>URLC['i'+id]||(URLC['i'+id]=iconCanvas(ITEM[id]||PITEM[id],1).toDataURL());
-const lookURL=o=>{if(o.k==='p')return'img/t'+((o.i|0)%TRN)+'.png';const k='o'+JSON.stringify(o);return URLC[k]||(URLC[k]=ownerCanvas(o).toDataURL())};
+const lookURL=o=>{if(o.k==='p')return'img/t'+((o.i|0)%TRALL)+'.png';const k='o'+JSON.stringify(o);return URLC[k]||(URLC[k]=ownerCanvas(o).toDataURL())};
 const ownURL=n=>lookURL(ownerLook(n));
 const ownImg=(n,cls='')=>`<img class="ava ${ownerLook(n).k==='p'?'pic':''} ${cls}" src="${ownURL(n)}" alt="${esc(n)}">`;
 const poseImg=(n,r,cls='')=>{const pp=posePath(ownerLook(n),r);return pp?`<img class="ava pic ${cls}" src="${pp}" alt="${esc(n)}">`:ownImg(n,cls)};
@@ -117,7 +117,7 @@ function avatarMk(name,back){const pl=player(name);let st=Object.assign({},owner
   const draw=()=>{M(`<div class="panel mk" style="--pc:#3fae5a"><h2><b>${esc(name)}</b>의 캐릭터 꾸미기</h2><p class="hint">공룡의 주인이 되는 내 캐릭터예요. 트레이너 10명 중에서 고르거나, 사람·동물·외계인을 직접 꾸며요. 대결 때 무대 끝에서 내 공룡을 응원해요!</p>
     <div class="mkw"><div class="pv"><img class="ava xl hop ${st.k==='p'?'pic':''}" src="${lookURL(st)}" alt="미리보기"><p>${esc(name)} · ${ownerKindName(st)}</p><button class="btn sm" id="rnd">랜덤으로!</button></div>
     <div>${op('k',kinds,'종류')}
-     ${st.k==='p'?`<h3>트레이너 고르기</h3><div class="tpick">${Array.from({length:TRN},(_,i)=>`<button class="tp1 ${st.i===i?'on':''}" data-k="i" data-v="${i}"><img src="img/t${i}.png" alt="트레이너 ${i+1}"></button>`).join('')}</div>`:''}
+     ${st.k==='p'?`<h3>트레이너 고르기</h3><div class="tpick">${[...Array(TRN).keys(),...(pl.boss?[10]:[]),...(pl.boss2?[11]:[])].map(i=>`<button class="tp1 ${st.i===i?'on':''}" data-k="i" data-v="${i}"><img src="img/t${i}.png" alt="트레이너 ${i+1}"></button>`).join('')}</div>`:''}
      ${st.k==='h'?op('hs',OHAIR,'머리 모양')+sw('hair',HAIRS,'머리 색')+sw('skin',SKINS,'피부 색'):''}
      ${st.k==='a'?op('sp',OSP,'동물')+sw('skin',FURS,'털 색'):''}
      ${st.k==='x'?op('sp',OEYE,'눈')+sw('skin',ALSK,'피부 색'):''}

@@ -25,8 +25,9 @@ const NPCS=[
  ['번개 소녀 빵빵','번개처럼 빠른 걸 좋아하는 소녀',{k:'p',i:7}],
  ['화석 사냥꾼 도치','협곡에서 화석을 캐다 공룡 친구를 만났대요',{k:'p',i:8}],
  ['벚꽃 소녀 하루','꽃밭에서 공룡과 낮잠 자는 걸 좋아해요',{k:'p',i:9}]];
-const BOSS='우주 대왕 제노',BOSSLOOK={k:'x',sp:'three',skin:'#b79cff',top:'#2b1d3a',bot:'#4a4a5e',acc:'crown'};
-const NPCLOOK=Object.fromEntries([...NPCS.map(x=>[x[0],x[2]]),[BOSS,BOSSLOOK]]);
+// 최종 보스: 달의 여왕 → 숨은 보스: 별의 왕
+const BOSS='달의 여왕 셀레나',BOSS2='별의 왕 노바',BOSSES=[[BOSS,'달빛 아래 공룡들을 다스리는 여왕',{k:'p',i:10}],[BOSS2,'별바다를 다스리는 여왕의 짝, 숨은 최종 보스',{k:'p',i:11}]];
+const NPCLOOK=Object.fromEntries([...NPCS,...BOSSES].map(x=>[x[0],x[2]]));
 // 트레이너 대사: [시작, 파이널, 이김, 짐]
 const LINES={'꼬마 대장 루루':['내가 이 동네 대장이야! 덤벼!','이걸로 끝이다!!','역시 내가 대장이지!','으앙… 다음엔 안 져!'],
  '보랏빛 리나':['…그림자가 너를 보고 있어.','어둠 속으로… 사라져.','…예상대로야.','…조금, 분하네.'],
@@ -38,7 +39,8 @@ const LINES={'꼬마 대장 루루':['내가 이 동네 대장이야! 덤벼!','
  '번개 소녀 빵빵':['번쩍! 빠르게 끝내자!','번개처럼 한 방!!','찌릿찌릿~ 내가 이겼다!','으… 너무 빨리 끝났어…'],
  '화석 사냥꾼 도치':['협곡에서 단련된 힘을 보여주지!','화석도 깨부수는 한 방!','하하! 단단함이 최고야!','내가… 화석이 되겠군.'],
  '벚꽃 소녀 하루':['꽃잎처럼 살랑살랑~','벚꽃 폭풍이야!','헤헤, 꽃이 활짝 피었네!','꽃잎이… 다 떨어졌어.'],
- [BOSS]:['지구의 트레이너여… 나를 넘을 수 있겠나?','우주의 힘, 받아라!!','역시 지구는 아직 멀었군.','이것이… 지구의 유대의 힘인가…!']};
+ [BOSS]:['달빛이 너를 시험할 거란다.','차오르는 달이여, 모든 걸 비춰라!','후후, 아직 달빛을 넘기엔 이르구나.','이것이… 너와 공룡의 유대의 빛이구나.'],
+ [BOSS2]:['여왕을 이겼다고? …재미있군.','별들이여, 내게 힘을!!','별은 언제나 제자리에 있지.','훌륭하다… 너희가 새로운 별이다!']};
 const PLINES=[['가자! 우리가 이길 거야!','최선을 다하자!','준비됐지? 간다!','오늘도 잘 부탁해!'],['지금이야! 마지막 한 방!!','믿어! 파이널이야!','전부 쏟아붓자!!'],['해냈다! 최고야!','우리가 이겼어!','잘했어, 짝꿍!'],['으… 다음엔 꼭 이길 거야!','괜찮아, 잘 싸웠어!','더 강해져서 올게!']];
 const lineOf=(n,i)=>(LINES[n]&&LINES[n][i])||pick(PLINES[i]);
 const NPCN=NPCS.map(x=>x[0]);
@@ -55,7 +57,8 @@ const addVariant=(d,grade,owner,bond)=>{const c=makeVariant(grade,owner,bond);d.
 function giveStarter(d,n){const got=[];STARTER.forEach(gr=>{const has=id=>got.some(c=>c.base===id);
   const pool=freeBase(d).filter(x=>x.grade===gr&&!(x.id==='raptor'&&has('ptera'))&&!(x.id==='ptera'&&has('raptor')));
   let c;if(pool.length){c=d.chars[pick(pool).id];c.owner=n;c.bond=5}else c=addVariant(d,gr,n,5);got.push(c)});return got}
-function initNPC(d){if(!d.players[BOSS])d.players[BOSS]={npc:true,boss:true,desc:'우주에서 온 최종 보스'};Object.keys(d.players).forEach(n=>{const p=d.players[n];if(!p.npc||p.boss||NPCS.some(x=>x[0]===n))return;
+function initNPC(d){Object.keys(d.players).forEach(n=>{if(d.players[n].boss&&!BOSSES.some(b=>b[0]===n))delete d.players[n]});BOSSES.forEach(([n,desc])=>{if(!d.players[n])d.players[n]={npc:true,boss:true,desc}});
+  Object.keys(d.players).forEach(n=>{const p=d.players[n];if(!p.npc||p.boss||NPCS.some(x=>x[0]===n))return;
   Object.values(d.chars).forEach(c=>{if(c.owner===n){if(c.variant)delete d.chars[c.id];else{c.owner=null;c.bond=0}}});delete d.players[n];
   Object.values(d.players).forEach(q=>{if(q.met)q.met=q.met.filter(x=>x!==n);if(q.ally)q.ally=q.ally.filter(x=>x!==n)})});
   NPCS.forEach(([n,desc])=>{if(d.players[n]){d.players[n].desc=desc;return}d.players[n]={npc:true,desc};
@@ -156,7 +159,7 @@ function drawOwners(c){F.forEach(f=>{if(!f.own)return;const s=f.slot||0,x=f.trip
   c.globalAlpha=.3;c.fillStyle='#000';c.beginPath();c.ellipse(x,FEET+1,16,4,0,0,7);c.fill();c.globalAlpha=f.ko?.55:1;
   const pic=f.own.k==='p',lost=f.ko&&!F.some(o=>o.p===f.p&&!o.ko),r=f.trip?'walk':f.cheer>=50?'cheer':lost?'down':f.cheer>0?'act':'idle';
   let im=ownerPose(f.own,r,f.trip?(T*5|0):0);if(pic&&!(im.complete&&im.naturalWidth))im=ownerCanvas(f.own);
-  const k=pic?76/150:1.5,w=pic?(im.naturalWidth||im.width)*k:48,h=pic?(im.naturalHeight||im.height)*k:66,fade=lost&&!TPOSE[(f.own.i|0)%TRN].down;
+  const k=pic?((f.own.i|0)>=10?90:76)/150:1.5,w=pic?(im.naturalWidth||im.width)*k:48,h=pic?(im.naturalHeight||im.height)*k:66,fade=lost&&!TPOSE[(f.own.i|0)%TRALL].down;
   c.globalAlpha=f.ko&&(fade||!pic)?.55:1;c.imageSmoothingEnabled=pic;
   if(!pic||im.complete){const fl=f.p===0;c.save();c.translate(Math.round(x),0);if(fl)c.scale(-1,1);c.drawImage(im,-Math.round(w/2),Math.round(FEET+2-h-(r==='down'?0:hop)),Math.round(w),Math.round(h));c.restore()}c.imageSmoothingEnabled=false;c.globalAlpha=1})}
 function render(){const c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
@@ -264,7 +267,7 @@ function wxFx(dt){const k=GM.weather;if(!k||k==='clear')return;
 
 // ---------- 트레이너 대사 컷인 · 말풍선 ----------
 async function talk(f,i,ms=1500){if(!f||!f.own)return;const t=$('#talk');if(!t)return;const r=['act','act','cheer','down'][i];
-  const src=posePath(f.own,r)||lookURL(f.own),line=lineOf(f.name,i);
+  const bi=f.own.k==='p'&&(f.own.i|0)>=10,src=bi&&i<2?`img/t${f.own.i|0}_big.png`:posePath(f.own,r)||lookURL(f.own),line=lineOf(f.name,i);
   t.querySelector('img').src=src;t.querySelector('img').className=f.own.k==='p'?'':'px';t.querySelector('small').textContent=f.name;t.querySelector('b').textContent=line;
   t.style.setProperty('--pc',PC[f.p]);t.className='';void t.offsetWidth;t.className='show '+(f.p?'r':'l');SFX.sel();await sleep(ms);t.className='';f.say={t:line,life:1.8}}
 function sayAll(fs,i){fs.forEach(f=>{if(f.own)f.say={t:lineOf(f.name,i),life:3.2}})}
@@ -298,15 +301,15 @@ async function doSwap(f,j){const ref=(GM.bench[f.name]||[])[j],ch=ref&&fromRef(r
 
 // ---------- 8비트 배경 음악 ----------
 const BGM={id:null,timer:null};const SONGS={};
-const MINOR=new Set(['volcano','cave','moon','storm','swamp','temple','boss','planet','firefly']);
+const MINOR=new Set(['volcano','cave','moon','storm','swamp','temple','boss','boss2','planet','firefly']);
 function song(id){if(SONGS[id])return SONGS[id];const r=rng(hashS(id)),pk=a=>a[Math.floor(r()*a.length)];
-  const minor=MINOR.has(id),sc=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],root=pk([57,60,62,55]),bpm=id==='boss'?168:id==='title'?126:id==='res'?112:100+Math.floor(r()*50);
+  const minor=MINOR.has(id),sc=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],root=pk([57,60,62,55]),bpm=id==='boss'?168:id==='boss2'?176:id==='title'?126:id==='res'?112:100+Math.floor(r()*50);
   const prog=minor?pk([[0,5,3,4],[0,3,4,0],[0,6,5,4]]):pk([[0,3,4,0],[0,5,3,4],[0,4,5,3]]),mel=[],bass=[],len=64;
   let deg=0;for(let i=0;i<len;i++){const bar=(i/16|0)%4,beat=i%4===0;if(r()<(beat?.15:.42)){mel.push(null);continue}
     deg=Math.max(-2,Math.min(9,deg+pk([-2,-1,-1,0,1,1,2,3,-3])));if(beat&&r()<.5)deg=prog[bar]+pk([0,2,4]);
     const o=Math.floor(deg/7),n=sc[((deg%7)+7)%7]+12*o;mel.push(root+12+n)}
   for(let i=0;i<len;i++){const bar=(i/16|0)%4,ch=prog[bar];bass.push(i%4===0?root-12+sc[ch%7]:i%4===2?root-12+sc[ch%7]+12:null)}
-  return SONGS[id]={mel,bass,len,dt:60/bpm/2,drum:id==='boss'||id==='title'||r()<.6}}
+  return SONGS[id]={mel,bass,len,dt:60/bpm/2,drum:id.startsWith('boss')||id==='title'||r()<.6}}
 const mfreq=n=>440*Math.pow(2,(n-69)/12);
 function mnote(a,f,t,d,type,v){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function bgmStop(){clearInterval(BGM.timer);BGM.timer=null}
@@ -428,7 +431,7 @@ async function cpuAct(f){const fl=foes(f),o=Math.random()<.75?fl.slice().sort((a
   if(Math.random()<.15&&f.en<80)return R({t:'guard'});return R({t:'basic'})}
 
 // ---------- 전투 진행 (1:1 · 2:2) ----------
-function enterBattleUI(){showMenu(false);INBATTLE=true;bgm(GM.story&&GM.story.boss?'boss':GM.map);$('#hud').hidden=false;$('#ctrl').hidden=false;$('#ctrl').innerHTML='';buildHud();hud()}
+function enterBattleUI(){showMenu(false);INBATTLE=true;bgm(GM.story&&GM.story.boss?'boss'+(GM.story.boss>1?2:''):GM.map);$('#hud').hidden=false;$('#ctrl').hidden=false;$('#ctrl').innerHTML='';buildHud();hud()}
 async function battle(){MAPNOW=MAP[GM.map];GM.swapped={};GM.combo=[0,0];GM.bench=GM.bench||{};GM.weather=GM.story&&GM.story.wx||rollWeather(GM.map);makeFighters();enterBattleUI();
   F.forEach(f=>f.ox=f.p?240:-240);const mf=MAPFX[GM.map];log(`${MAPNOW.n} · 유리: ${mf.g.map(e=>ELEM[e].n).join('·')} / 불리: ${mf.b.map(e=>ELEM[e].n).join('·')} · 날씨 ${WEATHER[GM.weather].n}`);
   F.forEach(f=>{if(f.ch.fusion)f.alpha=0});

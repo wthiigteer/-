@@ -16,38 +16,41 @@ const GYMS=[
  ['보랏빛 리나','moon','A',17,'달빛 배지','#b79cff',2],
  ['그림자 닌자 카게','temple','A',19,'그림자 배지','#6a5a8a',2],
  ['공룡박사 모모','canyon','A',21,'박사 배지','#ff7a59',2]];
-const GYMCOIN=i=>i>=10?1500:150+i*40;
-const BOSSCOL={c:'#4a2c78',b:'#d9c8ff',a:'#ff5fd2'};
+const GYMCOIN=i=>i>=11?2500:i>=10?1500:150+i*40;
+const BOSSCOL={c:'#4a2c78',b:'#d9c8ff',a:'#ff5fd2'},KINGCOL={c:'#1e2a6a',b:'#bfe3ff',a:'#7df9ff'};
+// [보스 이름, 맵, 추천 레벨, 무늬색, 합체 공룡 이름, 교체 공룡들]
+const BOSSD=[[BOSS,'moon',24,BOSSCOL,'달빛 라이토스',[['cosmo','초승달 코스모',{c:'#3a2a6a',b:'#e8d8ff',a:'#ffe066'},'S'],['mosa','심연의 모사',null,'A']]],
+ [BOSS2,'planet',28,KINGCOL,'별빛 라이토스',[['cosmo','은하 코스모',{c:'#2a2a5a',b:'#9fd8ff',a:'#ffe066'},'S'],['plesio','별바다 플레시오',{c:'#2a4a9a',b:'#dff3ff',a:'#ffe066'},'A'],['quetz','유성 케찰',null,'A']]]];
 function gymTeam(i){const [npc,map,gr,lv,, ,nb]=GYMS[i],r=sRng('gym'+i),fx=MAPFX[map];
   let pool=DINOS.filter(d=>fx.g.includes(d.el));if(pool.length<3)pool=DINOS.slice();
   const pickSp=used=>{const ok=pool.filter(d=>!used.includes(d.id)),g=ok.filter(d=>d.grade===gr);const l=g.length?g:ok.length?ok:DINOS;return l[Math.floor(r()*l.length)]};
   const used=[],acc=['crown','star','party','flower','ribbon','glasses','sprout','none'];
   return Array.from({length:1+nb},(_,j)=>{const d=pickSp(used);used.push(d.id);
     return{id:'g'+i+'_'+j,temp:true,base:d.id,owner:npc,nick:'',col:null,acc:acc[Math.floor(r()*acc.length)],cos:'none',pers:'none',bond:30+i*5,custom:false,grade:gr,lv:lv-j,battles:0,wins:0}})}
-function bossTeam(){const part=b=>({base:b,col:BOSSCOL,acc:'none',cos:'none',lv:26});
-  return[{id:'boss',temp:true,fusion:true,base:'storm',owner:BOSS,nick:'다크 라이토스',col:BOSSCOL,acc:'galaxy',cos:'none',pers:'none',bond:90,grade:'S',lv:26,big:1.12,parts:[part('raptor'),part('ptera')]},
-   {id:'boss_1',temp:true,base:'cosmo',owner:BOSS,nick:'은하 코스모',col:{c:'#2a2a5a',b:'#9fd8ff',a:'#ffe066'},acc:'none',cos:'none',pers:'none',bond:80,grade:'S',lv:25},
-   {id:'boss_2',temp:true,base:'mosa',owner:BOSS,nick:'심연의 모사',col:null,acc:'none',cos:'none',pers:'none',bond:80,grade:'A',lv:25}]}
-const gymName=i=>i>=10?'최종 보스 · '+BOSS:`${i+1}관 · ${GYMS[i][0]}`;
+function bossTeam(k=0){const [npc,,lv,col,fn,bn]=BOSSD[k],L=lv+2,part=b=>({base:b,col,acc:'none',cos:'none',lv:L});
+  return[{id:'boss'+k,temp:true,fusion:true,base:'storm',owner:npc,nick:fn,col,acc:'galaxy',cos:k?'aurora':'none',pers:'none',bond:90,grade:'S',lv:L,big:1.12,parts:[part('raptor'),part('ptera')]},
+   ...bn.map(([b,n,c,g],j)=>({id:'boss'+k+'_'+j,temp:true,base:b,owner:npc,nick:n,col:c,acc:'none',cos:'none',pers:'none',bond:80,grade:g,lv:L-1}))]}
+const gymName=i=>i>=11?'숨은 보스 · '+BOSS2:i>=10?'최종 보스 · '+BOSS:`${i+1}관 · ${GYMS[i][0]}`;
 function storyPage(name,back){const p=player(name),b=p.badge||0;
-  const card=i=>{const boss=i>=10,g=GYMS[i],npc=boss?BOSS:g[0],done=boss?!!p.boss:i<b,next=boss?b>=10&&!p.boss:i===b,lock=!done&&!next,map=boss?'planet':g[1];
-    return`<div class="gym ${done?'done':''} ${next?'next':''} ${lock?'lock':''} ${boss?'boss':''}">${lock&&boss?'<div class="qm">?</div>':ownImg(npc,'md')}
-      <div class="gi"><b>${boss?(lock?'??? 최종 보스':esc(npc)):esc(gymName(i))}</b><small>${esc(MAP[map].n)} · 추천 Lv.${boss?24:g[3]} · ${boss?'S급 합체 공룡':grB(g[2])+'급 공룡 '+(1+g[6])+'마리'}</small>
-      ${boss?'':`<span class="badge" style="--bc:${g[5]}">${done?'★':''}</span><small>${esc(g[4])}</small>`}</div>
+  const card=i=>{const bk=i-10,boss=i>=10,g=GYMS[i],bd=BOSSD[bk],npc=boss?bd[0]:g[0],done=bk===1?!!p.boss2:boss?!!p.boss:i<b,next=bk===1?!!p.boss&&!p.boss2:boss?b>=10&&!p.boss:i===b,lock=!done&&!next,map=boss?bd[1]:g[1];
+    return`<div class="gym ${done?'done':''} ${next?'next':''} ${lock?'lock':''} ${boss?'boss b'+bk:''}">${lock&&boss?'<div class="qm">?</div>':boss?`<img class="ava pic big" src="img/t${10+bk}_big.png" alt="">`:ownImg(npc,'md')}
+      <div class="gi"><b>${boss?(lock?(bk?'??? 숨은 보스':'??? 최종 보스'):esc(gymName(i))):esc(gymName(i))}</b><small>${esc(MAP[map].n)} · 추천 Lv.${boss?bd[2]:g[3]} · ${boss?`S급 합체 공룡 + 교체 ${bd[5].length}마리`:grB(g[2])+'급 공룡 '+(1+g[6])+'마리'}</small>
+      ${boss?`<small>${lock?(bk?'최종 보스를 이기면 나타나요':'배지 10개를 모으면 나타나요'):esc(db.players[npc].desc)}${done?' · 캐릭터 해금!':''}</small>`:`<span class="badge" style="--bc:${g[5]}">${done?'★':''}</span><small>${esc(g[4])}</small>`}</div>
       ${lock?'<span class="lk">🔒</span>':`<button class="btn sm ${next?'gold':''}" data-gym="${i}">${done?'다시 도전':'도전!'}</button>`}</div>`};
   M(`<div class="panel story" style="--pc:#ffd23f"><h2><b>${esc(name)}</b>의 도장 깨기</h2>
-   <p class="hint">트레이너 10명을 순서대로 이기면 배지를 받아요. 배지 10개를 모으면 <b>최종 보스</b>가 나타나요! 관장은 1:1로 싸우고 교체 공룡도 데려와요. 공룡을 빼앗기지 않아요.</p>
-   <div class="badges">${GYMS.map((g,i)=>`<span class="badge ${i<b?'on':''}" style="--bc:${g[5]}" title="${esc(g[4])}">${i<b?'★':i+1}</span>`).join('')}<span class="badge boss ${p.boss?'on':''}" title="최종 보스">${p.boss?'👑':'?'}</span></div>
-   <div class="gyms">${[...Array(11).keys()].map(card).join('')}</div>
+   <p class="hint">트레이너 10명을 순서대로 이기면 배지를 받아요. 배지 10개를 모으면 <b>최종 보스</b>, 그다음엔 <b>숨은 보스</b>까지! 보스를 이기면 그 보스를 내 캐릭터로 쓸 수 있어요. 공룡을 빼앗기지 않아요.</p>
+   <div class="badges">${GYMS.map((g,i)=>`<span class="badge ${i<b?'on':''}" style="--bc:${g[5]}" title="${esc(g[4])}">${i<b?'★':i+1}</span>`).join('')}<span class="badge boss ${p.boss?'on':''}" title="최종 보스">${p.boss?'🌙':'?'}</span>${p.boss?`<span class="badge boss k ${p.boss2?'on':''}" title="숨은 보스">${p.boss2?'⭐':'?'}</span>`:''}</div>
+   <div class="gyms">${[...Array(12).keys()].map(card).join('')}</div>
    <button class="big" id="bk">돌아가기</button></div>`);
   $('#bk').onclick=()=>{SFX.ok();back()};
   on('[data-gym]',x=>{SFX.ok();au();storyStart(name,+x.dataset.gym)})}
-function storyStart(name,i){const boss=i>=10,npc=boss?BOSS:GYMS[i][0],team=boss?bossTeam():gymTeam(i);
-  Object.assign(GM,{mode:'cpu',size:1,team:[[name],[npc]],ctl:{[name]:'h',[npc]:'c'},ch:{[npc]:team[0]},prep:{},bench:{[npc]:team.slice(1).map(chRef)},map:boss?'planet':GYMS[i][1],
-    story:{i,boss,title:gymName(i),wx:boss?'night':null},npcSel:''});db.last[0]=name;save();MAPNOW=MAP[GM.map];selectAll(0)}
+function storyStart(name,i){const bk=i-10,boss=i>=10,npc=boss?BOSSD[bk][0]:GYMS[i][0],team=boss?bossTeam(bk):gymTeam(i);
+  Object.assign(GM,{mode:'cpu',size:1,team:[[name],[npc]],ctl:{[name]:'h',[npc]:'c'},ch:{[npc]:team[0]},prep:{},bench:{[npc]:team.slice(1).map(chRef)},map:boss?BOSSD[bk][1]:GYMS[i][1],
+    story:{i,boss:boss?bk+1:0,title:gymName(i),wx:boss?'night':null},npcSel:''});db.last[0]=name;save();MAPNOW=MAP[GM.map];selectAll(0)}
 function storyResult(w,notes){const st=GM.story,me=GM.team[0][0],p=player(me),won=w===0,i=st.i,npc=GM.team[1][0];let msg='';
-  if(won){const first=st.boss?!p.boss:i===(p.badge||0);const c=first?GYMCOIN(i):40;p.coin+=c;
-    if(first){if(st.boss){p.boss=true;if(!p.cos.includes('galaxy'))p.cos.push('galaxy');msg=`<b>최종 보스를 물리쳤어요!</b> 전설 코스튬 <b>은하 왕관</b>과 ${c} 코인!`}
+  if(won){const first=st.boss===2?!p.boss2:st.boss?!p.boss:i===(p.badge||0);const c=first?GYMCOIN(i):40;p.coin+=c;
+    if(first){if(st.boss===1){p.boss=true;if(!p.cos.includes('galaxy'))p.cos.push('galaxy');msg=`<b>최종 보스 ${esc(BOSS)}를 물리쳤어요!</b> 전설 코스튬 <b>은하 왕관</b>과 ${c} 코인!<br>이제 여왕을 내 캐릭터로 쓸 수 있어요.<br><b class="warn">…어디선가 별빛이 반짝여요. 숨은 보스가 나타났어요!</b>`}
+      else if(st.boss===2){p.boss2=true;msg=`<b>숨은 보스 ${esc(BOSS2)}까지 물리쳤어요! 완전 정복!</b> +${c} 코인<br>이제 별의 왕을 내 캐릭터로 쓸 수 있어요.`}
       else{p.badge=i+1;msg=`<span class="badge on big" style="--bc:${GYMS[i][5]}">★</span><b>${esc(GYMS[i][4])}</b>을(를) 받았어요! +${c} 코인${p.badge>=10?'<br><b class="warn">배지 10개! 최종 보스가 나타났어요!</b>':''}`}}
     else msg=`다시 이겼어요! +${c} 코인`}
   else{p.coin+=COIN.lose;msg=`아쉽게 졌어요… 공룡 레벨을 올리고 다시 도전해요! (+${COIN.lose} 코인)`}
